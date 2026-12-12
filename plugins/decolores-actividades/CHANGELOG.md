@@ -1,5 +1,14 @@
 # Changelog · De Colores · Actividades
 
+## 0.5.0 · 12/12/2026
+
+- Nueva sección «Programación de actividades» en Eventos → De Colores: se sube el Excel de la plantilla (o un CSV, con comas o punto y coma) y, antes de cambiar nada, se ve qué actividades se crean, cuáles cambian o se recuperan de la papelera y cuáles van a la papelera. Hay que confirmar.
+- El Excel manda sobre las actividades cargadas desde Excel: cambiar una fila actualiza su actividad; quitarla lleva la actividad a la papelera si aún no ha pasado. Si el archivo tiene filas con errores, no se retira nada. Las celdas vacías de lugar, resumen, descripción y enlace no borran lo escrito en la web.
+- Entiende fechas y horas de Excel y escritas a mano (23/01/2027, 2027-01-23, 18:30, 18.30, 18h), y explica cada fila con error.
+- Lugares y organizadores se buscan por nombre; si no existen, se crean solo con el nombre y se avisa en el registro. Sin organizador, se pone el Secretariado de la propia diócesis.
+- Lee los .xlsx sin librerías externas (con la extensión zip de PHP o, si falta, con la copia de PclZip de WordPress).
+- Plantilla descargable desde la misma pantalla.
+
 ## 0.4.0 · 12/12/2026
 
 - Calendario de suscripción con todos los Cursillos en `/?decolores-calendario=cursillos` (formato iCal): los futuros y los de los últimos 3 meses, con su lugar y enlace. Los anulados se publican como cancelados, para que desaparezcan de la agenda de quien está suscrito. Cada Cursillo conserva su identificador aunque cambie de fecha o de título.

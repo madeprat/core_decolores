@@ -9,7 +9,11 @@ declare( strict_types=1 );
 
 namespace DeColores\Actividades\Tests;
 
+use DeColores\Actividades\Actividad;
 use DeColores\Actividades\Agenda;
+use DeColores\Actividades\LectorHoja;
+use DeColores\Actividades\PlanCarga;
+use DeColores\Actividades\Programacion;
 use DeColores\Actividades\Cursillo;
 use DeColores\Actividades\Fechas;
 use DeColores\Actividades\Ical;
@@ -20,7 +24,7 @@ use DeColores\Actividades\ServicioException;
 use DeColores\Actividades\Sincronizador;
 
 $base = dirname( __DIR__ ) . '/includes/';
-foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical' ) as $clase ) {
+foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical', 'Actividad', 'LectorHoja', 'Programacion', 'PlanCarga' ) as $clase ) {
 	require $base . $clase . '.php';
 }
 require __DIR__ . '/AlmacenMemoria.php';
@@ -341,6 +345,104 @@ prueba( 'parte las líneas largas sin romper letras acentuadas', function () {
 		}
 	}
 	igual( $linea, str_replace( "\r\n ", '', $plegada ) );
+} );
+
+echo "\nProgramación desde Excel\n";
+
+$xlsx = LectorHoja::xlsx( __DIR__ . '/fixtures/actividades.xlsx' );
+$prog = ( new Programacion( 'Cursillo' ) )->interpretar( $xlsx );
+
+prueba( 'lee la hoja «Actividades» aunque no sea la primera y salta filas vacías', function () use ( $xlsx ) {
+	igual( 'Título', $xlsx[1][0] );
+	igual( false, isset( $xlsx[4] ) );
+	igual( 'Peregrinación', $xlsx[20][0] );
+} );
+
+prueba( 'entiende fechas y horas de Excel y escritas a mano', function () use ( $prog ) {
+	$a = $prog['actividades'];
+	igual( array( '2027-01-23', '18:30', '2027-01-23', '20:00' ), array( $a[0]->fecha_inicio, $a[0]->hora_inicio, $a[0]->fecha_fin, $a[0]->hora_fin ) );
+	igual( array( '2027-11-27', '2027-11-28', true ), array( $a[1]->fecha_inicio, $a[1]->fecha_fin, $a[1]->todo_dia() ) );
+	igual( array( '20:00', '21:00' ), array( $a[2]->hora_inicio, $a[2]->hora_fin ), 'sin hora de fin, una hora' );
+	igual( 'https://cursillosvalencia.es', $a[2]->enlace );
+	igual( array( '2027-04-10', '09:00' ), array( $a[3]->fecha_inicio, $a[3]->hora_inicio ) );
+	igual( 4, count( $a ) );
+} );
+
+prueba( 'explica cada fila con error y rechaza los Cursillos y las repetidas', function () use ( $prog ) {
+	igual( 4, count( $prog['errores'] ), implode( ' / ', $prog['errores'] ) );
+	igual( true, str_starts_with( $prog['errores'][0], 'Fila 6: falta el título' ) );
+	igual( true, str_contains( $prog['errores'][1], '«31/02/2027» no es válida' ) );
+	igual( true, str_contains( $prog['errores'][2], 'los Cursillos llegan solos' ) );
+	igual( true, str_contains( $prog['errores'][3], 'repetida (igual que la fila 2)' ) );
+} );
+
+prueba( 'lee CSV con punto y coma en Windows-1252 y con comas en UTF-8', function () {
+	$excel  = mb_convert_encoding( "Título;Fecha\r\nRetiro de Adviento;27/11/2027\r\n", 'Windows-1252', 'UTF-8' );
+	$google = "\xEF\xBB\xBFTítulo,Fecha,Descripción\nUltreya,2027-01-23,\"Texto, con coma\"\n";
+	igual( array( 1 => array( 'Título', 'Fecha' ), 2 => array( 'Retiro de Adviento', '27/11/2027' ) ), LectorHoja::csv( $excel ) );
+	igual( 'Texto, con coma', LectorHoja::csv( $google )[2][2] );
+	igual( '2027-01-23', ( new Programacion() )->interpretar( LectorHoja::csv( $google ) )['actividades'][0]->fecha_inicio );
+} );
+
+prueba( 'acepta las columnas en inglés de la plantilla de The Events Calendar', function () {
+	$filas = array( 1 => array( 'Event Name', 'Event Start Date', 'Event Start Time' ), 2 => array( 'Ultreya', '2027-01-23', '18:30' ) );
+	igual( '18:30', ( new Programacion() )->interpretar( $filas )['actividades'][0]->hora_inicio );
+} );
+
+prueba( 'sin las columnas mínimas lo dice claramente', function () {
+	$r = ( new Programacion() )->interpretar( array( 1 => array( 'Nombre del cura', 'Teléfono' ), 2 => array( 'Juan', '600' ) ) );
+	igual( 0, count( $r['actividades'] ) );
+	igual( true, str_contains( $r['errores'][0], 'Fecha de inicio' ) );
+} );
+
+prueba( 'la clave ignora mayúsculas y acentos del título', fn() => igual(
+	( new Actividad( 'Ultreya Diocesana', '2027-01-23', '', '2027-01-23', '' ) )->clave(),
+	( new Actividad( 'ultreya diocesána', '2027-01-23', '18:00', '2027-01-23', '19:00' ) )->clave()
+) );
+
+$act = fn( string $t, string $f, string $h = '' ) => new Actividad( $t, $f, $h, $f, $h ? '23:00' : '' );
+$existe = fn( Actividad $a, int $id, ?string $huella = null ) => array( 'id' => $id, 'huella' => $huella ?? $a->huella(), 'inicio' => $a->fecha_inicio, 'titulo' => $a->titulo );
+
+prueba( 'plan: crea, actualiza, deja igual y retira las futuras que faltan', function () use ( $act, $existe ) {
+	$igual    = $act( 'Ultreya', '2027-01-23', '18:00' );
+	$cambia   = $act( 'Retiro', '2027-03-06', '10:00' );
+	$falta    = $act( 'Convivencia', '2027-05-01' );
+	$pasada   = $act( 'Clausura', '2026-06-20' );
+	$nueva    = $act( 'Escuela', '2027-02-08', '20:00' );
+	$existentes = array(
+		$igual->clave()  => $existe( $igual, 1 ),
+		$cambia->clave() => $existe( $cambia, 2, 'otra' ),
+		$falta->clave()  => $existe( $falta, 3 ),
+		$pasada->clave() => $existe( $pasada, 4 ),
+	);
+	$plan = PlanCarga::calcular( array( $igual, $cambia, $nueva ), $existentes, '2026-12-12', false );
+	igual( array( 'Escuela' ), array_map( fn( $a ) => $a->titulo, $plan['crear'] ) );
+	igual( array( 2 ), array_keys( $plan['actualizar'] ) );
+	igual( 1, $plan['sin_cambios'] );
+	igual( array( 3 ), array_keys( $plan['retirar'] ), 'la pasada se conserva' );
+} );
+
+prueba( 'plan: con errores en el archivo no se retira nada', function () use ( $act, $existe ) {
+	$falta = $act( 'Convivencia', '2027-05-01' );
+	$plan  = PlanCarga::calcular( array( $act( 'Ultreya', '2027-01-23' ) ), array( $falta->clave() => $existe( $falta, 3 ) ), '2026-12-12', true );
+	igual( array(), $plan['retirar'] );
+} );
+
+prueba( 'plan: una actividad de la papelera que vuelve al archivo se recupera, no se duplica', function () use ( $act, $existe ) {
+	$retiro = $act( 'Retiro', '2027-11-27' );
+	$falta  = $act( 'Convivencia', '2027-05-01' );
+	$plan   = PlanCarga::calcular(
+		array( $retiro, $act( 'Ultreya', '2027-01-23' ) ),
+		array(
+			$retiro->clave() => array( 'papelera' => true ) + $existe( $retiro, 7 ),
+			$falta->clave()  => array( 'papelera' => true ) + $existe( $falta, 8 ),
+		),
+		'2026-12-12',
+		false
+	);
+	igual( array( 7 ), array_keys( $plan['actualizar'] ), 'se recupera aunque no haya cambiado' );
+	igual( 1, count( $plan['crear'] ) );
+	igual( array(), $plan['retirar'], 'lo que ya está en la papelera no se vuelve a retirar' );
 } );
 
 echo "\n" . ( $total - $fallos ) . "/{$total} pruebas correctas\n";

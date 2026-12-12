@@ -157,6 +157,8 @@ final class Ajustes {
 				<?php submit_button( __( 'Sincronizar ahora', 'decolores' ), 'primary', 'decolores-sincronizar', false ); ?>
 			</form>
 
+			<?php do_action( 'decolores_actividades_pantalla' ); ?>
+
 			<h2><?php esc_html_e( 'Registro', 'decolores' ); ?></h2>
 			<?php $entradas = $registro->entradas(); ?>
 			<?php if ( ! $entradas ) : ?>

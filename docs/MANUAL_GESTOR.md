@@ -67,29 +67,27 @@ Para la cuenta atrás de un Cursillo concreto, escribe en la página `[decolores
 
 ## Cargar la programación de actividades
 
-Ultreyas, Escuela, retiros, convivencias y demás actividades se cargan desde la plantilla `Plantilla_actividades.xlsx` con el importador de The Events Calendar. Los Cursillos no: llegan solos.
+Ultreyas, Escuela, retiros, convivencias y demás actividades se cargan desde un Excel. Los Cursillos no: llegan solos.
 
-**Antes de la primera carga**, crea en **Eventos → Recintos** los lugares que vayas a usar. En la plantilla se escriben exactamente con el mismo nombre.
+**La primera vez**
 
-**Preparar el archivo**
+1. Ve a **Eventos → De Colores**, apartado **Programación de actividades**, y pulsa **Descargar la plantilla**.
+2. Rellena la hoja **Actividades**: una actividad por fila. La hoja **Instrucciones** explica cada columna. Las fechas y horas se escriben como siempre (23/01/2027, 18:30). Si no pones hora, la actividad dura todo el día.
 
-1. Rellena la hoja **Actividades** (una actividad por fila). La hoja **Instrucciones** explica cada columna.
-2. Guarda el Excel.
-3. Para obtener el CSV, la forma segura es Google Drive: sube el Excel, ábrelo con **Hojas de cálculo de Google**, ve a la hoja **Actividades** y elige **Archivo → Descargar → Valores separados por comas (.csv)**. (El Excel en español guarda los CSV con punto y coma y la web no los entiende.)
+**Subirlo (la primera vez y cada vez que cambie algo)**
 
-**Subirlo a la web**
+1. En el mismo apartado, pulsa **Seleccionar archivo**, elige el Excel y pulsa **Ver qué va a cambiar**.
+2. La web enseña lo que va a hacer: actividades **nuevas**, las que **cambian**, las que van **a la papelera** y, si las hay, las filas con errores (con el motivo).
+3. Si está bien, pulsa **Confirmar y cargar**. Si no, **Cancelar**, corrige el Excel y vuelve a subirlo.
 
-1. **Eventos → Importar**.
-2. En «Importar desde», elige **Archivo CSV**.
-3. En «Tipo de contenido», elige **Eventos**, sube el archivo y pulsa **Ver vista previa**.
-4. Comprueba que cada columna está emparejada con el campo de su mismo nombre y pulsa **Importar**.
-5. Al terminar, revisa en **Eventos** que las actividades aparecen con su fecha, lugar y tipo.
+**Cómo funciona**
 
-**Cambios después de cargar**
-
-- Para cambiar una actividad ya publicada (hora, lugar, título), edítala en **Eventos**, no en el Excel: si vuelves a importar una fila con otra hora o título, la web crea una actividad nueva y deja la antigua.
-- Para quitar una actividad, bórrala en **Eventos**: quitar la fila del Excel no la borra de la web.
-- Puedes volver a importar el mismo archivo sin miedo a duplicar las filas que no han cambiado.
+- El Excel manda. Para cambiar la hora, el lugar o el texto de una actividad, cámbialo en el Excel y vuelve a subirlo. Para quitarla, borra su fila y vuelve a subirlo: irá a la papelera de Eventos, de donde se puede recuperar.
+- Si cambias el título o la fecha de inicio, la web la entiende como otra actividad: crea la nueva y lleva la antigua a la papelera.
+- Las actividades que ya han pasado no se tocan aunque no estén en el Excel.
+- Si el Excel tiene filas con errores, esas filas no se cargan y no se retira ninguna actividad hasta que lo corrijas.
+- Si un lugar u organizador no existe, se crea solo con el nombre; complétalo después en **Eventos → Recintos** u **Organizadores**.
+- Lo que añadas en la web (imagen, una descripción más larga) se conserva mientras esa fila del Excel no cambie. Si cambia, la web pone lo que diga el Excel, pero las celdas vacías no borran nada.
 
 ## Suscribirse al calendario de Cursillos
 
