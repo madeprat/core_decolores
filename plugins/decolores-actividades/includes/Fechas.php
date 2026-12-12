@@ -14,6 +14,19 @@ final class Fechas {
 
 	private const MESES = array( 1 => 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre' );
 
+	private const DIAS = array( 'domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado' );
+
+	/**
+	 * «jueves, 18 de febrero de 2027».
+	 *
+	 * @param string $fecha Fecha Y-m-d.
+	 */
+	public static function larga( string $fecha ): string {
+		[ $a, $m, $d ] = array_map( 'intval', explode( '-', substr( $fecha, 0, 10 ) ) );
+		$dia_semana    = (int) gmdate( 'w', gmmktime( 12, 0, 0, $m, $d, $a ) );
+		return sprintf( '%s, %d de %s de %d', self::DIAS[ $dia_semana ], $d, self::MESES[ $m ], $a );
+	}
+
 	/**
 	 * «Del 18 al 21 de febrero de 2027», «Del 29 de octubre al 1 de noviembre de 2027»,
 	 * «Del 30 de diciembre de 2026 al 2 de enero de 2027».
