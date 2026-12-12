@@ -8,6 +8,7 @@ El objetivo es una web que sea el lugar de referencia común del movimiento en l
 
 | Documento | Para qué |
 |---|---|
+| [Descripción del producto](docs/PRODUCTO.md) | Qué web tendremos al terminar, de qué piezas está hecha y en qué estado está cada una |
 | [Método de trabajo](docs/METODO_MADE_WORDPRESS.md) | Cómo se construye, prueba e instala todo lo que hay en este repositorio |
 | [Estado del proyecto](docs/ESTADO.md) | Qué está hecho, qué está en curso y qué falta |
 | [Decisiones](docs/DECISIONES.md) | Lo decidido y por qué |

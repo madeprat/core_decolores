@@ -7,9 +7,10 @@ Este repositorio contiene el tema y los plugins de la web de los Cursillos de Cr
 Leer, en este orden:
 
 1. este archivo;
-2. `docs/ESTADO.md`;
-3. las decisiones vigentes de `docs/DECISIONES.md`;
-4. el Issue o el plan de la entrega en curso.
+2. `docs/PRODUCTO.md` (qué producto se construye);
+3. `docs/ESTADO.md`;
+4. las decisiones vigentes de `docs/DECISIONES.md`;
+5. el Issue o el plan de la entrega en curso (para la E2, `docs/E2_MAPA_CONTENIDOS.md`).
 
 Lo decidido no se vuelve a preguntar.
 
