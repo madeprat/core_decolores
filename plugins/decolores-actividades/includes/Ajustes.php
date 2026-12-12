@@ -37,6 +37,8 @@ final class Ajustes {
 			'texto_sin_proximo' => 'Muy pronto anunciaremos el próximo Cursillo.',
 			'extracto'          => 'Cursillo de Cristiandad {tipo} de la diócesis de {diocesis}. {fechas}.',
 			'texto_otras_diocesis' => 'Si te viene mejor otra fecha, estos son los próximos Cursillos de toda España. Antes de inscribirte en otra diócesis, habla con tu padrino o con nuestro Secretariado: te ayudarán con la inscripción.',
+			'texto_redes_cursillo'  => "{titulo} · Cursillo de Cristiandad {tipo}\nFechas: {fechas}\nLugar: {lugar}\n\n¿Te animas a vivir tu Cursillo? Toda la información y la inscripción, aquí:\n{enlace}\n\n#DeColores #CursillosDeCristiandad",
+			'texto_redes_actividad' => "{tipo}: {titulo}\nFecha: {fechas}\nHorario: {horario}\nLugar: {lugar}\n\n{resumen}\n\nMás información: {enlace}\n\n#DeColores",
 			'color_principal'   => '#23364D',
 			'color_acento'      => '#E8A33D',
 		);
@@ -95,6 +97,8 @@ final class Ajustes {
 		$salida['texto_inscripcion'] = sanitize_textarea_field( (string) ( $entrada['texto_inscripcion'] ?? '' ) );
 		$salida['extracto']          = sanitize_textarea_field( (string) ( $entrada['extracto'] ?? '' ) );
 		$salida['texto_otras_diocesis'] = sanitize_textarea_field( (string) ( $entrada['texto_otras_diocesis'] ?? '' ) );
+		$salida['texto_redes_cursillo']  = sanitize_textarea_field( (string) ( $entrada['texto_redes_cursillo'] ?? '' ) );
+		$salida['texto_redes_actividad'] = sanitize_textarea_field( (string) ( $entrada['texto_redes_actividad'] ?? '' ) );
 		$salida['contacto_telefono'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_telefono'] ?? '' ) );
 		$salida['contacto_whatsapp'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_whatsapp'] ?? '' ) );
 		$salida['sincronizacion']    = empty( $entrada['sincronizacion'] ) ? '0' : '1';
@@ -222,6 +226,15 @@ final class Ajustes {
 							<p class="description"><?php esc_html_e( 'Aparece encima de la lista de Cursillos de toda España (bloque «Cursillos en otras diócesis» o shortcode [decolores_cursillos_espana]).', 'decolores' ); ?></p>
 						</td>
 					</tr>
+					<?php foreach ( array( 'texto_redes_cursillo' => __( 'Texto para redes: Cursillos', 'decolores' ), 'texto_redes_actividad' => __( 'Texto para redes: actividades', 'decolores' ) ) as $clave => $etiqueta ) : ?>
+						<tr>
+							<th scope="row"><label for="decolores-<?php echo esc_attr( $clave ); ?>"><?php echo esc_html( $etiqueta ); ?></label></th>
+							<td>
+								<textarea id="decolores-<?php echo esc_attr( $clave ); ?>" class="large-text" rows="7" name="<?php echo esc_attr( $o ); ?>[<?php echo esc_attr( $clave ); ?>]"><?php echo esc_textarea( $this->get( $clave ) ); ?></textarea>
+								<p class="description"><?php esc_html_e( 'Se usa en Eventos → Kit para redes. Marcadores: {titulo}, {tipo}, {fechas}, {horario}, {lugar}, {resumen} y {enlace}. Las líneas cuyos marcadores queden vacíos no aparecen. Sin emojis: la base de datos de la web no los guarda.', 'decolores' ); ?></p>
+							</td>
+						</tr>
+					<?php endforeach; ?>
 					<?php
 					$this->campo( 'color_principal', __( 'Color principal', 'decolores' ), 'color' );
 					$this->campo( 'color_acento', __( 'Color de acento', 'decolores' ), 'color' );

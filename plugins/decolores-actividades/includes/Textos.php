@@ -39,4 +39,29 @@ final class Textos {
 		$texto = preg_replace( '/\{[a-z_]+\}/', '', $texto );
 		return trim( preg_replace( array( '/ {2,}/', '/ ([.,])/', '/\.{2,}/' ), array( ' ', '$1', '.' ), $texto ) );
 	}
+
+	/**
+	 * Rellena una plantilla de varias líneas. Las líneas cuyos marcadores quedan todos vacíos
+	 * (por ejemplo «Lugar: {lugar}» sin lugar) se quitan, y no se dejan más de una línea en blanco seguida.
+	 *
+	 * @param array<string,string> $valores
+	 */
+	public static function rellenar_lineas( string $plantilla, array $valores ): string {
+		$salida = array();
+		foreach ( preg_split( '/\R/', $plantilla ) as $linea ) {
+			if ( preg_match_all( '/\{([a-z_]+)\}/', $linea, $m ) && $m[1] ) {
+				$llenos = array_filter( $m[1], fn( $k ) => '' !== trim( (string) ( $valores[ $k ] ?? '' ) ) );
+				if ( ! $llenos ) {
+					continue;
+				}
+			}
+			$linea = strtr( $linea, array_combine( array_map( fn( $k ) => '{' . $k . '}', array_keys( $valores ) ), array_values( $valores ) ) );
+			$linea = trim( (string) preg_replace( array( '/\{[a-z_]+\}/', '/ {2,}/' ), array( '', ' ' ), $linea ) );
+			if ( '' === $linea && ( ! $salida || '' === end( $salida ) ) ) {
+				continue;
+			}
+			$salida[] = $linea;
+		}
+		return trim( implode( "\n", $salida ) );
+	}
 }

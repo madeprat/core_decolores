@@ -18,6 +18,7 @@ use DeColores\Actividades\Cursillo;
 use DeColores\Actividades\EscritorHoja;
 use DeColores\Actividades\Fechas;
 use DeColores\Actividades\Ical;
+use DeColores\Actividades\ImagenEvento;
 use DeColores\Actividades\SelectorImagen;
 use DeColores\Actividades\Textos;
 use DeColores\Actividades\Parser;
@@ -25,7 +26,7 @@ use DeColores\Actividades\ServicioException;
 use DeColores\Actividades\Sincronizador;
 
 $base = dirname( __DIR__ ) . '/includes/';
-foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical', 'Actividad', 'LectorHoja', 'Programacion', 'PlanCarga', 'EscritorHoja' ) as $clase ) {
+foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical', 'Actividad', 'LectorHoja', 'Programacion', 'PlanCarga', 'EscritorHoja', 'ImagenEvento' ) as $clase ) {
 	require $base . $clase . '.php';
 }
 require __DIR__ . '/AlmacenMemoria.php';
@@ -459,6 +460,44 @@ prueba( 'la programación descargada, subida sin tocar, no cambia nada', functio
 } );
 
 prueba( 'letras de columna', fn() => igual( array( 'A', 'K', 'Z', 'AA', 'AB' ), array_map( array( EscritorHoja::class, 'letra' ), array( 0, 10, 25, 26, 27 ) ) ) );
+
+echo "\nKit para redes\n";
+
+prueba( 'el texto quita las líneas con marcadores vacíos y no deja huecos dobles', function () {
+	$plantilla = "{tipo}: {titulo}\nFecha: {fechas} {horario}\nLugar: {lugar}\n\n{resumen}\n\nMás información: {enlace}";
+	igual(
+		"Ultreya: Ultreya diocesana\nFecha: 23 de enero de 2027 18:30 – 20:00\n\nMás información: https://ejemplo.es/u/",
+		Textos::rellenar_lineas( $plantilla, array( 'tipo' => 'Ultreya', 'titulo' => 'Ultreya diocesana', 'fechas' => '23 de enero de 2027', 'horario' => '18:30 – 20:00', 'lugar' => '', 'resumen' => '', 'enlace' => 'https://ejemplo.es/u/' ) )
+	);
+} );
+
+$fuentes = dirname( __DIR__ ) . '/assets/fuentes';
+if ( ImagenEvento::disponible() ) {
+	$base_imagen = array( 'antetitulo' => 'Ultreya', 'titulo' => 'Trobada de joves a la Vall d’Uixó', 'fechas' => 'Dissabte, 23 de gener de 2027', 'horario' => '18:30 – 20:00', 'lugar' => 'Parròquia de Sant Joan', 'pie' => 'Cursillos de Cristiandad · Diócesis de Valencia', 'web' => 'cursillosvalencia.es', 'principal' => '#23364D', 'acento' => '#E8A33D', 'anulado' => false, 'foto' => '' );
+
+	prueba( 'genera las imágenes en sus dos tamaños', function () use ( $fuentes, $base_imagen ) {
+		$g = new ImagenEvento( $fuentes );
+		igual( true, $g->fuentes_presentes() );
+		foreach ( ImagenEvento::FORMATOS as $formato => [ $ancho, $alto ] ) {
+			$info = getimagesizefromstring( $g->jpeg( $base_imagen, $formato ) );
+			igual( array( $ancho, $alto, 'image/jpeg' ), array( $info[0], $info[1], $info['mime'] ), $formato );
+		}
+		$anulada = getimagesizefromstring( $g->jpeg( array( 'anulado' => true, 'foto' => '/no/existe.jpg' ) + $base_imagen, 'publicacion' ) );
+		igual( 1350, $anulada[1], 'anulada y con foto que no existe' );
+	} );
+
+	prueba( 'parte los títulos largos sin pasarse del ancho', function () use ( $fuentes ) {
+		$g      = new ImagenEvento( $fuentes );
+		$lineas = $g->partir( 'Retiro de Adviento para matrimonios y dirigentes de la diócesis de Valencia', 'ExtraBold', 60, 912 );
+		igual( true, count( $lineas ) >= 2 );
+		foreach ( $lineas as $l ) {
+			igual( true, $g->medir( $l, 'ExtraBold', 60 ) <= 912, $l );
+		}
+		igual( 'Retiro de Adviento para matrimonios y dirigentes de la diócesis de Valencia', implode( ' ', $lineas ) );
+	} );
+} else {
+	echo "  (sin GD con FreeType: se omiten las pruebas de imagen)\n";
+}
 
 echo "\n" . ( $total - $fallos ) . "/{$total} pruebas correctas\n";
 exit( $fallos ? 1 : 0 );
