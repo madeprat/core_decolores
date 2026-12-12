@@ -20,7 +20,8 @@ Construcción. **E1.1 · Cursillos** construida; pendiente de validar en la rép
 | **E1.1 · Cursillos** | The Events Calendar + plugin `decolores-actividades`: sincronización con el servicio nacional, página del Cursillo con diseño corporativo y cuenta atrás, bloque «Próximo Cursillo» | Construida (v0.1.0); validación de Made en la réplica |
 | E1.2 · Otras actividades | Excel de Ultreyas, Escuela, retiros y convivencias, y datos locales de cada Cursillo | Pendiente |
 | E1.3 · Compartir | Imagen generada para compartir, botón de WhatsApp, calendario y suscripción ajustados | Pendiente |
-| E2 · Tema | Tema propio de bloques que sustituye a OceanWP y Elementor | Pendiente |
+| E1.4 · Otras diócesis | Próximos Cursillos de toda España desde el servicio nacional, con filtros y contacto de cada Secretariado | Pendiente |
+| E2 · Tema | Tema de bloques (propio o hijo de Kadence) que sustituye a OceanWP y Elementor, con el mapa del sitio de D-15 y en castellano, valenciano e inglés | Pendiente |
 | E3 · Palancas | «El mundo está de Cursillo», envío de palancas y estudio de las cartas de palanca (D-12) | Pendiente |
 | E4 · Redes | Publicación en Facebook e Instagram y enlace al canal de WhatsApp | Pendiente |
 | E5 · Inscripción | Preinscripción con Event Tickets (RSVP); pago online solo si lo decide el Secretariado | Pendiente |
