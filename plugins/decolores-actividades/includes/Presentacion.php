@@ -15,12 +15,25 @@ final class Presentacion {
 
 	private bool $tarjeta_mostrada = false;
 
+	private bool $pagina_completa = false;
+
+	private static ?self $instancia = null;
+
+	public static function instancia(): ?self {
+		return self::$instancia;
+	}
+
 	public function __construct( private Ajustes $ajustes ) {}
 
 	public function registrar(): void {
+		self::$instancia = $this;
 		add_action( 'init', array( $this, 'registrar_bloque' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'registrar_recursos' ) );
 		add_filter( 'the_content', array( $this, 'tarjeta_en_evento' ), 5 );
+		add_filter( 'tribe_events_template', array( $this, 'plantilla_evento' ), 20, 2 );
+		add_filter( 'body_class', array( $this, 'clase_body' ) );
+		// OceanWP: la página del Cursillo ocupa todo el ancho, sin barra lateral.
+		add_filter( 'ocean_post_layout_class', array( $this, 'ancho_completo' ), 20 );
 		add_shortcode( self::SHORTCODE, array( $this, 'proximo_cursillo' ) );
 		add_shortcode( 'decolores_cuenta_atras', array( $this, 'cuenta_atras' ) );
 		add_action( 'wp_head', array( $this, 'etiquetas_compartir' ), 5 );
@@ -85,6 +98,7 @@ final class Presentacion {
 	public function registrar_recursos(): void {
 		wp_register_style( 'decolores-actividades', DECOLORES_ACTIVIDADES_URL . 'assets/css/decolores-actividades.css', array(), DECOLORES_ACTIVIDADES_VERSION );
 		wp_register_script( 'decolores-cuenta-atras', DECOLORES_ACTIVIDADES_URL . 'assets/js/cuenta-atras.js', array(), DECOLORES_ACTIVIDADES_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_register_script( 'decolores-evento', DECOLORES_ACTIVIDADES_URL . 'assets/js/evento.js', array(), DECOLORES_ACTIVIDADES_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 		// En la página de un evento, los estilos se cargan en la cabecera para evitar parpadeos.
 		if ( is_singular( AlmacenTec::POST_TYPE ) ) {
@@ -97,6 +111,95 @@ final class Presentacion {
 			DECOLORES_ACTIVIDADES_DIR . 'blocks/proximo-cursillo',
 			array( 'render_callback' => fn() => $this->proximo_cursillo() )
 		);
+	}
+
+	/**
+	 * En la página de un Cursillo, The Events Calendar usa nuestra plantilla completa.
+	 */
+	public function plantilla_evento( string $archivo, string $plantilla ): string {
+		if ( ! in_array( $plantilla, array( 'single-event.php', 'single-event-blocks.php' ), true ) ) {
+			return $archivo;
+		}
+		$id = (int) get_the_ID();
+		if ( ! $id || ! $this->es_cursillo( $id ) ) {
+			return $archivo;
+		}
+		$this->pagina_completa = true;
+		$propia                = locate_template( 'decolores/pagina-cursillo.php' );
+		return $propia ? $propia : DECOLORES_ACTIVIDADES_DIR . 'templates/pagina-cursillo.php';
+	}
+
+	/**
+	 * Marca la página de un Cursillo para que el tema oculte su propia cabecera de título.
+	 *
+	 * @param string[] $clases Clases del body.
+	 * @return string[]
+	 */
+	public function clase_body( array $clases ): array {
+		if ( is_singular( AlmacenTec::POST_TYPE ) && $this->es_cursillo( (int) get_queried_object_id() ) ) {
+			$clases[] = 'decolores-pagina-cursillo';
+		}
+		return $clases;
+	}
+
+	public function ancho_completo( string $clase ): string {
+		return is_singular( AlmacenTec::POST_TYPE ) && $this->es_cursillo( (int) get_queried_object_id() ) ? 'full-width' : $clase;
+	}
+
+	/**
+	 * HTML de la página completa del Cursillo actual. Lo usa templates/pagina-cursillo.php.
+	 */
+	public function pagina( int $id ): string {
+		$this->tarjeta_mostrada = true; // El contenido del evento ya va dentro de la página: sin tarjeta.
+		wp_enqueue_script( 'decolores-evento' );
+
+		$datos = $this->datos( $id );
+
+		$contenido = (string) get_post_field( 'post_content', $id );
+		$datos['contenido'] = '' !== trim( $contenido ) ? apply_filters( 'the_content', $contenido ) : ''; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+		$datos['extracto']  = (string) get_post_field( 'post_excerpt', $id );
+
+		$inicio                = substr( (string) get_post_meta( $id, '_EventStartDate', true ), 0, 10 );
+		$fin                   = substr( (string) get_post_meta( $id, '_EventEndDate', true ), 0, 10 );
+		$datos['inicio_largo'] = $inicio ? Fechas::larga( $inicio ) : '';
+		$datos['fin_largo']    = $fin ? Fechas::larga( $fin ) : '';
+		$datos['numero']       = (string) get_post_meta( $id, AlmacenTec::META_NUMERO, true );
+		$datos['imagen_grande'] = has_post_thumbnail( $id ) ? (string) get_the_post_thumbnail( $id, 'large', array( 'loading' => 'eager' ) ) : '';
+		$datos['direccion']    = function_exists( 'tribe_get_full_address' ) && get_post_meta( $id, '_EventVenueID', true ) ? trim( wp_strip_all_tags( (string) tribe_get_full_address( $id ) ) ) : '';
+		$datos['mapa']         = function_exists( 'tribe_get_map_link' ) && $datos['direccion'] ? (string) tribe_get_map_link( $id ) : '';
+		$datos['gcal']         = function_exists( 'tribe_get_gcal_link' ) ? (string) tribe_get_gcal_link( $id ) : '';
+		$datos['ical']         = function_exists( 'tribe_get_single_ical_link' ) ? (string) tribe_get_single_ical_link( $id ) : '';
+
+		$org_id               = (int) get_post_meta( $id, '_EventOrganizerID', true );
+		$datos['organizador'] = array(
+			'nombre'   => $org_id ? get_the_title( $org_id ) : '',
+			'telefono' => $org_id ? (string) get_post_meta( $org_id, '_OrganizerPhone', true ) : '',
+			'email'    => $org_id ? (string) get_post_meta( $org_id, '_OrganizerEmail', true ) : '',
+			'web'      => $org_id ? (string) get_post_meta( $org_id, '_OrganizerWebsite', true ) : '',
+		);
+
+		/* translators: 1: título, 2: fechas */
+		$texto              = sprintf( __( '%1$s · %2$s', 'decolores' ), $datos['titulo'], $datos['fechas'] );
+		$url                = (string) $datos['enlace'];
+		$datos['compartir'] = array(
+			'whatsapp' => 'https://wa.me/?text=' . rawurlencode( $texto . ' ' . $url ),
+			'facebook' => 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ),
+			'telegram' => 'https://t.me/share/url?url=' . rawurlencode( $url ) . '&text=' . rawurlencode( $texto ),
+			'correo'   => 'mailto:?subject=' . rawurlencode( $datos['titulo'] ) . '&body=' . rawurlencode( $texto . "\n" . $url ),
+		);
+
+		$datos['otros'] = array();
+		foreach ( $this->siguientes_cursillos( 3, $id ) as $otro ) {
+			$d                = $this->datos( $otro );
+			$datos['otros'][] = array(
+				'enlace' => $d['enlace'],
+				'titulo' => $d['titulo'],
+				'fechas' => $d['fechas'],
+				'imagen' => has_post_thumbnail( $otro ) ? (string) get_the_post_thumbnail( $otro, 'medium_large', array( 'loading' => 'lazy' ) ) : '',
+			);
+		}
+
+		return $this->plantilla( 'evento-cursillo', $datos );
 	}
 
 	/**
@@ -137,46 +240,59 @@ final class Presentacion {
 	}
 
 	private function siguiente_cursillo(): ?int {
-		$ids = get_posts(
-			array(
-				'post_type'        => AlmacenTec::POST_TYPE,
-				'post_status'      => 'publish',
-				'fields'           => 'ids',
-				'posts_per_page'   => 1,
-				'no_found_rows'    => true,
-				'suppress_filters' => true,
-				'tax_query'        => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-					array(
-						'taxonomy' => AlmacenTec::TAXONOMIA,
-						'field'    => 'name',
-						'terms'    => $this->ajustes->get( 'categoria' ),
-					),
-				),
-				'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-					'inicio' => array(
-						'key'     => '_EventStartDateUTC',
-						'value'   => gmdate( 'Y-m-d H:i:s' ),
-						'compare' => '>=',
-						'type'    => 'DATETIME',
-					),
-					array(
-						'relation' => 'OR',
+		$ids = $this->siguientes_cursillos( 1 );
+		return $ids ? $ids[0] : null;
+	}
+
+	/**
+	 * Próximos Cursillos publicados y no anulados, por fecha de inicio.
+	 *
+	 * @return int[]
+	 */
+	private function siguientes_cursillos( int $cuantos, int $excluir = 0 ): array {
+		return array_map(
+			'intval',
+			get_posts(
+				array(
+					'post_type'        => AlmacenTec::POST_TYPE,
+					'post_status'      => 'publish',
+					'fields'           => 'ids',
+					'posts_per_page'   => $cuantos,
+					'post__not_in'     => $excluir ? array( $excluir ) : array(),
+					'no_found_rows'    => true,
+					'suppress_filters' => true,
+					'tax_query'        => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 						array(
-							'key'     => '_tribe_events_status',
-							'compare' => 'NOT EXISTS',
-						),
-						array(
-							'key'     => '_tribe_events_status',
-							'value'   => 'canceled',
-							'compare' => '!=',
+							'taxonomy' => AlmacenTec::TAXONOMIA,
+							'field'    => 'name',
+							'terms'    => $this->ajustes->get( 'categoria' ),
 						),
 					),
-				),
-				'orderby'          => 'inicio',
-				'order'            => 'ASC',
+					'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+						'inicio' => array(
+							'key'     => '_EventStartDateUTC',
+							'value'   => gmdate( 'Y-m-d H:i:s' ),
+							'compare' => '>=',
+							'type'    => 'DATETIME',
+						),
+						array(
+							'relation' => 'OR',
+							array(
+								'key'     => '_tribe_events_status',
+								'compare' => 'NOT EXISTS',
+							),
+							array(
+								'key'     => '_tribe_events_status',
+								'value'   => 'canceled',
+								'compare' => '!=',
+							),
+						),
+					),
+					'orderby'          => 'inicio',
+					'order'            => 'ASC',
+				)
 			)
 		);
-		return $ids ? (int) $ids[0] : null;
 	}
 
 	/**

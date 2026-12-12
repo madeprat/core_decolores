@@ -133,6 +133,10 @@ prueba( 'mismo mes', fn() => igual( 'Del 18 al 21 de febrero de 2027', Fechas::i
 prueba( 'meses distintos', fn() => igual( 'Del 29 de octubre al 1 de noviembre de 2027', Fechas::intervalo( '2027-10-29', '2027-11-01' ) ) );
 prueba( 'años distintos', fn() => igual( 'Del 30 de diciembre de 2026 al 2 de enero de 2027', Fechas::intervalo( '2026-12-30', '2027-01-02' ) ) );
 prueba( 'un solo día', fn() => igual( '5 de marzo de 2027', Fechas::intervalo( '2027-03-05', '2027-03-05' ) ) );
+prueba( 'fecha larga con día de la semana', function () {
+	igual( 'jueves, 18 de febrero de 2027', Fechas::larga( '2027-02-18' ) );
+	igual( 'domingo, 21 de febrero de 2027', Fechas::larga( '2027-02-21 23:59:59' ) );
+} );
 
 echo "Sincronizador\n";
 

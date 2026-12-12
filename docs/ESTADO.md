@@ -4,13 +4,13 @@
 
 ## Fase
 
-Construcción. **E1.1 · Cursillos**: 0.1.0 validada en la réplica; 0.1.1 instalada; 0.1.3 (diócesis, extracto y organizador por diócesis) pendiente de instalar.
+Construcción. **E1.1 · Cursillos**: 0.1.0 validada en la réplica; 0.1.1 instalada; 0.2.0 (página propia del Cursillo) pendiente de instalar.
 
 ## Componentes
 
 | Componente | Versión publicada | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.1.3 | 0.1.1 instalada; pendiente 0.1.3 | — |
+| `decolores-actividades` | 0.2.0 | Pendiente de instalar 0.2.0 | — |
 
 ## Entregas
 
@@ -19,7 +19,7 @@ Construcción. **E1.1 · Cursillos**: 0.1.0 validada en la réplica; 0.1.1 insta
 | **E0 · Cimientos** | Método, diagnóstico inicial, estructura del repositorio, CI y empaquetado | Hecha |
 | **E1.1 · Cursillos** | The Events Calendar + plugin `decolores-actividades`: sincronización con el servicio nacional, página del Cursillo con diseño corporativo y cuenta atrás, bloque «Próximo Cursillo» | Construida (v0.1.0); validación de Made en la réplica |
 | E1.2 · Otras actividades | Excel de Ultreyas, Escuela, retiros y convivencias, y datos locales de cada Cursillo | Pendiente |
-| E1.3 · Compartir | Imagen generada para compartir, botón de WhatsApp, calendario y suscripción ajustados | Pendiente |
+| E1.3 · Compartir | Botones para compartir y calendario: adelantados en la 0.2.0. Queda la suscripción al calendario completo y la caché del bloque «Próximo Cursillo» | Parcial |
 | E1.4 · Otras diócesis | Próximos Cursillos de toda España desde el servicio nacional, con filtros y contacto de cada Secretariado | Pendiente |
 | E2 · Tema | Tema de bloques (propio o hijo de Kadence) que sustituye a OceanWP y Elementor, con el mapa del sitio de D-15 y en castellano, valenciano e inglés | Pendiente |
 | E3 · Palancas | «El mundo está de Cursillo», envío de palancas y estudio de las cartas de palanca (D-12) | Pendiente |

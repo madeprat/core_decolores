@@ -1,5 +1,11 @@
 # Changelog · De Colores · Actividades
 
+## 0.2.0 · 12/12/2026
+
+- Página propia para cada Cursillo, que sustituye a la plantilla de evento de The Events Calendar: título con botones para compartir (WhatsApp, Facebook, Telegram, correo y copiar enlace), imagen grande, fila de datos (empieza, termina, lugar), cuenta atrás, «Sobre este Cursillo», inscripción, columna lateral con lugar y «Cómo llegar», detalles, organizador y «Añadir a mi calendario», y los próximos Cursillos.
+- Estilos en px y con prioridad frente al tema: con OceanWP los textos ya no salen diminutos ni los botones ilegibles. Se quita el recuadro azul de la tarjeta.
+- Con OceanWP, la página del Cursillo ocupa todo el ancho y no repite el título en la banda de cabecera.
+
 ## 0.1.3 · 12/12/2026
 
 - El organizador de cada Cursillo es el Secretariado de su diócesis («Secretariado de Cursillos de Cristiandad de Valencia»), con el correo, el teléfono, la web y las redes de la ficha de la diócesis del servicio nacional (`get-diocesis.php`). Uno por diócesis, al día en cada sincronización.

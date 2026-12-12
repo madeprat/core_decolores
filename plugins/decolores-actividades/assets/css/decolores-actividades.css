@@ -1,234 +1,665 @@
-/* De Colores · Actividades. Todo bajo el prefijo .decolores- para no interferir con el tema. */
+/*
+ * De Colores · Actividades
+ * Todo va bajo el prefijo .decolores- / .de- para no interferir con el tema.
+ * Medidas en px: algunos temas (OceanWP) reducen el tamaño raíz y desajustan las medidas en rem.
+ * Las propiedades que los temas suelen pisar (colores de enlace, tamaños, márgenes de p y h2,
+ * estilos de listas) se marcan con !important para que la página se vea igual con cualquier tema.
+ */
 
+.decolores-evento,
 .decolores-cursillo,
 .decolores-proximo {
 	--decolores-principal: #23364d;
 	--decolores-acento: #e8a33d;
-	--decolores-texto-claro: #fff;
-	--decolores-fondo: #f8f5ef;
+	--de-texto: #1f2a37;
+	--de-suave: #5b6675;
+	--de-borde: #e6e8ec;
+	--de-fondo: #f7f5f0;
+	--de-radio: 14px;
 	box-sizing: border-box;
-	margin: 0 0 2rem;
-	border-radius: 14px;
-	overflow: hidden;
-	background: var(--decolores-fondo);
-	color: #1d2733;
-	line-height: 1.5;
+	color: var(--de-texto);
+	line-height: 1.55;
 }
 
+.decolores-evento *,
 .decolores-cursillo *,
 .decolores-proximo * {
 	box-sizing: border-box;
 }
 
-/* Cabecera */
-.decolores-cursillo__cabecera {
-	padding: 1.5rem 1.5rem 1.25rem;
-	background: var(--decolores-principal);
-	color: var(--decolores-texto-claro);
-	border-bottom: 5px solid var(--decolores-acento);
+.decolores-evento .de-ico {
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	vertical-align: -3px;
 }
 
-.decolores-cursillo__antetitulo,
-.decolores-proximo__antetitulo {
-	margin: 0 0 0.35rem;
-	font-size: 0.8rem;
-	font-weight: 600;
+/* El tema no repite el título en su banda de cabecera: ya va en la página del Cursillo. */
+body.decolores-pagina-cursillo .page-header,
+body.decolores-pagina-cursillo .tribe-events-back {
+	display: none !important;
+}
+
+/* ───────── Página del Cursillo ───────── */
+
+.decolores-evento {
+	max-width: 1180px;
+	margin: 0 auto 48px;
+	font-size: 16px;
+}
+
+/* Cabecera: título y compartir */
+.decolores-evento .de-cabecera {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px 32px;
+	padding: 0 0 20px;
+	margin: 0 0 28px;
+	border-bottom: 1px solid var(--de-borde);
+}
+
+.decolores-evento .de-antetitulo {
+	margin: 0 0 6.4px !important;
+	font-size: 12.8px !important;
+	font-weight: 600 !important;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	opacity: 0.85;
+	color: var(--de-suave) !important;
 }
 
-.decolores-cursillo__tipo {
+.decolores-evento .de-titulo {
+	margin: 0 !important;
+	padding: 0 !important;
+	font-size: clamp(30.4px, 4vw, 41.6px) !important;
+	line-height: 1.15 !important;
+	font-weight: 700 !important;
+	color: var(--decolores-principal) !important;
+}
+
+.decolores-evento .de-aviso-anulado {
 	display: inline-block;
-	margin-left: 0.5rem;
-	padding: 0.1rem 0.6rem;
+	margin: 12px 0 0 !important;
+	padding: 5.6px 12.8px;
+	border-radius: 6px;
+	background: #b3261e;
+	color: #fff !important;
+	font-weight: 600;
+}
+
+.decolores-evento .de-compartir__titulo {
+	display: block;
+	margin-bottom: 6.4px;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--de-suave);
+}
+
+.decolores-evento .de-compartir__botones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6.4px;
+}
+
+.decolores-evento .de-redes,
+.decolores-evento .de-redes:visited {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 5.6px;
+	height: 36px;
+	padding: 0 12px !important;
+	border: 0 !important;
+	border-radius: 8px !important;
+	color: #fff !important;
+	font-size: 13.6px !important;
+	font-weight: 600 !important;
+	line-height: 1 !important;
+	text-decoration: none !important;
+	text-transform: none !important;
+	cursor: pointer;
+	box-shadow: none !important;
+	transition: filter 0.15s;
+}
+
+.decolores-evento .de-redes:hover,
+.decolores-evento .de-redes:focus-visible {
+	filter: brightness(0.92);
+	color: #fff !important;
+}
+
+.decolores-evento .de-redes--whatsapp { background: #1fa855 !important; }
+.decolores-evento .de-redes--facebook { background: #1877f2 !important; }
+.decolores-evento .de-redes--telegram { background: #229ed9 !important; }
+.decolores-evento .de-redes--correo { background: #6b7280 !important; }
+.decolores-evento .de-redes--copiar { background: var(--decolores-principal) !important; }
+
+/* Rejilla de dos columnas */
+.decolores-evento .de-rejilla {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 32px;
+	align-items: start;
+}
+
+/* Imagen */
+.decolores-evento .de-imagen {
+	margin: 0 0 24px !important;
+	padding: 0 !important;
+	border-radius: var(--de-radio);
+	overflow: hidden;
+	background: var(--de-fondo);
+}
+
+.decolores-evento .de-imagen img {
+	display: block !important;
+	width: 100% !important;
+	height: auto !important;
+	max-width: none !important;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	margin: 0 !important;
+	border-radius: 0 !important;
+}
+
+/* Fila de datos: empieza, termina, lugar */
+.decolores-evento .de-datos {
+	display: grid !important;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0 0 24px !important;
+	padding: 17.6px 0 !important;
+	border-top: 1px solid var(--de-borde);
+	border-bottom: 1px solid var(--de-borde);
+}
+
+.decolores-evento .de-datos > div {
+	margin: 0 !important;
+}
+
+.decolores-evento .de-datos dt {
+	margin: 0 0 4.8px !important;
+	font-size: 14.4px !important;
+	font-weight: 600 !important;
+	color: var(--de-texto) !important;
+}
+
+.decolores-evento .de-datos dd {
+	display: flex;
+	gap: 6.4px;
+	margin: 0 !important;
+	font-size: 15.2px !important;
+	color: var(--de-suave) !important;
+}
+
+/* Secciones del cuerpo */
+.decolores-evento .de-seccion {
+	margin: 32px 0 0;
+}
+
+.decolores-evento .de-seccion__titulo,
+.decolores-evento .de-otros__titulo {
+	margin: 0 0 12px !important;
+	padding: 0 !important;
+	font-size: 21.6px !important;
+	line-height: 1.3 !important;
+	font-weight: 700 !important;
+	color: var(--decolores-principal) !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+}
+
+.decolores-evento .de-entradilla {
+	margin: 0 0 16px !important;
+	font-size: 19.2px !important;
+	line-height: 1.5 !important;
+	font-weight: 600 !important;
+	color: var(--de-texto) !important;
+}
+
+.decolores-evento .de-seccion p {
+	margin: 0 0 16px;
+	font-size: 16px;
+	color: var(--de-texto);
+}
+
+.decolores-evento .de-inscripcion {
+	padding: 24px;
+	border-radius: var(--de-radio);
+	background: var(--de-fondo);
+}
+
+/* Botones */
+.decolores-evento .de-botones,
+.decolores-cursillo .decolores-botones {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 9.6px;
+}
+
+.decolores-evento .de-botones--apilados {
+	flex-direction: column;
+}
+
+.decolores-evento .de-boton,
+.decolores-evento .de-boton:visited,
+.decolores-cursillo .decolores-boton,
+.decolores-cursillo .decolores-boton:visited,
+.decolores-proximo .decolores-boton,
+.decolores-proximo .decolores-boton:visited {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 7.2px;
+	min-height: 46px;
+	padding: 11.2px 20px !important;
+	border: 0 !important;
+	border-radius: 10px !important;
+	background: var(--decolores-principal) !important;
+	color: #fff !important;
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	text-decoration: none !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	box-shadow: none !important;
+}
+
+.decolores-evento .de-boton:hover,
+.decolores-evento .de-boton:focus-visible,
+.decolores-cursillo .decolores-boton:hover,
+.decolores-cursillo .decolores-boton:focus-visible,
+.decolores-proximo .decolores-boton:hover,
+.decolores-proximo .decolores-boton:focus-visible {
+	background: var(--decolores-acento) !important;
+	color: #1d2733 !important;
+}
+
+.decolores-evento .de-boton--secundario,
+.decolores-evento .de-boton--secundario:visited,
+.decolores-cursillo .decolores-boton--secundario,
+.decolores-cursillo .decolores-boton--secundario:visited {
+	background: #fff !important;
+	color: var(--decolores-principal) !important;
+	box-shadow: inset 0 0 0 2px var(--decolores-principal) !important;
+}
+
+.decolores-evento .de-boton--fino,
+.decolores-evento .de-boton--fino:visited {
+	justify-content: flex-start;
+	min-height: 40px;
+	padding: 8px 14.4px !important;
+	background: #fff !important;
+	color: var(--de-texto) !important;
+	box-shadow: inset 0 0 0 1px var(--de-borde) !important;
+	font-size: 15.2px !important;
+	font-weight: 500 !important;
+}
+
+/* Columna lateral */
+.decolores-evento .de-lateral {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.decolores-evento .de-tarjeta {
+	padding: 22.4px;
+	border: 1px solid var(--de-borde);
+	border-radius: var(--de-radio);
+	background: #fff;
+}
+
+.decolores-evento .de-tarjeta__titulo {
+	margin: 0 0 14.4px !important;
+	padding: 0 !important;
+	font-size: 18.4px !important;
+	line-height: 1.3 !important;
+	font-weight: 700 !important;
+	color: var(--decolores-principal) !important;
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+}
+
+.decolores-evento .de-tarjeta p {
+	margin: 0 0 9.6px !important;
+	font-size: 15.2px !important;
+	color: var(--de-suave) !important;
+}
+
+.decolores-evento .de-tarjeta .de-tarjeta__destacado {
+	font-weight: 600 !important;
+	color: var(--de-texto) !important;
+}
+
+.decolores-evento .de-lista {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.decolores-evento .de-lista > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 9.6px 0;
+	border-bottom: 1px solid var(--de-borde);
+}
+
+.decolores-evento .de-lista > div:last-child {
+	border-bottom: 0;
+}
+
+.decolores-evento .de-lista dt {
+	margin: 0 !important;
+	font-size: 14.4px !important;
+	font-weight: 500 !important;
+	color: var(--de-suave) !important;
+}
+
+.decolores-evento .de-lista dd {
+	margin: 0 !important;
+	font-size: 14.4px !important;
+	text-align: right;
+	color: var(--de-texto) !important;
+}
+
+.decolores-evento .de-contacto {
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.decolores-evento .de-contacto li {
+	margin: 0 0 7.2px !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.decolores-evento .de-contacto li::before {
+	display: none !important;
+}
+
+.decolores-evento .de-contacto a,
+.decolores-evento .de-enlace {
+	display: inline-flex;
+	gap: 7.2px;
+	align-items: center;
+	color: var(--decolores-principal) !important;
+	font-size: 15.2px !important;
+	text-decoration: none !important;
+	word-break: break-word;
+}
+
+.decolores-evento .de-contacto a:hover,
+.decolores-evento .de-enlace:hover {
+	text-decoration: underline !important;
+}
+
+/* Próximos Cursillos */
+.decolores-evento .de-otros {
+	margin-top: 48px;
+	padding-top: 32px;
+	border-top: 1px solid var(--de-borde);
+}
+
+.decolores-evento .de-otros__lista {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.decolores-evento .de-otro,
+.decolores-evento .de-otro:visited {
+	display: flex !important;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px 12px 16px;
+	border: 1px solid var(--de-borde);
+	border-radius: var(--de-radio);
+	background: #fff;
+	color: var(--de-texto) !important;
+	text-decoration: none !important;
+	transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.decolores-evento .de-otro:hover {
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+	transform: translateY(-2px);
+}
+
+.decolores-evento .de-otro__imagen img {
+	display: block !important;
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 10px !important;
+}
+
+.decolores-evento .de-otro__titulo {
+	font-weight: 700;
+	font-size: 16.8px;
+	color: var(--decolores-principal);
+}
+
+.decolores-evento .de-otro__fechas {
+	display: flex;
+	gap: 6.4px;
+	font-size: 14.4px;
+	color: var(--de-suave);
+}
+
+/* ───────── Cuenta atrás (página, tarjeta y bloque) ───────── */
+
+.decolores-cuenta {
+	margin: 0 0 24px;
+	padding: 20px 16px;
+	border-radius: var(--de-radio, 14px);
+	background: var(--de-fondo, #f7f5f0);
+	text-align: center;
+}
+
+.decolores-cuenta .decolores-cuenta__titulo {
+	margin: 0 0 12px !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--decolores-principal, #23364d) !important;
+}
+
+.decolores-cuenta .decolores-cuenta__cifras {
+	display: grid !important;
+	grid-template-columns: repeat(4, minmax(0, 104px)) !important;
+	justify-content: center !important;
+	gap: 12px !important;
+	margin: 0 !important;
+}
+
+.decolores-cuenta .decolores-cuenta__cifras > span {
+	display: block !important;
+	width: auto !important;
+	padding: 13.6px 4px !important;
+	border-radius: 12px !important;
+	background: #fff !important;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+	font-size: 13.6px !important;
+	line-height: 1.2 !important;
+	color: var(--de-suave, #5b6675) !important;
+}
+
+.decolores-cuenta .decolores-cuenta__cifras b {
+	display: block !important;
+	margin: 0 0 2.4px !important;
+	font-size: clamp(25.6px, 5vw, 38.4px) !important;
+	line-height: 1.1 !important;
+	font-weight: 700 !important;
+	color: var(--decolores-principal, #23364d) !important;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ───────── Tarjeta del Cursillo (otros temas) ───────── */
+
+.decolores-cursillo {
+	margin: 0 0 32px;
+	padding: 24px;
+	border: 1px solid var(--de-borde);
+	border-radius: var(--de-radio);
+	background: #fff;
+}
+
+.decolores-cursillo .decolores-cursillo__antetitulo {
+	margin: 0 0 5.6px !important;
+	font-size: 12.8px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--de-suave) !important;
+}
+
+.decolores-cursillo .decolores-cursillo__tipo {
+	margin-left: 6.4px;
+	padding: 1.6px 8.8px;
 	border-radius: 99px;
 	background: var(--decolores-acento);
 	color: #1d2733;
-	letter-spacing: 0.04em;
 }
 
-.decolores-cursillo__fechas {
-	margin: 0;
-	font-size: clamp(1.3rem, 3.5vw, 1.75rem);
-	font-weight: 700;
-	line-height: 1.25;
+.decolores-cursillo .decolores-cursillo__fechas {
+	margin: 0 !important;
+	font-size: clamp(20.8px, 3.5vw, 27.2px) !important;
+	font-weight: 700 !important;
+	line-height: 1.25 !important;
+	color: var(--decolores-principal) !important;
 }
 
-.decolores-cursillo__diocesis {
-	margin: 0.35rem 0 0;
-	opacity: 0.85;
+.decolores-cursillo .decolores-cursillo__diocesis {
+	margin: 4px 0 20px !important;
+	color: var(--de-suave) !important;
 }
 
-.decolores-cursillo__estado {
+.decolores-cursillo .decolores-cursillo__estado {
 	display: inline-block;
-	margin: 0.9rem 0 0;
-	padding: 0.35rem 0.8rem;
+	margin: 0 0 16px !important;
+	padding: 5.6px 12.8px;
 	border-radius: 6px;
 	background: #b3261e;
-	color: #fff;
+	color: #fff !important;
 	font-weight: 600;
 }
 
 .decolores-cursillo.is-cancelado .decolores-cursillo__fechas {
 	text-decoration: line-through;
-	opacity: 0.75;
+	opacity: 0.7;
 }
 
-/* Cuenta atrás */
-.decolores-cuenta {
-	padding: 1.25rem 1.5rem 0.5rem;
-	text-align: center;
+.decolores-cursillo .decolores-cursillo__lugar,
+.decolores-cursillo .decolores-cursillo__contacto p {
+	margin: 0 0 12px !important;
 }
 
-.decolores-cuenta__titulo {
-	margin: 0 0 0.5rem;
-	font-weight: 600;
-	color: var(--decolores-principal);
-}
+/* ───────── Bloque «Próximo Cursillo» ───────── */
 
-.decolores-cuenta__cifras {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 5rem));
-	justify-content: center;
-	gap: 0.5rem;
-}
-
-.decolores-cuenta__cifras span {
-	padding: 0.6rem 0.25rem;
-	border-radius: 10px;
-	background: #fff;
-	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-	font-size: 0.8rem;
-	color: #4a5562;
-}
-
-.decolores-cuenta__cifras b {
-	display: block;
-	font-size: clamp(1.35rem, 6vw, 1.8rem);
-	line-height: 1.1;
-	color: var(--decolores-principal);
-	font-variant-numeric: tabular-nums;
-}
-
-/* Lugar y contacto */
-.decolores-cursillo__lugar,
-.decolores-cursillo__contacto {
-	padding: 0.75rem 1.5rem;
-	margin: 0;
-}
-
-.decolores-cursillo__lugar span {
-	font-weight: 600;
-	color: var(--decolores-principal);
-}
-
-.decolores-cursillo__contacto {
-	padding-bottom: 1.5rem;
-}
-
-.decolores-cursillo__contacto p {
-	margin: 0 0 0.75rem;
-}
-
-.decolores-botones {
-	display: flex;
-	gap: 0.6rem;
-	flex-wrap: wrap;
-}
-
-.decolores-boton,
-.decolores-boton:visited {
-	display: inline-block;
-	padding: 0.65rem 1.2rem;
-	border-radius: 8px;
-	background: var(--decolores-principal);
-	color: #fff;
-	font-weight: 600;
-	text-decoration: none;
-	line-height: 1.2;
-}
-
-.decolores-boton:hover,
-.decolores-boton:focus-visible {
-	background: var(--decolores-acento);
-	color: #1d2733;
-}
-
-.decolores-boton:focus-visible {
-	outline: 3px solid var(--decolores-principal);
-	outline-offset: 2px;
-}
-
-.decolores-boton--secundario,
-.decolores-boton--secundario:visited {
-	background: transparent;
-	color: var(--decolores-principal);
-	box-shadow: inset 0 0 0 2px var(--decolores-principal);
-}
-
-/* Próximo Cursillo */
 .decolores-proximo {
-	padding: 1.5rem;
-	border-top: 5px solid var(--decolores-acento);
+	margin: 0 0 32px;
+	padding: 24px;
+	border: 1px solid var(--de-borde);
+	border-radius: var(--de-radio);
+	background: #fff;
 	text-align: center;
+	overflow: hidden;
 }
 
-.decolores-proximo__antetitulo {
-	color: var(--decolores-principal);
+.decolores-proximo.tiene-imagen {
+	padding-top: 0;
 }
 
-.decolores-proximo__titulo {
-	margin: 0 0 0.25rem;
-	font-size: clamp(1.4rem, 4vw, 2rem);
+.decolores-proximo .decolores-proximo__marco {
+	display: block;
+	margin: 0 -1.5rem 20px;
 }
 
-.decolores-proximo__titulo a {
-	color: var(--decolores-principal);
-	text-decoration: none;
+.decolores-proximo .decolores-proximo__marco img {
+	display: block !important;
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	margin: 0 !important;
+	border-radius: 0 !important;
 }
 
-.decolores-proximo__fechas {
-	margin: 0;
+.decolores-proximo .decolores-proximo__antetitulo {
+	margin: 0 0 5.6px !important;
+	font-size: 12.8px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--de-suave) !important;
+}
+
+.decolores-proximo .decolores-proximo__titulo {
+	margin: 0 0 4px !important;
+	font-size: clamp(24px, 4vw, 32px) !important;
+	line-height: 1.2 !important;
+}
+
+.decolores-proximo .decolores-proximo__titulo a {
+	color: var(--decolores-principal) !important;
+	text-decoration: none !important;
+}
+
+.decolores-proximo .decolores-proximo__fechas {
+	margin: 0 0 16px !important;
 	font-weight: 600;
+	color: var(--de-texto) !important;
 }
 
-.decolores-proximo__tipo {
+.decolores-proximo .decolores-proximo__tipo {
 	display: inline-block;
-	margin-left: 0.35rem;
-	padding: 0.05rem 0.55rem;
+	margin-left: 5.6px;
+	padding: 0.8px 8.8px;
 	border-radius: 99px;
 	background: var(--decolores-acento);
 	color: #1d2733;
-	font-size: 0.8rem;
+	font-size: 12.8px;
 	white-space: nowrap;
 	vertical-align: 0.1em;
 }
 
 .decolores-proximo .decolores-cuenta {
-	padding: 1rem 0;
+	background: var(--de-fondo);
 }
 
-.decolores-proximo__vacio {
-	margin: 0;
+/* ───────── Móvil ───────── */
+
+@media (max-width: 900px) {
+	.decolores-evento .de-rejilla {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.decolores-evento .de-otros__lista {
+		grid-template-columns: minmax(0, 1fr);
+	}
 }
 
-.decolores-proximo.tiene-imagen {
-	border-top: 0;
-	padding-top: 0;
-}
+@media (max-width: 600px) {
+	.decolores-evento .de-datos {
+		grid-template-columns: minmax(0, 1fr);
+	}
 
-.decolores-proximo__marco {
-	display: block;
-	margin: 0 -1.5rem 1.25rem;
-	border-bottom: 5px solid var(--decolores-acento);
-}
+	.decolores-evento .de-compartir {
+		width: 100%;
+	}
 
-.decolores-proximo__marco img,
-.decolores-proximo__imagen {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 16 / 9;
-	object-fit: cover;
+	.decolores-evento .de-redes span {
+		display: none;
+	}
+
+	.decolores-cuenta .decolores-cuenta__cifras {
+		gap: 6.4px !important;
+	}
 }
