@@ -1,6 +1,6 @@
 <?php
 /**
- * Página completa de un Cursillo. Sustituye a la plantilla de evento de The Events Calendar.
+ * Página completa de un Cursillo o de una actividad. Sustituye a la plantilla de evento de The Events Calendar.
  * Un tema puede sustituirla con decolores/evento-cursillo.php.
  *
  * @package DeColores\Actividades
@@ -22,6 +22,7 @@ $ico = static function ( string $nombre ): string {
 		'enlace'     => '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
 		'compartir'  => '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.5M8.2 13.2l7.6 4.5"/>',
 		'flecha'     => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'reloj'      => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
 	);
 	return '<svg class="de-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . ( $rutas[ $nombre ] ?? '' ) . '</svg>';
 };
@@ -31,14 +32,18 @@ $ico = static function ( string $nombre ): string {
 	<header class="de-cabecera">
 		<div class="de-cabecera__textos">
 			<p class="de-antetitulo">
-				<?php echo esc_html( implode( ' · ', array_filter( array( __( 'Cursillo de Cristiandad', 'decolores' ), $datos['tipo'], $datos['diocesis'] ? sprintf( /* translators: %s: diócesis */ __( 'Diócesis de %s', 'decolores' ), $datos['diocesis'] ) : '' ) ) ) ); ?>
+				<?php if ( $datos['es_cursillo'] ) : ?>
+					<?php echo esc_html( implode( ' · ', array_filter( array( __( 'Cursillo de Cristiandad', 'decolores' ), $datos['tipo'], $datos['diocesis'] ? sprintf( /* translators: %s: diócesis */ __( 'Diócesis de %s', 'decolores' ), $datos['diocesis'] ) : '' ) ) ) ); ?>
+				<?php else : ?>
+					<?php echo esc_html( $datos['tipo'] ? $datos['tipo'] : __( 'Actividad', 'decolores' ) ); ?>
+				<?php endif; ?>
 			</p>
 			<h1 class="de-titulo"><?php echo esc_html( $datos['titulo'] ); ?></h1>
 			<?php if ( $datos['cancelado'] ) : ?>
-				<p class="de-aviso-anulado"><?php echo esc_html( $datos['motivo'] ? $datos['motivo'] : __( 'Este Cursillo se ha anulado.', 'decolores' ) ); ?></p>
+				<p class="de-aviso-anulado"><?php echo esc_html( $datos['motivo'] ? $datos['motivo'] : ( $datos['es_cursillo'] ? __( 'Este Cursillo se ha anulado.', 'decolores' ) : __( 'Esta actividad se ha anulado.', 'decolores' ) ) ); ?></p>
 			<?php endif; ?>
 		</div>
-		<div class="de-compartir" aria-label="<?php esc_attr_e( 'Compartir este Cursillo', 'decolores' ); ?>">
+		<div class="de-compartir" aria-label="<?php esc_attr_e( 'Compartir', 'decolores' ); ?>">
 			<span class="de-compartir__titulo"><?php esc_html_e( 'Compartir', 'decolores' ); ?></span>
 			<div class="de-compartir__botones">
 				<a class="de-redes de-redes--whatsapp" href="<?php echo esc_url( $datos['compartir']['whatsapp'] ); ?>" target="_blank" rel="noopener"><?php echo $ico( 'mensaje' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span>WhatsApp</span></a>
@@ -59,12 +64,12 @@ $ico = static function ( string $nombre ): string {
 
 			<dl class="de-datos">
 				<div>
-					<dt><?php esc_html_e( 'Empieza', 'decolores' ); ?></dt>
+					<dt><?php echo esc_html( $datos['etiqueta_inicio'] ?? __( 'Empieza', 'decolores' ) ); ?></dt>
 					<dd><?php echo $ico( 'calendario' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $datos['inicio_largo'] ); ?></dd>
 				</div>
 				<div>
-					<dt><?php esc_html_e( 'Termina', 'decolores' ); ?></dt>
-					<dd><?php echo $ico( 'calendario' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $datos['fin_largo'] ); ?></dd>
+					<dt><?php echo esc_html( $datos['etiqueta_fin'] ?? __( 'Termina', 'decolores' ) ); ?></dt>
+					<dd><?php echo $ico( $datos['icono_fin'] ?? 'calendario' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $datos['fin_largo'] ); ?></dd>
 				</div>
 				<div>
 					<dt><?php esc_html_e( 'Lugar', 'decolores' ); ?></dt>
@@ -78,7 +83,7 @@ $ico = static function ( string $nombre ): string {
 
 			<?php if ( $datos['extracto'] || $datos['contenido'] ) : ?>
 				<section class="de-seccion">
-					<h2 class="de-seccion__titulo"><?php esc_html_e( 'Sobre este Cursillo', 'decolores' ); ?></h2>
+					<h2 class="de-seccion__titulo"><?php echo esc_html( $datos['es_cursillo'] ? __( 'Sobre este Cursillo', 'decolores' ) : __( 'Sobre esta actividad', 'decolores' ) ); ?></h2>
 					<?php if ( $datos['extracto'] ) : ?>
 						<p class="de-entradilla"><?php echo esc_html( $datos['extracto'] ); ?></p>
 					<?php endif; ?>
@@ -88,13 +93,16 @@ $ico = static function ( string $nombre ): string {
 				</section>
 			<?php endif; ?>
 
-			<?php if ( ! $datos['cancelado'] && ( $c['texto'] || $c['tel_href'] || $c['whatsapp'] ) ) : ?>
+			<?php if ( ! $datos['cancelado'] && ( $c['texto'] || $c['tel_href'] || $c['whatsapp'] || $datos['web'] ) ) : ?>
 				<section class="de-seccion de-inscripcion">
-					<h2 class="de-seccion__titulo"><?php esc_html_e( 'Inscripción', 'decolores' ); ?></h2>
+					<h2 class="de-seccion__titulo"><?php echo esc_html( $datos['es_cursillo'] ? __( 'Inscripción', 'decolores' ) : __( 'Más información', 'decolores' ) ); ?></h2>
 					<?php if ( $c['texto'] ) : ?>
 						<p><?php echo esc_html( $c['texto'] ); ?></p>
 					<?php endif; ?>
 					<div class="de-botones">
+						<?php if ( $datos['web'] ) : ?>
+							<a class="de-boton" href="<?php echo esc_url( $datos['web'] ); ?>" target="_blank" rel="noopener"><?php echo $ico( 'web' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Ver más información', 'decolores' ); ?></span></a>
+						<?php endif; ?>
 						<?php if ( $c['tel_href'] ) : ?>
 							<a class="de-boton" href="<?php echo esc_url( $c['tel_href'], array( 'tel' ) ); ?>"><?php echo $ico( 'telefono' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $c['nombre'] ? sprintf( /* translators: %s: persona de contacto */ __( 'Llamar a %s', 'decolores' ), $c['nombre'] ) : __( 'Llamar', 'decolores' ) ); ?></span></a>
 						<?php endif; ?>
@@ -124,6 +132,9 @@ $ico = static function ( string $nombre ): string {
 				<h2 class="de-tarjeta__titulo"><?php esc_html_e( 'Detalles', 'decolores' ); ?></h2>
 				<dl class="de-lista">
 					<div><dt><?php esc_html_e( 'Fechas', 'decolores' ); ?></dt><dd><?php echo esc_html( $datos['fechas'] ); ?></dd></div>
+					<?php if ( $datos['horario'] ) : ?>
+						<div><dt><?php esc_html_e( 'Horario', 'decolores' ); ?></dt><dd><?php echo esc_html( $datos['horario'] ); ?></dd></div>
+					<?php endif; ?>
 					<?php if ( $datos['tipo'] ) : ?>
 						<div><dt><?php esc_html_e( 'Tipo', 'decolores' ); ?></dt><dd><?php echo esc_html( $datos['tipo'] ); ?></dd></div>
 					<?php endif; ?>
@@ -184,7 +195,7 @@ $ico = static function ( string $nombre ): string {
 
 	<?php if ( $datos['otros'] ) : ?>
 		<section class="de-otros">
-			<h2 class="de-otros__titulo"><?php esc_html_e( 'Próximos Cursillos', 'decolores' ); ?></h2>
+			<h2 class="de-otros__titulo"><?php echo esc_html( $datos['es_cursillo'] ? __( 'Próximos Cursillos', 'decolores' ) : __( 'Próximas actividades', 'decolores' ) ); ?></h2>
 			<div class="de-otros__lista">
 				<?php foreach ( $datos['otros'] as $otro ) : ?>
 					<a class="de-otro" href="<?php echo esc_url( $otro['enlace'] ); ?>">

@@ -1,5 +1,11 @@
 # Changelog · De Colores · Actividades
 
+## 0.7.0 · 12/12/2026
+
+- Todas las páginas de evento usan la página propia, no solo las de los Cursillos. En las actividades: el tipo como antetítulo; «Fecha» y «Horario» si dura un día (o «Empieza» y «Termina» con hora si dura varios); «Sobre esta actividad»; «Más información» con el enlace de la actividad y el contacto; horario en «Detalles», y «Próximas actividades» al final. La suscripción al calendario de Cursillos solo aparece en los Cursillos.
+- Etiquetas para compartir (Open Graph) también en las actividades.
+- Sin dirección del lugar, la tarjeta «Lugar» ya no muestra una coma suelta ni «Cómo llegar».
+
 ## 0.6.0 · 12/12/2026
 
 - Botón «Descargar la programación actual» en «Programación de actividades»: genera la plantilla rellena con las actividades cargadas desde Excel de hoy en adelante, tal como están ahora en la web (fechas y horas como valores de Excel). Si se vuelve a subir sin tocar, todo sale «sin cambios».

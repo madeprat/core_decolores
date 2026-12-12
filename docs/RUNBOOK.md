@@ -51,4 +51,4 @@ Se programa al activar el plugin y se ejecuta una vez al día con el cron de Wor
 
 ### Personalizar las plantillas desde un tema
 
-Un tema puede sustituir las plantillas copiándolas a `decolores/` dentro del tema: `pagina-cursillo.php` y `evento-cursillo.php` (página del Cursillo), `tarjeta-cursillo.php`, `proximo-cursillo.php`, `parte-cuenta-atras.php` y `cursillos-espana.php` (lista de otras diócesis).
+Un tema puede sustituir las plantillas copiándolas a `decolores/` dentro del tema: `pagina-cursillo.php` y `evento-cursillo.php` (página de cualquier evento: Cursillo o actividad; la variable `$datos['es_cursillo']` distingue), `tarjeta-cursillo.php`, `proximo-cursillo.php`, `parte-cuenta-atras.php` y `cursillos-espana.php` (lista de otras diócesis).

@@ -98,6 +98,53 @@ final class Calendario {
 	}
 
 	/**
+	 * Próximas actividades publicadas y no anuladas que no son Cursillos.
+	 *
+	 * @return int[]
+	 */
+	public function proximas_actividades( int $cuantos, int $excluir = 0 ): array {
+		$tax              = $this->tax_query();
+		$tax[0]['operator'] = 'NOT IN';
+		return array_map(
+			'intval',
+			get_posts(
+				array(
+					'post_type'        => AlmacenTec::POST_TYPE,
+					'post_status'      => 'publish',
+					'fields'           => 'ids',
+					'posts_per_page'   => $cuantos,
+					'post__not_in'     => $excluir ? array( $excluir ) : array(),
+					'no_found_rows'    => true,
+					'suppress_filters' => true,
+					'tax_query'        => $tax, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+					'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+						'inicio' => array(
+							'key'     => '_EventStartDateUTC',
+							'value'   => gmdate( 'Y-m-d H:i:s' ),
+							'compare' => '>=',
+							'type'    => 'DATETIME',
+						),
+						array(
+							'relation' => 'OR',
+							array(
+								'key'     => '_tribe_events_status',
+								'compare' => 'NOT EXISTS',
+							),
+							array(
+								'key'     => '_tribe_events_status',
+								'value'   => 'canceled',
+								'compare' => '!=',
+							),
+						),
+					),
+					'orderby'          => 'inicio',
+					'order'            => 'ASC',
+				)
+			)
+		);
+	}
+
+	/**
 	 * @return int[]
 	 */
 	private function consultar_proximos( int $cuantos ): array {
