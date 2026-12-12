@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "decolores/cursillos-espana",
+	"title": "Cursillos en otras diócesis",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "Próximos Cursillos de toda España, con filtros por mes, diócesis y tipo y el contacto de cada Secretariado.",
+	"keywords": [ "cursillo", "diócesis", "España", "calendario" ],
+	"textdomain": "decolores",
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "file:./index.js"
+}

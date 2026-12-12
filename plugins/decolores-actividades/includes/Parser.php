@@ -20,10 +20,10 @@ final class Parser {
 	public array $avisos = array();
 
 	/**
-	 * Convierte el JSON del servicio en Cursillos de una diócesis.
+	 * Convierte el JSON del servicio en Cursillos de una diócesis o de todas.
 	 *
 	 * @param string $json        Cuerpo de la respuesta.
-	 * @param string $diocesis_id Identificador de diócesis (p. ej. "46").
+	 * @param string $diocesis_id Identificador de diócesis (p. ej. "46"); vacío para todas.
 	 * @return Cursillo[]
 	 * @throws ServicioException Si la respuesta no tiene el formato esperado.
 	 */
@@ -44,7 +44,8 @@ final class Parser {
 				$this->avisos[] = sprintf( 'Registro nº %d del servicio ignorado: formato no válido.', $i + 1 );
 				continue;
 			}
-			if ( (string) ( $registro['diocesis_id'] ?? '' ) !== $diocesis_id ) {
+			$id = (string) ( $registro['diocesis_id'] ?? '' );
+			if ( '' === $id || ( '' !== $diocesis_id && $id !== $diocesis_id ) ) {
 				continue;
 			}
 
@@ -59,7 +60,7 @@ final class Parser {
 			$numero = ( null !== $numero && '' !== $numero && ctype_digit( (string) $numero ) ) ? (int) $numero : null;
 
 			$cursillo = new Cursillo(
-				$diocesis_id,
+				$id,
 				$inicio,
 				$final,
 				$numero,

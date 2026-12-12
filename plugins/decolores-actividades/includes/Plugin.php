@@ -143,6 +143,11 @@ final class Plugin {
 				}
 			}
 
+			// La misma respuesta trae los Cursillos de toda España: se guarda para la página de otras diócesis.
+			Nacional::guardar( $cliente->ultimo_json );
+			$todos = ( new Parser() )->parse( $cliente->ultimo_json, '' );
+			$completador->precargar_fichas( array_map( fn( Cursillo $c ) => $c->diocesis_id, Agenda::proximos( $todos, $hoy->format( 'Y-m-d' ) ) ) );
+
 			$avisos = $cliente->avisos();
 			foreach ( $resultado['desaparecidos'] as $clave ) {
 				/* translators: %s: diócesis y fecha de inicio del Cursillo */

@@ -65,6 +65,18 @@ Se actualiza solo: siempre muestra el siguiente Cursillo no anulado, con su imag
 
 Para la cuenta atrás de un Cursillo concreto, escribe en la página `[decolores_cuenta_atras id="123"]`, cambiando 123 por el número del evento (aparece en la dirección cuando lo editas: `post=123`).
 
+## Cursillos en otras diócesis
+
+Lista de los próximos Cursillos de toda España, para quien prefiera asistir a otro por fechas. Se actualiza sola cada día.
+
+1. Crea una página (por ejemplo, «Cursillos en otras diócesis») o edita la que quieras.
+2. Pulsa **+**, busca **Cursillos en otras diócesis** y añádelo.
+3. Publica o guarda.
+
+Quien la visite puede filtrar por mes, diócesis y tipo, y ve el correo, el teléfono y la web de cada Secretariado. Los Cursillos de nuestra diócesis aparecen marcados y llevan a su página.
+
+El texto que aparece encima de la lista se cambia en **Eventos → De Colores → Ajustes**, en «Texto de “Cursillos en otras diócesis”».
+
 ## Ajustes
 
 En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto (los del botón de inscripción), el nombre del organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos.

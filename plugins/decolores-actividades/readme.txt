@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ Cursillos de Cristiandad de la diócesis como eventos de The Events Calendar, si
 Ajustes en Eventos → De Colores.
 
 == Changelog ==
+
+= 0.3.0 · 12/12/2026 =
+* Nuevo bloque «Cursillos en otras diócesis» y shortcode [decolores_cursillos_espana]: próximos Cursillos de toda España, con filtros por mes, diócesis y tipo y el contacto de cada Secretariado.
 
 = 0.2.0 · 12/12/2026 =
 * Página propia para cada Cursillo: cabecera con botones para compartir, imagen, datos, cuenta atrás, inscripción, columna con lugar, detalles, organizador y calendario, y próximos Cursillos.

@@ -36,6 +36,7 @@ final class Ajustes {
 			'texto_inscripcion' => 'Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado.',
 			'texto_sin_proximo' => 'Muy pronto anunciaremos el próximo Cursillo.',
 			'extracto'          => 'Cursillo de Cristiandad {tipo} de la diócesis de {diocesis}. {fechas}.',
+			'texto_otras_diocesis' => 'Si te viene mejor otra fecha, estos son los próximos Cursillos de toda España. Antes de inscribirte en otra diócesis, habla con tu padrino o con nuestro Secretariado: te ayudarán con la inscripción.',
 			'color_principal'   => '#23364D',
 			'color_acento'      => '#E8A33D',
 		);
@@ -93,6 +94,7 @@ final class Ajustes {
 
 		$salida['texto_inscripcion'] = sanitize_textarea_field( (string) ( $entrada['texto_inscripcion'] ?? '' ) );
 		$salida['extracto']          = sanitize_textarea_field( (string) ( $entrada['extracto'] ?? '' ) );
+		$salida['texto_otras_diocesis'] = sanitize_textarea_field( (string) ( $entrada['texto_otras_diocesis'] ?? '' ) );
 		$salida['contacto_telefono'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_telefono'] ?? '' ) );
 		$salida['contacto_whatsapp'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_whatsapp'] ?? '' ) );
 		$salida['sincronizacion']    = empty( $entrada['sincronizacion'] ) ? '0' : '1';
@@ -210,6 +212,15 @@ final class Ajustes {
 					</tr>
 					<?php
 					$this->campo( 'texto_sin_proximo', __( 'Texto cuando no hay próximo Cursillo', 'decolores' ), 'text' );
+					?>
+					<tr>
+						<th scope="row"><label for="decolores-texto-otras"><?php esc_html_e( 'Texto de «Cursillos en otras diócesis»', 'decolores' ); ?></label></th>
+						<td>
+							<textarea id="decolores-texto-otras" class="large-text" rows="3" name="<?php echo esc_attr( $o ); ?>[texto_otras_diocesis]"><?php echo esc_textarea( $this->get( 'texto_otras_diocesis' ) ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'Aparece encima de la lista de Cursillos de toda España (bloque «Cursillos en otras diócesis» o shortcode [decolores_cursillos_espana]).', 'decolores' ); ?></p>
+						</td>
+					</tr>
+					<?php
 					$this->campo( 'color_principal', __( 'Color principal', 'decolores' ), 'color' );
 					$this->campo( 'color_acento', __( 'Color de acento', 'decolores' ), 'color' );
 					?>
