@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace DeColores\Actividades\Tests;
 
+use DeColores\Actividades\Agenda;
 use DeColores\Actividades\Cursillo;
 use DeColores\Actividades\Fechas;
 use DeColores\Actividades\SelectorImagen;
@@ -18,7 +19,7 @@ use DeColores\Actividades\ServicioException;
 use DeColores\Actividades\Sincronizador;
 
 $base = dirname( __DIR__ ) . '/includes/';
-foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos' ) as $clase ) {
+foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda' ) as $clase ) {
 	require $base . $clase . '.php';
 }
 require __DIR__ . '/AlmacenMemoria.php';
@@ -72,6 +73,12 @@ prueba( 'otra diócesis no recibe los de Valencia', function () use ( $json ) {
 	$c = ( new Parser() )->parse( $json, '28' );
 	igual( 1, count( $c ) );
 	igual( 300, $c[0]->numero );
+} );
+
+prueba( 'sin diócesis lee los Cursillos de todas', function () use ( $json ) {
+	$c = ( new Parser() )->parse( $json, '' );
+	igual( array( '46', '28' ), array_values( array_unique( array_map( fn( $x ) => $x->diocesis_id, $c ) ) ) );
+	igual( 'Getafe', $c[2]->diocesis );
 } );
 
 prueba( 'un JSON no válido lanza error', function () {
@@ -248,6 +255,48 @@ prueba( 'reparte entre todas las imágenes', function () {
 	}
 	igual( 3, count( $usadas ) );
 } );
+
+echo "\nAgenda de otras diócesis\n";
+
+$agenda = static function ( string $diocesis, string $inicio, string $final, string $tipo = 'Mixto', bool $anulado = false ): Cursillo {
+	return new Cursillo( substr( md5( $diocesis ), 0, 4 ), $inicio, $final, null, $tipo, $anulado, '', $diocesis );
+};
+
+prueba( 'quita los terminados y ordena por fecha y diócesis', function () use ( $agenda ) {
+	$lista = Agenda::proximos(
+		array(
+			$agenda( 'Valencia', '2027-03-04', '2027-03-07' ),
+			$agenda( 'Getafe', '2026-12-10', '2026-12-13' ),
+			$agenda( 'Bilbao', '2026-11-01', '2026-11-04' ),
+			$agenda( 'Almería', '2027-03-04', '2027-03-07' ),
+		),
+		'2026-12-12'
+	);
+	igual( array( 'Getafe', 'Almería', 'Valencia' ), array_map( fn( $c ) => $c->diocesis, $lista ) );
+} );
+
+prueba( 'un Cursillo que se está celebrando sigue en la lista y se marca en curso', function () use ( $agenda ) {
+	$c = $agenda( 'Getafe', '2026-12-10', '2026-12-13' );
+	igual( 1, count( Agenda::proximos( array( $c ), '2026-12-13' ) ) );
+	igual( true, Agenda::en_curso( $c, '2026-12-12' ) );
+	igual( false, Agenda::en_curso( $c, '2026-12-09' ) );
+} );
+
+prueba( 'opciones de los filtros sin repetir', function () use ( $agenda ) {
+	$f = Agenda::filtros(
+		array(
+			$agenda( 'Valencia', '2027-02-18', '2027-02-21', 'Mixto' ),
+			$agenda( 'Getafe', '2027-02-25', '2027-02-28', 'mixto' ),
+			$agenda( 'Almería', '2027-01-14', '2027-01-17', 'Jóvenes' ),
+			$agenda( 'Ávila', '2027-01-21', '2027-01-24', 'Mixto' ),
+		)
+	);
+	igual( array( '2027-01' => 'Enero de 2027', '2027-02' => 'Febrero de 2027' ), $f['meses'] );
+	igual( array( 'Almería', 'Ávila', 'Getafe', 'Valencia' ), array_values( $f['diocesis'] ) );
+	igual( 2, count( $f['tipos'] ) );
+} );
+
+prueba( 'día y mes abreviado', fn() => igual( array( 'dia' => '4', 'mes' => 'mar' ), Agenda::dia_y_mes( '2027-03-04' ) ) );
 
 echo "\n" . ( $total - $fallos ) . "/{$total} pruebas correctas\n";
 exit( $fallos ? 1 : 0 );

@@ -170,13 +170,17 @@ final class Completador {
 	/**
 	 * Ficha de la diócesis del servicio nacional, guardada una semana. Si falla, se reintenta en una hora.
 	 *
+	 * @param bool $solo_cache Si es true, no se consulta el servicio: para pintar páginas sin esperas.
 	 * @return array<string,string>|null
 	 */
-	private function ficha_diocesis( string $diocesis_id ): ?array {
+	public function ficha_diocesis( string $diocesis_id, bool $solo_cache = false ): ?array {
 		$cache = 'decolores_diocesis_' . $diocesis_id;
 		$ficha = get_transient( $cache );
 		if ( is_array( $ficha ) ) {
 			return $ficha ?: null;
+		}
+		if ( $solo_cache ) {
+			return null;
 		}
 
 		$base = preg_replace( '/\?.*$/', '', $this->ajustes->get( 'servicio_url' ) );
@@ -194,6 +198,27 @@ final class Completador {
 			set_transient( $cache, array(), HOUR_IN_SECONDS );
 			return null;
 		}
+	}
+
+	/**
+	 * Descarga las fichas de diócesis que aún no están guardadas, como mucho $maximo por vez,
+	 * para que la página de otras diócesis tenga el contacto de cada Secretariado.
+	 *
+	 * @param string[] $ids Identificadores de diócesis.
+	 * @return int Fichas descargadas.
+	 */
+	public function precargar_fichas( array $ids, int $maximo = 10 ): int {
+		$descargadas = 0;
+		foreach ( array_unique( $ids ) as $id ) {
+			if ( $descargadas >= $maximo ) {
+				break;
+			}
+			if ( false === get_transient( 'decolores_diocesis_' . $id ) ) {
+				$this->ficha_diocesis( (string) $id );
+				++$descargadas;
+			}
+		}
+		return $descargadas;
 	}
 
 	/**

@@ -1,5 +1,12 @@
 # Changelog · De Colores · Actividades
 
+## 0.3.0 · 12/12/2026
+
+- Nuevo bloque «Cursillos en otras diócesis» y shortcode `[decolores_cursillos_espana]`: próximos Cursillos de toda España agrupados por mes, con filtros por mes, diócesis y tipo (sin recargar la página), aviso de «Se está celebrando» y «Anulado», y el correo, teléfono y web de cada Secretariado. Los de la propia diócesis enlazan a su página.
+- Texto configurable encima de la lista, que recuerda hablar con el padrino o el Secretariado antes de inscribirse en otra diócesis.
+- La lista se guarda en caché: se renueva con la sincronización diaria (la misma consulta al servicio nacional) y, si el servicio falla, se muestra la última copia buena. Las fichas de las diócesis se descargan poco a poco en cada sincronización.
+- Con OceanWP, la página que contiene la lista ocupa todo el ancho.
+
 ## 0.2.0 · 12/12/2026
 
 - Página propia para cada Cursillo, que sustituye a la plantilla de evento de The Events Calendar: título con botones para compartir (WhatsApp, Facebook, Telegram, correo y copiar enlace), imagen grande, fila de datos (empieza, termina, lugar), cuenta atrás, «Sobre este Cursillo», inscripción, columna lateral con lugar y «Cómo llegar», detalles, organizador y «Añadir a mi calendario», y los próximos Cursillos.

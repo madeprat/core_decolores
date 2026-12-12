@@ -36,6 +36,7 @@ final class Presentacion {
 		add_filter( 'ocean_post_layout_class', array( $this, 'ancho_completo' ), 20 );
 		add_shortcode( self::SHORTCODE, array( $this, 'proximo_cursillo' ) );
 		add_shortcode( 'decolores_cuenta_atras', array( $this, 'cuenta_atras' ) );
+		add_shortcode( 'decolores_cursillos_espana', array( $this, 'cursillos_espana' ) );
 		add_action( 'wp_head', array( $this, 'etiquetas_compartir' ), 5 );
 	}
 
@@ -99,6 +100,7 @@ final class Presentacion {
 		wp_register_style( 'decolores-actividades', DECOLORES_ACTIVIDADES_URL . 'assets/css/decolores-actividades.css', array(), DECOLORES_ACTIVIDADES_VERSION );
 		wp_register_script( 'decolores-cuenta-atras', DECOLORES_ACTIVIDADES_URL . 'assets/js/cuenta-atras.js', array(), DECOLORES_ACTIVIDADES_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_register_script( 'decolores-evento', DECOLORES_ACTIVIDADES_URL . 'assets/js/evento.js', array(), DECOLORES_ACTIVIDADES_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_register_script( 'decolores-cursillos-espana', DECOLORES_ACTIVIDADES_URL . 'assets/js/cursillos-espana.js', array(), DECOLORES_ACTIVIDADES_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 		// En la página de un evento, los estilos se cargan en la cabecera para evitar parpadeos.
 		if ( is_singular( AlmacenTec::POST_TYPE ) ) {
@@ -110,6 +112,75 @@ final class Presentacion {
 		register_block_type(
 			DECOLORES_ACTIVIDADES_DIR . 'blocks/proximo-cursillo',
 			array( 'render_callback' => fn() => $this->proximo_cursillo() )
+		);
+		register_block_type(
+			DECOLORES_ACTIVIDADES_DIR . 'blocks/cursillos-espana',
+			array( 'render_callback' => fn() => $this->cursillos_espana() )
+		);
+	}
+
+	/**
+	 * Shortcode [decolores_cursillos_espana] y bloque «Cursillos en otras diócesis»:
+	 * próximos Cursillos de toda España, con filtros por mes, diócesis y tipo y el contacto de cada Secretariado.
+	 */
+	public function cursillos_espana(): string {
+		$lectura     = ( new Nacional( $this->ajustes ) )->leer();
+		$hoy         = current_datetime()->format( 'Y-m-d' );
+		$lista       = Agenda::proximos( $lectura['cursillos'], $hoy );
+		$completador = new Completador( $this->ajustes );
+		$almacen     = new AlmacenTec( $this->ajustes );
+		$propia      = $this->ajustes->get( 'diocesis_id' );
+
+		$grupos = array();
+		foreach ( $lista as $c ) {
+			$ficha    = $completador->ficha_diocesis( $c->diocesis_id, true ) ?? array();
+			$telefono = (string) ( $ficha['telefono'] ?? '' );
+			$enlace   = '';
+			if ( $c->diocesis_id === $propia ) {
+				$id = $almacen->buscar( $c->clave() );
+				if ( $id && 'publish' === get_post_status( $id ) ) {
+					$enlace = (string) get_permalink( $id );
+				}
+			}
+
+			$mes                          = Agenda::mes( $c->fecha_inicio );
+			$grupos[ $mes ]['titulo']     = Agenda::nombre_mes( $c->fecha_inicio );
+			$grupos[ $mes ]['cursillos'][] = array(
+				'diocesis'    => '' !== $c->diocesis ? $c->diocesis : $c->diocesis_id,
+				'diocesis_id' => $c->diocesis_id,
+				'mes'         => $mes,
+				'tipo'        => $c->tipo,
+				'tipo_clave'  => Agenda::clave_tipo( $c->tipo ),
+				'numero'      => $c->numero,
+				'fechas'      => Fechas::intervalo( $c->fecha_inicio, $c->fecha_final ),
+				'fecha'       => Agenda::dia_y_mes( $c->fecha_inicio ),
+				'anulado'     => $c->anulado,
+				'en_curso'    => Agenda::en_curso( $c, $hoy ),
+				'propia'      => $c->diocesis_id === $propia,
+				'enlace'      => $enlace,
+				'email'       => sanitize_email( (string) ( ( $ficha['email'] ?? '' ) ?: $c->email ) ),
+				'telefono'    => $telefono,
+				'tel_href'    => $telefono ? 'tel:' . preg_replace( '/[^\d+]/', '', $telefono ) : '',
+				'web'         => (string) ( $ficha['web'] ?? '' ),
+				'poblacion'   => (string) ( $ficha['poblacion'] ?? '' ),
+			);
+		}
+
+		if ( $grupos ) {
+			wp_enqueue_script( 'decolores-cursillos-espana' );
+		}
+
+		return $this->plantilla(
+			'cursillos-espana',
+			array(
+				'estilo'           => $this->estilo(),
+				'texto'            => $this->ajustes->get( 'texto_otras_diocesis' ),
+				'grupos'           => $grupos,
+				'total'            => count( $lista ),
+				'filtros'          => Agenda::filtros( $lista ),
+				'fecha'            => $lectura['fecha'],
+				'sin_cuenta_atras' => true,
+			)
 		);
 	}
 
@@ -143,7 +214,15 @@ final class Presentacion {
 	}
 
 	public function ancho_completo( string $clase ): string {
-		return is_singular( AlmacenTec::POST_TYPE ) && $this->es_cursillo( (int) get_queried_object_id() ) ? 'full-width' : $clase;
+		if ( is_singular( AlmacenTec::POST_TYPE ) && $this->es_cursillo( (int) get_queried_object_id() ) ) {
+			return 'full-width';
+		}
+		// Una página con la lista de otras diócesis tampoco necesita barra lateral.
+		$post = get_post( get_queried_object_id() );
+		if ( is_singular() && $post && ( has_block( 'decolores/cursillos-espana', $post ) || has_shortcode( $post->post_content, 'decolores_cursillos_espana' ) ) ) {
+			return 'full-width';
+		}
+		return $clase;
 	}
 
 	/**
@@ -355,7 +434,7 @@ final class Presentacion {
 	 */
 	private function plantilla( string $nombre, array $datos ): string {
 		wp_enqueue_style( 'decolores-actividades' );
-		if ( empty( $datos['vacio'] ) && empty( $datos['cancelado'] ) ) {
+		if ( empty( $datos['vacio'] ) && empty( $datos['cancelado'] ) && empty( $datos['sin_cuenta_atras'] ) ) {
 			wp_enqueue_script( 'decolores-cuenta-atras' );
 		}
 
