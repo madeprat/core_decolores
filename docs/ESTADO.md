@@ -10,7 +10,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.8.0 (ZIP entregado a Made; sin versión publicada en GitHub) | 0.1.1 instalada; pendiente la 0.8.0 | — |
+| `decolores-actividades` | 0.8.0 (`versiones/decolores-actividades.zip`) | 0.1.1 instalada; pendiente la 0.8.0 | — |
 
 ## Entregas
 
@@ -31,7 +31,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 
 | Quién | Acción |
 |---|---|
-| Made | Instalar la 0.8.0 en la réplica y comprobar: Sincronizar ahora, página de un Cursillo, carga del Excel de ejemplo (`docs/plantillas/ejemplo_actividades.xlsx`), página «Cursillos en otras diócesis» con su bloque, y Eventos → Kit para redes |
+| Made | Instalar la 0.8.0 en la réplica (ZIP de `versiones/` en GitHub) y comprobar: Sincronizar ahora, página de un Cursillo, carga del Excel de ejemplo (`docs/plantillas/ejemplo_actividades.xlsx`), página «Cursillos en otras diócesis» con su bloque, y Eventos → Kit para redes |
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |

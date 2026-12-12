@@ -40,7 +40,7 @@ No se crean documentos nuevos en `docs/` sin necesidad: lo nuevo va en uno de lo
 - Sin librerías, fuentes ni iconos desde CDN: todo incluido en el componente.
 - Seguridad: permisos en servidor, nonces, sanitización de entradas, escape de salidas, consultas preparadas, límites y protección contra spam en todo punto de acceso público.
 - Datos personales: los mínimos, con plazo de borrado, nunca en pruebas ni analítica. Cualquier formulario que recoja datos de personas requiere aprobación previa.
-- Versiones: cabecera, constante, `readme` y changelog con fecha se actualizan juntos. Etiqueta `<componente>/vX.Y.Z`.
+- Versiones: cabecera, constante, `readme` y changelog con fecha se actualizan juntos, y en el mismo pull request se sube el ZIP con `tools/build-zip.sh --publicar`. No se usan etiquetas ni Releases de GitHub.
 - Si un script o flujo falla, se corrige ese mismo script o flujo; no se escribe otro.
 - Al cerrar cada entrega: actualizar `docs/ESTADO.md`, `docs/DECISIONES.md` y, si cambia el uso, `docs/MANUAL_GESTOR.md`.
 
@@ -57,5 +57,5 @@ Cuando haya que dar pasos a Paco, a la responsable de redes o al hosting: pasos 
 
 ## Herramientas
 
-- `tools/build-zip.sh <directorio>`: empaqueta un componente en `dist/` y comprueba que cabe en el límite de subida del servidor.
-- CI: `.github/workflows/ci.yml` (cada pull request) y `.github/workflows/release.yml` (al etiquetar una versión).
+- `tools/build-zip.sh --publicar <directorio>`: empaqueta un componente, comprueba que cabe en el límite de subida del servidor y lo deja en `versiones/<componente>.zip`, que es lo que se instala.
+- CI: `.github/workflows/ci.yml` en cada pull request: sintaxis, tests y que `versiones/` coincide con el código.
