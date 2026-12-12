@@ -58,7 +58,11 @@ final class Presentacion {
 			return;
 		}
 		$d           = $this->datos( $id );
-		$descripcion = trim( $d['fechas'] . ( $d['tipo'] ? ' · ' . $d['tipo'] : '' ) . ( $d['cancelado'] ? ' · ' . __( 'Anulado', 'decolores' ) : '' ) );
+		$extracto    = (string) get_post_field( 'post_excerpt', $id );
+		$descripcion = $extracto ? $extracto : trim( $d['fechas'] . ( $d['tipo'] ? ' · ' . $d['tipo'] : '' ) );
+		if ( $d['cancelado'] ) {
+			$descripcion = __( 'Anulado', 'decolores' ) . ' · ' . $descripcion;
+		}
 		$etiquetas   = array(
 			'og:type'        => 'website',
 			'og:locale'      => get_locale(),
@@ -201,6 +205,7 @@ final class Presentacion {
 			'titulo'     => $titulo,
 			'enlace'     => get_permalink( $id ),
 			'tipo'       => (string) get_post_meta( $id, AlmacenTec::META_TIPO, true ),
+			'diocesis'   => (string) get_post_meta( $id, AlmacenTec::META_DIOCESIS, true ),
 			'fechas'     => $fechas,
 			'inicio_iso' => $inicio_utc ? gmdate( 'c', strtotime( $inicio_utc . ' UTC' ) ) : '',
 			'fin_iso'    => $fin_utc ? gmdate( 'c', strtotime( $fin_utc . ' UTC' ) ) : '',

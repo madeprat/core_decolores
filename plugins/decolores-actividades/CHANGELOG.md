@@ -1,5 +1,11 @@
 # Changelog · De Colores · Actividades
 
+## 0.1.2 · 12/12/2026
+
+- La diócesis que trae el servicio nacional se guarda y se muestra en la tarjeta del Cursillo («Diócesis de Valencia»).
+- Extracto automático de cada Cursillo a partir de una plantilla configurable con {tipo}, {diocesis}, {numero} y {fechas}. Se mantiene al día si cambian las fechas, salvo que alguien lo edite a mano.
+- Al compartir el enlace se usa el extracto como descripción.
+
 ## 0.1.1 · 12/12/2026
 
 - Organizador automático (el Secretariado, con los datos de contacto de los ajustes), casa habitual e imagen destacada asignados a los Cursillos que no los tienen. Nunca se cambia lo puesto a mano.

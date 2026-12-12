@@ -50,3 +50,5 @@
 - 12/12/2026 · E1.1 · Etiquetas Open Graph propias en las páginas de Cursillo cuando no hay plugin de SEO activo, para que el enlace se comparta con imagen sin depender de Yoast · — · Claude
 - 12/12/2026 · E1.1 · No se instala «Event Countdown for The Events Calendar»: la cuenta atrás propia ya cubre cada Cursillo y el próximo; se toman de él ideas de diseño para la E2 · D-10 · Made
 - 12/12/2026 · E5 · Event Tickets se desinstala de la réplica hasta la E5 · — · Made
+- 12/12/2026 · E1.1 · v0.1.2: la diócesis del servicio se muestra en la tarjeta; no se usa como «recinto» porque el mapa marcaría el centro de la ciudad como lugar del Cursillo · — · Claude
+- 12/12/2026 · E1.1 · Extracto automático con plantilla configurable; se regenera si cambian los datos y deja de tocarse si alguien lo edita. El texto pastoral que se quiera añadir a la plantilla lo aprueba el Secretariado · — · Made

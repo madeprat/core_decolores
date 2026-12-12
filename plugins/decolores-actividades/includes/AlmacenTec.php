@@ -23,6 +23,7 @@ final class AlmacenTec implements AlmacenEventos {
 	public const META_NUMERO = '_decolores_numero';
 	public const META_EMAIL  = '_decolores_email';
 	public const META_ANULADO = '_decolores_anulado';
+	public const META_DIOCESIS = '_decolores_diocesis';
 	public const ORIGEN_MCC  = 'mcc-es';
 
 	public function __construct( private Ajustes $ajustes ) {}
@@ -139,6 +140,7 @@ final class AlmacenTec implements AlmacenEventos {
 			self::META_NUMERO   => null === $cursillo->numero ? '' : (string) $cursillo->numero,
 			self::META_EMAIL    => $cursillo->email,
 			self::META_ANULADO  => $cursillo->anulado ? '1' : '0',
+			self::META_DIOCESIS => $cursillo->diocesis,
 		);
 
 		if ( $cursillo->anulado ) {

@@ -12,12 +12,13 @@ namespace DeColores\Actividades\Tests;
 use DeColores\Actividades\Cursillo;
 use DeColores\Actividades\Fechas;
 use DeColores\Actividades\SelectorImagen;
+use DeColores\Actividades\Textos;
 use DeColores\Actividades\Parser;
 use DeColores\Actividades\ServicioException;
 use DeColores\Actividades\Sincronizador;
 
 $base = dirname( __DIR__ ) . '/includes/';
-foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen' ) as $clase ) {
+foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos' ) as $clase ) {
 	require $base . $clase . '.php';
 }
 require __DIR__ . '/AlmacenMemoria.php';
@@ -64,6 +65,7 @@ prueba( 'interpreta número, tipo y anulación', function () use ( $json ) {
 	igual( 'Mixto', $feb->tipo );
 	igual( 'Cursillo nº 171', $feb->titulo() );
 	igual( '46-2027-02-18', $feb->clave() );
+	igual( 'Valencia', $feb->diocesis );
 } );
 
 prueba( 'otra diócesis no recibe los de Valencia', function () use ( $json ) {
@@ -195,6 +197,22 @@ prueba( 'los Cursillos posteriores al periodo de la respuesta no se informan', f
 	$s->sincronizar( array( new Cursillo( '46', '2027-06-03', '2027-06-06', 173, 'Mixto', false, '' ) ), $hoy );
 	$r = $s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, '' ) ), $hoy );
 	igual( array(), $r['desaparecidos'] );
+} );
+
+echo "Textos\n";
+
+prueba( 'nombres de diócesis', function () {
+	igual( 'Valencia', Textos::nombre_propio( 'VALENCIA' ) );
+	igual( 'Santiago de Compostela', Textos::nombre_propio( 'SANTIAGO DE COMPOSTELA' ) );
+	igual( 'Orihuela-Alicante', Textos::nombre_propio( 'ORIHUELA-ALICANTE' ) );
+	igual( 'Segorbe-Castellón', Textos::nombre_propio( 'segorbe-castellón' ) );
+	igual( 'Ciudad Rodrigo', Textos::nombre_propio( 'CIUDAD  RODRIGO' ) );
+} );
+
+prueba( 'plantilla del extracto', function () {
+	$p = 'Cursillo de Cristiandad {tipo} de la diócesis de {diocesis}. {fechas}.';
+	igual( 'Cursillo de Cristiandad mixto de la diócesis de Valencia. Del 18 al 21 de febrero de 2027.', Textos::rellenar( $p, array( 'tipo' => 'mixto', 'diocesis' => 'Valencia', 'fechas' => 'Del 18 al 21 de febrero de 2027' ) ) );
+	igual( 'Cursillo de Cristiandad de la diócesis de Valencia.', Textos::rellenar( $p, array( 'tipo' => '', 'diocesis' => 'Valencia', 'fechas' => '' ) ) );
 } );
 
 echo "SelectorImagen\n";

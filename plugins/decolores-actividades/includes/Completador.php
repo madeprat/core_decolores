@@ -42,6 +42,10 @@ final class Completador {
 			$hecho[] = 'casa';
 		}
 
+		if ( $this->extracto( $evento_id ) ) {
+			$hecho[] = 'extracto';
+		}
+
 		if ( ! has_post_thumbnail( $evento_id ) ) {
 			$imagen = SelectorImagen::elegir( (string) get_post_meta( $evento_id, AlmacenTec::META_CLAVE, true ), $this->imagenes() );
 			if ( $imagen ) {
@@ -51,6 +55,43 @@ final class Completador {
 		}
 
 		return $hecho;
+	}
+
+	/**
+	 * Extracto generado con la plantilla de los ajustes. Se mantiene al día mientras nadie lo edite;
+	 * si alguien lo cambia a mano, ya no se toca.
+	 */
+	private function extracto( int $evento_id ): bool {
+		$plantilla = $this->ajustes->get( 'extracto' );
+		if ( '' === $plantilla ) {
+			return false;
+		}
+		$inicio = substr( (string) get_post_meta( $evento_id, '_EventStartDate', true ), 0, 10 );
+		$fin    = substr( (string) get_post_meta( $evento_id, '_EventEndDate', true ), 0, 10 );
+		$nuevo  = Textos::rellenar(
+			$plantilla,
+			array(
+				'tipo'     => mb_strtolower( (string) get_post_meta( $evento_id, AlmacenTec::META_TIPO, true ), 'UTF-8' ),
+				'diocesis' => (string) get_post_meta( $evento_id, AlmacenTec::META_DIOCESIS, true ),
+				'numero'   => (string) get_post_meta( $evento_id, AlmacenTec::META_NUMERO, true ),
+				'fechas'   => $inicio && $fin ? Fechas::intervalo( $inicio, $fin ) : '',
+			)
+		);
+
+		$actual = (string) get_post_field( 'post_excerpt', $evento_id );
+		$previo = (string) get_post_meta( $evento_id, '_decolores_extracto_auto', true );
+		if ( $actual === $nuevo || ( '' !== $actual && $actual !== $previo ) ) {
+			return false;
+		}
+
+		wp_update_post(
+			array(
+				'ID'           => $evento_id,
+				'post_excerpt' => $nuevo,
+			)
+		);
+		update_post_meta( $evento_id, '_decolores_extracto_auto', $nuevo );
+		return true;
 	}
 
 	/**

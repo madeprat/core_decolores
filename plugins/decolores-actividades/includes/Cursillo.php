@@ -19,7 +19,8 @@ final class Cursillo {
 		public readonly ?int $numero,
 		public readonly string $tipo,
 		public readonly bool $anulado,
-		public readonly string $email
+		public readonly string $email,
+		public readonly string $diocesis = ''
 	) {}
 
 	/**
@@ -43,7 +44,7 @@ final class Cursillo {
 		return md5(
 			implode(
 				'|',
-				array( $this->fecha_inicio, $this->fecha_final, (string) $this->numero, $this->tipo, $this->anulado ? '1' : '0', $this->email )
+				array( $this->fecha_inicio, $this->fecha_final, (string) $this->numero, $this->tipo, $this->anulado ? '1' : '0', $this->email, $this->diocesis )
 			)
 		);
 	}

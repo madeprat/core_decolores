@@ -19,6 +19,10 @@ $c = $datos['contacto'];
 			<?php endif; ?>
 		</p>
 		<p class="decolores-cursillo__fechas"><?php echo esc_html( $datos['fechas'] ); ?></p>
+		<?php if ( $datos['diocesis'] ) : ?>
+			<?php /* translators: %s: nombre de la diócesis */ ?>
+			<p class="decolores-cursillo__diocesis"><?php echo esc_html( sprintf( __( 'Diócesis de %s', 'decolores' ), $datos['diocesis'] ) ); ?></p>
+		<?php endif; ?>
 		<?php if ( $datos['cancelado'] ) : ?>
 			<p class="decolores-cursillo__estado"><?php echo esc_html( $datos['motivo'] ? $datos['motivo'] : __( 'Este Cursillo se ha anulado.', 'decolores' ) ); ?></p>
 		<?php endif; ?>
