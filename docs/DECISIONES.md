@@ -45,3 +45,8 @@
 - 12/12/2026 · E2 · Web en castellano, valenciano e inglés · D-13 · Made
 - 12/12/2026 · E1.4 · Cursillos en otras diócesis · D-14 · Made
 - 12/12/2026 · E2 · Mapa del sitio, Kadence como alternativa y zona privada de dirigentes; descartadas la réplica por copia y Multisite · D-15 · Made
+- 12/12/2026 · E1.1 · v0.1.1: organizador, casa habitual e imagen destacada se asignan solos a los Cursillos futuros que no los tienen; lo puesto a mano no se cambia · D-05 · Made
+- 12/12/2026 · E1.1 · Imágenes: grupo elegido en los ajustes o, si no hay, las de la biblioteca cuyo nombre empieza por «decolores-cursillo»; cada Cursillo recibe siempre la misma (elección estable por su clave) · D-05 · Made
+- 12/12/2026 · E1.1 · Etiquetas Open Graph propias en las páginas de Cursillo cuando no hay plugin de SEO activo, para que el enlace se comparta con imagen sin depender de Yoast · — · Claude
+- 12/12/2026 · E1.1 · No se instala «Event Countdown for The Events Calendar»: la cuenta atrás propia ya cubre cada Cursillo y el próximo; se toman de él ideas de diseño para la E2 · D-10 · Made
+- 12/12/2026 · E5 · Event Tickets se desinstala de la réplica hasta la E5 · — · Made

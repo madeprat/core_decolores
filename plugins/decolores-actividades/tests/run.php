@@ -11,12 +11,13 @@ namespace DeColores\Actividades\Tests;
 
 use DeColores\Actividades\Cursillo;
 use DeColores\Actividades\Fechas;
+use DeColores\Actividades\SelectorImagen;
 use DeColores\Actividades\Parser;
 use DeColores\Actividades\ServicioException;
 use DeColores\Actividades\Sincronizador;
 
 $base = dirname( __DIR__ ) . '/includes/';
-foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas' ) as $clase ) {
+foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen' ) as $clase ) {
 	require $base . $clase . '.php';
 }
 require __DIR__ . '/AlmacenMemoria.php';
@@ -194,6 +195,18 @@ prueba( 'los Cursillos posteriores al periodo de la respuesta no se informan', f
 	$s->sincronizar( array( new Cursillo( '46', '2027-06-03', '2027-06-06', 173, 'Mixto', false, '' ) ), $hoy );
 	$r = $s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, '' ) ), $hoy );
 	igual( array(), $r['desaparecidos'] );
+} );
+
+echo "SelectorImagen\n";
+
+prueba( 'sin imágenes no elige ninguna', fn() => igual( null, SelectorImagen::elegir( '46-2027-02-18', array() ) ) );
+prueba( 'la misma clave da siempre la misma imagen', fn() => igual( SelectorImagen::elegir( '46-2027-02-18', array( 7, 8, 9 ) ), SelectorImagen::elegir( '46-2027-02-18', array( 7, 8, 9 ) ) ) );
+prueba( 'reparte entre todas las imágenes', function () {
+	$usadas = array();
+	foreach ( range( 1, 40 ) as $n ) {
+		$usadas[ SelectorImagen::elegir( '46-2027-' . $n, array( 7, 8, 9 ) ) ] = true;
+	}
+	igual( 3, count( $usadas ) );
 } );
 
 echo "\n" . ( $total - $fallos ) . "/{$total} pruebas correctas\n";

@@ -28,6 +28,10 @@ final class Ajustes {
 			'motivo_anulacion'  => 'Este Cursillo se ha anulado.',
 			'contacto_nombre'   => '',
 			'contacto_telefono' => '',
+			'contacto_email'    => '',
+			'organizador_nombre' => 'Secretariado de Cursillos de Cristiandad',
+			'recinto_id'        => '0',
+			'imagenes'          => '',
 			'contacto_whatsapp' => '',
 			'texto_inscripcion' => 'Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado.',
 			'texto_sin_proximo' => 'Muy pronto anunciaremos el próximo Cursillo.',
@@ -71,7 +75,15 @@ final class Ajustes {
 			$salida['diocesis_id'] = $this->get( 'diocesis_id' );
 		}
 
-		foreach ( array( 'categoria', 'contacto_nombre', 'motivo_anulacion', 'texto_sin_proximo' ) as $clave ) {
+		$salida['contacto_email'] = sanitize_email( (string) ( $entrada['contacto_email'] ?? '' ) );
+
+		$recinto              = absint( $entrada['recinto_id'] ?? 0 );
+		$salida['recinto_id'] = (string) ( $recinto && 'tribe_venue' === get_post_type( $recinto ) ? $recinto : 0 );
+
+		$imagenes           = array_filter( array_map( 'absint', explode( ',', (string) ( $entrada['imagenes'] ?? '' ) ) ) );
+		$salida['imagenes'] = implode( ',', array_filter( $imagenes, 'wp_attachment_is_image' ) );
+
+		foreach ( array( 'categoria', 'contacto_nombre', 'organizador_nombre', 'motivo_anulacion', 'texto_sin_proximo' ) as $clave ) {
 			$salida[ $clave ] = sanitize_text_field( (string) ( $entrada[ $clave ] ?? '' ) );
 		}
 		if ( '' === $salida['categoria'] ) {
@@ -138,7 +150,7 @@ final class Ajustes {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="<?php echo esc_attr( Plugin::ACCION_SYNC ); ?>">
 				<?php wp_nonce_field( Plugin::ACCION_SYNC ); ?>
-				<?php submit_button( __( 'Sincronizar ahora', 'decolores' ), 'primary', 'submit', false ); ?>
+				<?php submit_button( __( 'Sincronizar ahora', 'decolores' ), 'primary', 'decolores-sincronizar', false ); ?>
 			</form>
 
 			<h2><?php esc_html_e( 'Registro', 'decolores' ); ?></h2>
@@ -178,6 +190,10 @@ final class Ajustes {
 					$this->campo( 'contacto_nombre', __( 'Persona de contacto', 'decolores' ), 'text' );
 					$this->campo( 'contacto_telefono', __( 'Teléfono de contacto', 'decolores' ), 'tel' );
 					$this->campo( 'contacto_whatsapp', __( 'WhatsApp de contacto', 'decolores' ), 'tel', __( 'Con prefijo de país, por ejemplo +34 600 000 000. Si se deja vacío, no se muestra el botón de WhatsApp.', 'decolores' ) );
+					$this->campo( 'contacto_email', __( 'Correo de contacto', 'decolores' ), 'email' );
+					$this->campo( 'organizador_nombre', __( 'Organizador de los Cursillos', 'decolores' ), 'text', __( 'Se asigna como organizador a cada Cursillo, con el teléfono y el correo de contacto. Déjalo vacío para no asignar organizador.', 'decolores' ) );
+					$this->campo_recinto();
+					$this->campo_imagenes();
 					?>
 					<tr>
 						<th scope="row"><label for="decolores-texto_inscripcion"><?php esc_html_e( 'Texto de inscripción', 'decolores' ); ?></label></th>
@@ -196,6 +212,74 @@ final class Ajustes {
 			<p><?php esc_html_e( 'En el editor de bloques, añade el bloque «Próximo Cursillo». En cualquier otro sitio, usa el código', 'decolores' ); ?> <code>[decolores_proximo_cursillo]</code>.</p>
 		</div>
 		<?php
+	}
+
+	private function campo_recinto(): void {
+		$recintos = get_posts(
+			array(
+				'post_type'      => 'tribe_venue',
+				'post_status'    => 'publish',
+				'posts_per_page' => 200,
+				'orderby'        => 'title',
+				'order'          => 'ASC',
+			)
+		);
+		$actual   = (int) $this->get( 'recinto_id' );
+		?>
+		<tr>
+			<th scope="row"><label for="decolores-recinto_id"><?php esc_html_e( 'Casa habitual', 'decolores' ); ?></label></th>
+			<td>
+				<select id="decolores-recinto_id" name="<?php echo esc_attr( self::OPCION ); ?>[recinto_id]">
+					<option value="0"><?php esc_html_e( '— Ninguna —', 'decolores' ); ?></option>
+					<?php foreach ( $recintos as $r ) : ?>
+						<option value="<?php echo esc_attr( (string) $r->ID ); ?>" <?php selected( $actual, $r->ID ); ?>><?php echo esc_html( get_the_title( $r ) ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<p class="description"><?php esc_html_e( 'Se asigna a los Cursillos que no tienen lugar. Las casas se crean en Eventos → Recintos.', 'decolores' ); ?></p>
+			</td>
+		</tr>
+		<?php
+	}
+
+	private function campo_imagenes(): void {
+		$ids = array_filter( array_map( 'intval', explode( ',', $this->get( 'imagenes' ) ) ) );
+		?>
+		<tr>
+			<th scope="row"><?php esc_html_e( 'Imágenes de los Cursillos', 'decolores' ); ?></th>
+			<td>
+				<input type="hidden" id="decolores-imagenes" name="<?php echo esc_attr( self::OPCION ); ?>[imagenes]" value="<?php echo esc_attr( implode( ',', $ids ) ); ?>">
+				<div id="decolores-imagenes-vista" class="decolores-imagenes-vista">
+					<?php foreach ( $ids as $id ) : ?>
+						<?php echo wp_get_attachment_image( $id, 'thumbnail' ); ?>
+					<?php endforeach; ?>
+				</div>
+				<p>
+					<button type="button" class="button" id="decolores-imagenes-elegir"><?php esc_html_e( 'Elegir imágenes', 'decolores' ); ?></button>
+					<button type="button" class="button-link" id="decolores-imagenes-quitar"><?php esc_html_e( 'Quitar todas', 'decolores' ); ?></button>
+				</p>
+				<p class="description">
+					<?php esc_html_e( 'A cada Cursillo sin imagen destacada se le asigna una de estas, siempre la misma para el mismo Cursillo. Si no eliges ninguna, se usan las imágenes de la biblioteca cuyo nombre empieza por «decolores-cursillo».', 'decolores' ); ?>
+				</p>
+			</td>
+		</tr>
+		<?php
+	}
+
+	public function recursos( string $pantalla ): void {
+		if ( ! str_ends_with( $pantalla, '_page_' . self::PAGINA ) ) {
+			return;
+		}
+		wp_enqueue_media();
+		wp_enqueue_script( 'decolores-ajustes', DECOLORES_ACTIVIDADES_URL . 'assets/js/ajustes.js', array( 'jquery' ), DECOLORES_ACTIVIDADES_VERSION, true );
+		wp_localize_script(
+			'decolores-ajustes',
+			'decoloresAjustes',
+			array(
+				'titulo' => __( 'Imágenes de los Cursillos', 'decolores' ),
+				'boton'  => __( 'Usar estas imágenes', 'decolores' ),
+			)
+		);
+		wp_add_inline_style( 'common', '.decolores-imagenes-vista{display:flex;gap:8px;flex-wrap:wrap}.decolores-imagenes-vista img{width:96px;height:96px;object-fit:cover;border-radius:4px}' );
 	}
 
 	private function campo( string $clave, string $etiqueta, string $tipo, string $ayuda = '' ): void {

@@ -22,6 +22,60 @@ final class Presentacion {
 		add_action( 'wp_enqueue_scripts', array( $this, 'registrar_recursos' ) );
 		add_filter( 'the_content', array( $this, 'tarjeta_en_evento' ), 5 );
 		add_shortcode( self::SHORTCODE, array( $this, 'proximo_cursillo' ) );
+		add_shortcode( 'decolores_cuenta_atras', array( $this, 'cuenta_atras' ) );
+		add_action( 'wp_head', array( $this, 'etiquetas_compartir' ), 5 );
+	}
+
+	/**
+	 * Shortcode [decolores_cuenta_atras id="123"]: tarjeta con la cuenta atrás de un Cursillo concreto.
+	 *
+	 * @param array<string,string>|string $atts Atributos del shortcode.
+	 */
+	public function cuenta_atras( $atts ): string {
+		$atts = shortcode_atts( array( 'id' => '0' ), (array) $atts, 'decolores_cuenta_atras' );
+		$id   = absint( $atts['id'] );
+		if ( ! $id || AlmacenTec::POST_TYPE !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
+			return '';
+		}
+		$datos               = $this->datos( $id );
+		$datos['antetitulo'] = $datos['tipo'] ? __( 'Cursillo de Cristiandad', 'decolores' ) : '';
+		return $this->plantilla( 'proximo-cursillo', $datos );
+	}
+
+	/**
+	 * Etiquetas Open Graph para que el enlace de un Cursillo se vea con imagen al compartirlo.
+	 * Si hay un plugin de SEO activo, lo hace él.
+	 */
+	public function etiquetas_compartir(): void {
+		if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) ) {
+			return;
+		}
+		if ( ! is_singular( AlmacenTec::POST_TYPE ) ) {
+			return;
+		}
+		$id = (int) get_queried_object_id();
+		if ( ! $this->es_cursillo( $id ) ) {
+			return;
+		}
+		$d           = $this->datos( $id );
+		$descripcion = trim( $d['fechas'] . ( $d['tipo'] ? ' · ' . $d['tipo'] : '' ) . ( $d['cancelado'] ? ' · ' . __( 'Anulado', 'decolores' ) : '' ) );
+		$etiquetas   = array(
+			'og:type'        => 'website',
+			'og:locale'      => get_locale(),
+			'og:site_name'   => get_bloginfo( 'name' ),
+			'og:title'       => $d['titulo'],
+			'og:description' => $descripcion,
+			'og:url'         => $d['enlace'],
+		);
+		$imagen = get_the_post_thumbnail_url( $id, 'large' );
+		if ( $imagen ) {
+			$etiquetas['og:image'] = $imagen;
+		}
+		foreach ( $etiquetas as $propiedad => $valor ) {
+			printf( '<meta property="%s" content="%s">' . "\n", esc_attr( $propiedad ), esc_attr( $valor ) );
+		}
+		printf( '<meta name="twitter:card" content="%s">' . "\n", $imagen ? 'summary_large_image' : 'summary' );
+		printf( '<meta name="description" content="%s">' . "\n", esc_attr( $descripcion ) );
 	}
 
 	public function registrar_recursos(): void {
@@ -65,9 +119,10 @@ final class Presentacion {
 		return $this->plantilla(
 			'proximo-cursillo',
 			$id ? $this->datos( $id ) : array(
-				'vacio'  => true,
-				'texto'  => $this->ajustes->get( 'texto_sin_proximo' ),
-				'estilo' => $this->estilo(),
+				'vacio'      => true,
+				'antetitulo' => __( 'Próximo Cursillo', 'decolores' ),
+				'texto'      => $this->ajustes->get( 'texto_sin_proximo' ),
+				'estilo'     => $this->estilo(),
 			)
 		);
 	}
@@ -141,6 +196,7 @@ final class Presentacion {
 
 		return array(
 			'vacio'      => false,
+			'antetitulo' => __( 'Próximo Cursillo', 'decolores' ),
 			'id'         => $id,
 			'titulo'     => $titulo,
 			'enlace'     => get_permalink( $id ),
@@ -151,6 +207,7 @@ final class Presentacion {
 			'cancelado'  => $cancelado,
 			'motivo'     => $cancelado ? (string) get_post_meta( $id, '_tribe_events_status_reason', true ) : '',
 			'lugar'      => function_exists( 'tribe_get_venue' ) ? (string) tribe_get_venue( $id ) : '',
+			'imagen'     => has_post_thumbnail( $id ) ? (string) get_the_post_thumbnail( $id, 'large', array( 'class' => 'decolores-proximo__imagen', 'loading' => 'lazy' ) ) : '',
 			'contacto'   => array(
 				'texto'    => $this->ajustes->get( 'texto_inscripcion' ),
 				'nombre'   => $this->ajustes->get( 'contacto_nombre' ),
