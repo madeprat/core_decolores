@@ -18,7 +18,7 @@ Construcción. **E1.1 · Cursillos**: 0.1.0 validada en la réplica; 0.1.1 insta
 |---|---|---|
 | **E0 · Cimientos** | Método, diagnóstico inicial, estructura del repositorio, CI y empaquetado | Hecha |
 | **E1.1 · Cursillos** | The Events Calendar + plugin `decolores-actividades`: sincronización con el servicio nacional, página del Cursillo con diseño corporativo y cuenta atrás, bloque «Próximo Cursillo» | Construida (v0.1.0); validación de Made en la réplica |
-| E1.2 · Otras actividades | Excel de Ultreyas, Escuela, retiros y convivencias, y datos locales de cada Cursillo | Pendiente |
+| E1.2 · Programación anual | Plantilla de Excel para el importador CSV de The Events Calendar (`docs/plantillas/`) y procedimiento en el manual | Prueba de Made en la réplica; decidir si basta o se hace importador propio |
 | **E1.3 · Compartir** | Botones para compartir y «Añadir a mi calendario» (v0.2.0); suscripción al calendario de todos los Cursillos y caché de próximos (v0.4.0) | Construida; validación de Made en la réplica |
 | **E1.4 · Otras diócesis** | Próximos Cursillos de toda España desde el servicio nacional, con filtros y contacto de cada Secretariado | Construida (v0.3.0); validación de Made en la réplica |
 | E2 · Tema | Tema de bloques (propio o hijo de Kadence) que sustituye a OceanWP y Elementor, con el mapa del sitio de D-15 y en castellano, valenciano e inglés | Pendiente |
@@ -37,6 +37,7 @@ Construcción. **E1.1 · Cursillos**: 0.1.0 validada en la réplica; 0.1.1 insta
 | Made | Nombrar suplentes de cada rol |
 | Made | Instalar `decolores-actividades` 0.1.1, crear la casa habitual en Eventos → Recintos y subir las imágenes `decolores-cursillo-N.jpg` |
 | Made | Instalar la 0.4.0 y crear la página «Cursillos en otras diócesis» con el bloque del mismo nombre |
+| Made | Probar la importación con `docs/plantillas/ejemplo_actividades.csv` en la réplica y decidir si el importador de The Events Calendar basta |
 | Secretariado | Aprobar el texto que aparece encima de la lista de otras diócesis (se cambia en Eventos → De Colores) |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
 | Paco | Confirmar si el Cursillo del 4 al 7 de diciembre está anulado; valorar añadir al servicio nacional los parámetros `desde`, `hasta` y diócesis |
