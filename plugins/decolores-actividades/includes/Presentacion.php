@@ -68,7 +68,7 @@ final class Presentacion {
 			return;
 		}
 		$id = (int) get_queried_object_id();
-		if ( ! $this->es_cursillo( $id ) ) {
+		if ( ! $this->es_evento( $id ) ) {
 			return;
 		}
 		$d           = $this->datos( $id );
@@ -185,14 +185,14 @@ final class Presentacion {
 	}
 
 	/**
-	 * En la página de un Cursillo, The Events Calendar usa nuestra plantilla completa.
+	 * En la página de un evento (Cursillo o actividad), The Events Calendar usa nuestra plantilla completa.
 	 */
 	public function plantilla_evento( string $archivo, string $plantilla ): string {
 		if ( ! in_array( $plantilla, array( 'single-event.php', 'single-event-blocks.php' ), true ) ) {
 			return $archivo;
 		}
 		$id = (int) get_the_ID();
-		if ( ! $id || ! $this->es_cursillo( $id ) ) {
+		if ( ! $id || ! $this->es_evento( $id ) ) {
 			return $archivo;
 		}
 		$this->pagina_completa = true;
@@ -207,14 +207,14 @@ final class Presentacion {
 	 * @return string[]
 	 */
 	public function clase_body( array $clases ): array {
-		if ( is_singular( AlmacenTec::POST_TYPE ) && $this->es_cursillo( (int) get_queried_object_id() ) ) {
+		if ( is_singular( AlmacenTec::POST_TYPE ) && $this->es_evento( (int) get_queried_object_id() ) ) {
 			$clases[] = 'decolores-pagina-cursillo';
 		}
 		return $clases;
 	}
 
 	public function ancho_completo( string $clase ): string {
-		if ( is_singular( AlmacenTec::POST_TYPE ) && $this->es_cursillo( (int) get_queried_object_id() ) ) {
+		if ( is_singular( AlmacenTec::POST_TYPE ) && $this->es_evento( (int) get_queried_object_id() ) ) {
 			return 'full-width';
 		}
 		// Una página con la lista de otras diócesis tampoco necesita barra lateral.
@@ -244,7 +244,7 @@ final class Presentacion {
 		$datos['fin_largo']    = $fin ? Fechas::larga( $fin ) : '';
 		$datos['numero']       = (string) get_post_meta( $id, AlmacenTec::META_NUMERO, true );
 		$datos['imagen_grande'] = has_post_thumbnail( $id ) ? (string) get_the_post_thumbnail( $id, 'large', array( 'loading' => 'eager' ) ) : '';
-		$datos['direccion']    = function_exists( 'tribe_get_full_address' ) && get_post_meta( $id, '_EventVenueID', true ) ? trim( wp_strip_all_tags( (string) tribe_get_full_address( $id ) ) ) : '';
+		$datos['direccion']    = function_exists( 'tribe_get_full_address' ) && get_post_meta( $id, '_EventVenueID', true ) ? trim( (string) preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) tribe_get_full_address( $id ) ) ), " \t\n\r\0\x0B," ) : '';
 		$datos['mapa']         = function_exists( 'tribe_get_map_link' ) && $datos['direccion'] ? (string) tribe_get_map_link( $id ) : '';
 		$datos['gcal']         = function_exists( 'tribe_get_gcal_link' ) ? (string) tribe_get_gcal_link( $id ) : '';
 		$datos['ical']         = function_exists( 'tribe_get_single_ical_link' ) ? (string) tribe_get_single_ical_link( $id ) : '';
@@ -267,10 +267,41 @@ final class Presentacion {
 			'correo'   => 'mailto:?subject=' . rawurlencode( $datos['titulo'] ) . '&body=' . rawurlencode( $texto . "\n" . $url ),
 		);
 
-		$datos['suscripcion'] = Calendario::enlaces();
+		$cursillo             = $this->es_cursillo( $id );
+		$datos['es_cursillo'] = $cursillo;
+		$todo_dia             = in_array( (string) get_post_meta( $id, '_EventAllDay', true ), array( 'yes', '1', 'true' ), true );
+		$hora_inicio          = substr( (string) get_post_meta( $id, '_EventStartDate', true ), 11, 5 );
+		$hora_fin             = substr( (string) get_post_meta( $id, '_EventEndDate', true ), 11, 5 );
+		$datos['horario']     = $todo_dia || '' === $hora_inicio ? '' : $hora_inicio . ' – ' . $hora_fin;
+		$datos['web']         = '';
 
+		if ( ! $cursillo ) {
+			$tipos             = wp_get_post_terms( $id, AlmacenTec::TAXONOMIA, array( 'fields' => 'names' ) );
+			$datos['tipo']     = is_array( $tipos ) && $tipos ? (string) $tipos[0] : '';
+			$datos['diocesis'] = '';
+			$datos['web']      = (string) get_post_meta( $id, '_EventURL', true );
+			if ( $inicio === $fin ) {
+				// Un solo día: «Fecha» y «Horario» en lugar de repetir el día en «Empieza» y «Termina».
+				$datos['etiqueta_inicio'] = __( 'Fecha', 'decolores' );
+				$datos['etiqueta_fin']    = __( 'Horario', 'decolores' );
+				$datos['fin_largo']       = $datos['horario'] ? $datos['horario'] : __( 'Todo el día', 'decolores' );
+				$datos['icono_fin']       = 'reloj';
+			} elseif ( $datos['horario'] ) {
+				$datos['inicio_largo'] .= ' · ' . $hora_inicio;
+				$datos['fin_largo']    .= ' · ' . $hora_fin;
+			}
+			$whatsapp                      = preg_replace( '/\D/', '', $this->ajustes->get( 'contacto_whatsapp' ) );
+			/* translators: 1: título de la actividad, 2: fechas */
+			$mensaje                       = sprintf( __( 'Hola, me gustaría recibir información sobre «%1$s» (%2$s).', 'decolores' ), $datos['titulo'], $datos['fechas'] );
+			$datos['contacto']['texto']    = '';
+			$datos['contacto']['whatsapp'] = $whatsapp ? 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode( $mensaje ) : '';
+		}
+
+		$datos['suscripcion'] = $cursillo ? Calendario::enlaces() : array();
+
+		$otros          = $cursillo ? $this->siguientes_cursillos( 3, $id ) : ( new Calendario( $this->ajustes ) )->proximas_actividades( 3, $id );
 		$datos['otros'] = array();
-		foreach ( $this->siguientes_cursillos( 3, $id ) as $otro ) {
+		foreach ( $otros as $otro ) {
 			$d                = $this->datos( $otro );
 			$datos['otros'][] = array(
 				'enlace' => $d['enlace'],
@@ -313,6 +344,13 @@ final class Presentacion {
 				'estilo'     => $this->estilo(),
 			)
 		);
+	}
+
+	/**
+	 * Todos los eventos (Cursillos y actividades) usan la página propia.
+	 */
+	private function es_evento( int $id ): bool {
+		return AlmacenTec::POST_TYPE === get_post_type( $id );
 	}
 
 	private function es_cursillo( int $id ): bool {
