@@ -4,7 +4,7 @@
 
 ## Fase
 
-Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis): 0.1.0 validada en la réplica y 0.1.1 instalada; de la 0.2.0 a la 0.8.0, probadas en local y pendientes de instalar en la réplica (la 0.8.0 las incluye todas). Siguiente: E2, con el reparto de contenidos ya hecho.
+Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis): 0.1.0 validada en la réplica y 0.1.1 instalada; de la 0.2.0 a la 0.8.0, probadas en local y pendientes de instalar en la réplica (la 0.8.0 las incluye todas). Siguiente: E2, con el reparto de contenidos ya hecho. Qué producto se construye: `docs/PRODUCTO.md`.
 
 ## Componentes
 
