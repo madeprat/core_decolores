@@ -22,5 +22,5 @@ delete_transient( 'decolores_actividades_proximos' );
 
 // Fichas de diócesis guardadas en caché.
 global $wpdb;
-$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_decolores\_diocesis\_%' OR option_name LIKE '\_transient\_timeout\_decolores\_diocesis\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_decolores\_diocesis\_%' OR option_name LIKE '\_transient\_timeout\_decolores\_diocesis\_%' OR option_name LIKE '\_transient\_decolores\_carga\_%' OR option_name LIKE '\_transient\_timeout\_decolores\_carga\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 wp_clear_scheduled_hook( 'decolores_actividades_sincronizar' );
