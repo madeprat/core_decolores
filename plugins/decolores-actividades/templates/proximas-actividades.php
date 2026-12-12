@@ -1,0 +1,35 @@
+<?php
+/**
+ * Bloque «Próximas actividades». Un tema puede sustituirlo con decolores/proximas-actividades.php.
+ *
+ * @package DeColores\Actividades
+ * @var array<string,mixed> $datos
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<div class="decolores-evento decolores-proximas" style="<?php echo esc_attr( $datos['estilo'] ); ?>">
+	<?php if ( $datos['otros'] ) : ?>
+		<div class="de-otros">
+			<div class="de-otros__lista">
+				<?php foreach ( $datos['otros'] as $otro ) : ?>
+					<a class="de-otro" href="<?php echo esc_url( $otro['enlace'] ); ?>">
+						<?php if ( $otro['imagen'] ) : ?>
+							<span class="de-otro__imagen"><?php echo wp_kses_post( $otro['imagen'] ); ?></span>
+						<?php endif; ?>
+						<?php if ( $otro['tipo'] ) : ?>
+							<span class="de-otro__tipo"><?php echo esc_html( $otro['tipo'] ); ?></span>
+						<?php endif; ?>
+						<span class="de-otro__titulo"><?php echo esc_html( $otro['titulo'] ); ?></span>
+						<span class="de-otro__fechas"><?php echo esc_html( $otro['fechas'] ); ?></span>
+					</a>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	<?php else : ?>
+		<p class="decolores-proximas__vacio"><?php esc_html_e( 'No hay actividades programadas en las próximas semanas.', 'decolores' ); ?></p>
+	<?php endif; ?>
+	<?php if ( $datos['calendario'] ) : ?>
+		<p class="decolores-proximas__calendario"><a class="de-boton" href="<?php echo esc_url( $datos['calendario'] ); ?>"><?php esc_html_e( 'Ver el calendario', 'decolores' ); ?></a></p>
+	<?php endif; ?>
+</div>

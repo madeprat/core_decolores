@@ -1,6 +1,6 @@
 <?php
 /**
- * Presentación pública: tarjeta del Cursillo, cuenta atrás y «Próximo Cursillo».
+ * Presentación pública: tarjeta del Cursillo, cuenta atrás, «Próximo Cursillo» y «Próximas actividades».
  *
  * @package DeColores\Actividades
  */
@@ -37,6 +37,7 @@ final class Presentacion {
 		add_shortcode( self::SHORTCODE, array( $this, 'proximo_cursillo' ) );
 		add_shortcode( 'decolores_cuenta_atras', array( $this, 'cuenta_atras' ) );
 		add_shortcode( 'decolores_cursillos_espana', array( $this, 'cursillos_espana' ) );
+		add_shortcode( 'decolores_proximas_actividades', array( $this, 'proximas_actividades' ) );
 		add_action( 'wp_head', array( $this, 'etiquetas_compartir' ), 5 );
 	}
 
@@ -116,6 +117,44 @@ final class Presentacion {
 		register_block_type(
 			DECOLORES_ACTIVIDADES_DIR . 'blocks/cursillos-espana',
 			array( 'render_callback' => fn() => $this->cursillos_espana() )
+		);
+		register_block_type(
+			DECOLORES_ACTIVIDADES_DIR . 'blocks/proximas-actividades',
+			array( 'render_callback' => fn( $atributos ) => $this->proximas_actividades( is_array( $atributos ) ? $atributos : array() ) )
+		);
+	}
+
+	/**
+	 * Bloque y shortcode [decolores_proximas_actividades cantidad="3"]: próximas actividades
+	 * (todo lo que no es un Cursillo), sin las anuladas, con enlace al calendario.
+	 *
+	 * @param array<string,mixed>|string $atts Atributos del bloque o del shortcode.
+	 */
+	public function proximas_actividades( $atts = array() ): string {
+		$atts     = shortcode_atts( array( 'cantidad' => 3 ), (array) $atts, 'decolores_proximas_actividades' );
+		$cantidad = max( 1, min( 12, absint( $atts['cantidad'] ) ) );
+
+		$otros = array();
+		foreach ( ( new Calendario( $this->ajustes ) )->proximas_actividades( $cantidad ) as $id ) {
+			$d       = $this->datos( $id );
+			$tipos   = wp_get_post_terms( $id, AlmacenTec::TAXONOMIA, array( 'fields' => 'names' ) );
+			$otros[] = array(
+				'enlace' => $d['enlace'],
+				'titulo' => $d['titulo'],
+				'fechas' => $d['fechas'],
+				'tipo'   => is_array( $tipos ) && $tipos ? (string) $tipos[0] : '',
+				'imagen' => has_post_thumbnail( $id ) ? (string) get_the_post_thumbnail( $id, 'medium_large', array( 'loading' => 'lazy' ) ) : '',
+			);
+		}
+
+		return $this->plantilla(
+			'proximas-actividades',
+			array(
+				'estilo'           => $this->estilo(),
+				'otros'            => $otros,
+				'calendario'       => function_exists( 'tribe_get_events_link' ) ? (string) tribe_get_events_link() : '',
+				'sin_cuenta_atras' => true,
+			)
 		);
 	}
 

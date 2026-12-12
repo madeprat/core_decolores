@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.8.0
+Stable tag: 0.9.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ Cursillos del servicio nacional del MCC España y actividades desde Excel como e
 * Actividades: carga la programación desde un Excel (.xlsx) o CSV con vista previa; el Excel manda sobre las actividades que cargó. Se puede descargar la programación actual para corregirla.
 * Página de evento propia para Cursillos y actividades: compartir, cuenta atrás, lugar con «Cómo llegar», inscripción o más información, organizador, «Añadir a mi calendario» y siguientes eventos.
 * Bloque y shortcode `[decolores_proximo_cursillo]`; shortcode `[decolores_cuenta_atras id="…"]`.
+* Bloque y shortcode «Próximas actividades» `[decolores_proximas_actividades cantidad="3"]`.
 * Bloque y shortcode `[decolores_cursillos_espana]`: próximos Cursillos de toda España con filtros y contacto de cada Secretariado.
 * Calendario de suscripción de todos los Cursillos: `/?decolores-calendario=cursillos`.
 * Kit para redes (Eventos → Kit para redes): imagen para publicación y para estados, y texto con el enlace, de cada evento.
@@ -27,6 +28,9 @@ Ajustes en Eventos → De Colores.
 Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.txt), reducida a los caracteres del castellano y el valenciano.
 
 == Changelog ==
+
+= 0.9.0 · 13/12/2026 =
+* Bloque y shortcode «Próximas actividades» para la portada y Postcursillo.
 
 = 0.8.0 · 12/12/2026 =
 * Kit para redes (Eventos → Kit para redes): imagen para publicación y para estados e historias, y texto con el enlace, de cada Cursillo y actividad.

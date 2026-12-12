@@ -77,3 +77,4 @@
 - 13/12/2026 · E2 · Polylang gratuito como sistema de traducción · D-13 · Made
 - 13/12/2026 · E2 · La regla de `functions.php` (AGENTS y método) se aclara: prohíbe el del sitio o de temas de terceros, no el del tema hijo propio versionado · D-16 · Made
 - 13/12/2026 · E2 · `decolores-tema` 0.1.0: patrones con textos como marcadores (solo visibles en el editor) para no publicar textos pastorales sin aprobar; los enlaces se calculan con la página de cada sección y el calendario de The Events Calendar · D-16 · Claude
+- 13/12/2026 · E2 · `decolores-actividades` 0.9.0: bloque «Próximas actividades» (todo lo que no es Cursillo, sin anuladas) para Inicio y Postcursillo, con el mismo diseño que el pie de la página de evento; `decolores-tema` 0.2.0 lo usa en sus patrones · D-15 · Claude

@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "decolores/proximas-actividades",
+	"title": "Próximas actividades",
+	"category": "widgets",
+	"icon": "list-view",
+	"description": "Muestra las próximas actividades (Ultreyas, Escuela, retiros…), sin los Cursillos, con enlace al calendario.",
+	"keywords": [ "actividades", "ultreya", "agenda", "eventos" ],
+	"textdomain": "decolores",
+	"attributes": {
+		"cantidad": { "type": "number", "default": 3 }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "file:./index.js"
+}

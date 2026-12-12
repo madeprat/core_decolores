@@ -65,6 +65,24 @@ Se actualiza solo: siempre muestra el siguiente Cursillo no anulado, con su imag
 
 Para la cuenta atrás de un Cursillo concreto, escribe en la página `[decolores_cuenta_atras id="123"]`, cambiando 123 por el número del evento (aparece en la dirección cuando lo editas: `post=123`).
 
+## Próximas actividades
+
+1. Edita la página donde quieras mostrarlas (por ejemplo, la de inicio).
+2. Pulsa **+**, busca **Próximas actividades** y añádelo.
+3. Si quieres, en la columna de la derecha elige cuántas mostrar (de 1 a 12; por defecto, 3).
+4. Guarda.
+
+Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye los Cursillos (para eso está «Próximo Cursillo») ni las actividades anuladas. Debajo aparece el botón «Ver el calendario».
+
+## Páginas con los patrones del tema
+
+Con el tema De Colores activo, cada sección tiene un diseño de partida:
+
+1. Crea o edita la página (por ejemplo, «Precursillo»).
+2. Pulsa **+** → **Patrones** → categoría **De Colores** y elige el de la sección.
+3. Escribe el texto en cada hueco. Los huecos vacíos no se ven en la web.
+4. Guarda.
+
 ## Cargar la programación de actividades
 
 Ultreyas, Escuela, retiros, convivencias y demás actividades se cargan desde un Excel. Los Cursillos no: llegan solos.

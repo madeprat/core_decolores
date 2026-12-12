@@ -3,7 +3,7 @@ Contributors: secretariadocursillosvalencia
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,12 +13,15 @@ Tema hijo de Kadence para las webs de los Secretariados de Cursillos de Cristian
 
 Necesita el tema Kadence (gratuito, del directorio de WordPress) instalado. Añade:
 
-* Patrones de página para las secciones Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad, en la categoría «De Colores» del editor de bloques. Usan los bloques del plugin De Colores · Actividades (Próximo Cursillo y Cursillos en otras diócesis).
+* Patrones de página para las secciones Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad, en la categoría «De Colores» del editor de bloques. Usan los bloques del plugin De Colores · Actividades (Próximo Cursillo, Próximas actividades y Cursillos en otras diócesis; versión 0.9.0 o posterior).
 * Una hoja de estilos mínima para esos patrones.
 
 Colores, tipografía, logotipo, cabecera, pie y menús se configuran en Apariencia → Personalizar, con las opciones de Kadence. Los datos y sus plantillas viven en los plugins: cambiar de tema no borra nada.
 
 == Changelog ==
+
+= 0.2.0 · 13/12/2026 =
+* Inicio y Postcursillo muestran las próximas actividades con el bloque del plugin.
 
 = 0.1.0 · 13/12/2026 =
 * Primera versión: tema hijo de Kadence con los patrones de las cinco secciones del mapa del sitio.

@@ -1,5 +1,10 @@
 # Changelog · De Colores · Actividades
 
+## 0.9.0 · 13/12/2026
+
+- Nuevo bloque «Próximas actividades» y shortcode `[decolores_proximas_actividades cantidad="3"]`: las próximas actividades que no son Cursillos (Ultreyas, Escuela, retiros…), sin las anuladas, con su tipo, fechas e imagen si la tienen, y un botón «Ver el calendario». En el editor se elige cuántas mostrar (de 1 a 12). Si no hay ninguna, lo dice.
+- Mismo diseño que «Próximas actividades» al pie de la página de cada evento.
+
 ## 0.8.0 · 12/12/2026
 
 - Nueva pantalla «Eventos → Kit para redes» con los próximos Cursillos y actividades. Para cada uno: imagen para publicación (1080×1350, Instagram y Facebook), imagen para estados de WhatsApp e historias (1080×1920) y un texto listo para copiar con el enlace a su página. Accesible para administradores y editores.
