@@ -65,6 +65,32 @@ Se actualiza solo: siempre muestra el siguiente Cursillo no anulado, con su imag
 
 Para la cuenta atrás de un Cursillo concreto, escribe en la página `[decolores_cuenta_atras id="123"]`, cambiando 123 por el número del evento (aparece en la dirección cuando lo editas: `post=123`).
 
+## Cargar la programación de actividades
+
+Ultreyas, Escuela, retiros, convivencias y demás actividades se cargan desde la plantilla `Plantilla_actividades.xlsx` con el importador de The Events Calendar. Los Cursillos no: llegan solos.
+
+**Antes de la primera carga**, crea en **Eventos → Recintos** los lugares que vayas a usar. En la plantilla se escriben exactamente con el mismo nombre.
+
+**Preparar el archivo**
+
+1. Rellena la hoja **Actividades** (una actividad por fila). La hoja **Instrucciones** explica cada columna.
+2. Guarda el Excel.
+3. Para obtener el CSV, la forma segura es Google Drive: sube el Excel, ábrelo con **Hojas de cálculo de Google**, ve a la hoja **Actividades** y elige **Archivo → Descargar → Valores separados por comas (.csv)**. (El Excel en español guarda los CSV con punto y coma y la web no los entiende.)
+
+**Subirlo a la web**
+
+1. **Eventos → Importar**.
+2. En «Importar desde», elige **Archivo CSV**.
+3. En «Tipo de contenido», elige **Eventos**, sube el archivo y pulsa **Ver vista previa**.
+4. Comprueba que cada columna está emparejada con el campo de su mismo nombre y pulsa **Importar**.
+5. Al terminar, revisa en **Eventos** que las actividades aparecen con su fecha, lugar y tipo.
+
+**Cambios después de cargar**
+
+- Para cambiar una actividad ya publicada (hora, lugar, título), edítala en **Eventos**, no en el Excel: si vuelves a importar una fila con otra hora o título, la web crea una actividad nueva y deja la antigua.
+- Para quitar una actividad, bórrala en **Eventos**: quitar la fila del Excel no la borra de la web.
+- Puedes volver a importar el mismo archivo sin miedo a duplicar las filas que no han cambiado.
+
 ## Suscribirse al calendario de Cursillos
 
 Cada página de Cursillo tiene la tarjeta **«Todos los Cursillos en tu calendario»**. Quien se suscribe ve los próximos Cursillos en su agenda (Google Calendar, iPhone u Outlook) y recibe solos los cambios y anulaciones. No hay que hacer nada para mantenerlo.
