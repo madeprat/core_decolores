@@ -1,5 +1,11 @@
 # Changelog · De Colores · Actividades
 
+## 0.6.0 · 12/12/2026
+
+- Botón «Descargar la programación actual» en «Programación de actividades»: genera la plantilla rellena con las actividades cargadas desde Excel de hoy en adelante, tal como están ahora en la web (fechas y horas como valores de Excel). Si se vuelve a subir sin tocar, todo sale «sin cambios».
+- La descripción se guarda tal como vino del Excel (`_decolores_descripcion_excel`) para devolverla igual al descargar, sin perder el formato que se le haya dado en la web.
+- Los botones de descarga y el formulario de subida se ven siempre, también con una vista previa pendiente.
+
 ## 0.5.0 · 12/12/2026
 
 - Nueva sección «Programación de actividades» en Eventos → De Colores: se sube el Excel de la plantilla (o un CSV, con comas o punto y coma) y, antes de cambiar nada, se ve qué actividades se crean, cuáles cambian o se recuperan de la papelera y cuáles van a la papelera. Hay que confirmar.

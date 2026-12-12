@@ -14,6 +14,7 @@ final class Importador {
 	public const ACCION_VISTA  = 'decolores_actividades_vista_carga';
 	public const ACCION_CARGAR = 'decolores_actividades_cargar';
 	public const ACCION_CANCELAR = 'decolores_actividades_cancelar_carga';
+	public const ACCION_DESCARGAR = 'decolores_actividades_descargar';
 	private const MAX_BYTES    = 1048576;
 
 	public function __construct( private Ajustes $ajustes ) {}
@@ -22,6 +23,7 @@ final class Importador {
 		add_action( 'admin_post_' . self::ACCION_VISTA, array( $this, 'vista_previa' ) );
 		add_action( 'admin_post_' . self::ACCION_CARGAR, array( $this, 'cargar' ) );
 		add_action( 'admin_post_' . self::ACCION_CANCELAR, array( $this, 'cancelar' ) );
+		add_action( 'admin_post_' . self::ACCION_DESCARGAR, array( $this, 'descargar' ) );
 		add_action( 'decolores_actividades_pantalla', array( $this, 'pintar' ) );
 	}
 
@@ -148,6 +150,29 @@ final class Importador {
 		$this->volver( array( 'decolores_carga' => $fallos ? 'fallos' : 'ok' ) );
 	}
 
+	/**
+	 * Descarga la programación actual (actividades de hoy en adelante) en la plantilla, para corregirla y volver a subirla.
+	 */
+	public function descargar(): void {
+		$this->permiso( self::ACCION_DESCARGAR );
+
+		$actividades = ( new AlmacenActividades( $this->ajustes ) )->para_exportar( current_datetime()->format( 'Y-m-d' ) );
+		try {
+			$ruta = EscritorHoja::xlsx( DECOLORES_ACTIVIDADES_DIR . 'assets/plantilla-actividades.xlsx', array_map( array( EscritorHoja::class, 'fila' ), $actividades ) );
+		} catch ( \Throwable $e ) {
+			set_transient( $this->clave_pendiente(), array( 'error' => $e->getMessage() ), 30 * MINUTE_IN_SECONDS );
+			$this->volver();
+		}
+
+		nocache_headers();
+		header( 'Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' );
+		header( 'Content-Disposition: attachment; filename="programacion-actividades-' . current_datetime()->format( 'Y-m-d' ) . '.xlsx"' );
+		header( 'Content-Length: ' . filesize( $ruta ) );
+		readfile( $ruta ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile
+		unlink( $ruta ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink
+		exit;
+	}
+
 	public function cancelar(): void {
 		$this->permiso( self::ACCION_CANCELAR );
 		delete_transient( $this->clave_pendiente() );
@@ -258,16 +283,24 @@ final class Importador {
 					</form>
 				</div>
 			</div>
-		<?php else : ?>
+		<?php endif; ?>
+
+		<?php if ( ! is_array( $pendiente ) || empty( $pendiente['actividades'] ) ) : ?>
 			<p><?php esc_html_e( 'Ultreyas, Escuela, retiros, convivencias… Rellena la plantilla y súbela: antes de cambiar nada verás qué actividades se crean, cuáles cambian y cuáles van a la papelera. El Excel manda: puedes subirlo tantas veces como quieras.', 'decolores' ); ?></p>
-			<p><a class="button" href="<?php echo esc_url( DECOLORES_ACTIVIDADES_URL . 'assets/plantilla-actividades.xlsx' ); ?>" download><?php esc_html_e( 'Descargar la plantilla', 'decolores' ); ?></a></p>
+		<?php else : ?>
+			<h3><?php esc_html_e( 'Subir otro archivo', 'decolores' ); ?></h3>
+		<?php endif; ?>
+			<p>
+				<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=' . self::ACCION_DESCARGAR ), self::ACCION_DESCARGAR ) ); ?>"><?php esc_html_e( 'Descargar la programación actual', 'decolores' ); ?></a>
+				<a class="button-link" style="margin-left:12px" href="<?php echo esc_url( DECOLORES_ACTIVIDADES_URL . 'assets/plantilla-actividades.xlsx' ); ?>" download><?php esc_html_e( 'o la plantilla vacía', 'decolores' ); ?></a>
+			</p>
+			<p class="description"><?php esc_html_e( 'La programación actual es el Excel con las actividades de hoy en adelante, tal como están en la web: corrígelo y vuelve a subirlo. Las actividades creadas a mano en Eventos no aparecen en él.', 'decolores' ); ?></p>
 			<form method="post" enctype="multipart/form-data" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::ACCION_VISTA ); ?>">
 				<?php wp_nonce_field( self::ACCION_VISTA ); ?>
 				<input type="file" name="decolores_archivo" accept=".xlsx,.csv" required>
 				<?php submit_button( __( 'Ver qué va a cambiar', 'decolores' ), 'primary', 'decolores-vista', false ); ?>
 			</form>
-		<?php endif; ?>
 		<?php
 	}
 }

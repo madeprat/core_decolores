@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ Cursillos de Cristiandad de la diócesis como eventos de The Events Calendar, si
 Ajustes en Eventos → De Colores.
 
 == Changelog ==
+
+= 0.6.0 · 12/12/2026 =
+* «Descargar la programación actual»: Excel con las actividades de hoy en adelante, tal como están en la web, para corregirlo y volver a subirlo.
 
 = 0.5.0 · 12/12/2026 =
 * Carga de la programación de actividades desde Excel (.xlsx) o CSV, con vista previa de lo que se crea, cambia o va a la papelera. El Excel manda: se puede subir tantas veces como se quiera.

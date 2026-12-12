@@ -13,6 +13,9 @@ final class AlmacenActividades {
 
 	public const ORIGEN = 'excel';
 
+	/** Descripción tal como vino del Excel, para devolverla igual al descargar la programación. */
+	public const META_DESCRIPCION = '_decolores_descripcion_excel';
+
 	/** @var array<string,int> */
 	private array $cache_posts = array();
 
@@ -143,6 +146,67 @@ final class AlmacenActividades {
 		if ( '' !== $a->enlace ) {
 			update_post_meta( $id, '_EventURL', esc_url_raw( $a->enlace ) );
 		}
+
+		update_post_meta( $id, self::META_DESCRIPCION, $a->descripcion );
+	}
+
+	/**
+	 * Actividades cargadas desde Excel desde una fecha, tal como están ahora en la web, para descargarlas
+	 * y corregirlas. Si nadie las ha tocado, al volver a subirlas salen «sin cambios».
+	 *
+	 * @return Actividad[]
+	 */
+	public function para_exportar( string $desde ): array {
+		$ids = get_posts(
+			array(
+				'post_type'        => AlmacenTec::POST_TYPE,
+				'post_status'      => array( 'publish', 'draft', 'pending', 'future', 'private' ),
+				'fields'           => 'ids',
+				'posts_per_page'   => -1,
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+				'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					array(
+						'key'   => AlmacenTec::META_ORIGEN,
+						'value' => self::ORIGEN,
+					),
+					'inicio' => array(
+						'key'     => '_EventStartDate',
+						'value'   => $desde . ' 00:00:00',
+						'compare' => '>=',
+						'type'    => 'DATETIME',
+					),
+				),
+				'orderby'          => 'inicio',
+				'order'            => 'ASC',
+			)
+		);
+
+		$propio      = $this->organizador_propio();
+		$actividades = array();
+		foreach ( $ids as $id ) {
+			$id       = (int) $id;
+			$m        = fn( string $k ): string => (string) get_post_meta( $id, $k, true );
+			$todo_dia = in_array( $m( '_EventAllDay' ), array( 'yes', '1', 'true' ), true );
+			$lugar    = (int) $m( '_EventVenueID' );
+			$org      = (int) $m( '_EventOrganizerID' );
+			$tipos    = wp_get_post_terms( $id, AlmacenTec::TAXONOMIA, array( 'fields' => 'names' ) );
+
+			$actividades[] = new Actividad(
+				(string) get_post_field( 'post_title', $id, 'raw' ),
+				substr( $m( '_EventStartDate' ), 0, 10 ),
+				$todo_dia ? '' : substr( $m( '_EventStartDate' ), 11, 5 ),
+				substr( $m( '_EventEndDate' ), 0, 10 ),
+				$todo_dia ? '' : substr( $m( '_EventEndDate' ), 11, 5 ),
+				is_array( $tipos ) && $tipos ? (string) $tipos[0] : '',
+				$lugar ? (string) get_post_field( 'post_title', $lugar, 'raw' ) : '',
+				$org && $org !== $propio ? (string) get_post_field( 'post_title', $org, 'raw' ) : '',
+				(string) get_post_field( 'post_excerpt', $id, 'raw' ),
+				$m( self::META_DESCRIPCION ),
+				$m( '_EventURL' )
+			);
+		}
+		return $actividades;
 	}
 
 	/**
