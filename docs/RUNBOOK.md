@@ -4,13 +4,13 @@ Instalación, actualización y recuperación de los componentes de este reposito
 
 ## Requisitos del sitio
 
-- WordPress 6.6 o posterior y PHP 8.2 o posterior.
+- WordPress 6.6 o posterior y PHP 8.2 o posterior, con la extensión GD con FreeType para el kit para redes.
 - **The Events Calendar** instalado y activado antes que `decolores-actividades`.
 - Límite de subida de archivos suficiente para el ZIP (los componentes caben en 2 MB).
 
 ## Instalar un componente por primera vez
 
-1. En GitHub, abre **Releases** del repositorio y descarga el ZIP de la versión (por ejemplo, `decolores-actividades.zip`).
+1. Consigue el ZIP de la versión (por ejemplo, `decolores-actividades.zip`): el que entrega el asistente o, si la versión está publicada, el de **Releases** en GitHub.
 2. En el panel: **Plugins → Añadir nuevo → Subir plugin**, elige el ZIP y pulsa **Instalar ahora**.
 3. Pulsa **Activar**.
 
@@ -25,7 +25,7 @@ Siempre primero en la réplica (`/wp3`) y, una vez validado, en producción.
 
 ## Volver a la versión anterior
 
-Repite la actualización con el ZIP de la versión anterior, que sigue publicado en **Releases**. Los datos se conservan.
+Repite la actualización con el ZIP de la versión anterior (de **Releases** si está publicada, o generándolo con `tools/build-zip.sh` desde el commit de esa versión). Los datos se conservan.
 
 ## decolores-actividades
 

@@ -10,9 +10,24 @@ Leer, en este orden:
 2. `docs/PRODUCTO.md` (qué producto se construye);
 3. `docs/ESTADO.md`;
 4. las decisiones vigentes de `docs/DECISIONES.md`;
-5. el Issue o el plan de la entrega en curso (para la E2, `docs/E2_MAPA_CONTENIDOS.md`).
+5. el Issue o el plan de la entrega en curso.
 
 Lo decidido no se vuelve a preguntar.
+
+## Documentos: cuáles se mantienen y cuándo
+
+| Documento | Se actualiza | Cuándo |
+|---|---|---|
+| `docs/ESTADO.md` | Siempre | Al cerrar cada entrega o versión. Una página como máximo |
+| `docs/DECISIONES.md` | Si se decide algo | En el momento: la decisión vigente arriba y una línea en el registro |
+| `docs/PRODUCTO.md` | Si cambia qué se construye | Al cambiar el alcance, una pieza o su estado (apartados 5, 6 y 9) |
+| `docs/MANUAL_GESTOR.md` | Si cambia lo que hace una persona en el panel | Con la versión que lo cambia |
+| `docs/RUNBOOK.md` | Si cambia la instalación o los datos que guarda un plugin | Con la versión que lo cambia |
+| `docs/METODO_MADE_WORDPRESS.md` | Solo si cambia la forma de trabajar | Con aprobación de Made |
+| `docs/historico/` | Nunca | Son fotos de un momento: diagnóstico inicial y guías de partida |
+| `CHANGELOG.md` y `readme.txt` del plugin | Con cada versión | Junto con la cabecera y la constante de versión |
+
+No se crean documentos nuevos en `docs/` sin necesidad: lo nuevo va en uno de los anteriores. Antes de cerrar una entrega se comprueba que los documentos que se han tocado no se contradicen entre sí.
 
 ## Reglas
 

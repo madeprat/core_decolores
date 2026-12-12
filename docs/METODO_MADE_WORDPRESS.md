@@ -59,11 +59,13 @@ Un único repositorio en GitHub con todos los componentes propios:
 /plugins/<plugin>/        un directorio por plugin propio
 /themes/<tema>/           tema hijo o tema propio, si lo hay
 /docs/
+   PRODUCTO.md            qué producto se construye, piezas y estado
    ESTADO.md              estado actual en una página
    DECISIONES.md          decisiones vigentes y registro fechado
    MANUAL_GESTOR.md       qué hace el gestor de contenidos, paso a paso
    RUNBOOK.md             instalación, actualización, copias y recuperación
    plantillas/            plantilla Excel de programación anual y otras
+   historico/             documentos de partida que no se actualizan
 /tools/                   scripts de empaquetado y comprobación
 /.github/workflows/       CI y publicación de versiones
 AGENTS.md                 reglas para asistentes IA
@@ -93,7 +95,7 @@ El entorno de pruebas debe tener las mismas versiones de WordPress, PHP y plugin
 3. **Construcción** en una rama con un único pull request por entrega.
 4. **CI en verde** (§8). Sin CI en verde no se integra.
 5. **Integración en `main`** por el asistente.
-6. **Versión.** Al etiquetar, la CI genera el ZIP instalable y lo publica como versión en GitHub.
+6. **Versión.** El asistente genera el ZIP con `tools/build-zip.sh` y lo entrega. Al crear la etiqueta `<componente>/vX.Y.Z` en GitHub, la CI publica además la versión con su ZIP. El entorno del asistente no puede crear etiquetas: las crea Made desde la web de GitHub (Releases → Draft a new release) cuando quiera dejar la versión publicada.
 7. **Instalación en pruebas** y validación por quien vaya a usarlo.
 8. **Instalación en producción**, con copia de seguridad previa (§9).
 9. **Informe**: qué cambia, qué decidió el asistente y por qué, qué hay que comprobar. Se actualizan `ESTADO.md`, `DECISIONES.md` y, si cambia el uso, `MANUAL_GESTOR.md`.
@@ -178,7 +180,7 @@ El asistente decide por sí mismo cómo implementar y los detalles de experienci
 
 ## 18. Instrucciones para asistentes IA
 
-Al empezar cada sesión se lee, en este orden: `AGENTS.md`, `docs/ESTADO.md`, las decisiones vigentes de `docs/DECISIONES.md` y el Issue o plan del día. El asistente:
+Al empezar cada sesión se leen los documentos que indica `AGENTS.md`, en su orden; allí está también qué documento se actualiza y cuándo. El asistente:
 
 - trabaja en el repositorio y sube él mismo los cambios mediante pull request;
 - no pide a nadie que copie código a mano en WordPress;

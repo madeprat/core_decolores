@@ -8,15 +8,17 @@ Stable tag: 0.8.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Cursillos de Cristiandad de la diócesis como eventos de The Events Calendar, sincronizados con el servicio nacional del MCC España.
+Cursillos del servicio nacional del MCC España y actividades desde Excel como eventos de The Events Calendar, con página de evento, cuenta atrás, Cursillos de otras diócesis, calendario de suscripción y kit para redes.
 
 == Description ==
 
-* Lee cada día los Cursillos de la diócesis del servicio nacional del MCC España y los crea o actualiza como eventos de The Events Calendar.
-* Un Cursillo anulado en el servicio pasa a estado «Cancelado».
-* No borra eventos ni sobrescribe lo completado a mano (lugar, contenido, imagen).
-* Añade a la página de cada Cursillo una tarjeta con las fechas, la cuenta atrás y el contacto para inscribirse.
-* Bloque y shortcode `[decolores_proximo_cursillo]` para mostrar el próximo Cursillo.
+* Cursillos: lee cada día los Cursillos de la diócesis del servicio nacional del MCC España y los crea, actualiza o anula como eventos de The Events Calendar, con organizador por diócesis, casa habitual, imagen y resumen automáticos. No borra eventos ni sobrescribe lo completado a mano.
+* Actividades: carga la programación desde un Excel (.xlsx) o CSV con vista previa; el Excel manda sobre las actividades que cargó. Se puede descargar la programación actual para corregirla.
+* Página de evento propia para Cursillos y actividades: compartir, cuenta atrás, lugar con «Cómo llegar», inscripción o más información, organizador, «Añadir a mi calendario» y siguientes eventos.
+* Bloque y shortcode `[decolores_proximo_cursillo]`; shortcode `[decolores_cuenta_atras id="…"]`.
+* Bloque y shortcode `[decolores_cursillos_espana]`: próximos Cursillos de toda España con filtros y contacto de cada Secretariado.
+* Calendario de suscripción de todos los Cursillos: `/?decolores-calendario=cursillos`.
+* Kit para redes (Eventos → Kit para redes): imagen para publicación y para estados, y texto con el enlace, de cada evento.
 
 Ajustes en Eventos → De Colores.
 

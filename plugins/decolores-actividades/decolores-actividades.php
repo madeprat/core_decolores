@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       De Colores · Actividades
- * Description:       Sincroniza los Cursillos de la diócesis desde el servicio nacional del MCC España como eventos de The Events Calendar y les añade el diseño corporativo, la cuenta atrás y el bloque «Próximo Cursillo».
+ * Description:       Cursillos del servicio nacional del MCC España y actividades desde Excel como eventos de The Events Calendar, con página de evento, cuenta atrás, Cursillos de otras diócesis, calendario de suscripción y kit para redes.
  * Version:           0.8.0
  * Requires at least: 6.6
  * Requires PHP:      8.2

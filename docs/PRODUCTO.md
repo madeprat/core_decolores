@@ -1,6 +1,6 @@
 # De Colores Digital · Descripción del producto
 
-**Vigente desde el 12/12/2026.** Describe qué web tendrá el Secretariado de Cursillos de Cristiandad de Valencia cuando terminen las entregas previstas, de qué piezas está hecha y en qué estado está cada una. Es la referencia del producto: el método de trabajo está en `METODO_MADE_WORDPRESS.md`, las decisiones en `DECISIONES.md` y el avance en `ESTADO.md`.
+**Actualizado el 13/12/2026.** Describe qué web tendrá el Secretariado de Cursillos de Cristiandad de Valencia cuando terminen las entregas previstas, de qué piezas está hecha y en qué estado está cada una. Es la referencia del producto: el método de trabajo está en `METODO_MADE_WORDPRESS.md`, las decisiones en `DECISIONES.md` y el avance en `ESTADO.md`.
 
 ## 1. Qué es
 
@@ -8,7 +8,7 @@ Una web que **se mantiene casi sola** y sirve de **punto de referencia común** 
 
 - **Se alimenta sola:** los Cursillos llegan del servicio nacional del MCC; las demás actividades, de un Excel; la imagen y el texto para redes salen de la propia web.
 - **Lleva a la gente a la web desde donde ya está:** cada Cursillo y actividad tiene su página para compartir por WhatsApp y redes, con cuenta atrás, cómo llegar y contacto.
-- **Pocas páginas fijas:** el contenido que no cambia (qué es el Movimiento, qué es un Cursillo, la vida después) se escribe una vez y apenas se toca.
+- **Pocas páginas fijas:** la web actual tiene 25 páginas y 26 entradas desde 2023 y apenas se actualiza, porque mantenerla además de las redes es pesado. El contenido que no cambia (qué es el Movimiento, qué es un Cursillo, la vida después) se escribe una vez y apenas se toca.
 - **Reutilizable por otras diócesis:** cada una con su propia web y hosting, instalando los mismos componentes y cambiando su número de diócesis en los ajustes.
 
 ## 2. Para quién
@@ -26,17 +26,21 @@ Una web que **se mantiene casi sola** y sirve de **punto de referencia común** 
 
 ## 3. Cómo será la web (mapa del sitio)
 
-Navegación decidida en D-15, en **castellano, valenciano e inglés** (D-13). El reparto de las páginas actuales está en `E2_MAPA_CONTENIDOS.md`.
+Navegación decidida en D-15, en **castellano, valenciano e inglés** (D-13). La última columna reparte las 25 páginas que tiene hoy la web; juntar sus textos es tarea del Secretariado, sobre un borrador hecho con lo que ya está escrito.
 
-| Sección | Qué contiene | Cómo se mantiene |
-|---|---|---|
-| **Inicio** | Próximo Cursillo con cuenta atrás, próximas actividades, qué es un Cursillo en una frase, redes y canal de WhatsApp | Automático |
-| **El Movimiento** | Qué es el Movimiento de Cursillos de Cristiandad y su carisma | Texto fijo |
-| **Precursillo** | Qué es un Cursillo, cómo inscribirse, próximos Cursillos de Valencia y de otras diócesis | Texto fijo y listas automáticas |
-| **Postcursillo** | Ultreya, Escuela, formación, oración y acción; calendario de actividades | Texto fijo y Excel |
-| **Palancas** | «El mundo está de Cursillo» y envío de palancas | Automático (E3) |
-| **Actualidad** | Calendario completo y noticias | Automático; noticias solo cuando las haya |
-| Pie | Colabora, Contacto, páginas legales | Texto fijo |
+| Sección | Qué contiene | Cómo se mantiene | Páginas actuales que se integran |
+|---|---|---|---|
+| **Inicio** | Próximo Cursillo con cuenta atrás, próximas actividades, qué es un Cursillo en una frase, redes y canal de WhatsApp | Automático | Cursillos de Cristiandad de la Diócesis de Valencia (inicio), Presentación |
+| **El Movimiento** | Qué es el Movimiento de Cursillos de Cristiandad y su carisma | Texto fijo | Conoce a Cristo, Conoce a la Iglesia |
+| **Precursillo** | Qué es un Cursillo, cómo inscribirse, próximos Cursillos de Valencia y de otras diócesis | Texto fijo y listas automáticas | El Cursillo, Haz un Stop en tu vida, Lánzate hacia una vida mejor |
+| **Postcursillo** | Ultreya, Escuela, formación, oración y acción; calendario de actividades | Texto fijo y Excel | La Ultreya, Ultreya de San Pablo, Oración de la Ultreya, La Escuela, Formación, Oración, Acción |
+| **Palancas** | «El mundo está de Cursillo» y envío de palancas | Automático (E3) | — |
+| **Actualidad** | Calendario completo y noticias | Automático; noticias solo cuando las haya | Calendario, Noticias, Entradas |
+| Pie | Colabora, Contacto, páginas legales | Texto fijo | Colabora, Contacto, Política de cookies (UE), Política de privacidad, Protección de datos en formularios |
+
+Sobran **Pago de entradas** y **Pedido completado** (las creó el plugin Event Tickets al instalarlo en la réplica) y **Avisos** (borrador de Elementor sin publicar).
+
+Al empezar la E2 quedan por decidir: tema propio de bloques o tema hijo de Kadence (D-15), y el sistema de traducción (D-13).
 
 Cada Cursillo y cada actividad tiene **su propia página**:
 - botones para compartir;
@@ -88,7 +92,7 @@ En la versión 0.8.0 de `decolores-actividades`, probada en un WordPress local c
 
 ## 7. Origen de las ideas
 
-### Guía fundacional de ChatGPT (`De_Colores_Digital_Guia_Fundacional_v0.1.docx`)
+### Guía fundacional de ChatGPT (`historico/De_Colores_Digital_Guia_Fundacional_v0.1.docx`)
 
 | Propuesta de la guía | En este proyecto |
 |---|---|
