@@ -10,7 +10,7 @@ La web real (`cursillosvalencia.es`) no se ha revisado. Si es una copia de la r�
 
 ## Resumen
 
-| | Situación |
+| Estado | Situación |
 |---|---|
 | 🟢 | WordPress está al día, la web usa conexión segura (HTTPS) y hay protección contra intentos de entrada |
 | 🟡 | Casi todos los plugins y el tema tienen actualizaciones pendientes y ninguno se actualiza solo |
