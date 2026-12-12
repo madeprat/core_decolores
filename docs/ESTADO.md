@@ -17,11 +17,13 @@ Construcción. **Entrega 0 · Cimientos** en curso.
 | Entrega | Contenido | Estado |
 |---|---|---|
 | **E0 · Cimientos** | Método, diagnóstico inicial, estructura del repositorio, CI y empaquetado | En curso |
-| **E1 · Actividades** | Cursillos leídos del servicio nacional, resto de actividades desde Excel, página generada por actividad con diseño corporativo y cuenta atrás, calendario y suscripción | Pendiente |
+| **E1.1 · Cursillos** | The Events Calendar + plugin `decolores-actividades`: sincronización con el servicio nacional, página del Cursillo con diseño corporativo y cuenta atrás, bloque «Próximo Cursillo» | Plan breve pendiente de aprobación |
+| E1.2 · Otras actividades | Excel de Ultreyas, Escuela, retiros y convivencias, y datos locales de cada Cursillo | Pendiente |
+| E1.3 · Compartir | Imagen generada para compartir, botón de WhatsApp, calendario y suscripción ajustados | Pendiente |
 | E2 · Tema | Tema propio de bloques que sustituye a OceanWP y Elementor | Pendiente |
-| E3 · Palancas | «El mundo está de Cursillo» y envío de palancas | Pendiente |
+| E3 · Palancas | «El mundo está de Cursillo», envío de palancas y estudio de las cartas de palanca (D-12) | Pendiente |
 | E4 · Redes | Publicación en Facebook e Instagram y enlace al canal de WhatsApp | Pendiente |
-| E5 · Inscripción | Formulario de inscripción validado por el Secretariado | Pendiente |
+| E5 · Inscripción | Preinscripción con Event Tickets (RSVP); pago online solo si lo decide el Secretariado | Pendiente |
 | E6 · Asistente | Bot de ayuda sobre el contenido de la web | Pendiente |
 
 ## Acciones pendientes
@@ -32,6 +34,8 @@ Construcción. **Entrega 0 · Cimientos** en curso.
 | Paco / hosting | Confirmar las copias de seguridad y hacer una recuperación de prueba en la réplica |
 | Paco | Sacar el informe de salud de la web real y compartirlo |
 | Made | Nombrar suplentes de cada rol |
+| Made | Instalar y activar The Events Calendar en la réplica |
+| Paco | Confirmar si el Cursillo del 4 al 7 de diciembre está anulado; valorar añadir al servicio nacional los parámetros `desde`, `hasta` y diócesis |
 
 ## Riesgos
 

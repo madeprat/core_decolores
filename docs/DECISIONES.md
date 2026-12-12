@@ -13,6 +13,9 @@
 | D-07 | Prefijo común `decolores` en funciones, clases, opciones, tipos de contenido, shortcodes y bloques; espacio de nombres PHP `DeColores`; dominio de traducción `decolores` | Evita choques con otros plugins y coincide con el nombre del repositorio |
 | D-08 | **PHP:** mínimo 8.2; la CI comprueba 8.2 y 8.4 | Producción usa 8.2, que deja de tener soporte de seguridad el 31/12/2026; se recomienda pasar a 8.4 |
 | D-09 | Licencia **GPL-2.0-or-later** | Compatible con WordPress y permite que otros Secretariados reutilicen el trabajo |
+| D-10 | **The Events Calendar** (gratuito) es la base de eventos. El plugin propio no crea un motor de eventos: sincroniza los Cursillos del servicio nacional, carga el resto de actividades y añade el diseño corporativo y las funciones del movimiento sobre los eventos de The Events Calendar | No invertir en desarrollar lo que ya existe y está probado: calendario, lugares, estado del evento, suscripción iCal, API REST e importación CSV |
+| D-11 | **Event Espresso descartado** | Licencia anual de pago, sustituye a The Events Calendar en lugar de complementarlo y recoge datos de salud que el Secretariado no necesita custodiar |
+| D-12 | **Cartas de palanca:** hoy se recogen en papel o como PDF por WhatsApp para imprimirlas. Al llegar a la E3 se estudia el plugin DFX Cartas de retiros parroquiales; si conviene, se replica lo que aporta (respetando su licencia GPL) y se adapta al tema y a la integración con los demás plugins | Es la única pieza estudiada que resuelve las cartas privadas por participante con buenas garantías de privacidad, pero hoy tiene muy pocas instalaciones y no está probado con WordPress 7 |
 
 ## Registro
 
@@ -26,3 +29,6 @@
 - 12/12/2026 · Entrega 0 · PHP mínimo 8.2, CI con 8.2 y 8.4 · D-08 · Claude
 - 12/12/2026 · Entrega 0 · Licencia GPL-2.0-or-later · D-09 · Claude
 - 12/12/2026 · Entrega 1 · D-06 revisada: Cursillos desde el servicio nacional; Excel solo para el resto de actividades y datos locales. Usar la dirección `cursillosdecristiandad.es/datos/...` indicada por Paco (hoy redirige a `info.cursillosdecristiandad.es`) · D-06 · Made
+- 12/12/2026 · Entrega 1 · The Events Calendar como base de eventos; el plugin propio actúa de conector · D-10 · Made
+- 12/12/2026 · Entrega 1 · Event Espresso descartado · D-11 · Made
+- 12/12/2026 · Entrega 3 · DFX Cartas: estudiar en la E3 y replicar o adaptar lo que convenga · D-12 · Made
