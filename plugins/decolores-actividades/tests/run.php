@@ -12,6 +12,7 @@ namespace DeColores\Actividades\Tests;
 use DeColores\Actividades\Agenda;
 use DeColores\Actividades\Cursillo;
 use DeColores\Actividades\Fechas;
+use DeColores\Actividades\Ical;
 use DeColores\Actividades\SelectorImagen;
 use DeColores\Actividades\Textos;
 use DeColores\Actividades\Parser;
@@ -19,7 +20,7 @@ use DeColores\Actividades\ServicioException;
 use DeColores\Actividades\Sincronizador;
 
 $base = dirname( __DIR__ ) . '/includes/';
-foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda' ) as $clase ) {
+foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical' ) as $clase ) {
 	require $base . $clase . '.php';
 }
 require __DIR__ . '/AlmacenMemoria.php';
@@ -297,6 +298,50 @@ prueba( 'opciones de los filtros sin repetir', function () use ( $agenda ) {
 } );
 
 prueba( 'día y mes abreviado', fn() => igual( array( 'dia' => '4', 'mes' => 'mar' ), Agenda::dia_y_mes( '2027-03-04' ) ) );
+
+echo "\nCalendario de suscripción\n";
+
+$evento_ical = array(
+	'uid'         => '46-2027-02-18@cursillosvalencia.es',
+	'inicio'      => '2027-02-18 00:00:00',
+	'fin'         => '2027-02-21 23:59:59',
+	'inicio_utc'  => '2027-02-17 23:00:00',
+	'fin_utc'     => '2027-02-21 22:59:59',
+	'todo_dia'    => true,
+	'titulo'      => 'Cursillo nº 171',
+	'descripcion' => "Cursillo Mixto, diócesis de Valencia.\nMás información en la web.",
+	'url'         => 'https://www.cursillosvalencia.es/evento/cursillo-171/',
+	'lugar'       => 'Casa de Espiritualidad; Godella',
+	'anulado'     => false,
+);
+
+prueba( 'un Cursillo de varios días ocupa hasta el último día incluido', function () use ( $evento_ical ) {
+	$ics = Ical::generar( array( $evento_ical ), 'Cursillos', '2026-12-12 10:00:00' );
+	igual( true, str_contains( $ics, "DTSTART;VALUE=DATE:20270218\r\n" ), 'inicio' );
+	igual( true, str_contains( $ics, "DTEND;VALUE=DATE:20270222\r\n" ), 'fin exclusivo' );
+	igual( true, str_contains( $ics, "STATUS:CONFIRMED" ), 'estado' );
+	igual( true, str_starts_with( $ics, "BEGIN:VCALENDAR\r\n" ) && str_ends_with( $ics, "END:VCALENDAR\r\n" ), 'envoltura' );
+} );
+
+prueba( 'un Cursillo anulado se publica como cancelado', function () use ( $evento_ical ) {
+	$ics = Ical::generar( array( array( 'anulado' => true ) + $evento_ical ), 'Cursillos', '2026-12-12 10:00:00' );
+	igual( true, str_contains( $ics, 'STATUS:CANCELLED' ) );
+} );
+
+prueba( 'escapa comas, puntos y coma y saltos de línea', function () {
+	igual( 'Casa\\; Godella\\, Valencia\\nSegunda', Ical::texto( "Casa; Godella, Valencia\nSegunda" ) );
+} );
+
+prueba( 'parte las líneas largas sin romper letras acentuadas', function () {
+	$linea = 'DESCRIPTION:' . str_repeat( 'á', 60 );
+	$plegada = Ical::plegar( $linea );
+	foreach ( explode( "\r\n", $plegada ) as $parte ) {
+		if ( strlen( $parte ) > 75 || ! mb_check_encoding( $parte, 'UTF-8' ) ) {
+			throw new \RuntimeException( 'línea no válida: ' . strlen( $parte ) );
+		}
+	}
+	igual( $linea, str_replace( "\r\n ", '', $plegada ) );
+} );
 
 echo "\n" . ( $total - $fallos ) . "/{$total} pruebas correctas\n";
 exit( $fallos ? 1 : 0 );

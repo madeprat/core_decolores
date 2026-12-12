@@ -45,6 +45,7 @@ Se programa al activar el plugin y se ejecuta una vez al día con el cron de Wor
 - Organizadores: uno por diócesis (`tribe_organizer`), con `_decolores_diocesis_id`, `_decolores_facebook`, `_decolores_instagram` y `_decolores_intendencia`. La ficha de cada diócesis se guarda una semana en el transitorio `decolores_diocesis_<id>`.
 - Opciones: `decolores_actividades` (ajustes), `decolores_actividades_organizadores` (diócesis → organizador), `decolores_actividades_registro` (últimas 30 sincronizaciones), `decolores_actividades_ultima_sync`.
 - Lista de toda España (E1.4): transitorio `decolores_actividades_nacional` (12 horas) y opción `decolores_actividades_nacional_copia` (última respuesta buena y su fecha). Si caduca, la página la vuelve a pedir al servicio como mucho cada 15 minutos (`decolores_actividades_nacional_espera`).
+- Calendario de suscripción: `/?decolores-calendario=cursillos`. Cachés `decolores_actividades_ical` (6 horas) y `decolores_actividades_proximos` (hasta que empieza el primer Cursillo, como mucho 6 horas). Se vacían al guardar o borrar un evento, al sincronizar y al guardar los ajustes. Si se ve algo desactualizado, basta con «Sincronizar ahora».
 - Al desinstalar se borran las opciones, las cachés y la tarea programada; los eventos se conservan.
 
 ### Personalizar las plantillas desde un tema

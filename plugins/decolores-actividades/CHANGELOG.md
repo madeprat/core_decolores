@@ -1,5 +1,11 @@
 # Changelog · De Colores · Actividades
 
+## 0.4.0 · 12/12/2026
+
+- Calendario de suscripción con todos los Cursillos en `/?decolores-calendario=cursillos` (formato iCal): los futuros y los de los últimos 3 meses, con su lugar y enlace. Los anulados se publican como cancelados, para que desaparezcan de la agenda de quien está suscrito. Cada Cursillo conserva su identificador aunque cambie de fecha o de título.
+- En la página de cada Cursillo, nueva tarjeta «Todos los Cursillos en tu calendario» con «Suscribirme en Google Calendar» y «Suscribirme en iPhone u Outlook».
+- Caché de los próximos Cursillos (bloque «Próximo Cursillo», cuenta atrás y «Próximos Cursillos» de cada página) y del calendario: se vacían al cambiar cualquier evento, al sincronizar y al guardar los ajustes, y la de próximos caduca cuando empieza el primero.
+
 ## 0.3.0 · 12/12/2026
 
 - Nuevo bloque «Cursillos en otras diócesis» y shortcode `[decolores_cursillos_espana]`: próximos Cursillos de toda España agrupados por mes, con filtros por mes, diócesis y tipo (sin recargar la página), aviso de «Se está celebrando» y «Anulado», y el correo, teléfono y web de cada Secretariado. Los de la propia diócesis enlazan a su página.

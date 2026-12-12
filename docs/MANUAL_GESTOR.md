@@ -65,6 +65,12 @@ Se actualiza solo: siempre muestra el siguiente Cursillo no anulado, con su imag
 
 Para la cuenta atrás de un Cursillo concreto, escribe en la página `[decolores_cuenta_atras id="123"]`, cambiando 123 por el número del evento (aparece en la dirección cuando lo editas: `post=123`).
 
+## Suscribirse al calendario de Cursillos
+
+Cada página de Cursillo tiene la tarjeta **«Todos los Cursillos en tu calendario»**. Quien se suscribe ve los próximos Cursillos en su agenda (Google Calendar, iPhone u Outlook) y recibe solos los cambios y anulaciones. No hay que hacer nada para mantenerlo.
+
+Para compartir la suscripción por WhatsApp o en redes, abre cualquier Cursillo, pulsa con el botón derecho (o mantén pulsado en el móvil) **«Suscribirme en Google Calendar»** y copia el enlace.
+
 ## Cursillos en otras diócesis
 
 Lista de los próximos Cursillos de toda España, para quien prefiera asistir a otro por fechas. Se actualiza sola cada día.
