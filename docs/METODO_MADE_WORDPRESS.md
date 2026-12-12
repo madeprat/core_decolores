@@ -46,7 +46,7 @@ Reglas:
 - Los plugins propios llevan sus propias plantillas y funcionan con cualquier tema.
 - Desactivar un plugin no borra sus datos; desinstalarlo solo los borra con confirmación explícita.
 - Nunca se modifica el núcleo de WordPress ni los archivos de un tema o plugin de terceros. Las personalizaciones van en un tema hijo o en un plugin propio.
-- No se añade código en `functions.php`, en el editor de archivos de WordPress ni mediante plugins de fragmentos.
+- No se añade código en el `functions.php` del sitio ni de un tema de terceros, en el editor de archivos de WordPress ni mediante plugins de fragmentos. El `functions.php` de un tema hijo propio, versionado en el repositorio, solo carga lo del propio tema (estilos, traducciones, patrones).
 - Las páginas se construyen con el editor de bloques de WordPress. No se usan constructores de páginas de terceros.
 - Librerías, fuentes e iconos se incluyen en el propio tema o plugin, sin CDN externos.
 - Prefijo común en funciones, clases, opciones, tipos de contenido, shortcodes y bloques; espacio de nombres PHP propio; dominio de traducción propio.

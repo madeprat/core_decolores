@@ -40,7 +40,7 @@ Navegación decidida en D-15, en **castellano, valenciano e inglés** (D-13). La
 
 Sobran **Pago de entradas** y **Pedido completado** (las creó el plugin Event Tickets al instalarlo en la réplica) y **Avisos** (borrador de Elementor sin publicar).
 
-Al empezar la E2 quedan por decidir: tema propio de bloques o tema hijo de Kadence (D-15), y el sistema de traducción (D-13).
+Tema: hijo de Kadence (D-16), con un patrón de página por sección. Traducción: Polylang gratuito (D-13).
 
 Cada Cursillo y cada actividad tiene **su propia página**:
 - botones para compartir;
@@ -68,8 +68,9 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | **WordPress** | Gestor de contenidos, en el hosting del Secretariado | En uso |
 | **The Events Calendar** (gratuito) | Base de los eventos: calendario, lugares, organizadores, suscripción | Instalado en la réplica (D-10) |
 | **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.8.0 construida; pendiente de validar en la réplica |
-| **Tema** | Tema de bloques, propio o hijo de Kadence, que sustituye a OceanWP y Elementor | E2 |
-| **Traducción** | Castellano, valenciano e inglés | E2 (sistema por decidir) |
+| **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
+| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones; sustituye a OceanWP y Elementor | v0.1.0 construida; pendiente de probar en la réplica |
+| **Polylang** (gratuito) | Castellano, valenciano e inglés | E2 (D-13) |
 | **Palancas** (propio) | «El mundo está de Cursillo» y envío de palancas; estudio de las cartas de palanca | E3 |
 | **Redes** | Publicación en Facebook e Instagram y canal de WhatsApp | E4 |
 | **Inscripción** | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | E5 |
@@ -116,7 +117,7 @@ En la versión 0.8.0 de `decolores-actividades`, probada en un WordPress local c
 |---|---|
 | Mapa del sitio: Inicio / El Movimiento / Precursillo / Postcursillo / Palancas / Actualidad | Adoptado como navegación de la E2 (D-15) |
 | Castellano y valenciano | Adoptado, más inglés (D-13) |
-| Kadence | Alternativa al tema propio, a comparar en la E2 (D-15) |
+| Kadence | Elegido como tema base, con un tema hijo propio (D-16) |
 | Zona privada para dirigentes | Más adelante, con la Escuela (D-15) |
 | Réplica por copia (All-in-One WP Migration) y Multisite | Descartados (D-15) |
 
@@ -134,7 +135,7 @@ En la versión 0.8.0 de `decolores-actividades`, probada en un WordPress local c
 |---|---|---|
 | E0 · Cimientos | Método, diagnóstico, repositorio, CI y empaquetado | Hecha |
 | E1 · Cursillos y actividades | Todo lo del apartado 6 | Construida; validación en la réplica |
-| E2 · Tema | La web completa con el mapa del sitio, en tres idiomas, sin OceanWP ni Elementor | Siguiente |
+| E2 · Tema | La web completa con el mapa del sitio, en tres idiomas, sin OceanWP ni Elementor | En curso |
 | E3 · Palancas | «El mundo está de Cursillo» y palancas | Pendiente |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
 | E5 · Inscripción | Preinscripción a los Cursillos | Pendiente |
