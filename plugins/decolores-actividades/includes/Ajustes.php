@@ -29,7 +29,7 @@ final class Ajustes {
 			'contacto_nombre'   => '',
 			'contacto_telefono' => '',
 			'contacto_email'    => '',
-			'organizador_nombre' => 'Secretariado de Cursillos de Cristiandad',
+			'organizador_nombre' => 'Secretariado de Cursillos de Cristiandad de {diocesis}',
 			'recinto_id'        => '0',
 			'imagenes'          => '',
 			'contacto_whatsapp' => '',
@@ -193,7 +193,7 @@ final class Ajustes {
 					$this->campo( 'contacto_telefono', __( 'Teléfono de contacto', 'decolores' ), 'tel' );
 					$this->campo( 'contacto_whatsapp', __( 'WhatsApp de contacto', 'decolores' ), 'tel', __( 'Con prefijo de país, por ejemplo +34 600 000 000. Si se deja vacío, no se muestra el botón de WhatsApp.', 'decolores' ) );
 					$this->campo( 'contacto_email', __( 'Correo de contacto', 'decolores' ), 'email' );
-					$this->campo( 'organizador_nombre', __( 'Organizador de los Cursillos', 'decolores' ), 'text', __( 'Se asigna como organizador a cada Cursillo, con el teléfono y el correo de contacto. Déjalo vacío para no asignar organizador.', 'decolores' ) );
+					$this->campo( 'organizador_nombre', __( 'Nombre del organizador', 'decolores' ), 'text', __( 'Cada Cursillo tiene como organizador el Secretariado de su diócesis, con el correo, el teléfono y la web de la ficha de la diócesis en el servicio nacional. Aquí se elige cómo se llama; {diocesis} se sustituye por el nombre de la diócesis. Déjalo vacío para no asignar organizador.', 'decolores' ) );
 					$this->campo_recinto();
 					$this->campo_imagenes();
 					?>

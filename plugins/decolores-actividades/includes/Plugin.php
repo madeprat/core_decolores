@@ -32,7 +32,6 @@ final class Plugin {
 		add_action( Cron::HOOK, array( self::class, 'sincronizar_programado' ) );
 
 		add_action( 'add_meta_boxes_' . AlmacenTec::POST_TYPE, array( self::class, 'recuadro_datos' ) );
-		add_action( 'update_option_' . Ajustes::OPCION, array( self::class, 'ajustes_guardados' ) );
 
 		( new Presentacion( $ajustes ) )->registrar();
 	}
@@ -71,13 +70,6 @@ final class Plugin {
 			echo '<p class="description">' . esc_html( sprintf( __( 'Última sincronización: %s.', 'decolores' ), wp_date( 'j/m/Y H:i', $ultima ) ) ) . '</p>';
 		}
 		echo '<p class="description">' . esc_html__( 'Estos datos llegan del servicio nacional y se corrigen allí. Si se cambian aquí, la próxima sincronización los volverá a poner como estén en el servicio. La casa, el organizador, la imagen y el texto del evento sí se gestionan aquí.', 'decolores' ) . '</p>';
-	}
-
-	/**
-	 * Al guardar los ajustes, el organizador se pone al día con los nuevos datos de contacto.
-	 */
-	public static function ajustes_guardados(): void {
-		( new Completador( new Ajustes() ) )->organizador();
 	}
 
 	public static function tec_activo(): bool {

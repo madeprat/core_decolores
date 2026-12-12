@@ -99,6 +99,24 @@ prueba( 'un Cursillo repetido no se duplica', function () {
 	igual( true, $c[0]->anulado, 'prevalece el último' );
 } );
 
+prueba( 'interpreta la ficha de una diócesis', function () {
+	$f = ( new Parser() )->parse_diocesis( (string) file_get_contents( __DIR__ . '/fixtures/diocesis-46.json' ) );
+	igual( 'Valencia', $f['nombre'] );
+	igual( 'informacion@cursillosvalencia.es', $f['email'] );
+	igual( '644 433 596', $f['telefono'] );
+	igual( 'http://www.cursillosvalencia.es', $f['web'] );
+	igual( 'http://www.instagram.com/cursilloscristiandadvalencia', $f['instagram'] );
+} );
+
+prueba( 'una ficha de diócesis sin nombre lanza error', function () {
+	try {
+		( new Parser() )->parse_diocesis( '{"error":"no existe"}' );
+	} catch ( ServicioException $e ) {
+		return;
+	}
+	throw new \RuntimeException( 'no lanzó ServicioException' );
+} );
+
 echo "Cursillo\n";
 
 prueba( 'la huella cambia si cambia un dato del servicio', function () {

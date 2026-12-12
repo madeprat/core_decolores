@@ -1,6 +1,6 @@
 <?php
 /**
- * Completa los Cursillos con lo que el servicio nacional no trae: organizador, casa e imagen.
+ * Completa los Cursillos: organizador de su diócesis, casa, imagen y extracto.
  *
  * @package DeColores\Actividades
  */
@@ -14,10 +14,14 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Completador {
 
-	public const OPCION_ORGANIZADOR = 'decolores_actividades_organizador_id';
+	/** Organizador único de la versión 0.1.1, que se sustituye por el de cada diócesis. */
+	public const OPCION_ORGANIZADOR    = 'decolores_actividades_organizador_id';
+	public const OPCION_ORGANIZADORES  = 'decolores_actividades_organizadores';
+	private const NOMBRE_ANTIGUO       = 'Secretariado de Cursillos de Cristiandad';
 	public const PREFIJO_IMAGENES   = 'decolores-cursillo';
 
-	private ?int $organizador = null;
+	/** @var array<string,int|null> */
+	private array $organizadores = array();
 
 	/** @var int[]|null */
 	private ?array $imagenes = null;
@@ -30,10 +34,19 @@ final class Completador {
 	public function completar( int $evento_id ): array {
 		$hecho = array();
 
-		$organizador = $this->organizador();
-		if ( $organizador && ! get_post_meta( $evento_id, '_EventOrganizerID', true ) ) {
-			add_post_meta( $evento_id, '_EventOrganizerID', $organizador );
-			$hecho[] = 'organizador';
+		$clave       = (string) get_post_meta( $evento_id, AlmacenTec::META_CLAVE, true );
+		$organizador = $this->organizador( (string) strtok( $clave, '-' ) );
+		if ( $organizador ) {
+			$actual  = (int) get_post_meta( $evento_id, '_EventOrganizerID', true );
+			$antiguo = (int) get_option( self::OPCION_ORGANIZADOR, 0 );
+			if ( ! $actual ) {
+				add_post_meta( $evento_id, '_EventOrganizerID', $organizador );
+				$hecho[] = 'organizador';
+			} elseif ( $antiguo && $actual === $antiguo && $actual !== $organizador ) {
+				// Sustituye el organizador genérico de la 0.1.1 por el de la diócesis.
+				update_post_meta( $evento_id, '_EventOrganizerID', $organizador, $antiguo );
+				$hecho[] = 'organizador';
+			}
 		}
 
 		$recinto = (int) $this->ajustes->get( 'recinto_id' );
@@ -47,7 +60,7 @@ final class Completador {
 		}
 
 		if ( ! has_post_thumbnail( $evento_id ) ) {
-			$imagen = SelectorImagen::elegir( (string) get_post_meta( $evento_id, AlmacenTec::META_CLAVE, true ), $this->imagenes() );
+			$imagen = SelectorImagen::elegir( $clave, $this->imagenes() );
 			if ( $imagen ) {
 				set_post_thumbnail( $evento_id, $imagen );
 				$hecho[] = 'imagen';
@@ -95,21 +108,32 @@ final class Completador {
 	}
 
 	/**
-	 * Organizador de The Events Calendar con los datos de contacto de los ajustes. Se crea una vez
-	 * y se mantiene al día con los ajustes.
+	 * Organizador de la diócesis del Cursillo: su Secretariado, con los datos de la ficha de la diócesis
+	 * del servicio nacional (correo, teléfono, web y redes). Se crea uno por diócesis y se mantiene al día.
 	 */
-	public function organizador(): ?int {
-		if ( null !== $this->organizador ) {
-			return $this->organizador ?: null;
+	public function organizador( string $diocesis_id ): ?int {
+		if ( array_key_exists( $diocesis_id, $this->organizadores ) ) {
+			return $this->organizadores[ $diocesis_id ];
+		}
+		$this->organizadores[ $diocesis_id ] = null;
+
+		$plantilla = $this->ajustes->get( 'organizador_nombre' );
+		if ( '' === $plantilla || '' === $diocesis_id ) {
+			return null;
+		}
+		if ( self::NOMBRE_ANTIGUO === $plantilla ) {
+			$plantilla = Ajustes::por_defecto()['organizador_nombre'];
 		}
 
-		$nombre = $this->ajustes->get( 'organizador_nombre' );
-		if ( '' === $nombre ) {
-			$this->organizador = 0;
+		$ficha = $this->ficha_diocesis( $diocesis_id );
+		if ( ! $ficha ) {
 			return null;
 		}
 
-		$id = (int) get_option( self::OPCION_ORGANIZADOR, 0 );
+		$nombre = Textos::rellenar( $plantilla, array( 'diocesis' => $ficha['nombre'] ) );
+		$mapa   = (array) get_option( self::OPCION_ORGANIZADORES, array() );
+		$id     = (int) ( $mapa[ $diocesis_id ] ?? 0 );
+
 		if ( ! $id || 'tribe_organizer' !== get_post_type( $id ) || 'trash' === get_post_status( $id ) ) {
 			$id = (int) wp_insert_post(
 				array(
@@ -118,7 +142,8 @@ final class Completador {
 					'post_title'  => $nombre,
 				)
 			);
-			update_option( self::OPCION_ORGANIZADOR, $id, false );
+			$mapa[ $diocesis_id ] = $id;
+			update_option( self::OPCION_ORGANIZADORES, $mapa, false );
 		} elseif ( get_the_title( $id ) !== $nombre ) {
 			wp_update_post(
 				array(
@@ -129,13 +154,46 @@ final class Completador {
 		}
 
 		if ( $id ) {
-			update_post_meta( $id, '_OrganizerPhone', $this->ajustes->get( 'contacto_telefono' ) );
-			update_post_meta( $id, '_OrganizerEmail', $this->ajustes->get( 'contacto_email' ) );
-			update_post_meta( $id, '_OrganizerWebsite', home_url( '/' ) );
+			update_post_meta( $id, '_OrganizerPhone', $ficha['telefono'] );
+			update_post_meta( $id, '_OrganizerEmail', $ficha['email'] );
+			update_post_meta( $id, '_OrganizerWebsite', $ficha['web'] );
+			update_post_meta( $id, '_decolores_diocesis_id', $diocesis_id );
+			update_post_meta( $id, '_decolores_facebook', $ficha['facebook'] );
+			update_post_meta( $id, '_decolores_instagram', $ficha['instagram'] );
+			update_post_meta( $id, '_decolores_intendencia', $ficha['intendencia'] );
 		}
 
-		$this->organizador = $id;
-		return $id ?: null;
+		$this->organizadores[ $diocesis_id ] = $id ?: null;
+		return $this->organizadores[ $diocesis_id ];
+	}
+
+	/**
+	 * Ficha de la diócesis del servicio nacional, guardada una semana. Si falla, se reintenta en una hora.
+	 *
+	 * @return array<string,string>|null
+	 */
+	private function ficha_diocesis( string $diocesis_id ): ?array {
+		$cache = 'decolores_diocesis_' . $diocesis_id;
+		$ficha = get_transient( $cache );
+		if ( is_array( $ficha ) ) {
+			return $ficha ?: null;
+		}
+
+		$base = preg_replace( '/\?.*$/', '', $this->ajustes->get( 'servicio_url' ) );
+		$url  = add_query_arg( 'd', rawurlencode( $diocesis_id ), preg_replace( '/get-cursillos\.php$/', 'get-diocesis.php', $base ) );
+
+		try {
+			$respuesta = wp_safe_remote_get( $url, array( 'timeout' => 15, 'redirection' => 3 ) );
+			if ( is_wp_error( $respuesta ) || 200 !== (int) wp_remote_retrieve_response_code( $respuesta ) ) {
+				throw new ServicioException( 'sin respuesta' );
+			}
+			$ficha = ( new Parser() )->parse_diocesis( (string) wp_remote_retrieve_body( $respuesta ) );
+			set_transient( $cache, $ficha, WEEK_IN_SECONDS );
+			return $ficha;
+		} catch ( ServicioException $e ) {
+			set_transient( $cache, array(), HOUR_IN_SECONDS );
+			return null;
+		}
 	}
 
 	/**

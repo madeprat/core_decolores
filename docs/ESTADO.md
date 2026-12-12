@@ -4,13 +4,13 @@
 
 ## Fase
 
-Construcción. **E1.1 · Cursillos**: 0.1.0 validada en la réplica; 0.1.1 instalada; 0.1.2 (diócesis y extracto) pendiente de instalar.
+Construcción. **E1.1 · Cursillos**: 0.1.0 validada en la réplica; 0.1.1 instalada; 0.1.3 (diócesis, extracto y organizador por diócesis) pendiente de instalar.
 
 ## Componentes
 
 | Componente | Versión publicada | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.1.2 | 0.1.1 instalada; pendiente 0.1.2 | — |
+| `decolores-actividades` | 0.1.3 | 0.1.1 instalada; pendiente 0.1.3 | — |
 
 ## Entregas
 
