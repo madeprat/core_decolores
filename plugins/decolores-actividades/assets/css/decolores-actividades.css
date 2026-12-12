@@ -55,6 +55,11 @@
 	line-height: 1.25;
 }
 
+.decolores-cursillo__diocesis {
+	margin: 0.35rem 0 0;
+	opacity: 0.85;
+}
+
 .decolores-cursillo__estado {
 	display: inline-block;
 	margin: 0.9rem 0 0;

@@ -26,8 +26,11 @@ A cada Cursillo que no los tenga, la sincronización le añade:
 - **Organizador:** el Secretariado, con el teléfono y el correo de contacto de los ajustes.
 - **Casa habitual:** la elegida en los ajustes.
 - **Imagen destacada:** una del grupo de imágenes de los ajustes, siempre la misma para el mismo Cursillo.
+- **Extracto:** un resumen con el tipo, la diócesis y las fechas, según la plantilla de los ajustes. Si lo editas a mano, ya no se cambia.
 
 Si un Cursillo ya tiene organizador, casa o imagen, no se toca.
+
+La casa es el lugar físico donde se celebra el Cursillo, con su dirección y su mapa. Créala una vez en **Eventos → Recintos** y elígela en los ajustes como casa habitual.
 
 ### Completar o cambiar un Cursillo
 

@@ -65,7 +65,8 @@ final class Parser {
 				$numero,
 				trim( (string) ( $registro['tipo'] ?? '' ) ),
 				self::es_verdadero( $registro['anulado'] ?? false ),
-				trim( (string) ( $registro['email'] ?? '' ) )
+				trim( (string) ( $registro['email'] ?? '' ) ),
+				Textos::nombre_propio( (string) ( $registro['diocesis'] ?? '' ) )
 			);
 
 			// Si el servicio repitiera un Cursillo, prevalece el último.

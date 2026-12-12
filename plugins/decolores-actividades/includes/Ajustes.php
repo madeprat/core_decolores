@@ -35,6 +35,7 @@ final class Ajustes {
 			'contacto_whatsapp' => '',
 			'texto_inscripcion' => 'Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado.',
 			'texto_sin_proximo' => 'Muy pronto anunciaremos el próximo Cursillo.',
+			'extracto'          => 'Cursillo de Cristiandad {tipo} de la diócesis de {diocesis}. {fechas}.',
 			'color_principal'   => '#23364D',
 			'color_acento'      => '#E8A33D',
 		);
@@ -91,6 +92,7 @@ final class Ajustes {
 		}
 
 		$salida['texto_inscripcion'] = sanitize_textarea_field( (string) ( $entrada['texto_inscripcion'] ?? '' ) );
+		$salida['extracto']          = sanitize_textarea_field( (string) ( $entrada['extracto'] ?? '' ) );
 		$salida['contacto_telefono'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_telefono'] ?? '' ) );
 		$salida['contacto_whatsapp'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_whatsapp'] ?? '' ) );
 		$salida['sincronizacion']    = empty( $entrada['sincronizacion'] ) ? '0' : '1';
@@ -198,6 +200,13 @@ final class Ajustes {
 					<tr>
 						<th scope="row"><label for="decolores-texto_inscripcion"><?php esc_html_e( 'Texto de inscripción', 'decolores' ); ?></label></th>
 						<td><textarea id="decolores-texto_inscripcion" class="large-text" rows="3" name="<?php echo esc_attr( $o ); ?>[texto_inscripcion]"><?php echo esc_textarea( $this->get( 'texto_inscripcion' ) ); ?></textarea></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="decolores-extracto"><?php esc_html_e( 'Extracto de cada Cursillo', 'decolores' ); ?></label></th>
+						<td>
+							<textarea id="decolores-extracto" class="large-text" rows="3" name="<?php echo esc_attr( $o ); ?>[extracto]"><?php echo esc_textarea( $this->get( 'extracto' ) ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'Resumen que se pone a cada Cursillo y que aparece en los listados y al compartir el enlace. Puedes usar {tipo}, {diocesis}, {numero} y {fechas}. Si editas el extracto de un Cursillo a mano, ya no se cambia. Déjalo vacío para no generar extractos.', 'decolores' ); ?></p>
+						</td>
 					</tr>
 					<?php
 					$this->campo( 'texto_sin_proximo', __( 'Texto cuando no hay próximo Cursillo', 'decolores' ), 'text' );

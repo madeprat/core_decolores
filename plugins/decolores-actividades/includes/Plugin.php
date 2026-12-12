@@ -142,7 +142,7 @@ final class Plugin {
 			$hoy       = current_datetime();
 			$resultado = ( new Sincronizador( $almacen ) )->sincronizar( $cursillos, $hoy->format( 'Y-m-d' ) );
 
-			// Completar organizador, casa e imagen en los Cursillos futuros que no los tengan.
+			// Completar organizador, casa, imagen y extracto en los Cursillos futuros que no los tengan.
 			$completador = new Completador( $ajustes );
 			$completados = 0;
 			foreach ( $almacen->sincronizados_entre( $hoy->format( 'Y-m-d' ), $hoy->modify( '+3 years' )->format( 'Y-m-d' ) ) as $id ) {
@@ -159,7 +159,7 @@ final class Plugin {
 
 			$mensaje = sprintf(
 				/* translators: 1: recibidos, 2: creados, 3: actualizados, 4: sin cambios, 5: anulados, 6: en la papelera, 7: completados */
-				__( 'Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa o imagen: %7$d.', 'decolores' ),
+				__( 'Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d.', 'decolores' ),
 				count( $cursillos ),
 				$resultado['creados'],
 				$resultado['actualizados'],
