@@ -1,0 +1,26 @@
+=== De Colores · Actividades ===
+Contributors: madeprat
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 8.2
+Requires Plugins: the-events-calendar
+Stable tag: 0.1.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Cursillos de Cristiandad de la diócesis como eventos de The Events Calendar, sincronizados con el servicio nacional del MCC España.
+
+== Description ==
+
+* Lee cada día los Cursillos de la diócesis del servicio nacional del MCC España y los crea o actualiza como eventos de The Events Calendar.
+* Un Cursillo anulado en el servicio pasa a estado «Cancelado».
+* No borra eventos ni sobrescribe lo completado a mano (lugar, contenido, imagen).
+* Añade a la página de cada Cursillo una tarjeta con las fechas, la cuenta atrás y el contacto para inscribirse.
+* Bloque y shortcode `[decolores_proximo_cursillo]` para mostrar el próximo Cursillo.
+
+Ajustes en Eventos → De Colores.
+
+== Changelog ==
+
+= 0.1.0 · 12/12/2026 =
+* Primera versión: sincronización con el servicio nacional, tarjeta del Cursillo con cuenta atrás y bloque «Próximo Cursillo».

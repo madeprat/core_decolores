@@ -1,0 +1,209 @@
+/* De Colores · Actividades. Todo bajo el prefijo .decolores- para no interferir con el tema. */
+
+.decolores-cursillo,
+.decolores-proximo {
+	--decolores-principal: #23364d;
+	--decolores-acento: #e8a33d;
+	--decolores-texto-claro: #fff;
+	--decolores-fondo: #f8f5ef;
+	box-sizing: border-box;
+	margin: 0 0 2rem;
+	border-radius: 14px;
+	overflow: hidden;
+	background: var(--decolores-fondo);
+	color: #1d2733;
+	line-height: 1.5;
+}
+
+.decolores-cursillo *,
+.decolores-proximo * {
+	box-sizing: border-box;
+}
+
+/* Cabecera */
+.decolores-cursillo__cabecera {
+	padding: 1.5rem 1.5rem 1.25rem;
+	background: var(--decolores-principal);
+	color: var(--decolores-texto-claro);
+	border-bottom: 5px solid var(--decolores-acento);
+}
+
+.decolores-cursillo__antetitulo,
+.decolores-proximo__antetitulo {
+	margin: 0 0 0.35rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.85;
+}
+
+.decolores-cursillo__tipo {
+	display: inline-block;
+	margin-left: 0.5rem;
+	padding: 0.1rem 0.6rem;
+	border-radius: 99px;
+	background: var(--decolores-acento);
+	color: #1d2733;
+	letter-spacing: 0.04em;
+}
+
+.decolores-cursillo__fechas {
+	margin: 0;
+	font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.decolores-cursillo__estado {
+	display: inline-block;
+	margin: 0.9rem 0 0;
+	padding: 0.35rem 0.8rem;
+	border-radius: 6px;
+	background: #b3261e;
+	color: #fff;
+	font-weight: 600;
+}
+
+.decolores-cursillo.is-cancelado .decolores-cursillo__fechas {
+	text-decoration: line-through;
+	opacity: 0.75;
+}
+
+/* Cuenta atrás */
+.decolores-cuenta {
+	padding: 1.25rem 1.5rem 0.5rem;
+	text-align: center;
+}
+
+.decolores-cuenta__titulo {
+	margin: 0 0 0.5rem;
+	font-weight: 600;
+	color: var(--decolores-principal);
+}
+
+.decolores-cuenta__cifras {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 5rem));
+	justify-content: center;
+	gap: 0.5rem;
+}
+
+.decolores-cuenta__cifras span {
+	padding: 0.6rem 0.25rem;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+	font-size: 0.8rem;
+	color: #4a5562;
+}
+
+.decolores-cuenta__cifras b {
+	display: block;
+	font-size: clamp(1.35rem, 6vw, 1.8rem);
+	line-height: 1.1;
+	color: var(--decolores-principal);
+	font-variant-numeric: tabular-nums;
+}
+
+/* Lugar y contacto */
+.decolores-cursillo__lugar,
+.decolores-cursillo__contacto {
+	padding: 0.75rem 1.5rem;
+	margin: 0;
+}
+
+.decolores-cursillo__lugar span {
+	font-weight: 600;
+	color: var(--decolores-principal);
+}
+
+.decolores-cursillo__contacto {
+	padding-bottom: 1.5rem;
+}
+
+.decolores-cursillo__contacto p {
+	margin: 0 0 0.75rem;
+}
+
+.decolores-botones {
+	display: flex;
+	gap: 0.6rem;
+	flex-wrap: wrap;
+}
+
+.decolores-boton,
+.decolores-boton:visited {
+	display: inline-block;
+	padding: 0.65rem 1.2rem;
+	border-radius: 8px;
+	background: var(--decolores-principal);
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+	line-height: 1.2;
+}
+
+.decolores-boton:hover,
+.decolores-boton:focus-visible {
+	background: var(--decolores-acento);
+	color: #1d2733;
+}
+
+.decolores-boton:focus-visible {
+	outline: 3px solid var(--decolores-principal);
+	outline-offset: 2px;
+}
+
+.decolores-boton--secundario,
+.decolores-boton--secundario:visited {
+	background: transparent;
+	color: var(--decolores-principal);
+	box-shadow: inset 0 0 0 2px var(--decolores-principal);
+}
+
+/* Próximo Cursillo */
+.decolores-proximo {
+	padding: 1.5rem;
+	border-top: 5px solid var(--decolores-acento);
+	text-align: center;
+}
+
+.decolores-proximo__antetitulo {
+	color: var(--decolores-principal);
+}
+
+.decolores-proximo__titulo {
+	margin: 0 0 0.25rem;
+	font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.decolores-proximo__titulo a {
+	color: var(--decolores-principal);
+	text-decoration: none;
+}
+
+.decolores-proximo__fechas {
+	margin: 0;
+	font-weight: 600;
+}
+
+.decolores-proximo__tipo {
+	display: inline-block;
+	margin-left: 0.35rem;
+	padding: 0.05rem 0.55rem;
+	border-radius: 99px;
+	background: var(--decolores-acento);
+	color: #1d2733;
+	font-size: 0.8rem;
+	white-space: nowrap;
+	vertical-align: 0.1em;
+}
+
+.decolores-proximo .decolores-cuenta {
+	padding: 1rem 0;
+}
+
+.decolores-proximo__vacio {
+	margin: 0;
+}
