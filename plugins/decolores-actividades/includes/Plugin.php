@@ -26,6 +26,7 @@ final class Plugin {
 		$ajustes = new Ajustes();
 
 		add_action( 'admin_init', array( $ajustes, 'registrar' ) );
+		add_action( 'init', array( $ajustes, 'registrar_cadenas' ) );
 		add_action( 'admin_menu', array( $ajustes, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( $ajustes, 'recursos' ) );
 		add_action( 'admin_post_' . self::ACCION_SYNC, array( self::class, 'sincronizar_desde_panel' ) );

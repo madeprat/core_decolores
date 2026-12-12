@@ -213,7 +213,7 @@ final class Presentacion {
 			'cursillos-espana',
 			array(
 				'estilo'           => $this->estilo(),
-				'texto'            => $this->ajustes->get( 'texto_otras_diocesis' ),
+				'texto'            => $this->ajustes->texto( 'texto_otras_diocesis' ),
 				'grupos'           => $grupos,
 				'total'            => count( $lista ),
 				'filtros'          => Agenda::filtros( $lista ),
@@ -379,7 +379,7 @@ final class Presentacion {
 			$id ? $this->datos( $id ) : array(
 				'vacio'      => true,
 				'antetitulo' => __( 'Próximo Cursillo', 'decolores' ),
-				'texto'      => $this->ajustes->get( 'texto_sin_proximo' ),
+				'texto'      => $this->ajustes->texto( 'texto_sin_proximo' ),
 				'estilo'     => $this->estilo(),
 			)
 		);
@@ -446,8 +446,8 @@ final class Presentacion {
 			'lugar'      => function_exists( 'tribe_get_venue' ) ? (string) tribe_get_venue( $id ) : '',
 			'imagen'     => has_post_thumbnail( $id ) ? (string) get_the_post_thumbnail( $id, 'large', array( 'class' => 'decolores-proximo__imagen', 'loading' => 'lazy' ) ) : '',
 			'contacto'   => array(
-				'texto'    => $this->ajustes->get( 'texto_inscripcion' ),
-				'nombre'   => $this->ajustes->get( 'contacto_nombre' ),
+				'texto'    => $this->ajustes->texto( 'texto_inscripcion' ),
+				'nombre'   => $this->ajustes->texto( 'contacto_nombre' ),
 				'telefono' => $telefono,
 				'tel_href' => $telefono ? 'tel:' . preg_replace( '/[^\d+]/', '', $telefono ) : '',
 				'whatsapp' => $whatsapp ? 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode( $mensaje ) : '',

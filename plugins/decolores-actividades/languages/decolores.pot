@@ -1,0 +1,779 @@
+msgid ""
+msgstr "Project-Id-Version: decolores\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: blocks/cursillos-espana/block.json
+msgctxt "block title"
+msgid "Cursillos en otras diócesis"
+msgstr ""
+
+#: blocks/cursillos-espana/block.json
+msgctxt "block description"
+msgid "Próximos Cursillos de toda España, con filtros por mes, diócesis y tipo y el contacto de cada Secretariado."
+msgstr ""
+
+#: blocks/proximas-actividades/block.json
+msgctxt "block title"
+msgid "Próximas actividades"
+msgstr ""
+
+#: blocks/proximas-actividades/block.json
+msgctxt "block description"
+msgid "Muestra las próximas actividades (Ultreyas, Escuela, retiros…), sin los Cursillos, con enlace al calendario."
+msgstr ""
+
+#: blocks/proximo-cursillo/block.json
+msgctxt "block title"
+msgid "Próximo Cursillo"
+msgstr ""
+
+#: blocks/proximo-cursillo/block.json
+msgctxt "block description"
+msgid "Muestra el próximo Cursillo con su cuenta atrás."
+msgstr ""
+
+#: includes/Ajustes.php:107
+msgid "Indica el número de la diócesis en el servicio nacional."
+msgstr ""
+
+#: includes/Ajustes.php:146
+#: includes/Ajustes.php:164
+msgid "De Colores · Actividades"
+msgstr ""
+
+#: includes/Ajustes.php:147
+msgid "De Colores"
+msgstr ""
+
+#: includes/Ajustes.php:169
+msgid "Sincronización terminada. El resultado está en el registro."
+msgstr ""
+
+#: includes/Ajustes.php:169
+msgid "La sincronización no se ha podido completar. El motivo está en el registro."
+msgstr ""
+
+#: includes/Ajustes.php:173
+msgid "Sincronización con el servicio nacional"
+msgstr ""
+
+#: includes/Ajustes.php:178
+#: includes/Plugin.php:74
+msgid "Última sincronización: %s."
+msgstr ""
+
+#: includes/Ajustes.php:179
+msgid "Todavía no se ha sincronizado."
+msgstr ""
+
+#: includes/Ajustes.php:183
+msgid "Próxima automática: %s."
+msgstr ""
+
+#: includes/Ajustes.php:190
+msgid "Sincronizar ahora"
+msgstr ""
+
+#: includes/Ajustes.php:195
+msgid "Registro"
+msgstr ""
+
+#: includes/Ajustes.php:198
+msgid "Sin entradas."
+msgstr ""
+
+#: includes/Ajustes.php:201
+#: includes/Presentacion.php:324
+msgid "Fecha"
+msgstr ""
+
+#: includes/Ajustes.php:201
+msgid "Resultado"
+msgstr ""
+
+#: includes/Ajustes.php:201
+msgid "Detalle"
+msgstr ""
+
+#: includes/Ajustes.php:214
+msgid "Ajustes"
+msgstr ""
+
+#: includes/Ajustes.php:219
+msgid "Dirección del servicio nacional"
+msgstr ""
+
+#: includes/Ajustes.php:219
+msgid "Servicio del MCC España del que se leen los Cursillos."
+msgstr ""
+
+#: includes/Ajustes.php:220
+msgid "Número de la diócesis"
+msgstr ""
+
+#: includes/Ajustes.php:220
+msgid "Identificador de la diócesis en el servicio nacional (por ejemplo, Valencia es el 46)."
+msgstr ""
+
+#: includes/Ajustes.php:221
+msgid "Categoría de los Cursillos"
+msgstr ""
+
+#: includes/Ajustes.php:221
+msgid "Categoría de The Events Calendar en la que se guardan. Se crea si no existe."
+msgstr ""
+
+#: includes/Ajustes.php:224
+msgid "Sincronización automática"
+msgstr ""
+
+#: includes/Ajustes.php:225
+msgid "Sincronizar una vez al día"
+msgstr ""
+
+#: includes/Ajustes.php:228
+msgid "Texto para un Cursillo anulado"
+msgstr ""
+
+#: includes/Ajustes.php:229
+msgid "Persona de contacto"
+msgstr ""
+
+#: includes/Ajustes.php:230
+msgid "Teléfono de contacto"
+msgstr ""
+
+#: includes/Ajustes.php:231
+msgid "WhatsApp de contacto"
+msgstr ""
+
+#: includes/Ajustes.php:231
+msgid "Con prefijo de país, por ejemplo +34 600 000 000. Si se deja vacío, no se muestra el botón de WhatsApp."
+msgstr ""
+
+#: includes/Ajustes.php:232
+msgid "Correo de contacto"
+msgstr ""
+
+#: includes/Ajustes.php:233
+msgid "Nombre del organizador"
+msgstr ""
+
+#: includes/Ajustes.php:233
+msgid "Cada Cursillo tiene como organizador el Secretariado de su diócesis, con el correo, el teléfono y la web de la ficha de la diócesis en el servicio nacional. Aquí se elige cómo se llama; {diocesis} se sustituye por el nombre de la diócesis. Déjalo vacío para no asignar organizador."
+msgstr ""
+
+#: includes/Ajustes.php:238
+msgid "Texto de inscripción"
+msgstr ""
+
+#: includes/Ajustes.php:242
+msgid "Extracto de cada Cursillo"
+msgstr ""
+
+#: includes/Ajustes.php:245
+msgid "Resumen que se pone a cada Cursillo y que aparece en los listados y al compartir el enlace. Puedes usar {tipo}, {diocesis}, {numero} y {fechas}. Si editas el extracto de un Cursillo a mano, ya no se cambia. Déjalo vacío para no generar extractos."
+msgstr ""
+
+#: includes/Ajustes.php:249
+msgid "Texto cuando no hay próximo Cursillo"
+msgstr ""
+
+#: includes/Ajustes.php:252
+msgid "Texto de «Cursillos en otras diócesis»"
+msgstr ""
+
+#: includes/Ajustes.php:255
+msgid "Aparece encima de la lista de Cursillos de toda España (bloque «Cursillos en otras diócesis» o shortcode [decolores_cursillos_espana])."
+msgstr ""
+
+#: includes/Ajustes.php:258
+msgid "Texto para redes: Cursillos"
+msgstr ""
+
+#: includes/Ajustes.php:258
+msgid "Texto para redes: actividades"
+msgstr ""
+
+#: includes/Ajustes.php:263
+msgid "Se usa en Eventos → Kit para redes. Marcadores: {titulo}, {tipo}, {fechas}, {horario}, {lugar}, {resumen} y {enlace}. Las líneas cuyos marcadores queden vacíos no aparecen. Sin emojis: la base de datos de la web no los guarda."
+msgstr ""
+
+#: includes/Ajustes.php:268
+msgid "Color principal"
+msgstr ""
+
+#: includes/Ajustes.php:269
+msgid "Color de acento"
+msgstr ""
+
+#: includes/Ajustes.php:275
+msgid "Cómo mostrar el próximo Cursillo"
+msgstr ""
+
+#: includes/Ajustes.php:276
+msgid "En el editor de bloques, añade el bloque «Próximo Cursillo». En cualquier otro sitio, usa el código"
+msgstr ""
+
+#: includes/Ajustes.php:294
+msgid "Casa habitual"
+msgstr ""
+
+#: includes/Ajustes.php:297
+msgid "— Ninguna —"
+msgstr ""
+
+#: includes/Ajustes.php:302
+msgid "Se asigna a los Cursillos que no tienen lugar. Las casas se crean en Eventos → Recintos."
+msgstr ""
+
+#: includes/Ajustes.php:312
+#: includes/Ajustes.php:342
+msgid "Imágenes de los Cursillos"
+msgstr ""
+
+#: includes/Ajustes.php:321
+msgid "Elegir imágenes"
+msgstr ""
+
+#: includes/Ajustes.php:322
+msgid "Quitar todas"
+msgstr ""
+
+#: includes/Ajustes.php:325
+msgid "A cada Cursillo sin imagen destacada se le asigna una de estas, siempre la misma para el mismo Cursillo. Si no eliges ninguna, se usan las imágenes de la biblioteca cuyo nombre empieza por «decolores-cursillo»."
+msgstr ""
+
+#: includes/Ajustes.php:343
+msgid "Usar estas imágenes"
+msgstr ""
+
+#: includes/Calendario.php:243
+msgid "Cursillos · %s"
+msgstr ""
+
+#: includes/Importador.php:36
+#: includes/KitRedes.php:90
+#: includes/Plugin.php:99
+msgid "No tienes permiso para hacer esto."
+msgstr ""
+
+#: includes/Importador.php:67
+msgid "No ha llegado ningún archivo. Elige el Excel y vuelve a pulsar «Ver qué va a cambiar»."
+msgstr ""
+
+#: includes/Importador.php:69
+msgid "El archivo pesa más de 1 MB. ¿Seguro que es la programación?"
+msgstr ""
+
+#: includes/Importador.php:135
+msgid "Programación cargada desde «%1$s». Nuevas: %2$d · Actualizadas: %3$d · Sin cambios: %4$d · A la papelera: %5$d."
+msgstr ""
+
+#: includes/Importador.php:138
+msgid "Creados solo con el nombre (complétalos en Eventos): %s."
+msgstr ""
+
+#: includes/Importador.php:142
+msgid "Filas no cargadas por errores: %d."
+msgstr ""
+
+#: includes/Importador.php:198
+msgid "Programación de actividades"
+msgstr ""
+
+#: includes/Importador.php:201
+msgid "Programación cargada. El detalle está en el registro."
+msgstr ""
+
+#: includes/Importador.php:203
+msgid "La programación se ha cargado, pero alguna actividad ha fallado. El detalle está en el registro."
+msgstr ""
+
+#: includes/Importador.php:205
+msgid "La vista previa había caducado (dura 30 minutos). Vuelve a subir el archivo."
+msgstr ""
+
+#: includes/Importador.php:219
+msgid "Esto es lo que va a cambiar con «%s»"
+msgstr ""
+
+#: includes/Importador.php:223
+msgid "Nuevas: %1$d · Cambian: %2$d · A la papelera: %3$d · Sin cambios: %4$d"
+msgstr ""
+
+#: includes/Importador.php:229
+msgid "Estas filas tienen errores y no se cargarán. Mientras haya errores, no se retira ninguna actividad."
+msgstr ""
+
+#: includes/Importador.php:240
+msgid "Nuevas"
+msgstr ""
+
+#: includes/Importador.php:241
+msgid "Cambian o se recuperan de la papelera"
+msgstr ""
+
+#: includes/Importador.php:250
+#: templates/evento-cursillo.php:38
+msgid "Actividad"
+msgstr ""
+
+#: includes/Importador.php:250
+msgid "Cuándo"
+msgstr ""
+
+#: includes/Importador.php:250
+#: includes/Plugin.php:62
+#: templates/cursillos-espana.php:42
+#: templates/evento-cursillo.php:139
+msgid "Tipo"
+msgstr ""
+
+#: includes/Importador.php:250
+#: templates/evento-cursillo.php:75
+#: templates/evento-cursillo.php:120
+#: templates/tarjeta-cursillo.php:36
+msgid "Lugar"
+msgstr ""
+
+#: includes/Importador.php:260
+msgid "A la papelera (ya no están en el archivo)"
+msgstr ""
+
+#: includes/Importador.php:266
+msgid "Se pueden recuperar desde la papelera de Eventos."
+msgstr ""
+
+#: includes/Importador.php:274
+msgid "Confirmar y cargar"
+msgstr ""
+
+#: includes/Importador.php:277
+msgid "No hay nada que cambiar."
+msgstr ""
+
+#: includes/Importador.php:282
+msgid "Cancelar"
+msgstr ""
+
+#: includes/Importador.php:282
+msgid "Cerrar"
+msgstr ""
+
+#: includes/Importador.php:289
+msgid "Ultreyas, Escuela, retiros, convivencias… Rellena la plantilla y súbela: antes de cambiar nada verás qué actividades se crean, cuáles cambian y cuáles van a la papelera. El Excel manda: puedes subirlo tantas veces como quieras."
+msgstr ""
+
+#: includes/Importador.php:291
+msgid "Subir otro archivo"
+msgstr ""
+
+#: includes/Importador.php:294
+msgid "Descargar la programación actual"
+msgstr ""
+
+#: includes/Importador.php:295
+msgid "o la plantilla vacía"
+msgstr ""
+
+#: includes/Importador.php:297
+msgid "La programación actual es el Excel con las actividades de hoy en adelante, tal como están en la web: corrígelo y vuelve a subirlo. Las actividades creadas a mano en Eventos no aparecen en él."
+msgstr ""
+
+#: includes/Importador.php:302
+msgid "Ver qué va a cambiar"
+msgstr ""
+
+#: includes/KitRedes.php:30
+#: includes/KitRedes.php:31
+#: includes/KitRedes.php:47
+#: includes/KitRedes.php:255
+msgid "Kit para redes"
+msgstr ""
+
+#: includes/KitRedes.php:49
+msgid "Imagen y texto listos para publicar en Facebook, Instagram y WhatsApp."
+msgstr ""
+
+#: includes/KitRedes.php:50
+msgid "Abrir el kit"
+msgstr ""
+
+#: includes/KitRedes.php:94
+msgid "Esta imagen no existe."
+msgstr ""
+
+#: includes/KitRedes.php:99
+msgid "El servidor no puede generar imágenes (falta la extensión GD con FreeType de PHP). Pídeselo al hosting."
+msgstr ""
+
+#: includes/KitRedes.php:149
+#: includes/KitRedes.php:172
+#: includes/KitRedes.php:280
+#: includes/Plugin.php:64
+#: includes/Presentacion.php:79
+#: templates/cursillos-espana.php:77
+#: templates/evento-cursillo.php:147
+msgid "Anulado"
+msgstr ""
+
+#: includes/KitRedes.php:188
+#: includes/Presentacion.php:56
+#: templates/evento-cursillo.php:36
+#: templates/tarjeta-cursillo.php:16
+msgid "Cursillo de Cristiandad"
+msgstr ""
+
+#: includes/KitRedes.php:256
+msgid "Para cada Cursillo y actividad: una imagen para publicación (Instagram y Facebook), otra para estados de WhatsApp e historias, y un texto con el enlace a su página. Descarga, copia y publica. Si cambia algo del evento, la imagen y el texto se actualizan solos."
+msgstr ""
+
+#: includes/KitRedes.php:258
+msgid "El servidor no puede generar imágenes (falta la extensión GD con FreeType de PHP). Pídeselo al hosting. Los textos sí funcionan."
+msgstr ""
+
+#: includes/KitRedes.php:261
+msgid "No hay Cursillos ni actividades próximos."
+msgstr ""
+
+#: includes/KitRedes.php:284
+msgid "Imagen para publicación"
+msgstr ""
+
+#: includes/KitRedes.php:285
+msgid "Imagen para estado e historia"
+msgstr ""
+
+#: includes/KitRedes.php:287
+#: templates/evento-cursillo.php:53
+msgid "¡Copiado!"
+msgstr ""
+
+#: includes/KitRedes.php:287
+msgid "Copiar texto"
+msgstr ""
+
+#: includes/KitRedes.php:288
+msgid "Ver la página"
+msgstr ""
+
+#: includes/KitRedes.php:290
+msgid "Texto para redes"
+msgstr ""
+
+#: includes/KitRedes.php:295
+msgid "Los textos se cambian en Eventos → De Colores → Ajustes («Texto para redes»). Los colores de las imágenes, en esos mismos ajustes."
+msgstr ""
+
+#: includes/Plugin.php:54
+msgid "Datos del servicio nacional"
+msgstr ""
+
+#: includes/Plugin.php:61
+#: templates/evento-cursillo.php:142
+msgid "Número"
+msgstr ""
+
+#: includes/Plugin.php:63
+#: templates/evento-cursillo.php:134
+msgid "Fechas"
+msgstr ""
+
+#: includes/Plugin.php:64
+msgid "Sí"
+msgstr ""
+
+#: includes/Plugin.php:64
+msgid "No"
+msgstr ""
+
+#: includes/Plugin.php:65
+msgid "Correo de palancas"
+msgstr ""
+
+#: includes/Plugin.php:76
+msgid "Estos datos llegan del servicio nacional y se corrigen allí. Si se cambian aquí, la próxima sincronización los volverá a poner como estén en el servicio. La casa, el organizador, la imagen y el texto del evento sí se gestionan aquí."
+msgstr ""
+
+#: includes/Plugin.php:87
+msgid "De Colores · Actividades necesita el plugin The Events Calendar instalado y activado."
+msgstr ""
+
+#: includes/Plugin.php:127
+msgid "Ya había una sincronización en curso. Inténtalo de nuevo en unos minutos."
+msgstr ""
+
+#: includes/Plugin.php:158
+msgid "El Cursillo %s ya no aparece en el servicio nacional. No se ha borrado: revísalo."
+msgstr ""
+
+#: includes/Plugin.php:163
+msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
+msgstr ""
+
+#: includes/Presentacion.php:300
+msgid "%1$s · %2$s"
+msgstr ""
+
+#: includes/Presentacion.php:325
+#: templates/evento-cursillo.php:136
+msgid "Horario"
+msgstr ""
+
+#: includes/Presentacion.php:326
+msgid "Todo el día"
+msgstr ""
+
+#: includes/Presentacion.php:334
+msgid "Hola, me gustaría recibir información sobre «%1$s» (%2$s)."
+msgstr ""
+
+#: includes/Presentacion.php:381
+#: includes/Presentacion.php:435
+msgid "Próximo Cursillo"
+msgstr ""
+
+#: includes/Presentacion.php:431
+msgid "Hola, me gustaría recibir información sobre el %1$s (%2$s)."
+msgstr ""
+
+#: includes/Registro.php:40
+msgid "Correcta"
+msgstr ""
+
+#: includes/Registro.php:41
+msgid "Correcta, con avisos"
+msgstr ""
+
+#: includes/Registro.php:42
+msgid "Error"
+msgstr ""
+
+#: templates/cursillos-espana.php:19
+msgid "Ahora mismo no podemos mostrar los Cursillos de otras diócesis. Vuelve a intentarlo más tarde."
+msgstr ""
+
+#: templates/cursillos-espana.php:23
+msgid "Mes"
+msgstr ""
+
+#: templates/cursillos-espana.php:25
+#: templates/cursillos-espana.php:44
+msgid "Todos"
+msgstr ""
+
+#: templates/cursillos-espana.php:32
+#: templates/evento-cursillo.php:145
+msgid "Diócesis"
+msgstr ""
+
+#: templates/cursillos-espana.php:34
+msgid "Todas"
+msgstr ""
+
+#: templates/cursillos-espana.php:54
+msgid "%d Cursillos"
+msgstr ""
+
+#: templates/cursillos-espana.php:54
+msgid "1 Cursillo"
+msgstr ""
+
+#: templates/cursillos-espana.php:74
+msgid "Nuestra diócesis"
+msgstr ""
+
+#: templates/cursillos-espana.php:79
+msgid "Se está celebrando"
+msgstr ""
+
+#: templates/cursillos-espana.php:84
+#: templates/evento-cursillo.php:36
+#: templates/tarjeta-cursillo.php:24
+msgid "Diócesis de %s"
+msgstr ""
+
+#: templates/cursillos-espana.php:87
+msgid "Cursillo nº %d"
+msgstr ""
+
+#: templates/cursillos-espana.php:100
+msgid "Web del Secretariado"
+msgstr ""
+
+#: templates/cursillos-espana.php:106
+msgid "Ver el Cursillo"
+msgstr ""
+
+#: templates/cursillos-espana.php:108
+msgid "Escribir al Secretariado"
+msgstr ""
+
+#: templates/cursillos-espana.php:116
+msgid "No hay Cursillos con esos filtros."
+msgstr ""
+
+#: templates/cursillos-espana.php:121
+msgid "Datos del servicio nacional del Movimiento de Cursillos de Cristiandad de España, actualizados el %s."
+msgstr ""
+
+#: templates/evento-cursillo.php:43
+#: templates/tarjeta-cursillo.php:27
+msgid "Este Cursillo se ha anulado."
+msgstr ""
+
+#: templates/evento-cursillo.php:43
+msgid "Esta actividad se ha anulado."
+msgstr ""
+
+#: templates/evento-cursillo.php:46
+#: templates/evento-cursillo.php:47
+msgid "Compartir"
+msgstr ""
+
+#: templates/evento-cursillo.php:52
+msgid "Correo"
+msgstr ""
+
+#: templates/evento-cursillo.php:53
+msgid "Copiar enlace"
+msgstr ""
+
+#: templates/evento-cursillo.php:67
+msgid "Empieza"
+msgstr ""
+
+#: templates/evento-cursillo.php:71
+msgid "Termina"
+msgstr ""
+
+#: templates/evento-cursillo.php:76
+msgid "Por confirmar"
+msgstr ""
+
+#: templates/evento-cursillo.php:86
+msgid "Sobre este Cursillo"
+msgstr ""
+
+#: templates/evento-cursillo.php:86
+msgid "Sobre esta actividad"
+msgstr ""
+
+#: templates/evento-cursillo.php:98
+msgid "Inscripción"
+msgstr ""
+
+#: templates/evento-cursillo.php:98
+msgid "Más información"
+msgstr ""
+
+#: templates/evento-cursillo.php:104
+msgid "Ver más información"
+msgstr ""
+
+#: templates/evento-cursillo.php:107
+#: templates/tarjeta-cursillo.php:51
+msgid "Llamar a %s"
+msgstr ""
+
+#: templates/evento-cursillo.php:107
+#: templates/tarjeta-cursillo.php:52
+msgid "Llamar"
+msgstr ""
+
+#: templates/evento-cursillo.php:110
+#: templates/tarjeta-cursillo.php:58
+msgid "Escribir por WhatsApp"
+msgstr ""
+
+#: templates/evento-cursillo.php:126
+msgid "Cómo llegar"
+msgstr ""
+
+#: templates/evento-cursillo.php:132
+msgid "Detalles"
+msgstr ""
+
+#: templates/evento-cursillo.php:147
+msgid "Estado"
+msgstr ""
+
+#: templates/evento-cursillo.php:147
+msgid "Programado"
+msgstr ""
+
+#: templates/evento-cursillo.php:153
+msgid "Organiza"
+msgstr ""
+
+#: templates/evento-cursillo.php:171
+msgid "Añadir a mi calendario"
+msgstr ""
+
+#: templates/evento-cursillo.php:177
+msgid "iPhone, Outlook (iCal)"
+msgstr ""
+
+#: templates/evento-cursillo.php:185
+msgid "Todos los Cursillos en tu calendario"
+msgstr ""
+
+#: templates/evento-cursillo.php:186
+msgid "Suscríbete y los próximos Cursillos aparecerán solos en tu agenda, con sus cambios y anulaciones."
+msgstr ""
+
+#: templates/evento-cursillo.php:188
+msgid "Suscribirme en Google Calendar"
+msgstr ""
+
+#: templates/evento-cursillo.php:189
+msgid "Suscribirme en iPhone u Outlook"
+msgstr ""
+
+#: templates/evento-cursillo.php:198
+msgid "Próximos Cursillos"
+msgstr ""
+
+#: templates/evento-cursillo.php:198
+msgid "Próximas actividades"
+msgstr ""
+
+#: templates/parte-cuenta-atras.php:12
+msgid "Está en marcha. ¡Reza por quienes lo viven!"
+msgstr ""
+
+#: templates/parte-cuenta-atras.php:12
+msgid "Ya se ha celebrado."
+msgstr ""
+
+#: templates/parte-cuenta-atras.php:12
+msgid "Faltan"
+msgstr ""
+
+#: templates/parte-cuenta-atras.php:14
+msgid "días"
+msgstr ""
+
+#: templates/parte-cuenta-atras.php:15
+msgid "horas"
+msgstr ""
+
+#: templates/parte-cuenta-atras.php:16
+msgid "min"
+msgstr ""
+
+#: templates/parte-cuenta-atras.php:17
+msgid "s"
+msgstr ""
+
+#: templates/proximas-actividades.php:30
+msgid "No hay actividades programadas en las próximas semanas."
+msgstr ""
+
+#: templates/proximas-actividades.php:33
+msgid "Ver el calendario"
+msgstr ""
+
+#: templates/proximo-cursillo.php:31
+msgid "Toda la información"
+msgstr ""

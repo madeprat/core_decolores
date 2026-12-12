@@ -4,14 +4,14 @@
 
 ## Fase
 
-Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E2 · Tema en curso:** decidido el tema hijo de Kadence (D-16) y Polylang (D-13); `decolores-tema` 0.1.0 visto en la réplica con Kadence (portada, páginas y calendario bien). La 0.2.0 del tema y la 0.9.0 del plugin añaden «Próximas actividades» a Inicio y Postcursillo.
+Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E2 · Tema en curso:** decidido el tema hijo de Kadence (D-16) y Polylang (D-13); `decolores-tema` 0.1.0 visto en la réplica con Kadence (portada, páginas y calendario bien). Construidos después: bloque «Próximas actividades» (plugin 0.9.0, tema 0.2.0) y traducciones al valenciano e inglés (plugin 0.10.0, tema 0.3.0).
 
 ## Componentes
 
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.9.0 (`versiones/decolores-actividades.zip`) | 0.8.0 instalada; pendiente la 0.9.0 | — |
-| `decolores-tema` | 0.2.0 (`versiones/decolores-tema.zip`) | 0.1.0 instalado, visto con «Vista previa en vivo» sin activar | — |
+| `decolores-actividades` | 0.10.0 (`versiones/decolores-actividades.zip`) | 0.8.0 instalada; pendiente la 0.10.0 | — |
+| `decolores-tema` | 0.3.0 (`versiones/decolores-tema.zip`) | 0.1.0 instalado, visto con «Vista previa en vivo» sin activar | — |
 
 ## Entregas
 
@@ -22,7 +22,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | **E1.2 · Programación anual** | Carga desde Excel con vista previa, descarga de la programación actual y página propia para las actividades | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
 | **E1.3 · Compartir** | Botones para compartir, «Añadir a mi calendario», suscripción al calendario de Cursillos y kit para redes | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
 | **E1.4 · Otras diócesis** | Próximos Cursillos de toda España con filtros y contacto de cada Secretariado | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
-| E2 · Tema | Tema hijo de Kadence (D-16) con el mapa del sitio de D-15, en castellano, valenciano e inglés con Polylang, sin OceanWP ni Elementor | En curso: tema visto en la réplica; faltan la página de un Cursillo con Kadence, Personalizador (logo, colores, menú), páginas con los patrones e idiomas |
+| E2 · Tema | Tema hijo de Kadence (D-16) con el mapa del sitio de D-15, en castellano, valenciano e inglés con Polylang, sin OceanWP ni Elementor | En curso: tema visto en la réplica; faltan la página de un Cursillo con Kadence, Personalizador (logo, colores, menú), páginas con los patrones e instalar Polylang |
 | E3 · Palancas | «El mundo está de Cursillo», envío de palancas y estudio de las cartas de palanca (D-12) | Pendiente |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
 | E5 · Inscripción | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | Pendiente |
@@ -36,7 +36,9 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
-| Made | En la réplica: actualizar a `decolores-actividades` 0.9.0 y `decolores-tema` 0.2.0; con «Vista previa en vivo», abrir la página de un Cursillo y mandar captura |
+| Made | En la réplica: actualizar a `decolores-actividades` 0.10.0 y `decolores-tema` 0.3.0; con «Vista previa en vivo», abrir la página de un Cursillo y mandar captura |
+| Made | Después de activar el tema: instalar y configurar Polylang en la réplica (`RUNBOOK.md`, «Idiomas») |
+| Secretariado | Revisar las traducciones al valenciano y al inglés (`languages/*.po` o en la propia web) |
 | Made | Nombrar suplentes de cada rol |
 | Paco | Leer el diagnóstico inicial (`docs/historico/DIAGNOSTICO_INICIAL.md`) y enviar al hosting el mensaje que incluye |
 | Paco / hosting | Confirmar las copias de seguridad y hacer una recuperación de prueba en la réplica |

@@ -58,4 +58,5 @@ Cuando haya que dar pasos a Paco, a la responsable de redes o al hosting: pasos 
 ## Herramientas
 
 - `tools/build-zip.sh --publicar <directorio>`: empaqueta un componente, comprueba que cabe en el límite de subida del servidor y lo deja en `versiones/<componente>.zip`, que es lo que se instala.
-- CI: `.github/workflows/ci.yml` en cada pull request: sintaxis, tests y que `versiones/` coincide con el código.
+- `tools/traducciones.py pot|mo|comprobar`: plantilla `.pot`, compilación de los `.po` en `.mo` y comprobación. Todo texto nuevo del código se añade a los `.po` de cada idioma en la misma versión.
+- CI: `.github/workflows/ci.yml` en cada pull request: sintaxis, tests, traducciones y que `versiones/` coincide con el código.

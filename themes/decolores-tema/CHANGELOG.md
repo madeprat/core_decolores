@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.3.0 · 13/12/2026
+
+- Traducciones al valenciano (`ca`) y al inglés (`en_GB`) de los títulos y marcadores de los patrones, en `languages/`. Al insertar un patrón en una página en valenciano o en inglés, sale ya traducido si el panel está en ese idioma.
+
 ## 0.2.0 · 13/12/2026
 
 - Inicio: nueva sección «Próximas actividades» con el bloque del plugin (necesita `decolores-actividades` 0.9.0).

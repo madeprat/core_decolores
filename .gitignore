@@ -20,3 +20,6 @@
 /backups/
 /exports/
 wp-config.php
+
+# Python
+__pycache__/
