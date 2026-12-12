@@ -4,13 +4,13 @@
 
 ## Fase
 
-Construcción. **E1.1 · Cursillos** construida; pendiente de validar en la réplica.
+Construcción. **E1.1 · Cursillos**: 0.1.0 validada en la réplica; 0.1.1 (organizador, casa, imágenes) pendiente de instalar.
 
 ## Componentes
 
 | Componente | Versión publicada | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.1.0 | Pendiente de instalar | — |
+| `decolores-actividades` | 0.1.1 | 0.1.0 instalada y sincronizando; pendiente 0.1.1 | — |
 
 ## Entregas
 
@@ -35,7 +35,8 @@ Construcción. **E1.1 · Cursillos** construida; pendiente de validar en la rép
 | Paco / hosting | Confirmar las copias de seguridad y hacer una recuperación de prueba en la réplica |
 | Paco | Sacar el informe de salud de la web real y compartirlo |
 | Made | Nombrar suplentes de cada rol |
-| Made | Instalar y activar The Events Calendar en la réplica; después, instalar `decolores-actividades` 0.1.0 y validar según la Issue #4 |
+| Made | Instalar `decolores-actividades` 0.1.1, crear la casa habitual en Eventos → Recintos y subir las imágenes `decolores-cursillo-N.jpg` |
+| Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
 | Paco | Confirmar si el Cursillo del 4 al 7 de diciembre está anulado; valorar añadir al servicio nacional los parámetros `desde`, `hasta` y diócesis |
 
 ## Riesgos

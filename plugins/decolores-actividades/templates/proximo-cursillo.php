@@ -8,8 +8,13 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<section class="decolores-proximo" style="<?php echo esc_attr( $datos['estilo'] ); ?>">
-	<p class="decolores-proximo__antetitulo"><?php esc_html_e( 'Próximo Cursillo', 'decolores' ); ?></p>
+<section class="decolores-proximo<?php echo empty( $datos['imagen'] ) ? '' : ' tiene-imagen'; ?>" style="<?php echo esc_attr( $datos['estilo'] ); ?>">
+	<?php if ( ! empty( $datos['imagen'] ) ) : ?>
+		<a class="decolores-proximo__marco" href="<?php echo esc_url( $datos['enlace'] ); ?>" tabindex="-1" aria-hidden="true"><?php echo wp_kses_post( $datos['imagen'] ); ?></a>
+	<?php endif; ?>
+	<?php if ( ! empty( $datos['antetitulo'] ) ) : ?>
+		<p class="decolores-proximo__antetitulo"><?php echo esc_html( $datos['antetitulo'] ); ?></p>
+	<?php endif; ?>
 	<?php if ( $datos['vacio'] ) : ?>
 		<p class="decolores-proximo__vacio"><?php echo esc_html( $datos['texto'] ); ?></p>
 	<?php else : ?>

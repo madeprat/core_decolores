@@ -1,5 +1,14 @@
 # Changelog · De Colores · Actividades
 
+## 0.1.1 · 12/12/2026
+
+- Organizador automático (el Secretariado, con los datos de contacto de los ajustes), casa habitual e imagen destacada asignados a los Cursillos que no los tienen. Nunca se cambia lo puesto a mano.
+- Grupo de imágenes en los ajustes; a cada Cursillo le corresponde siempre la misma. Si no se elige ninguna, se usan las de la biblioteca que empiezan por «decolores-cursillo».
+- Recuadro «Datos del servicio nacional» de solo lectura en la edición del evento.
+- Shortcode `[decolores_cuenta_atras id="…"]` para la cuenta atrás de un Cursillo concreto.
+- El bloque «Próximo Cursillo» muestra la imagen del Cursillo.
+- Etiquetas para compartir (Open Graph) en la página de cada Cursillo cuando no hay un plugin de SEO activo.
+
 ## 0.1.0 · 12/12/2026
 
 - Sincronización diaria de los Cursillos de la diócesis desde el servicio nacional del MCC España como eventos de The Events Calendar, con botón «Sincronizar ahora».

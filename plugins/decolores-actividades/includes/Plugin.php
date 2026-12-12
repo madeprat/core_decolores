@@ -27,8 +27,12 @@ final class Plugin {
 
 		add_action( 'admin_init', array( $ajustes, 'registrar' ) );
 		add_action( 'admin_menu', array( $ajustes, 'menu' ) );
+		add_action( 'admin_enqueue_scripts', array( $ajustes, 'recursos' ) );
 		add_action( 'admin_post_' . self::ACCION_SYNC, array( self::class, 'sincronizar_desde_panel' ) );
 		add_action( Cron::HOOK, array( self::class, 'sincronizar_programado' ) );
+
+		add_action( 'add_meta_boxes_' . AlmacenTec::POST_TYPE, array( self::class, 'recuadro_datos' ) );
+		add_action( 'update_option_' . Ajustes::OPCION, array( self::class, 'ajustes_guardados' ) );
 
 		( new Presentacion( $ajustes ) )->registrar();
 	}
@@ -37,6 +41,45 @@ final class Plugin {
 	 * The Events Calendar registra su tipo de contenido en `init`, después de este arranque,
 	 * así que se comprueba por su clase principal o su API.
 	 */
+	/**
+	 * Recuadro de solo lectura con los datos que vienen del servicio nacional.
+	 */
+	public static function recuadro_datos( \WP_Post $post ): void {
+		if ( AlmacenTec::ORIGEN_MCC !== get_post_meta( $post->ID, AlmacenTec::META_ORIGEN, true ) ) {
+			return;
+		}
+		add_meta_box( 'decolores-datos-servicio', __( 'Datos del servicio nacional', 'decolores' ), array( self::class, 'pintar_recuadro_datos' ), null, 'side', 'high' );
+	}
+
+	public static function pintar_recuadro_datos( \WP_Post $post ): void {
+		$m      = fn( string $k ): string => (string) get_post_meta( $post->ID, $k, true );
+		$ultima = (int) get_option( self::OPCION_ULTIMA_SYNC, 0 );
+		$filas  = array(
+			__( 'Número', 'decolores' )  => '' !== $m( AlmacenTec::META_NUMERO ) ? $m( AlmacenTec::META_NUMERO ) : '—',
+			__( 'Tipo', 'decolores' )    => '' !== $m( AlmacenTec::META_TIPO ) ? $m( AlmacenTec::META_TIPO ) : '—',
+			__( 'Fechas', 'decolores' )  => Fechas::intervalo( substr( $m( '_EventStartDate' ), 0, 10 ), substr( $m( '_EventEndDate' ), 0, 10 ) ),
+			__( 'Anulado', 'decolores' ) => '1' === $m( AlmacenTec::META_ANULADO ) ? __( 'Sí', 'decolores' ) : __( 'No', 'decolores' ),
+			__( 'Correo de palancas', 'decolores' ) => '' !== $m( AlmacenTec::META_EMAIL ) ? $m( AlmacenTec::META_EMAIL ) : '—',
+		);
+		echo '<table class="widefat striped" style="border:0"><tbody>';
+		foreach ( $filas as $etiqueta => $valor ) {
+			echo '<tr><th style="width:45%">' . esc_html( $etiqueta ) . '</th><td>' . esc_html( $valor ) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+		if ( $ultima ) {
+			/* translators: %s: fecha y hora */
+			echo '<p class="description">' . esc_html( sprintf( __( 'Última sincronización: %s.', 'decolores' ), wp_date( 'j/m/Y H:i', $ultima ) ) ) . '</p>';
+		}
+		echo '<p class="description">' . esc_html__( 'Estos datos llegan del servicio nacional y se corrigen allí. Si se cambian aquí, la próxima sincronización los volverá a poner como estén en el servicio. La casa, el organizador, la imagen y el texto del evento sí se gestionan aquí.', 'decolores' ) . '</p>';
+	}
+
+	/**
+	 * Al guardar los ajustes, el organizador se pone al día con los nuevos datos de contacto.
+	 */
+	public static function ajustes_guardados(): void {
+		( new Completador( new Ajustes() ) )->organizador();
+	}
+
 	public static function tec_activo(): bool {
 		return class_exists( 'Tribe__Events__Main' ) || function_exists( 'tribe_events' );
 	}
@@ -95,7 +138,18 @@ final class Plugin {
 			$cliente   = new ClienteServicio( $ajustes, new Parser() );
 			$cursillos = $cliente->cursillos();
 
-			$resultado = ( new Sincronizador( new AlmacenTec( $ajustes ) ) )->sincronizar( $cursillos, current_datetime()->format( 'Y-m-d' ) );
+			$almacen   = new AlmacenTec( $ajustes );
+			$hoy       = current_datetime();
+			$resultado = ( new Sincronizador( $almacen ) )->sincronizar( $cursillos, $hoy->format( 'Y-m-d' ) );
+
+			// Completar organizador, casa e imagen en los Cursillos futuros que no los tengan.
+			$completador = new Completador( $ajustes );
+			$completados = 0;
+			foreach ( $almacen->sincronizados_entre( $hoy->format( 'Y-m-d' ), $hoy->modify( '+3 years' )->format( 'Y-m-d' ) ) as $id ) {
+				if ( $completador->completar( $id ) ) {
+					++$completados;
+				}
+			}
 
 			$avisos = $cliente->avisos();
 			foreach ( $resultado['desaparecidos'] as $clave ) {
@@ -104,14 +158,15 @@ final class Plugin {
 			}
 
 			$mensaje = sprintf(
-				/* translators: 1: recibidos, 2: creados, 3: actualizados, 4: sin cambios, 5: anulados, 6: en la papelera */
-				__( 'Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d.', 'decolores' ),
+				/* translators: 1: recibidos, 2: creados, 3: actualizados, 4: sin cambios, 5: anulados, 6: en la papelera, 7: completados */
+				__( 'Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa o imagen: %7$d.', 'decolores' ),
 				count( $cursillos ),
 				$resultado['creados'],
 				$resultado['actualizados'],
 				$resultado['sin_cambios'],
 				$resultado['anulados'],
-				$resultado['descartados']
+				$resultado['descartados'],
+				$completados
 			);
 			if ( $avisos ) {
 				$mensaje .= "\n" . implode( "\n", $avisos );

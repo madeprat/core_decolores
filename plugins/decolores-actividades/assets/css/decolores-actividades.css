@@ -207,3 +207,23 @@
 .decolores-proximo__vacio {
 	margin: 0;
 }
+
+.decolores-proximo.tiene-imagen {
+	border-top: 0;
+	padding-top: 0;
+}
+
+.decolores-proximo__marco {
+	display: block;
+	margin: 0 -1.5rem 1.25rem;
+	border-bottom: 5px solid var(--decolores-acento);
+}
+
+.decolores-proximo__marco img,
+.decolores-proximo__imagen {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}

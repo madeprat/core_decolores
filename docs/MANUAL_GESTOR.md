@@ -19,15 +19,33 @@ Si acabas de dar de alta o de anular un Cursillo en el servicio nacional y no qu
 1. Entra en **Eventos → De Colores**.
 2. Pulsa **Sincronizar ahora**.
 
-### Completar un Cursillo
+### Lo que se completa solo
 
-En el servicio nacional no figuran la casa ni el horario. Se añaden una vez en la web y la sincronización nunca los sobrescribe:
+A cada Cursillo que no los tenga, la sincronización le añade:
+
+- **Organizador:** el Secretariado, con el teléfono y el correo de contacto de los ajustes.
+- **Casa habitual:** la elegida en los ajustes.
+- **Imagen destacada:** una del grupo de imágenes de los ajustes, siempre la misma para el mismo Cursillo.
+
+Si un Cursillo ya tiene organizador, casa o imagen, no se toca.
+
+### Completar o cambiar un Cursillo
 
 1. Entra en **Eventos** y abre el Cursillo.
-2. Elige el **lugar** (la casa) y, si quieres, escribe en el contenido lo que convenga: horarios, qué llevar…
+2. Cambia el **lugar** si es en otra casa, la imagen si quieres otra, o escribe en el contenido lo que convenga: horarios, qué llevar…
 3. Pulsa **Actualizar**.
 
-Las fechas, el número, el tipo y la anulación vienen siempre del servicio nacional. Si hay que corregirlos, se corrigen allí.
+El recuadro **Datos del servicio nacional** muestra el número, el tipo, las fechas y si está anulado. Esos datos vienen siempre del servicio nacional: si hay que corregirlos, se corrigen allí.
+
+## Imágenes de los Cursillos
+
+1. Prepara las imágenes: horizontales (16:9), de al menos 1200 px de ancho y de menos de 2 MB. Que sean propias o con permiso de uso, y con autorización de las personas que aparezcan.
+2. Nómbralas `decolores-cursillo-1.jpg`, `decolores-cursillo-2.jpg`, `decolores-cursillo-3.jpg`…
+3. Súbelas en **Medios → Añadir nuevo archivo de medios** y escribe en cada una un **texto alternativo** que la describa.
+
+Con ese nombre se usan solas. Si prefieres elegirlas una a una, ve a **Eventos → De Colores → Imágenes de los Cursillos → Elegir imágenes**.
+
+Las imágenes se asignan en la siguiente sincronización. Para verlas ya, pulsa **Sincronizar ahora**.
 
 ### Lo que no hay que hacer
 
@@ -40,8 +58,10 @@ Las fechas, el número, el tipo y la anulación vienen siempre del servicio naci
 2. Pulsa **+**, busca **Próximo Cursillo** y añádelo.
 3. Guarda.
 
-Se actualiza solo: siempre muestra el siguiente Cursillo no anulado, con su cuenta atrás.
+Se actualiza solo: siempre muestra el siguiente Cursillo no anulado, con su imagen y su cuenta atrás.
+
+Para la cuenta atrás de un Cursillo concreto, escribe en la página `[decolores_cuenta_atras id="123"]`, cambiando 123 por el número del evento (aparece en la dirección cuando lo editas: `post=123`).
 
 ## Ajustes
 
-En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona y el teléfono de contacto, el WhatsApp, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos.
+En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto, el organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos.
