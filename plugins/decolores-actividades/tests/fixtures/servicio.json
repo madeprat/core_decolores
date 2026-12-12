@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-12T15:19:35+01:00",
+  "meses": 3,
+  "total": 5,
+  "cursillos": [
+    {"fecha_inicio":"2026-12-04","fecha_final":"2026-12-07","dias":"3","ahora":false,"diocesis":"VALENCIA","numero":null,"tipo":"Mixto","anulado":true,"email":"palanca@cursillosvalencia.es","diocesis_id":"46","url_diocesis":"https://info.cursillosdecristiandad.es/diocesis/get-diocesis.php?d=46"},
+    {"fecha_inicio":"2027-02-18","fecha_final":"2027-02-21","dias":"3","ahora":false,"diocesis":"VALENCIA","numero":"171","tipo":"Mixto","anulado":false,"email":"palanca@cursillosvalencia.es","diocesis_id":"46","url_diocesis":"https://info.cursillosdecristiandad.es/diocesis/get-diocesis.php?d=46"},
+    {"fecha_inicio":"2026-12-10","fecha_final":"2026-12-13","dias":"3","ahora":true,"diocesis":"GETAFE","numero":"300","tipo":"Mixto","anulado":false,"email":"x@example.org","diocesis_id":"28","url_diocesis":""},
+    {"fecha_inicio":"2027-13-01","fecha_final":"2027-13-04","dias":"3","ahora":false,"diocesis":"VALENCIA","numero":"172","tipo":"Mixto","anulado":false,"email":"","diocesis_id":"46","url_diocesis":""},
+    "basura"
+  ]
+}

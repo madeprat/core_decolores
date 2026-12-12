@@ -29,6 +29,27 @@ jobs:
           for f in $files; do php -l "$f" >/dev/null || { php -l "$f"; status=1; }; done
           exit $status
 
+  tests:
+    name: Tests PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.2', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Ejecutar tests de cada componente
+        run: |
+          status=0
+          for t in plugins/*/tests/run.php themes/*/tests/run.php; do
+            [ -f "$t" ] || continue
+            echo "== $t"; php "$t" || status=1
+          done
+          exit $status
+
   paquete:
     name: Empaquetado
     runs-on: ubuntu-latest

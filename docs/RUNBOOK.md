@@ -1,0 +1,50 @@
+# Runbook
+
+Instalación, actualización y recuperación de los componentes de este repositorio.
+
+## Requisitos del sitio
+
+- WordPress 6.6 o posterior y PHP 8.2 o posterior.
+- **The Events Calendar** instalado y activado antes que `decolores-actividades`.
+- Límite de subida de archivos suficiente para el ZIP (los componentes caben en 2 MB).
+
+## Instalar un componente por primera vez
+
+1. En GitHub, abre **Releases** del repositorio y descarga el ZIP de la versión (por ejemplo, `decolores-actividades.zip`).
+2. En el panel: **Plugins → Añadir nuevo → Subir plugin**, elige el ZIP y pulsa **Instalar ahora**.
+3. Pulsa **Activar**.
+
+## Actualizar un componente
+
+1. Haz una copia de seguridad del sitio.
+2. Descarga el ZIP de la nueva versión.
+3. **Plugins → Añadir nuevo → Subir plugin** y elige el ZIP. WordPress avisará de que el plugin ya existe: pulsa **Reemplazar actual con la subida**.
+4. Comprueba la versión en **Plugins**.
+
+Siempre primero en la réplica (`/wp3`) y, una vez validado, en producción.
+
+## Volver a la versión anterior
+
+Repite la actualización con el ZIP de la versión anterior, que sigue publicado en **Releases**. Los datos se conservan.
+
+## decolores-actividades
+
+### Sincronización automática
+
+Se programa al activar el plugin y se ejecuta una vez al día con el cron de WordPress, que necesita visitas al sitio para dispararse. Si el sitio tiene pocas visitas, conviene que el hosting llame a `wp-cron.php` cada hora desde su panel y añadir `define( 'DISABLE_WP_CRON', true );` en `wp-config.php`.
+
+### Si la sincronización da error
+
+1. **Eventos → De Colores → Registro** muestra el motivo. Un error nunca cambia ningún Cursillo.
+2. «No se ha podido conectar con el servicio nacional»: comprueba que la dirección del servicio en los ajustes responde desde un navegador. Si responde, el problema está en la salida a internet del servidor: consultar al hosting.
+3. «El servicio nacional ha respondido con el código…» o «no es un JSON válido»: el servicio tiene un problema. Avisar a quien lo mantiene.
+
+### Datos que guarda
+
+- Cada Cursillo es un evento de The Events Calendar con estos metadatos propios: `_decolores_origen`, `_decolores_origen_id` (diócesis-fecha de inicio), `_decolores_huella`, `_decolores_tipo`, `_decolores_numero`, `_decolores_email`, `_decolores_anulado`.
+- Opciones: `decolores_actividades` (ajustes), `decolores_actividades_registro` (últimas 30 sincronizaciones), `decolores_actividades_ultima_sync`.
+- Al desinstalar se borran las opciones y la tarea programada; los eventos se conservan.
+
+### Personalizar las plantillas desde un tema
+
+Un tema puede sustituir las plantillas copiándolas a `decolores/` dentro del tema: `tarjeta-cursillo.php`, `proximo-cursillo.php` y `parte-cuenta-atras.php`.

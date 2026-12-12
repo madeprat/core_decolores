@@ -32,3 +32,10 @@
 - 12/12/2026 · Entrega 1 · The Events Calendar como base de eventos; el plugin propio actúa de conector · D-10 · Made
 - 12/12/2026 · Entrega 1 · Event Espresso descartado · D-11 · Made
 - 12/12/2026 · Entrega 3 · DFX Cartas: estudiar en la E3 y replicar o adaptar lo que convenga · D-12 · Made
+- 12/12/2026 · E1.1 · Eventos de los Cursillos con dirección legible y estable: `/cursillo-171/` o, sin número, `/cursillo-AAAA-MM-DD/`; se fija al crear y no cambia después · — · Claude
+- 12/12/2026 · E1.1 · La categoría del evento se asigna aparte de la creación: `wp_insert_post` ignora las taxonomías sin un usuario con permisos, como en la sincronización automática · — · Claude
+- 12/12/2026 · E1.1 · Un evento enviado a la papelera no se vuelve a crear ni se actualiza: se respeta la decisión de quien lo quitó · — · Claude
+- 12/12/2026 · E1.1 · Un Cursillo anulado por el servicio que deja de estarlo vuelve a «Programado» solo si lo anuló la sincronización; un estado puesto a mano (p. ej. «Aplazado») se respeta · — · Claude
+- 12/12/2026 · E1.1 · Los Cursillos futuros que desaparecen del servicio no se borran; se anotan en el registro para revisarlos · — · Claude
+- 12/12/2026 · E1.1 · Tests sin dependencias externas (`tests/run.php`): el entorno de trabajo no puede descargar PHPUnit; la CI los ejecuta con PHP 8.2 y 8.4 · D-08 · Claude
+- 12/12/2026 · E1.1 · Prueba local en WordPress 7.3 con un sustituto de The Events Calendar que reproduce su API según su código fuente (6.18.6); la prueba con The Events Calendar real se hace en la réplica · — · Claude

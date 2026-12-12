@@ -1,0 +1,215 @@
+<?php
+/**
+ * Ajustes del plugin y su pantalla en el panel.
+ *
+ * @package DeColores\Actividades
+ */
+
+namespace DeColores\Actividades;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Ajustes {
+
+	public const OPCION = 'decolores_actividades';
+	public const PAGINA = 'decolores-actividades';
+
+	/**
+	 * Valores por defecto. Todos se pueden cambiar en la pantalla de ajustes.
+	 *
+	 * @return array<string,string>
+	 */
+	public static function por_defecto(): array {
+		return array(
+			'servicio_url'      => 'https://cursillosdecristiandad.es/datos/diocesis/get-cursillos.php',
+			'diocesis_id'       => '46',
+			'categoria'         => 'Cursillo',
+			'sincronizacion'    => '1',
+			'motivo_anulacion'  => 'Este Cursillo se ha anulado.',
+			'contacto_nombre'   => '',
+			'contacto_telefono' => '',
+			'contacto_whatsapp' => '',
+			'texto_inscripcion' => 'Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado.',
+			'texto_sin_proximo' => 'Muy pronto anunciaremos el próximo Cursillo.',
+			'color_principal'   => '#23364D',
+			'color_acento'      => '#E8A33D',
+		);
+	}
+
+	public function get( string $clave ): string {
+		$valores = wp_parse_args( (array) get_option( self::OPCION, array() ), self::por_defecto() );
+		return (string) ( $valores[ $clave ] ?? '' );
+	}
+
+	public function registrar(): void {
+		register_setting(
+			self::PAGINA,
+			self::OPCION,
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( $this, 'sanear' ),
+				'default'           => self::por_defecto(),
+			)
+		);
+	}
+
+	/**
+	 * @param mixed $entrada Valores enviados desde el formulario.
+	 * @return array<string,string>
+	 */
+	public function sanear( mixed $entrada ): array {
+		$entrada = is_array( $entrada ) ? $entrada : array();
+		$base    = self::por_defecto();
+		$salida  = array();
+
+		$url                    = esc_url_raw( trim( (string) ( $entrada['servicio_url'] ?? '' ) ), array( 'https' ) );
+		$salida['servicio_url'] = $url ? $url : $base['servicio_url'];
+
+		$salida['diocesis_id'] = preg_replace( '/\D/', '', (string) ( $entrada['diocesis_id'] ?? '' ) );
+		if ( '' === $salida['diocesis_id'] ) {
+			add_settings_error( self::OPCION, 'diocesis', __( 'Indica el número de la diócesis en el servicio nacional.', 'decolores' ) );
+			$salida['diocesis_id'] = $this->get( 'diocesis_id' );
+		}
+
+		foreach ( array( 'categoria', 'contacto_nombre', 'motivo_anulacion', 'texto_sin_proximo' ) as $clave ) {
+			$salida[ $clave ] = sanitize_text_field( (string) ( $entrada[ $clave ] ?? '' ) );
+		}
+		if ( '' === $salida['categoria'] ) {
+			$salida['categoria'] = $base['categoria'];
+		}
+
+		$salida['texto_inscripcion'] = sanitize_textarea_field( (string) ( $entrada['texto_inscripcion'] ?? '' ) );
+		$salida['contacto_telefono'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_telefono'] ?? '' ) );
+		$salida['contacto_whatsapp'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_whatsapp'] ?? '' ) );
+		$salida['sincronizacion']    = empty( $entrada['sincronizacion'] ) ? '0' : '1';
+
+		foreach ( array( 'color_principal', 'color_acento' ) as $clave ) {
+			$color            = sanitize_hex_color( (string) ( $entrada[ $clave ] ?? '' ) );
+			$salida[ $clave ] = $color ? $color : $base[ $clave ];
+		}
+
+		return $salida;
+	}
+
+	public function menu(): void {
+		add_submenu_page(
+			'edit.php?post_type=' . AlmacenTec::POST_TYPE,
+			__( 'De Colores · Actividades', 'decolores' ),
+			__( 'De Colores', 'decolores' ),
+			'manage_options',
+			self::PAGINA,
+			array( $this, 'pantalla' )
+		);
+	}
+
+	public function pantalla(): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$registro = new Registro();
+		$ultima   = (int) get_option( Plugin::OPCION_ULTIMA_SYNC, 0 );
+		$proxima  = wp_next_scheduled( Cron::HOOK );
+		$o        = self::OPCION;
+		?>
+		<div class="wrap decolores-ajustes">
+			<h1><?php esc_html_e( 'De Colores · Actividades', 'decolores' ); ?></h1>
+
+			<?php if ( isset( $_GET['decolores_sync'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+				<?php $ok = 'ok' === sanitize_key( wp_unslash( $_GET['decolores_sync'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+				<div class="notice notice-<?php echo $ok ? 'success' : 'error'; ?> is-dismissible">
+					<p><?php echo $ok ? esc_html__( 'Sincronización terminada. El resultado está en el registro.', 'decolores' ) : esc_html__( 'La sincronización no se ha podido completar. El motivo está en el registro.', 'decolores' ); ?></p>
+				</div>
+			<?php endif; ?>
+
+			<h2><?php esc_html_e( 'Sincronización con el servicio nacional', 'decolores' ); ?></h2>
+			<p>
+				<?php
+				echo $ultima
+					/* translators: %s: fecha y hora */
+					? esc_html( sprintf( __( 'Última sincronización: %s.', 'decolores' ), wp_date( 'j/m/Y H:i', $ultima ) ) )
+					: esc_html__( 'Todavía no se ha sincronizado.', 'decolores' );
+				if ( $proxima ) {
+					echo ' ';
+					/* translators: %s: fecha y hora */
+					echo esc_html( sprintf( __( 'Próxima automática: %s.', 'decolores' ), wp_date( 'j/m/Y H:i', $proxima ) ) );
+				}
+				?>
+			</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="<?php echo esc_attr( Plugin::ACCION_SYNC ); ?>">
+				<?php wp_nonce_field( Plugin::ACCION_SYNC ); ?>
+				<?php submit_button( __( 'Sincronizar ahora', 'decolores' ), 'primary', 'submit', false ); ?>
+			</form>
+
+			<h2><?php esc_html_e( 'Registro', 'decolores' ); ?></h2>
+			<?php $entradas = $registro->entradas(); ?>
+			<?php if ( ! $entradas ) : ?>
+				<p><?php esc_html_e( 'Sin entradas.', 'decolores' ); ?></p>
+			<?php else : ?>
+				<table class="widefat striped">
+					<thead><tr><th><?php esc_html_e( 'Fecha', 'decolores' ); ?></th><th><?php esc_html_e( 'Resultado', 'decolores' ); ?></th><th><?php esc_html_e( 'Detalle', 'decolores' ); ?></th></tr></thead>
+					<tbody>
+					<?php foreach ( $entradas as $e ) : ?>
+						<tr>
+							<td><?php echo esc_html( wp_date( 'j/m/Y H:i', (int) $e['fecha'] ) ); ?></td>
+							<td><?php echo esc_html( Registro::etiqueta( (string) $e['tipo'] ) ); ?></td>
+							<td><?php echo nl2br( esc_html( (string) $e['mensaje'] ) ); ?></td>
+						</tr>
+					<?php endforeach; ?>
+					</tbody>
+				</table>
+			<?php endif; ?>
+
+			<h2><?php esc_html_e( 'Ajustes', 'decolores' ); ?></h2>
+			<form method="post" action="options.php">
+				<?php settings_fields( self::PAGINA ); ?>
+				<table class="form-table" role="presentation">
+					<?php
+					$this->campo( 'servicio_url', __( 'Dirección del servicio nacional', 'decolores' ), 'url', __( 'Servicio del MCC España del que se leen los Cursillos.', 'decolores' ) );
+					$this->campo( 'diocesis_id', __( 'Número de la diócesis', 'decolores' ), 'text', __( 'Identificador de la diócesis en el servicio nacional (por ejemplo, Valencia es el 46).', 'decolores' ) );
+					$this->campo( 'categoria', __( 'Categoría de los Cursillos', 'decolores' ), 'text', __( 'Categoría de The Events Calendar en la que se guardan. Se crea si no existe.', 'decolores' ) );
+					?>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Sincronización automática', 'decolores' ); ?></th>
+						<td><label><input type="checkbox" name="<?php echo esc_attr( $o ); ?>[sincronizacion]" value="1" <?php checked( '1', $this->get( 'sincronizacion' ) ); ?>> <?php esc_html_e( 'Sincronizar una vez al día', 'decolores' ); ?></label></td>
+					</tr>
+					<?php
+					$this->campo( 'motivo_anulacion', __( 'Texto para un Cursillo anulado', 'decolores' ), 'text' );
+					$this->campo( 'contacto_nombre', __( 'Persona de contacto', 'decolores' ), 'text' );
+					$this->campo( 'contacto_telefono', __( 'Teléfono de contacto', 'decolores' ), 'tel' );
+					$this->campo( 'contacto_whatsapp', __( 'WhatsApp de contacto', 'decolores' ), 'tel', __( 'Con prefijo de país, por ejemplo +34 600 000 000. Si se deja vacío, no se muestra el botón de WhatsApp.', 'decolores' ) );
+					?>
+					<tr>
+						<th scope="row"><label for="decolores-texto_inscripcion"><?php esc_html_e( 'Texto de inscripción', 'decolores' ); ?></label></th>
+						<td><textarea id="decolores-texto_inscripcion" class="large-text" rows="3" name="<?php echo esc_attr( $o ); ?>[texto_inscripcion]"><?php echo esc_textarea( $this->get( 'texto_inscripcion' ) ); ?></textarea></td>
+					</tr>
+					<?php
+					$this->campo( 'texto_sin_proximo', __( 'Texto cuando no hay próximo Cursillo', 'decolores' ), 'text' );
+					$this->campo( 'color_principal', __( 'Color principal', 'decolores' ), 'color' );
+					$this->campo( 'color_acento', __( 'Color de acento', 'decolores' ), 'color' );
+					?>
+				</table>
+				<?php submit_button(); ?>
+			</form>
+
+			<h2><?php esc_html_e( 'Cómo mostrar el próximo Cursillo', 'decolores' ); ?></h2>
+			<p><?php esc_html_e( 'En el editor de bloques, añade el bloque «Próximo Cursillo». En cualquier otro sitio, usa el código', 'decolores' ); ?> <code>[decolores_proximo_cursillo]</code>.</p>
+		</div>
+		<?php
+	}
+
+	private function campo( string $clave, string $etiqueta, string $tipo, string $ayuda = '' ): void {
+		$id = 'decolores-' . $clave;
+		?>
+		<tr>
+			<th scope="row"><label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $etiqueta ); ?></label></th>
+			<td>
+				<input id="<?php echo esc_attr( $id ); ?>" type="<?php echo esc_attr( $tipo ); ?>" class="<?php echo 'color' === $tipo ? '' : 'regular-text'; ?>" name="<?php echo esc_attr( self::OPCION . '[' . $clave . ']' ); ?>" value="<?php echo esc_attr( $this->get( $clave ) ); ?>">
+				<?php if ( $ayuda ) : ?>
+					<p class="description"><?php echo esc_html( $ayuda ); ?></p>
+				<?php endif; ?>
+			</td>
+		</tr>
+		<?php
+	}
+}

@@ -4,20 +4,20 @@
 
 ## Fase
 
-Construcción. **Entrega 0 · Cimientos** en curso.
+Construcción. **E1.1 · Cursillos** construida; pendiente de validar en la réplica.
 
 ## Componentes
 
-| Componente | Pruebas (`/wp3`) | Producción |
-|---|---|---|
-| Ninguno todavía | — | — |
+| Componente | Versión publicada | Pruebas (`/wp3`) | Producción |
+|---|---|---|---|
+| `decolores-actividades` | 0.1.0 | Pendiente de instalar | — |
 
 ## Entregas
 
 | Entrega | Contenido | Estado |
 |---|---|---|
-| **E0 · Cimientos** | Método, diagnóstico inicial, estructura del repositorio, CI y empaquetado | En curso |
-| **E1.1 · Cursillos** | The Events Calendar + plugin `decolores-actividades`: sincronización con el servicio nacional, página del Cursillo con diseño corporativo y cuenta atrás, bloque «Próximo Cursillo» | Plan breve pendiente de aprobación |
+| **E0 · Cimientos** | Método, diagnóstico inicial, estructura del repositorio, CI y empaquetado | Hecha |
+| **E1.1 · Cursillos** | The Events Calendar + plugin `decolores-actividades`: sincronización con el servicio nacional, página del Cursillo con diseño corporativo y cuenta atrás, bloque «Próximo Cursillo» | Construida (v0.1.0); validación de Made en la réplica |
 | E1.2 · Otras actividades | Excel de Ultreyas, Escuela, retiros y convivencias, y datos locales de cada Cursillo | Pendiente |
 | E1.3 · Compartir | Imagen generada para compartir, botón de WhatsApp, calendario y suscripción ajustados | Pendiente |
 | E2 · Tema | Tema propio de bloques que sustituye a OceanWP y Elementor | Pendiente |
@@ -34,7 +34,7 @@ Construcción. **Entrega 0 · Cimientos** en curso.
 | Paco / hosting | Confirmar las copias de seguridad y hacer una recuperación de prueba en la réplica |
 | Paco | Sacar el informe de salud de la web real y compartirlo |
 | Made | Nombrar suplentes de cada rol |
-| Made | Instalar y activar The Events Calendar en la réplica |
+| Made | Instalar y activar The Events Calendar en la réplica; después, instalar `decolores-actividades` 0.1.0 y validar según la Issue #4 |
 | Paco | Confirmar si el Cursillo del 4 al 7 de diciembre está anulado; valorar añadir al servicio nacional los parámetros `desde`, `hasta` y diócesis |
 
 ## Riesgos

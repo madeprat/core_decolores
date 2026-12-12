@@ -1,0 +1,195 @@
+<?php
+/**
+ * Presentación pública: tarjeta del Cursillo, cuenta atrás y «Próximo Cursillo».
+ *
+ * @package DeColores\Actividades
+ */
+
+namespace DeColores\Actividades;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Presentacion {
+
+	private const SHORTCODE = 'decolores_proximo_cursillo';
+
+	private bool $tarjeta_mostrada = false;
+
+	public function __construct( private Ajustes $ajustes ) {}
+
+	public function registrar(): void {
+		add_action( 'init', array( $this, 'registrar_bloque' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'registrar_recursos' ) );
+		add_filter( 'the_content', array( $this, 'tarjeta_en_evento' ), 5 );
+		add_shortcode( self::SHORTCODE, array( $this, 'proximo_cursillo' ) );
+	}
+
+	public function registrar_recursos(): void {
+		wp_register_style( 'decolores-actividades', DECOLORES_ACTIVIDADES_URL . 'assets/css/decolores-actividades.css', array(), DECOLORES_ACTIVIDADES_VERSION );
+		wp_register_script( 'decolores-cuenta-atras', DECOLORES_ACTIVIDADES_URL . 'assets/js/cuenta-atras.js', array(), DECOLORES_ACTIVIDADES_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+
+		// En la página de un evento, los estilos se cargan en la cabecera para evitar parpadeos.
+		if ( is_singular( AlmacenTec::POST_TYPE ) ) {
+			wp_enqueue_style( 'decolores-actividades' );
+		}
+	}
+
+	public function registrar_bloque(): void {
+		register_block_type(
+			DECOLORES_ACTIVIDADES_DIR . 'blocks/proximo-cursillo',
+			array( 'render_callback' => fn() => $this->proximo_cursillo() )
+		);
+	}
+
+	/**
+	 * Añade la tarjeta del Cursillo al principio del contenido de su página.
+	 */
+	public function tarjeta_en_evento( string $contenido ): string {
+		if ( $this->tarjeta_mostrada || ! is_singular( AlmacenTec::POST_TYPE ) || ! in_the_loop() || ! is_main_query() ) {
+			return $contenido;
+		}
+		$id = (int) get_the_ID();
+		if ( ! $this->es_cursillo( $id ) ) {
+			return $contenido;
+		}
+		$this->tarjeta_mostrada = true;
+
+		return $this->plantilla( 'tarjeta-cursillo', $this->datos( $id ) ) . $contenido;
+	}
+
+	/**
+	 * Bloque y shortcode «Próximo Cursillo».
+	 */
+	public function proximo_cursillo(): string {
+		$id = $this->siguiente_cursillo();
+		return $this->plantilla(
+			'proximo-cursillo',
+			$id ? $this->datos( $id ) : array(
+				'vacio'  => true,
+				'texto'  => $this->ajustes->get( 'texto_sin_proximo' ),
+				'estilo' => $this->estilo(),
+			)
+		);
+	}
+
+	private function es_cursillo( int $id ): bool {
+		return AlmacenTec::ORIGEN_MCC === get_post_meta( $id, AlmacenTec::META_ORIGEN, true )
+			|| has_term( $this->ajustes->get( 'categoria' ), AlmacenTec::TAXONOMIA, $id );
+	}
+
+	private function siguiente_cursillo(): ?int {
+		$ids = get_posts(
+			array(
+				'post_type'        => AlmacenTec::POST_TYPE,
+				'post_status'      => 'publish',
+				'fields'           => 'ids',
+				'posts_per_page'   => 1,
+				'no_found_rows'    => true,
+				'suppress_filters' => true,
+				'tax_query'        => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+					array(
+						'taxonomy' => AlmacenTec::TAXONOMIA,
+						'field'    => 'name',
+						'terms'    => $this->ajustes->get( 'categoria' ),
+					),
+				),
+				'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+					'inicio' => array(
+						'key'     => '_EventStartDateUTC',
+						'value'   => gmdate( 'Y-m-d H:i:s' ),
+						'compare' => '>=',
+						'type'    => 'DATETIME',
+					),
+					array(
+						'relation' => 'OR',
+						array(
+							'key'     => '_tribe_events_status',
+							'compare' => 'NOT EXISTS',
+						),
+						array(
+							'key'     => '_tribe_events_status',
+							'value'   => 'canceled',
+							'compare' => '!=',
+						),
+					),
+				),
+				'orderby'          => 'inicio',
+				'order'            => 'ASC',
+			)
+		);
+		return $ids ? (int) $ids[0] : null;
+	}
+
+	/**
+	 * Datos del evento listos para la plantilla.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private function datos( int $id ): array {
+		$inicio     = (string) get_post_meta( $id, '_EventStartDate', true );
+		$fin        = (string) get_post_meta( $id, '_EventEndDate', true );
+		$inicio_utc = (string) get_post_meta( $id, '_EventStartDateUTC', true );
+		$fin_utc    = (string) get_post_meta( $id, '_EventEndDateUTC', true );
+		$titulo     = get_the_title( $id );
+		$fechas     = $inicio && $fin ? Fechas::intervalo( substr( $inicio, 0, 10 ), substr( $fin, 0, 10 ) ) : '';
+		$cancelado  = 'canceled' === get_post_meta( $id, '_tribe_events_status', true );
+
+		$telefono = $this->ajustes->get( 'contacto_telefono' );
+		$whatsapp = preg_replace( '/\D/', '', $this->ajustes->get( 'contacto_whatsapp' ) );
+		/* translators: 1: título del Cursillo, 2: fechas */
+		$mensaje = sprintf( __( 'Hola, me gustaría recibir información sobre el %1$s (%2$s).', 'decolores' ), $titulo, $fechas );
+
+		return array(
+			'vacio'      => false,
+			'id'         => $id,
+			'titulo'     => $titulo,
+			'enlace'     => get_permalink( $id ),
+			'tipo'       => (string) get_post_meta( $id, AlmacenTec::META_TIPO, true ),
+			'fechas'     => $fechas,
+			'inicio_iso' => $inicio_utc ? gmdate( 'c', strtotime( $inicio_utc . ' UTC' ) ) : '',
+			'fin_iso'    => $fin_utc ? gmdate( 'c', strtotime( $fin_utc . ' UTC' ) ) : '',
+			'cancelado'  => $cancelado,
+			'motivo'     => $cancelado ? (string) get_post_meta( $id, '_tribe_events_status_reason', true ) : '',
+			'lugar'      => function_exists( 'tribe_get_venue' ) ? (string) tribe_get_venue( $id ) : '',
+			'contacto'   => array(
+				'texto'    => $this->ajustes->get( 'texto_inscripcion' ),
+				'nombre'   => $this->ajustes->get( 'contacto_nombre' ),
+				'telefono' => $telefono,
+				'tel_href' => $telefono ? 'tel:' . preg_replace( '/[^\d+]/', '', $telefono ) : '',
+				'whatsapp' => $whatsapp ? 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode( $mensaje ) : '',
+			),
+			'estilo'     => $this->estilo(),
+		);
+	}
+
+	private function estilo(): string {
+		return sprintf(
+			'--decolores-principal:%s;--decolores-acento:%s;',
+			$this->ajustes->get( 'color_principal' ),
+			$this->ajustes->get( 'color_acento' )
+		);
+	}
+
+	/**
+	 * Carga una plantilla. El tema puede sustituirla con decolores/<nombre>.php.
+	 *
+	 * @param array<string,mixed> $datos Datos para la plantilla.
+	 */
+	private function plantilla( string $nombre, array $datos ): string {
+		wp_enqueue_style( 'decolores-actividades' );
+		if ( empty( $datos['vacio'] ) && empty( $datos['cancelado'] ) ) {
+			wp_enqueue_script( 'decolores-cuenta-atras' );
+		}
+
+		$archivo = locate_template( 'decolores/' . $nombre . '.php' );
+		if ( ! $archivo ) {
+			$archivo = DECOLORES_ACTIVIDADES_DIR . 'templates/' . $nombre . '.php';
+		}
+
+		ob_start();
+		( static function ( string $archivo, array $datos ): void {
+			include $archivo;
+		} )( $archivo, $datos );
+		return (string) ob_get_clean();
+	}
+}

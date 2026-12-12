@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "decolores/proximo-cursillo",
+	"title": "Próximo Cursillo",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Muestra el próximo Cursillo con su cuenta atrás.",
+	"keywords": [ "cursillo", "evento", "cuenta atrás" ],
+	"textdomain": "decolores",
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "file:./index.js"
+}

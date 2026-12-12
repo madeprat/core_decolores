@@ -1,0 +1,200 @@
+<?php
+/**
+ * Tests sin dependencias. Uso: php tests/run.php
+ *
+ * @package DeColores\Actividades
+ */
+
+declare( strict_types=1 );
+
+namespace DeColores\Actividades\Tests;
+
+use DeColores\Actividades\Cursillo;
+use DeColores\Actividades\Fechas;
+use DeColores\Actividades\Parser;
+use DeColores\Actividades\ServicioException;
+use DeColores\Actividades\Sincronizador;
+
+$base = dirname( __DIR__ ) . '/includes/';
+foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas' ) as $clase ) {
+	require $base . $clase . '.php';
+}
+require __DIR__ . '/AlmacenMemoria.php';
+
+$fallos = 0;
+$total  = 0;
+
+function prueba( string $nombre, callable $fn ): void {
+	global $fallos, $total;
+	++$total;
+	try {
+		$fn();
+		echo "  ✓ {$nombre}\n";
+	} catch ( \Throwable $e ) {
+		++$fallos;
+		echo "  ✗ {$nombre}\n      " . $e->getMessage() . "\n";
+	}
+}
+
+function igual( mixed $esperado, mixed $real, string $que = '' ): void {
+	if ( $esperado !== $real ) {
+		throw new \RuntimeException( ( $que ? "{$que}: " : '' ) . 'esperado ' . var_export( $esperado, true ) . ', obtenido ' . var_export( $real, true ) );
+	}
+}
+
+$json = (string) file_get_contents( __DIR__ . '/fixtures/servicio.json' );
+
+echo "Parser\n";
+
+prueba( 'filtra por diócesis y descarta registros no válidos', function () use ( $json ) {
+	$p = new Parser();
+	$c = $p->parse( $json, '46' );
+	igual( 2, count( $c ), 'cursillos' );
+	igual( 2, count( $p->avisos ), 'avisos (fecha imposible y registro no válido)' );
+} );
+
+prueba( 'interpreta número, tipo y anulación', function () use ( $json ) {
+	[ $dic, $feb ] = ( new Parser() )->parse( $json, '46' );
+	igual( null, $dic->numero );
+	igual( true, $dic->anulado );
+	igual( 'Cursillo', $dic->titulo() );
+	igual( 171, $feb->numero );
+	igual( false, $feb->anulado );
+	igual( 'Mixto', $feb->tipo );
+	igual( 'Cursillo nº 171', $feb->titulo() );
+	igual( '46-2027-02-18', $feb->clave() );
+} );
+
+prueba( 'otra diócesis no recibe los de Valencia', function () use ( $json ) {
+	$c = ( new Parser() )->parse( $json, '28' );
+	igual( 1, count( $c ) );
+	igual( 300, $c[0]->numero );
+} );
+
+prueba( 'un JSON no válido lanza error', function () {
+	try {
+		( new Parser() )->parse( '<html>Error 500</html>', '46' );
+	} catch ( ServicioException $e ) {
+		return;
+	}
+	throw new \RuntimeException( 'no lanzó ServicioException' );
+} );
+
+prueba( 'una respuesta sin lista de cursillos lanza error', function () {
+	try {
+		( new Parser() )->parse( '{"total":0}', '46' );
+	} catch ( ServicioException $e ) {
+		return;
+	}
+	throw new \RuntimeException( 'no lanzó ServicioException' );
+} );
+
+prueba( 'un Cursillo repetido no se duplica', function () {
+	$r = '{"cursillos":[{"fecha_inicio":"2027-02-18","fecha_final":"2027-02-21","numero":"171","tipo":"Mixto","anulado":false,"diocesis_id":"46"},{"fecha_inicio":"2027-02-18","fecha_final":"2027-02-21","numero":"171","tipo":"Mixto","anulado":true,"diocesis_id":"46"}]}';
+	$c = ( new Parser() )->parse( $r, '46' );
+	igual( 1, count( $c ) );
+	igual( true, $c[0]->anulado, 'prevalece el último' );
+} );
+
+echo "Cursillo\n";
+
+prueba( 'la huella cambia si cambia un dato del servicio', function () {
+	$a = new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, 'p@e.es' );
+	$b = new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', true, 'p@e.es' );
+	$c = new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, 'p@e.es' );
+	igual( true, $a->huella() !== $b->huella() );
+	igual( $a->huella(), $c->huella() );
+} );
+
+echo "Fechas\n";
+
+prueba( 'mismo mes', fn() => igual( 'Del 18 al 21 de febrero de 2027', Fechas::intervalo( '2027-02-18', '2027-02-21' ) ) );
+prueba( 'meses distintos', fn() => igual( 'Del 29 de octubre al 1 de noviembre de 2027', Fechas::intervalo( '2027-10-29', '2027-11-01' ) ) );
+prueba( 'años distintos', fn() => igual( 'Del 30 de diciembre de 2026 al 2 de enero de 2027', Fechas::intervalo( '2026-12-30', '2027-01-02' ) ) );
+prueba( 'un solo día', fn() => igual( '5 de marzo de 2027', Fechas::intervalo( '2027-03-05', '2027-03-05' ) ) );
+
+echo "Sincronizador\n";
+
+$hoy = '2026-12-12';
+
+prueba( 'la primera sincronización crea los eventos', function () use ( $json, $hoy ) {
+	$almacen = new AlmacenMemoria();
+	$r       = ( new Sincronizador( $almacen ) )->sincronizar( ( new Parser() )->parse( $json, '46' ), $hoy );
+	igual( 2, $r['creados'] );
+	igual( 1, $r['anulados'] );
+	igual( 2, count( $almacen->eventos ) );
+} );
+
+prueba( 'sincronizar dos veces no duplica', function () use ( $json, $hoy ) {
+	$almacen = new AlmacenMemoria();
+	$s       = new Sincronizador( $almacen );
+	$s->sincronizar( ( new Parser() )->parse( $json, '46' ), $hoy );
+	$r = $s->sincronizar( ( new Parser() )->parse( $json, '46' ), $hoy );
+	igual( 0, $r['creados'] );
+	igual( 2, $r['sin_cambios'] );
+	igual( 2, count( $almacen->eventos ) );
+} );
+
+prueba( 'una anulación posterior actualiza el evento', function () use ( $hoy ) {
+	$almacen = new AlmacenMemoria();
+	$s       = new Sincronizador( $almacen );
+	$s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, '' ) ), $hoy );
+	$r = $s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', true, '' ) ), $hoy );
+	igual( 1, $r['actualizados'] );
+	igual( true, $almacen->eventos['46-2027-02-18']['anulado'] );
+} );
+
+prueba( 'lo completado a mano no se pierde al actualizar', function () use ( $hoy ) {
+	$almacen = new AlmacenMemoria();
+	$s       = new Sincronizador( $almacen );
+	$s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, '' ) ), $hoy );
+	$almacen->eventos['46-2027-02-18']['lugar'] = 'Casa de Espiritualidad';
+	$s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-22', 171, 'Mixto', false, '' ) ), $hoy );
+	igual( 'Casa de Espiritualidad', $almacen->eventos['46-2027-02-18']['lugar'] );
+	igual( '2027-02-22', $almacen->eventos['46-2027-02-18']['fin'] );
+} );
+
+prueba( 'un evento en la papelera no se recrea ni se actualiza', function () use ( $hoy ) {
+	$almacen = new AlmacenMemoria();
+	$s       = new Sincronizador( $almacen );
+	$s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, '' ) ), $hoy );
+	$almacen->eventos['46-2027-02-18']['papelera'] = true;
+	$r = $s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', true, '' ) ), $hoy );
+	igual( 1, $r['descartados'] );
+	igual( 0, $r['creados'] );
+	igual( false, $almacen->eventos['46-2027-02-18']['anulado'] );
+} );
+
+prueba( 'un Cursillo futuro que desaparece se informa y no se borra', function () use ( $hoy ) {
+	$almacen = new AlmacenMemoria();
+	$s       = new Sincronizador( $almacen );
+	$s->sincronizar(
+		array(
+			new Cursillo( '46', '2027-01-10', '2027-01-13', 170, 'Mixto', false, '' ),
+			new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, '' ),
+		),
+		$hoy
+	);
+	$r = $s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, '' ) ), $hoy );
+	igual( array( '46-2027-01-10' ), $r['desaparecidos'] );
+	igual( 2, count( $almacen->eventos ) );
+} );
+
+prueba( 'los Cursillos ya pasados que dejan de venir no se informan', function () {
+	$almacen = new AlmacenMemoria();
+	$s       = new Sincronizador( $almacen );
+	$s->sincronizar( array( new Cursillo( '46', '2026-12-04', '2026-12-07', null, 'Mixto', false, '' ) ), '2026-12-01' );
+	$r = $s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, '' ) ), '2026-12-12' );
+	igual( array(), $r['desaparecidos'] );
+} );
+
+prueba( 'los Cursillos posteriores al periodo de la respuesta no se informan', function () use ( $hoy ) {
+	$almacen = new AlmacenMemoria();
+	$s       = new Sincronizador( $almacen );
+	$s->sincronizar( array( new Cursillo( '46', '2027-06-03', '2027-06-06', 173, 'Mixto', false, '' ) ), $hoy );
+	$r = $s->sincronizar( array( new Cursillo( '46', '2027-02-18', '2027-02-21', 171, 'Mixto', false, '' ) ), $hoy );
+	igual( array(), $r['desaparecidos'] );
+} );
+
+echo "\n" . ( $total - $fallos ) . "/{$total} pruebas correctas\n";
+exit( $fallos ? 1 : 0 );
