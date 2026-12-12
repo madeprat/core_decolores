@@ -1,0 +1,39 @@
+name: Versión
+
+# Se lanza al etiquetar un componente: <slug>/vX.Y.Z (p. ej. decolores-actividades/v0.1.0)
+on:
+  push:
+    tags: ['*/v*']
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Localizar componente y versión
+        id: comp
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          slug="${tag%%/v*}"
+          version="${tag##*/v}"
+          if [ -d "plugins/$slug" ]; then dir="plugins/$slug"
+          elif [ -d "themes/$slug" ]; then dir="themes/$slug"
+          else echo "No existe plugins/$slug ni themes/$slug"; exit 1; fi
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "dir=$dir" >> "$GITHUB_OUTPUT"
+      - name: Empaquetar
+        env:
+          EXPECTED_VERSION: ${{ steps.comp.outputs.version }}
+        run: bash tools/build-zip.sh "${{ steps.comp.outputs.dir }}"
+      - name: Publicar versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="$(awk '/^## /{n++} n==1' "${{ steps.comp.outputs.dir }}/CHANGELOG.md" 2>/dev/null || true)"
+          gh release create "$GITHUB_REF_NAME" "dist/${{ steps.comp.outputs.slug }}.zip" \
+            --title "${{ steps.comp.outputs.slug }} ${{ steps.comp.outputs.version }}" \
+            --notes "${notes:-Versión ${{ steps.comp.outputs.version }}}"
