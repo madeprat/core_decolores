@@ -36,6 +36,7 @@ final class Plugin {
 		( new Presentacion( $ajustes ) )->registrar();
 		( new Calendario( $ajustes ) )->registrar();
 		( new Importador( $ajustes ) )->registrar();
+		( new KitRedes( $ajustes ) )->registrar();
 	}
 
 	/**

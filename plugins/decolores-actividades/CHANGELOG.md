@@ -1,5 +1,13 @@
 # Changelog · De Colores · Actividades
 
+## 0.8.0 · 12/12/2026
+
+- Nueva pantalla «Eventos → Kit para redes» con los próximos Cursillos y actividades. Para cada uno: imagen para publicación (1080×1350, Instagram y Facebook), imagen para estados de WhatsApp e historias (1080×1920) y un texto listo para copiar con el enlace a su página. Accesible para administradores y editores.
+- Imágenes con el diseño corporativo (colores de los ajustes, foto destacada si la hay, franja «ANULADO» si se anula), generadas en el servidor con GD y guardadas en `uploads/decolores-kit`; se rehacen solas cuando cambia el evento.
+- Textos para redes configurables en los ajustes, con marcadores; las líneas con marcadores vacíos no aparecen.
+- Recuadro «Kit para redes» en la edición de cada evento publicado.
+- Incluye Open Sans (OFL) reducida a los caracteres del castellano y el valenciano.
+
 ## 0.7.0 · 12/12/2026
 
 - Todas las páginas de evento usan la página propia, no solo las de los Cursillos. En las actividades: el tipo como antetítulo; «Fecha» y «Horario» si dura un día (o «Empieza» y «Termina» con hora si dura varios); «Sobre esta actividad»; «Más información» con el enlace de la actividad y el contacto; horario en «Detalles», y «Próximas actividades» al final. La suscripción al calendario de Cursillos solo aparece en los Cursillos.

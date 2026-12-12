@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.7.0
+Stable tag: 0.8.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,14 @@ Cursillos de Cristiandad de la diócesis como eventos de The Events Calendar, si
 
 Ajustes en Eventos → De Colores.
 
+== Créditos ==
+
+Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.txt), reducida a los caracteres del castellano y el valenciano.
+
 == Changelog ==
+
+= 0.8.0 · 12/12/2026 =
+* Kit para redes (Eventos → Kit para redes): imagen para publicación y para estados e historias, y texto con el enlace, de cada Cursillo y actividad.
 
 = 0.7.0 · 12/12/2026 =
 * Las actividades (Ultreyas, retiros, Escuela…) usan la misma página que los Cursillos, adaptada: tipo, fecha y horario, «Más información» y «Próximas actividades».

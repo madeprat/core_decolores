@@ -93,6 +93,20 @@ Pulsa **Descargar la programación actual**. Bajará un Excel con las actividade
 - Si un lugar u organizador no existe, se crea solo con el nombre; complétalo después en **Eventos → Recintos** u **Organizadores**.
 - Lo que añadas en la web (imagen, una descripción más larga) se conserva mientras esa fila del Excel no cambie. Si cambia, la web pone lo que diga el Excel, pero las celdas vacías no borran nada.
 
+## Publicar en las redes (kit para redes)
+
+En **Eventos → Kit para redes** están los próximos Cursillos y actividades. Para cada uno:
+
+1. **Imagen para publicación**: para el muro de Instagram y Facebook.
+2. **Imagen para estado e historia**: para los estados de WhatsApp y las historias de Instagram y Facebook.
+3. **Copiar texto**: copia el texto con el enlace a su página; pégalo al publicar.
+
+No hay que diseñar nada: la imagen se hace sola con los colores de la web y, si el evento tiene imagen destacada, la usa. Si cambia algo del evento (fecha, lugar, anulación), la imagen y el texto se actualizan solos.
+
+El texto se puede cambiar en **Eventos → De Colores → Ajustes**, en «Texto para redes». Las palabras entre llaves, como {fechas} o {lugar}, se sustituyen por los datos de cada evento. No uses emojis: la web no los guarda.
+
+También se llega al kit desde la pantalla de edición de cada evento, con el botón **Abrir el kit**.
+
 ## Suscribirse al calendario de Cursillos
 
 Cada página de Cursillo tiene la tarjeta **«Todos los Cursillos en tu calendario»**. Quien se suscribe ve los próximos Cursillos en su agenda (Google Calendar, iPhone u Outlook) y recibe solos los cambios y anulaciones. No hay que hacer nada para mantenerlo.
