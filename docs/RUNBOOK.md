@@ -10,14 +10,14 @@ Instalación, actualización y recuperación de los componentes de este reposito
 
 ## Instalar un componente por primera vez
 
-1. Consigue el ZIP de la versión (por ejemplo, `decolores-actividades.zip`): el que entrega el asistente o, si la versión está publicada, el de **Releases** en GitHub.
+1. En GitHub, abre el repositorio, entra en la carpeta **versiones**, pulsa el ZIP del componente (por ejemplo, `decolores-actividades.zip`) y después **Download** (el botón con la flecha hacia abajo, arriba a la derecha).
 2. En el panel: **Plugins → Añadir nuevo → Subir plugin**, elige el ZIP y pulsa **Instalar ahora**.
 3. Pulsa **Activar**.
 
 ## Actualizar un componente
 
 1. Haz una copia de seguridad del sitio.
-2. Descarga el ZIP de la nueva versión.
+2. Descarga el ZIP de `versiones/` como en la instalación.
 3. **Plugins → Añadir nuevo → Subir plugin** y elige el ZIP. WordPress avisará de que el plugin ya existe: pulsa **Reemplazar actual con la subida**.
 4. Comprueba la versión en **Plugins**.
 
@@ -25,7 +25,7 @@ Siempre primero en la réplica (`/wp3`) y, una vez validado, en producción.
 
 ## Volver a la versión anterior
 
-Repite la actualización con el ZIP de la versión anterior (de **Releases** si está publicada, o generándolo con `tools/build-zip.sh` desde el commit de esa versión). Los datos se conservan.
+En GitHub, abre `versiones/<componente>.zip`, pulsa **History**, elige el cambio de la versión anterior y descarga el ZIP desde ahí. Después repite la actualización con él. Los datos se conservan.
 
 ## decolores-actividades
 

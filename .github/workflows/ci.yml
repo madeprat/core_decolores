@@ -55,8 +55,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Empaquetar componentes
-        run: bash tools/build-zip.sh
+      - name: Empaquetar y comprobar que versiones/ está al día
+        run: bash tools/build-zip.sh --comprobar
       - uses: actions/upload-artifact@v4
         if: hashFiles('dist/*.zip') != ''
         with:

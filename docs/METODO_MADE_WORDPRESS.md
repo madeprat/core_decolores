@@ -66,8 +66,9 @@ Un único repositorio en GitHub con todos los componentes propios:
    RUNBOOK.md             instalación, actualización, copias y recuperación
    plantillas/            plantilla Excel de programación anual y otras
    historico/             documentos de partida que no se actualizan
+/versiones/               ZIP instalable vigente de cada componente
 /tools/                   scripts de empaquetado y comprobación
-/.github/workflows/       CI y publicación de versiones
+/.github/workflows/       CI
 AGENTS.md                 reglas para asistentes IA
 CLAUDE.md                 referencia a AGENTS.md
 LICENSE                   GPL-2.0-or-later
@@ -95,7 +96,7 @@ El entorno de pruebas debe tener las mismas versiones de WordPress, PHP y plugin
 3. **Construcción** en una rama con un único pull request por entrega.
 4. **CI en verde** (§8). Sin CI en verde no se integra.
 5. **Integración en `main`** por el asistente.
-6. **Versión.** El asistente genera el ZIP con `tools/build-zip.sh` y lo entrega. Al crear la etiqueta `<componente>/vX.Y.Z` en GitHub, la CI publica además la versión con su ZIP. El entorno del asistente no puede crear etiquetas: las crea Made desde la web de GitHub (Releases → Draft a new release) cuando quiera dejar la versión publicada.
+6. **Versión.** En el mismo pull request, el asistente genera el ZIP con `tools/build-zip.sh --publicar` y lo sube como `versiones/<componente>.zip`. La CI comprueba que ese ZIP tiene exactamente el código del pull request.
 7. **Instalación en pruebas** y validación por quien vaya a usarlo.
 8. **Instalación en producción**, con copia de seguridad previa (§9).
 9. **Informe**: qué cambia, qué decidió el asistente y por qué, qué hay que comprobar. Se actualizan `ESTADO.md`, `DECISIONES.md` y, si cambia el uso, `MANUAL_GESTOR.md`.
@@ -114,15 +115,14 @@ Todo defecto corregido incorpora un test que lo habría detectado.
 
 ## 9. Instalación y actualización
 
-- **Primera instalación:** ZIP de la versión publicada en GitHub, subido desde *Plugins → Añadir nuevo → Subir plugin*.
-- **Actualizaciones:** los plugins propios consultan las versiones publicadas en GitHub y aparecen en el panel de WordPress como cualquier otra actualización. Nunca se instala desde una rama ni desde un archivo sin versión.
+- **Primera instalación y actualizaciones:** el ZIP de `versiones/<componente>.zip` de la rama `main` en GitHub, subido desde *Plugins → Añadir nuevo → Subir plugin* (en una actualización, *Reemplazar actual con la subida*). Nunca se instala desde otra rama ni desde un archivo sin versión.
 - **Antes de actualizar producción:** copia de seguridad completa (archivos y base de datos) y comprobación de que la copia se puede restaurar al menos una vez al trimestre.
-- **Vuelta atrás:** reinstalar el ZIP de la versión anterior. Los cambios de datos de cada versión son compatibles con la anterior o incluyen su forma de revertirlos.
+- **Vuelta atrás:** reinstalar el ZIP de la versión anterior, que está en el historial de `versiones/<componente>.zip` en GitHub. Los cambios de datos de cada versión son compatibles con la anterior o incluyen su forma de revertirlos.
 - **Plugins y temas de terceros:** actualizaciones automáticas para los de seguridad y mantenimiento; los que afectan al diseño (constructor de páginas, tema) se actualizan primero en pruebas.
 
 ## 10. Versionado
 
-- Cada componente propio sigue **MAYOR.MENOR.PARCHE** y se etiqueta como `<componente>/vX.Y.Z`.
+- Cada componente propio sigue **MAYOR.MENOR.PARCHE**. La versión instalable vigente es siempre `versiones/<componente>.zip`; las anteriores quedan en su historial.
 - En cada versión se actualizan **juntos** la cabecera del plugin, su constante de versión, el `readme` y el **changelog con fecha**, breve y ejecutivo.
 - El parche sube con correcciones; la versión menor, con funciones nuevas compatibles; la mayor, con cambios que obligan a revisar contenidos o configuración.
 

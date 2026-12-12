@@ -22,12 +22,13 @@ El objetivo es una web que sea el lugar de referencia común del movimiento en l
 plugins/   plugins propios, uno por directorio
 themes/    tema propio
 docs/      documentación del proyecto
+versiones/ ZIP instalable vigente de cada componente
 tools/     scripts de empaquetado y comprobación
 ```
 
 ## Instalación
 
-Cada componente se publica como versión en GitHub con su ZIP instalable. El procedimiento está en el [método de trabajo](docs/METODO_MADE_WORDPRESS.md#9-instalación-y-actualización).
+El ZIP instalable vigente de cada componente está en la carpeta [`versiones/`](versiones/). Los pasos están en el [runbook](docs/RUNBOOK.md).
 
 ## Licencia
 
