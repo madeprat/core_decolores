@@ -15,6 +15,7 @@ use DeColores\Actividades\LectorHoja;
 use DeColores\Actividades\PlanCarga;
 use DeColores\Actividades\Programacion;
 use DeColores\Actividades\Cursillo;
+use DeColores\Actividades\EscritorHoja;
 use DeColores\Actividades\Fechas;
 use DeColores\Actividades\Ical;
 use DeColores\Actividades\SelectorImagen;
@@ -24,7 +25,7 @@ use DeColores\Actividades\ServicioException;
 use DeColores\Actividades\Sincronizador;
 
 $base = dirname( __DIR__ ) . '/includes/';
-foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical', 'Actividad', 'LectorHoja', 'Programacion', 'PlanCarga' ) as $clase ) {
+foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical', 'Actividad', 'LectorHoja', 'Programacion', 'PlanCarga', 'EscritorHoja' ) as $clase ) {
 	require $base . $clase . '.php';
 }
 require __DIR__ . '/AlmacenMemoria.php';
@@ -444,6 +445,20 @@ prueba( 'plan: una actividad de la papelera que vuelve al archivo se recupera, n
 	igual( 1, count( $plan['crear'] ) );
 	igual( array(), $plan['retirar'], 'lo que ya está en la papelera no se vuelve a retirar' );
 } );
+
+prueba( 'la programación descargada, subida sin tocar, no cambia nada', function () {
+	$originales = array(
+		new Actividad( 'Ultreya diocesana', '2027-01-23', '18:30', '2027-01-23', '20:00', 'Ultreya', 'Parroquia San Juan', '', 'Encuentro mensual.', "Línea 1\nLínea 2 & <más>", 'https://cursillosvalencia.es' ),
+		new Actividad( 'Retiro de Adviento', '2027-11-27', '', '2027-11-28', '', 'Retiro' ),
+	);
+	$ruta  = EscritorHoja::xlsx( dirname( __DIR__ ) . '/assets/plantilla-actividades.xlsx', array_map( array( EscritorHoja::class, 'fila' ), $originales ) );
+	$leido = ( new Programacion() )->interpretar( LectorHoja::xlsx( $ruta ) );
+	unlink( $ruta );
+	igual( array(), $leido['errores'] );
+	igual( array_map( fn( $a ) => $a->huella(), $originales ), array_map( fn( $a ) => $a->huella(), $leido['actividades'] ) );
+} );
+
+prueba( 'letras de columna', fn() => igual( array( 'A', 'K', 'Z', 'AA', 'AB' ), array_map( array( EscritorHoja::class, 'letra' ), array( 0, 10, 25, 26, 27 ) ) ) );
 
 echo "\n" . ( $total - $fallos ) . "/{$total} pruebas correctas\n";
 exit( $fallos ? 1 : 0 );

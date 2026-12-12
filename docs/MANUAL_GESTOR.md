@@ -71,8 +71,12 @@ Ultreyas, Escuela, retiros, convivencias y demás actividades se cargan desde un
 
 **La primera vez**
 
-1. Ve a **Eventos → De Colores**, apartado **Programación de actividades**, y pulsa **Descargar la plantilla**.
+1. Ve a **Eventos → De Colores**, apartado **Programación de actividades**, y pulsa **o la plantilla vacía**.
 2. Rellena la hoja **Actividades**: una actividad por fila. La hoja **Instrucciones** explica cada columna. Las fechas y horas se escriben como siempre (23/01/2027, 18:30). Si no pones hora, la actividad dura todo el día.
+
+**Si no tienes el Excel a mano**
+
+Pulsa **Descargar la programación actual**. Bajará un Excel con las actividades de hoy en adelante, tal como están en la web. Corrígelo y súbelo como se explica abajo. (Las actividades que se crearon a mano en Eventos, sin el Excel, no aparecen en él.)
 
 **Subirlo (la primera vez y cada vez que cambie algo)**
 
