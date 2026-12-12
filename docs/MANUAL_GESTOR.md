@@ -4,7 +4,7 @@ Qué hay que hacer en la web, paso a paso. Todo se hace desde el panel de WordPr
 
 ## Cursillos
 
-Los Cursillos **no se dan de alta en la web**. Se leen solos, una vez al día, del servicio nacional del MCC España, donde el Secretariado ya los registra. Si un Cursillo se anula allí, en la web aparece como **Cancelado**.
+Los Cursillos **no se dan de alta en la web**. Se leen solos, una vez al día, del servicio nacional del MCC España, donde el Secretariado ya los registra. Si un Cursillo se anula allí, en la web aparece como **Anulado**.
 
 ### Ver el estado de la sincronización
 
@@ -127,4 +127,4 @@ El texto que aparece encima de la lista se cambia en **Eventos → De Colores �
 
 ## Ajustes
 
-En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto (los del botón de inscripción), el nombre del organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos.
+En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto (los del botón de inscripción), el nombre del organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos y actividades.
