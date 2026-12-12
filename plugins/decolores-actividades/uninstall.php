@@ -17,6 +17,8 @@ delete_transient( 'decolores_actividades_sync_en_curso' );
 delete_option( 'decolores_actividades_nacional_copia' );
 delete_transient( 'decolores_actividades_nacional' );
 delete_transient( 'decolores_actividades_nacional_espera' );
+delete_transient( 'decolores_actividades_ical' );
+delete_transient( 'decolores_actividades_proximos' );
 
 // Fichas de diócesis guardadas en caché.
 global $wpdb;

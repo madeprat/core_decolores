@@ -168,6 +168,17 @@ $ico = static function ( string $nombre ): string {
 					</div>
 				</section>
 			<?php endif; ?>
+
+			<?php if ( ! empty( $datos['suscripcion'] ) ) : ?>
+				<section class="de-tarjeta">
+					<h2 class="de-tarjeta__titulo"><?php esc_html_e( 'Todos los Cursillos en tu calendario', 'decolores' ); ?></h2>
+					<p><?php esc_html_e( 'Suscríbete y los próximos Cursillos aparecerán solos en tu agenda, con sus cambios y anulaciones.', 'decolores' ); ?></p>
+					<div class="de-botones de-botones--apilados">
+						<a class="de-boton de-boton--fino" href="<?php echo esc_url( $datos['suscripcion']['google'] ); ?>" target="_blank" rel="noopener"><?php echo $ico( 'calendario' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Suscribirme en Google Calendar', 'decolores' ); ?></span></a>
+						<a class="de-boton de-boton--fino" href="<?php echo esc_url( $datos['suscripcion']['webcal'], array( 'webcal' ) ); ?>"><?php echo $ico( 'calendario' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Suscribirme en iPhone u Outlook', 'decolores' ); ?></span></a>
+					</div>
+				</section>
+			<?php endif; ?>
 		</aside>
 	</div>
 

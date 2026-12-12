@@ -34,6 +34,7 @@ final class Plugin {
 		add_action( 'add_meta_boxes_' . AlmacenTec::POST_TYPE, array( self::class, 'recuadro_datos' ) );
 
 		( new Presentacion( $ajustes ) )->registrar();
+		( new Calendario( $ajustes ) )->registrar();
 	}
 
 	/**
@@ -169,6 +170,7 @@ final class Plugin {
 				$mensaje .= "\n" . implode( "\n", $avisos );
 			}
 
+			Calendario::vaciar();
 			$registro->anotar( $avisos ? 'aviso' : 'ok', $mensaje );
 			update_option( self::OPCION_ULTIMA_SYNC, time(), false );
 			return true;
