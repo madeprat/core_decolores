@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ Cursillos de Cristiandad de la diócesis como eventos de The Events Calendar, si
 Ajustes en Eventos → De Colores.
 
 == Changelog ==
+
+= 0.1.3 · 12/12/2026 =
+* El organizador de cada Cursillo es el Secretariado de su diócesis, con los datos de la ficha de la diócesis del servicio nacional.
 
 = 0.1.2 · 12/12/2026 =
 * La diócesis del servicio nacional se muestra en la tarjeta del Cursillo.

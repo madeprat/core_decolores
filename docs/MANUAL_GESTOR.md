@@ -23,7 +23,7 @@ Si acabas de dar de alta o de anular un Cursillo en el servicio nacional y no qu
 
 A cada Cursillo que no los tenga, la sincronización le añade:
 
-- **Organizador:** el Secretariado, con el teléfono y el correo de contacto de los ajustes.
+- **Organizador:** el Secretariado de la diócesis del Cursillo, con el correo, el teléfono y la web que figuran en el servicio nacional. Si esos datos cambian, se corrigen en el servicio nacional y la web los recoge sola.
 - **Casa habitual:** la elegida en los ajustes.
 - **Imagen destacada:** una del grupo de imágenes de los ajustes, siempre la misma para el mismo Cursillo.
 - **Extracto:** un resumen con el tipo, la diócesis y las fechas, según la plantilla de los ajustes. Si lo editas a mano, ya no se cambia.
@@ -67,4 +67,4 @@ Para la cuenta atrás de un Cursillo concreto, escribe en la página `[decolores
 
 ## Ajustes
 
-En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto, el organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos.
+En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto (los del botón de inscripción), el nombre del organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos.

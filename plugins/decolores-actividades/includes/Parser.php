@@ -76,6 +76,27 @@ final class Parser {
 		return array_values( $resultado );
 	}
 
+	/**
+	 * Interpreta la ficha de una diócesis (get-diocesis.php).
+	 *
+	 * @return array<string,string> nombre, direccion, cp, poblacion, provincia, email, intendencia, telefono, web, facebook, instagram.
+	 * @throws ServicioException Si la respuesta no tiene el formato esperado.
+	 */
+	public function parse_diocesis( string $json ): array {
+		$datos = json_decode( $json, true );
+		if ( ! is_array( $datos ) || empty( $datos['nombre'] ) ) {
+			throw new ServicioException( 'La ficha de la diócesis no tiene el formato esperado.' );
+		}
+		$campos = array( 'nombre', 'direccion', 'cp', 'poblacion', 'provincia', 'email', 'intendencia', 'telefono', 'web', 'facebook', 'instagram' );
+		$salida = array();
+		foreach ( $campos as $campo ) {
+			$salida[ $campo ] = trim( (string) ( $datos[ $campo ] ?? '' ) );
+		}
+		$salida['nombre']    = Textos::nombre_propio( $salida['nombre'] );
+		$salida['poblacion'] = Textos::nombre_propio( $salida['poblacion'] );
+		return $salida;
+	}
+
 	private static function es_fecha( string $valor ): bool {
 		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $valor ) ) {
 			return false;

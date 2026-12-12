@@ -1,5 +1,10 @@
 # Changelog · De Colores · Actividades
 
+## 0.1.3 · 12/12/2026
+
+- El organizador de cada Cursillo es el Secretariado de su diócesis («Secretariado de Cursillos de Cristiandad de Valencia»), con el correo, el teléfono, la web y las redes de la ficha de la diócesis del servicio nacional (`get-diocesis.php`). Uno por diócesis, al día en cada sincronización.
+- Los Cursillos que tenían el organizador genérico de la 0.1.1 pasan al de su diócesis. Un organizador puesto a mano no se cambia.
+
 ## 0.1.2 · 12/12/2026
 
 - La diócesis que trae el servicio nacional se guarda y se muestra en la tarjeta del Cursillo («Diócesis de Valencia»).

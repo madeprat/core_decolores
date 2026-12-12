@@ -42,7 +42,8 @@ Se programa al activar el plugin y se ejecuta una vez al día con el cron de Wor
 ### Datos que guarda
 
 - Cada Cursillo es un evento de The Events Calendar con estos metadatos propios: `_decolores_origen`, `_decolores_origen_id` (diócesis-fecha de inicio), `_decolores_huella`, `_decolores_tipo`, `_decolores_numero`, `_decolores_email`, `_decolores_anulado`.
-- Opciones: `decolores_actividades` (ajustes), `decolores_actividades_registro` (últimas 30 sincronizaciones), `decolores_actividades_ultima_sync`.
+- Organizadores: uno por diócesis (`tribe_organizer`), con `_decolores_diocesis_id`, `_decolores_facebook`, `_decolores_instagram` y `_decolores_intendencia`. La ficha de cada diócesis se guarda una semana en el transitorio `decolores_diocesis_<id>`.
+- Opciones: `decolores_actividades` (ajustes), `decolores_actividades_organizadores` (diócesis → organizador), `decolores_actividades_registro` (últimas 30 sincronizaciones), `decolores_actividades_ultima_sync`.
 - Al desinstalar se borran las opciones y la tarea programada; los eventos se conservan.
 
 ### Personalizar las plantillas desde un tema

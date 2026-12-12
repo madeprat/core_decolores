@@ -52,3 +52,4 @@
 - 12/12/2026 · E5 · Event Tickets se desinstala de la réplica hasta la E5 · — · Made
 - 12/12/2026 · E1.1 · v0.1.2: la diócesis del servicio se muestra en la tarjeta; no se usa como «recinto» porque el mapa marcaría el centro de la ciudad como lugar del Cursillo · — · Claude
 - 12/12/2026 · E1.1 · Extracto automático con plantilla configurable; se regenera si cambian los datos y deja de tocarse si alguien lo edita. El texto pastoral que se quiera añadir a la plantilla lo aprueba el Secretariado · — · Made
+- 12/12/2026 · E1.1 · v0.1.3: el organizador de cada Cursillo es el Secretariado de su diócesis, creado a partir de la ficha `get-diocesis.php` del servicio nacional (correo, teléfono, web, redes). No hace falta carga inicial de diócesis; sirve también para la E1.4 · D-06 · Made
