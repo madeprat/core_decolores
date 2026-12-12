@@ -4,7 +4,7 @@
  * Slug: decolores/inicio
  * Categories: decolores
  * Post Types: page
- * Description: Portada: presentación, próximo Cursillo con cuenta atrás, accesos a las secciones y redes.
+ * Description: Portada: presentación, próximo Cursillo con cuenta atrás, próximas actividades, accesos a las secciones y redes.
  *
  * @package DeColores\Tema
  */
@@ -40,6 +40,14 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:heading -->
 
 <!-- wp:decolores/proximo-cursillo /--></div>
+<!-- /wp:group -->
+
+<!-- wp:group {"className":"decolores-seccion","layout":{"type":"constrained"}} -->
+<div class="wp-block-group decolores-seccion"><!-- wp:heading -->
+<h2 class="wp-block-heading"><?php esc_html_e( 'Próximas actividades', 'decolores' ); ?></h2>
+<!-- /wp:heading -->
+
+<!-- wp:decolores/proximas-actividades {"cantidad":3} /--></div>
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"decolores-seccion","layout":{"type":"constrained"}} -->

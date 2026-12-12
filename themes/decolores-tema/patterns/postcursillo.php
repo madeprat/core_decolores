@@ -4,12 +4,10 @@
  * Slug: decolores/postcursillo
  * Categories: decolores
  * Post Types: page
- * Description: Ultreya, Escuela, formación, oración y acción, con enlace al calendario de actividades.
+ * Description: Ultreya, Escuela, formación, oración y acción, y las próximas actividades con enlace al calendario.
  *
  * @package DeColores\Tema
  */
-
-use function DeColores\Tema\enlace_calendario;
 
 defined( 'ABSPATH' ) || exit;
 ?>
@@ -71,14 +69,10 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:columns --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"decolores-seccion decolores-destacado","layout":{"type":"constrained"}} -->
-<div class="wp-block-group decolores-seccion decolores-destacado"><!-- wp:heading -->
+<!-- wp:group {"className":"decolores-seccion","layout":{"type":"constrained"}} -->
+<div class="wp-block-group decolores-seccion"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php esc_html_e( 'Calendario de actividades', 'decolores' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:buttons -->
-<div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( enlace_calendario() ); ?>"><?php esc_html_e( 'Ver el calendario', 'decolores' ); ?></a></div>
-<!-- /wp:button --></div>
-<!-- /wp:buttons --></div>
+<!-- wp:decolores/proximas-actividades {"cantidad":6} /--></div>
 <!-- /wp:group -->

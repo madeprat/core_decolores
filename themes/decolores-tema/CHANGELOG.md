@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.2.0 · 13/12/2026
+
+- Inicio: nueva sección «Próximas actividades» con el bloque del plugin (necesita `decolores-actividades` 0.9.0).
+- Postcursillo: la sección del calendario muestra las próximas actividades además del botón al calendario.
+
 ## 0.1.0 · 13/12/2026
 
 - Primera versión: tema hijo de Kadence.

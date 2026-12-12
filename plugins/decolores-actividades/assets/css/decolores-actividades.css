@@ -452,6 +452,36 @@ body.decolores-pagina-cursillo .tribe-events-back {
 	color: var(--de-suave);
 }
 
+/* ───────── Bloque «Próximas actividades» ───────── */
+
+.decolores-evento.decolores-proximas {
+	margin: 0 auto;
+}
+
+.decolores-evento.decolores-proximas .de-otros {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.decolores-evento .de-otro__tipo {
+	font-size: 12.8px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--decolores-acento);
+}
+
+.decolores-proximas__vacio {
+	margin: 0 0 16px !important;
+	color: var(--de-suave);
+}
+
+.decolores-proximas__calendario {
+	margin: 24px 0 0 !important;
+	text-align: center;
+}
+
 /* ───────── Cuenta atrás (página, tarjeta y bloque) ───────── */
 
 .decolores-cuenta {
