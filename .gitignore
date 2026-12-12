@@ -1,0 +1,22 @@
+# Paquetes generados
+/dist/
+
+# Dependencias
+/node_modules/
+/vendor/
+
+# Entorno local
+.env
+.env.*
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# Nunca versionar datos ni copias del sitio
+*.sql
+*.sql.gz
+*.wpress
+/backups/
+/exports/
+wp-config.php
