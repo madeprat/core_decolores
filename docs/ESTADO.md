@@ -17,7 +17,7 @@ Construcción. **Entrega 0 · Cimientos** en curso.
 | Entrega | Contenido | Estado |
 |---|---|---|
 | **E0 · Cimientos** | Método, diagnóstico inicial, estructura del repositorio, CI y empaquetado | En curso |
-| **E1 · Actividades** | Motor de actividades, página generada por actividad con diseño corporativo y cuenta atrás, importación desde Excel, calendario y suscripción | Pendiente |
+| **E1 · Actividades** | Cursillos leídos del servicio nacional, resto de actividades desde Excel, página generada por actividad con diseño corporativo y cuenta atrás, calendario y suscripción | Pendiente |
 | E2 · Tema | Tema propio de bloques que sustituye a OceanWP y Elementor | Pendiente |
 | E3 · Palancas | «El mundo está de Cursillo» y envío de palancas | Pendiente |
 | E4 · Redes | Publicación en Facebook e Instagram y enlace al canal de WhatsApp | Pendiente |
