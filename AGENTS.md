@@ -34,7 +34,7 @@ No se crean documentos nuevos en `docs/` sin necesidad: lo nuevo va en uno de lo
 - Todo cambio entra en `main` mediante pull request con la CI en verde. Ramas `feature/`, `fix/`, `docs/`.
 - El asistente sube él mismo los cambios; nunca pide a nadie que copie código a mano en WordPress.
 - Prefijo `decolores`, espacio de nombres PHP `DeColores`, dominio de traducción `decolores`.
-- PHP mínimo 8.2. Nada de código en `functions.php`, editor de archivos de WordPress ni plugins de fragmentos. No se usa Elementor ni otros constructores de páginas.
+- PHP mínimo 8.2. Nada de código en el `functions.php` del sitio ni de un tema de terceros, en el editor de archivos de WordPress ni en plugins de fragmentos. El `functions.php` del tema hijo propio está permitido y solo carga lo del propio tema (estilos, traducciones, patrones). No se usa Elementor ni otros constructores de páginas.
 - Los datos viven en los plugins; el tema solo presenta. Los plugins llevan sus plantillas y funcionan con cualquier tema.
 - Nada fijo en el código: diócesis, textos pastorales, teléfonos, enlaces y logotipos son configurables.
 - Sin librerías, fuentes ni iconos desde CDN: todo incluido en el componente.

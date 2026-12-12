@@ -4,13 +4,14 @@
 
 ## Fase
 
-Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, probada en un WordPress local con OceanWP y pendiente de validar en la réplica. **Siguiente: E2 · Tema**, partiendo del mapa del sitio y del reparto de páginas de `PRODUCTO.md` (apartado 3).
+Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, probada en un WordPress local con OceanWP y pendiente de validar en la réplica. **E2 · Tema en curso:** decidido el tema hijo de Kadence (D-16) y Polylang (D-13); `decolores-tema` 0.1.0 construido con los patrones de las secciones, pendiente de probar en la réplica.
 
 ## Componentes
 
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
 | `decolores-actividades` | 0.8.0 (`versiones/decolores-actividades.zip`) | 0.1.1 instalada; pendiente la 0.8.0 | — |
+| `decolores-tema` | 0.1.0 (`versiones/decolores-tema.zip`) | Pendiente | — |
 
 ## Entregas
 
@@ -21,7 +22,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | **E1.2 · Programación anual** | Carga desde Excel con vista previa, descarga de la programación actual y página propia para las actividades | Construida; validar 0.8.0 en la réplica |
 | **E1.3 · Compartir** | Botones para compartir, «Añadir a mi calendario», suscripción al calendario de Cursillos y kit para redes | Construida; validar 0.8.0 en la réplica |
 | **E1.4 · Otras diócesis** | Próximos Cursillos de toda España con filtros y contacto de cada Secretariado | Construida; validar 0.8.0 en la réplica |
-| E2 · Tema | Tema de bloques (propio o hijo de Kadence) con el mapa del sitio de D-15, en castellano, valenciano e inglés, sin OceanWP ni Elementor | Siguiente |
+| E2 · Tema | Tema hijo de Kadence (D-16) con el mapa del sitio de D-15, en castellano, valenciano e inglés con Polylang, sin OceanWP ni Elementor | En curso: tema 0.1.0 construido; faltan prueba en la réplica, ajuste del plugin a Kadence, páginas e idiomas |
 | E3 · Palancas | «El mundo está de Cursillo», envío de palancas y estudio de las cartas de palanca (D-12) | Pendiente |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
 | E5 · Inscripción | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | Pendiente |
@@ -35,6 +36,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
+| Made | En la réplica: instalar Kadence y `decolores-tema` 0.1.0 y verlos con «Vista previa en vivo» sin activarlos; contar qué se ve mal en la portada y en la página de un Cursillo |
 | Made | Nombrar suplentes de cada rol |
 | Paco | Leer el diagnóstico inicial (`docs/historico/DIAGNOSTICO_INICIAL.md`) y enviar al hosting el mensaje que incluye |
 | Paco / hosting | Confirmar las copias de seguridad y hacer una recuperación de prueba en la réplica |
@@ -61,4 +63,4 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 
 ## Plugins de terceros (réplica)
 
-Activos: The Events Calendar, Complianz, Elementor, Essential Addons for Elementor, Limit Login Attempts Reloaded, List category posts, Ocean Extra, Ocean Stick Anything, Site Kit by Google, Smart Slider 3. Desactivados por Made: Yoast SEO y WP Super Cache. Event Tickets se instaló y se quitó. La continuidad de cada uno se decide en la E2, al sustituir Elementor.
+Activos: The Events Calendar, Complianz, Elementor, Essential Addons for Elementor, Limit Login Attempts Reloaded, List category posts, Ocean Extra, Ocean Stick Anything, Site Kit by Google, Smart Slider 3. Desactivados por Made: Yoast SEO y WP Super Cache. Event Tickets se instaló y se quitó. La continuidad de cada uno se decide en la E2, al sustituir Elementor; OceanWP, Ocean Extra y Ocean Stick Anything se retiran al terminarla (D-16).

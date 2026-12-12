@@ -6,6 +6,7 @@ Instalación, actualización y recuperación de los componentes de este reposito
 
 - WordPress 6.6 o posterior y PHP 8.2 o posterior, con la extensión GD con FreeType para el kit para redes.
 - **The Events Calendar** instalado y activado antes que `decolores-actividades`.
+- Tema **Kadence** (gratuito) instalado antes que `decolores-tema`.
 - Límite de subida de archivos suficiente para el ZIP (los componentes caben en 2 MB).
 
 ## Instalar un componente por primera vez
@@ -14,11 +15,20 @@ Instalación, actualización y recuperación de los componentes de este reposito
 2. En el panel: **Plugins → Añadir nuevo → Subir plugin**, elige el ZIP y pulsa **Instalar ahora**.
 3. Pulsa **Activar**.
 
+### El tema `decolores-tema`
+
+1. **Apariencia → Temas → Añadir nuevo tema**, busca «Kadence» y pulsa **Instalar**. No hace falta activarlo: es el tema padre.
+2. En la misma pantalla, **Subir tema**, elige `decolores-tema.zip` (descargado de `versiones/` como en el punto 1 anterior) y pulsa **Instalar ahora**.
+3. Antes de activarlo, en **Apariencia → Temas** pasa el ratón por «De Colores» y pulsa **Vista previa en vivo**: se ve la web con el tema nuevo sin cambiarla para nadie.
+4. Para activarlo, **Activar**. Para volver atrás, activa de nuevo el tema anterior; páginas, eventos y ajustes de los plugins no cambian.
+
+Los patrones aparecen al editar una página: botón **+** → **Patrones** → categoría **De Colores**.
+
 ## Actualizar un componente
 
 1. Haz una copia de seguridad del sitio.
 2. Descarga el ZIP de `versiones/` como en la instalación.
-3. **Plugins → Añadir nuevo → Subir plugin** y elige el ZIP. WordPress avisará de que el plugin ya existe: pulsa **Reemplazar actual con la subida**.
+3. **Plugins → Añadir nuevo → Subir plugin** (o, para el tema, **Apariencia → Temas → Añadir nuevo tema → Subir tema**) y elige el ZIP. WordPress avisará de que ya existe: pulsa **Reemplazar actual con la subida**.
 4. Comprueba la versión en **Plugins**.
 
 Siempre primero en la réplica (`/wp3`) y, una vez validado, en producción.
