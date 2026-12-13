@@ -124,3 +124,21 @@ Se instala como cualquier plugin (`versiones/decolores-palancas.zip`). Necesita 
 
 Plantillas sustituibles desde el tema: `decolores/cartas-palanca.php`.
 
+## decolores-mundo
+
+Se instala como cualquier plugin (`versiones/decolores-mundo.zip`, unos 1,2 MB). Lleva dentro globe.gl 2.46.2 (MIT, con three.js) y la imagen nocturna de la Tierra (NASA): no carga nada de fuera. Para actualizar globe.gl: `npm pack globe.gl@<versión>` y copiar `dist/globe.gl.min.js` a `assets/vendor/`.
+
+### De dónde saca los datos
+
+Solo lee, sin cambiar nada, lo que guarda `decolores-actividades`: la lista nacional (transitorio `decolores_actividades_nacional` u opción `decolores_actividades_nacional_copia`) y la diócesis de sus ajustes (`decolores_actividades` → `diocesis_id`). Si esos nombres cambian en actividades, hay que cambiarlos en `includes/Datos.php`. Las coordenadas de cada diócesis y de cada país están en `includes/Lugares.php`; una diócesis que no esté ahí sale en la lista pero no en el globo.
+
+### Datos que guarda
+
+- Cada palanca es una entrada privada `decolores_palanca` con el mensaje en el contenido y `_decolores_clave` (diócesis-fecha de inicio del servicio nacional), `_decolores_origen` (`d:<DIÓCESIS>` o `p:<país ISO>`) y `_decolores_fin`. Sin autor, correo ni IP.
+- Opción `decolores_mundo` (`mensajes`, `dias`); resumen público en caché en `decolores_mundo_resumen` (una hora, se vacía con cada palanca); límite de envíos en `decolores_mundo_<huella>` (una hora).
+- Ruta REST pública `POST /wp-json/decolores-mundo/v1/palanca`, protegida por ficha firmada, campo trampa, listas cerradas y 20 envíos por hora y conexión.
+- Tarea diaria `decolores_mundo_borrar`: borra las palancas de Cursillos terminados hace más de `dias`.
+- Al desinstalar se borran las palancas, la opción, las cachés y la tarea.
+
+Plantilla sustituible desde el tema: `decolores/mundo-de-cursillo.php`.
+
