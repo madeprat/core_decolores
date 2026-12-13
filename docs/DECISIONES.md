@@ -96,3 +96,4 @@
 - 13/12/2026 · E2 · El asistente dejaba sin marcar «Poner el diseño» con la portada ya montada y las mejoras de 0.7.0 no llegaban a la página: `decolores-tema` 0.7.1 recuerda la versión con que se montó. `decolores-actividades` 0.12.1: actividades sin foto con su fecha en un recuadro · D-18 · Claude
 - 13/12/2026 · E2 · `decolores-tema` 0.7.2: al poner el diseño, el asistente quita el modo Elementor (`_elementor_edit_mode`) de la página de inicio, sin borrar sus datos; con él la web seguía mostrando lo de Elementor (D-04) · D-18 · Claude
 - 13/12/2026 · E2 · Portada montada en la réplica con el tema 0.7.2: la página de inicio estaba en modo Elementor. `decolores-tema` 0.7.3: noticias sin foto con franja e icono · D-18 · Claude
+- 13/12/2026 · E2 · `decolores-tema` 0.8.0 y `decolores-actividades` 0.13.0: el asistente crea con Polylang la portada y el menú en cada idioma, enlazados como traducciones · D-13 · Made

@@ -41,219 +41,219 @@ msgctxt "block description"
 msgid "Lista de los próximos Cursillos de la diócesis, con sus fechas y enlace a cada uno."
 msgstr ""
 
-#: includes/Ajustes.php:107
+#: includes/Ajustes.php:114
 msgid "Indica el número de la diócesis en el servicio nacional."
 msgstr ""
 
-#: includes/Ajustes.php:146
-#: includes/Ajustes.php:164
+#: includes/Ajustes.php:153
+#: includes/Ajustes.php:171
 msgid "De Colores · Actividades"
 msgstr ""
 
-#: includes/Ajustes.php:147
+#: includes/Ajustes.php:154
 msgid "De Colores"
 msgstr ""
 
-#: includes/Ajustes.php:169
+#: includes/Ajustes.php:176
 msgid "Sincronización terminada. El resultado está en el registro."
 msgstr ""
 
-#: includes/Ajustes.php:169
+#: includes/Ajustes.php:176
 msgid "La sincronización no se ha podido completar. El motivo está en el registro."
 msgstr ""
 
-#: includes/Ajustes.php:173
+#: includes/Ajustes.php:180
 msgid "Sincronización con el servicio nacional"
 msgstr ""
 
-#: includes/Ajustes.php:178
+#: includes/Ajustes.php:185
 #: includes/Plugin.php:74
 msgid "Última sincronización: %s."
 msgstr ""
 
-#: includes/Ajustes.php:179
+#: includes/Ajustes.php:186
 msgid "Todavía no se ha sincronizado."
 msgstr ""
 
-#: includes/Ajustes.php:183
+#: includes/Ajustes.php:190
 msgid "Próxima automática: %s."
 msgstr ""
 
-#: includes/Ajustes.php:190
+#: includes/Ajustes.php:197
 msgid "Sincronizar ahora"
 msgstr ""
 
-#: includes/Ajustes.php:195
+#: includes/Ajustes.php:202
 msgid "Registro"
 msgstr ""
 
-#: includes/Ajustes.php:198
+#: includes/Ajustes.php:205
 msgid "Sin entradas."
 msgstr ""
 
-#: includes/Ajustes.php:201
-#: includes/Presentacion.php:409
+#: includes/Ajustes.php:208
+#: includes/Presentacion.php:411
 msgid "Fecha"
 msgstr ""
 
-#: includes/Ajustes.php:201
+#: includes/Ajustes.php:208
 msgid "Resultado"
 msgstr ""
 
-#: includes/Ajustes.php:201
+#: includes/Ajustes.php:208
 msgid "Detalle"
 msgstr ""
 
-#: includes/Ajustes.php:214
+#: includes/Ajustes.php:221
 msgid "Ajustes"
 msgstr ""
 
-#: includes/Ajustes.php:219
+#: includes/Ajustes.php:226
 msgid "Dirección del servicio nacional"
 msgstr ""
 
-#: includes/Ajustes.php:219
+#: includes/Ajustes.php:226
 msgid "Servicio del MCC España del que se leen los Cursillos."
 msgstr ""
 
-#: includes/Ajustes.php:220
+#: includes/Ajustes.php:227
 msgid "Número de la diócesis"
 msgstr ""
 
-#: includes/Ajustes.php:220
+#: includes/Ajustes.php:227
 msgid "Identificador de la diócesis en el servicio nacional (por ejemplo, Valencia es el 46)."
 msgstr ""
 
-#: includes/Ajustes.php:221
+#: includes/Ajustes.php:228
 msgid "Categoría de los Cursillos"
 msgstr ""
 
-#: includes/Ajustes.php:221
+#: includes/Ajustes.php:228
 msgid "Categoría de The Events Calendar en la que se guardan. Se crea si no existe."
 msgstr ""
 
-#: includes/Ajustes.php:224
+#: includes/Ajustes.php:231
 msgid "Sincronización automática"
 msgstr ""
 
-#: includes/Ajustes.php:225
+#: includes/Ajustes.php:232
 msgid "Sincronizar una vez al día"
 msgstr ""
 
-#: includes/Ajustes.php:228
+#: includes/Ajustes.php:235
 msgid "Texto para un Cursillo anulado"
 msgstr ""
 
-#: includes/Ajustes.php:229
+#: includes/Ajustes.php:236
 msgid "Persona de contacto"
 msgstr ""
 
-#: includes/Ajustes.php:230
+#: includes/Ajustes.php:237
 msgid "Teléfono de contacto"
 msgstr ""
 
-#: includes/Ajustes.php:231
+#: includes/Ajustes.php:238
 msgid "WhatsApp de contacto"
 msgstr ""
 
-#: includes/Ajustes.php:231
+#: includes/Ajustes.php:238
 msgid "Con prefijo de país, por ejemplo +34 600 000 000. Si se deja vacío, no se muestra el botón de WhatsApp."
 msgstr ""
 
-#: includes/Ajustes.php:232
+#: includes/Ajustes.php:239
 msgid "Correo de contacto"
 msgstr ""
 
-#: includes/Ajustes.php:233
+#: includes/Ajustes.php:240
 msgid "Nombre del organizador"
 msgstr ""
 
-#: includes/Ajustes.php:233
+#: includes/Ajustes.php:240
 msgid "Cada Cursillo tiene como organizador el Secretariado de su diócesis, con el correo, el teléfono y la web de la ficha de la diócesis en el servicio nacional. Aquí se elige cómo se llama; {diocesis} se sustituye por el nombre de la diócesis. Déjalo vacío para no asignar organizador."
 msgstr ""
 
-#: includes/Ajustes.php:238
+#: includes/Ajustes.php:245
 msgid "Texto de inscripción"
 msgstr ""
 
-#: includes/Ajustes.php:242
+#: includes/Ajustes.php:249
 msgid "Extracto de cada Cursillo"
 msgstr ""
 
-#: includes/Ajustes.php:245
+#: includes/Ajustes.php:252
 msgid "Resumen que se pone a cada Cursillo y que aparece en los listados y al compartir el enlace. Puedes usar {tipo}, {diocesis}, {numero} y {fechas}. Si editas el extracto de un Cursillo a mano, ya no se cambia. Déjalo vacío para no generar extractos."
 msgstr ""
 
-#: includes/Ajustes.php:249
+#: includes/Ajustes.php:256
 msgid "Texto cuando no hay próximo Cursillo"
 msgstr ""
 
-#: includes/Ajustes.php:252
+#: includes/Ajustes.php:259
 msgid "Texto de «Cursillos en otras diócesis»"
 msgstr ""
 
-#: includes/Ajustes.php:255
+#: includes/Ajustes.php:262
 msgid "Aparece encima de la lista de Cursillos de toda España (bloque «Cursillos en otras diócesis» o shortcode [decolores_cursillos_espana])."
 msgstr ""
 
-#: includes/Ajustes.php:258
+#: includes/Ajustes.php:265
 msgid "Texto para redes: Cursillos"
 msgstr ""
 
-#: includes/Ajustes.php:258
+#: includes/Ajustes.php:265
 msgid "Texto para redes: actividades"
 msgstr ""
 
-#: includes/Ajustes.php:263
+#: includes/Ajustes.php:270
 msgid "Se usa en Eventos → Kit para redes. Marcadores: {titulo}, {tipo}, {fechas}, {horario}, {lugar}, {resumen} y {enlace}. Las líneas cuyos marcadores queden vacíos no aparecen. Sin emojis: la base de datos de la web no los guarda."
 msgstr ""
 
-#: includes/Ajustes.php:268
+#: includes/Ajustes.php:275
 msgid "Color principal"
 msgstr ""
 
-#: includes/Ajustes.php:269
+#: includes/Ajustes.php:276
 msgid "Color de acento"
 msgstr ""
 
-#: includes/Ajustes.php:275
+#: includes/Ajustes.php:282
 msgid "Cómo mostrar el próximo Cursillo"
 msgstr ""
 
-#: includes/Ajustes.php:276
+#: includes/Ajustes.php:283
 msgid "En el editor de bloques, añade el bloque «Próximo Cursillo». En cualquier otro sitio, usa el código"
 msgstr ""
 
-#: includes/Ajustes.php:294
+#: includes/Ajustes.php:301
 msgid "Casa habitual"
 msgstr ""
 
-#: includes/Ajustes.php:297
+#: includes/Ajustes.php:304
 msgid "— Ninguna —"
 msgstr ""
 
-#: includes/Ajustes.php:302
+#: includes/Ajustes.php:309
 msgid "Se asigna a los Cursillos que no tienen lugar. Las casas se crean en Eventos → Recintos."
 msgstr ""
 
-#: includes/Ajustes.php:312
-#: includes/Ajustes.php:342
+#: includes/Ajustes.php:319
+#: includes/Ajustes.php:349
 msgid "Imágenes de los Cursillos"
 msgstr ""
 
-#: includes/Ajustes.php:321
+#: includes/Ajustes.php:328
 msgid "Elegir imágenes"
 msgstr ""
 
-#: includes/Ajustes.php:322
+#: includes/Ajustes.php:329
 msgid "Quitar todas"
 msgstr ""
 
-#: includes/Ajustes.php:325
+#: includes/Ajustes.php:332
 msgid "A cada Cursillo sin imagen destacada se le asigna una de estas, siempre la misma para el mismo Cursillo. Si no eliges ninguna, se usan las imágenes de la biblioteca cuyo nombre empieza por «decolores-cursillo»."
 msgstr ""
 
-#: includes/Ajustes.php:343
+#: includes/Ajustes.php:350
 msgid "Usar estas imágenes"
 msgstr ""
 
@@ -521,29 +521,29 @@ msgstr ""
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr ""
 
-#: includes/Presentacion.php:385
+#: includes/Presentacion.php:387
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: includes/Presentacion.php:410
+#: includes/Presentacion.php:412
 #: templates/evento-cursillo.php:136
 msgid "Horario"
 msgstr ""
 
-#: includes/Presentacion.php:411
+#: includes/Presentacion.php:413
 msgid "Todo el día"
 msgstr ""
 
-#: includes/Presentacion.php:419
+#: includes/Presentacion.php:421
 msgid "Hola, me gustaría recibir información sobre «%1$s» (%2$s)."
 msgstr ""
 
-#: includes/Presentacion.php:467
-#: includes/Presentacion.php:521
+#: includes/Presentacion.php:469
+#: includes/Presentacion.php:523
 msgid "Próximo Cursillo"
 msgstr ""
 
-#: includes/Presentacion.php:517
+#: includes/Presentacion.php:519
 msgid "Hola, me gustaría recibir información sobre el %1$s (%2$s)."
 msgstr ""
 

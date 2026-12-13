@@ -56,11 +56,18 @@ final class Ajustes {
 	public const TRADUCIBLES = array( 'texto_inscripcion', 'texto_sin_proximo', 'texto_otras_diocesis', 'contacto_nombre' );
 
 	/**
-	 * Valor de un texto de los ajustes en el idioma de la página. Sin Polylang, el valor tal cual.
+	 * Valor de un texto de los ajustes en el idioma de la página o, si se indica, en el idioma de Polylang
+	 * con ese código (por ejemplo, «va»). Sin Polylang, el valor tal cual.
 	 */
-	public function texto( string $clave ): string {
+	public function texto( string $clave, string $idioma = '' ): string {
 		$valor = $this->get( $clave );
-		return '' !== $valor && function_exists( 'pll__' ) ? (string) pll__( $valor ) : $valor;
+		if ( '' === $valor ) {
+			return $valor;
+		}
+		if ( '' !== $idioma && function_exists( 'pll_translate_string' ) ) {
+			return (string) pll_translate_string( $valor, $idioma );
+		}
+		return function_exists( 'pll__' ) ? (string) pll__( $valor ) : $valor;
 	}
 
 	/**
