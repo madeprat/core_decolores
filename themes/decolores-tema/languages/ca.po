@@ -195,33 +195,37 @@ msgstr "No s'ha pogut crear la pàgina d'inici: %s"
 msgid "Página «Inicio» creada."
 msgstr "Pàgina «Inici» creada."
 
-#: inc/Configurador.php:294
+#: inc/Configurador.php:289
+msgid "La página de inicio estaba hecha con Elementor: ahora muestra el diseño De Colores (lo de Elementor no se ha borrado)."
+msgstr "La pàgina d'inici estava feta amb Elementor: ara mostra el disseny De Colores (el d'Elementor no s'ha esborrat)."
+
+#: inc/Configurador.php:300
 msgid "No se ha podido poner el diseño en la página de inicio: %s"
 msgstr "No s'ha pogut posar el disseny en la pàgina d'inici: %s"
 
-#: inc/Configurador.php:302
-msgid "Diseño De Colores puesto en la página de inicio."
-msgstr "Disseny De Colores posat en la pàgina d'inici."
+#: inc/Configurador.php:309
+msgid "Diseño De Colores %2$s puesto en la página «%1$s»."
+msgstr "Disseny De Colores %2$s posat en la pàgina «%1$s»."
 
-#: inc/Configurador.php:312
+#: inc/Configurador.php:319
 msgid "La página de inicio es ahora la portada."
 msgstr "La pàgina d'inici és ara la portada."
 
-#: inc/Configurador.php:359
+#: inc/Configurador.php:366
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "No s'ha pogut crear el menú «Principal»."
 
-#: inc/Configurador.php:362
+#: inc/Configurador.php:369
 msgid "Menú «Principal» creado."
 msgstr "Menú «Principal» creat."
 
-#: inc/Configurador.php:396
+#: inc/Configurador.php:403
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d secció afegida al menú «%2$s»."
 msgstr[1] "%1$d seccions afegides al menú «%2$s»."
 
-#: inc/Configurador.php:405
+#: inc/Configurador.php:412
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menú «%s» posat en la capçalera."
 

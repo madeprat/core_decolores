@@ -195,33 +195,37 @@ msgstr ""
 msgid "Página «Inicio» creada."
 msgstr ""
 
-#: inc/Configurador.php:294
+#: inc/Configurador.php:289
+msgid "La página de inicio estaba hecha con Elementor: ahora muestra el diseño De Colores (lo de Elementor no se ha borrado)."
+msgstr ""
+
+#: inc/Configurador.php:300
 msgid "No se ha podido poner el diseño en la página de inicio: %s"
 msgstr ""
 
-#: inc/Configurador.php:302
-msgid "Diseño De Colores puesto en la página de inicio."
+#: inc/Configurador.php:309
+msgid "Diseño De Colores %2$s puesto en la página «%1$s»."
 msgstr ""
 
-#: inc/Configurador.php:312
+#: inc/Configurador.php:319
 msgid "La página de inicio es ahora la portada."
 msgstr ""
 
-#: inc/Configurador.php:359
+#: inc/Configurador.php:366
 msgid "No se ha podido crear el menú «Principal»."
 msgstr ""
 
-#: inc/Configurador.php:362
+#: inc/Configurador.php:369
 msgid "Menú «Principal» creado."
 msgstr ""
 
-#: inc/Configurador.php:396
+#: inc/Configurador.php:403
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/Configurador.php:405
+#: inc/Configurador.php:412
 msgid "Menú «%s» puesto en la cabecera."
 msgstr ""
 

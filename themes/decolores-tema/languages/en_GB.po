@@ -195,33 +195,37 @@ msgstr "Could not create the home page: %s"
 msgid "Página «Inicio» creada."
 msgstr "“Home” page created."
 
-#: inc/Configurador.php:294
+#: inc/Configurador.php:289
+msgid "La página de inicio estaba hecha con Elementor: ahora muestra el diseño De Colores (lo de Elementor no se ha borrado)."
+msgstr "The home page was built with Elementor: it now shows the De Colores design (the Elementor content has not been deleted)."
+
+#: inc/Configurador.php:300
 msgid "No se ha podido poner el diseño en la página de inicio: %s"
 msgstr "Could not put the design on the home page: %s"
 
-#: inc/Configurador.php:302
-msgid "Diseño De Colores puesto en la página de inicio."
-msgstr "De Colores design placed on the home page."
+#: inc/Configurador.php:309
+msgid "Diseño De Colores %2$s puesto en la página «%1$s»."
+msgstr "De Colores design %2$s placed on the page “%1$s”."
 
-#: inc/Configurador.php:312
+#: inc/Configurador.php:319
 msgid "La página de inicio es ahora la portada."
 msgstr "The home page is now the site’s front page."
 
-#: inc/Configurador.php:359
+#: inc/Configurador.php:366
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "Could not create the “Principal” menu."
 
-#: inc/Configurador.php:362
+#: inc/Configurador.php:369
 msgid "Menú «Principal» creado."
 msgstr "“Principal” menu created."
 
-#: inc/Configurador.php:396
+#: inc/Configurador.php:403
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d section added to the “%2$s” menu."
 msgstr[1] "%1$d sections added to the “%2$s” menu."
 
-#: inc/Configurador.php:405
+#: inc/Configurador.php:412
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menu “%s” placed in the header."
 
