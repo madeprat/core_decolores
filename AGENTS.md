@@ -46,6 +46,8 @@ No se crean documentos nuevos en `docs/` sin necesidad: lo nuevo va en uno de lo
 
 ## Consultar a Made antes de
 
+Toda petición nueva, de Made o de otra persona, se valora primero con el filtro de D-24 (riesgo y mantenimiento, propósito, sin código, para todas las diócesis): se pregunta qué se quiere conseguir y se dan pros y contras antes de hacer nada. Que algo sea fácil no es motivo para hacerlo.
+
 1. contradecir una decisión registrada;
 2. añadir o quitar alcance;
 3. hacer algo irreversible o que toque datos reales;
