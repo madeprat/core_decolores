@@ -36,7 +36,7 @@ Navegación decidida en D-15, en **castellano, valenciano e inglés** (D-13). La
 | **Postcursillo** | Ultreya, Escuela, formación, oración y acción; calendario de actividades | Texto fijo y Excel | La Ultreya, Ultreya de San Pablo, Oración de la Ultreya, La Escuela, Formación, Oración, Acción |
 | **Palancas** | «El mundo está de Cursillo» y envío de palancas | Automático (E3) | — |
 | **Actualidad** | Calendario completo y noticias | Automático; noticias solo cuando las haya | Calendario, Noticias, Entradas |
-| Pie | Colabora, Contacto, páginas legales | Texto fijo | Colabora, Contacto, Política de cookies (UE), Política de privacidad, Protección de datos en formularios |
+| Pie | Contacto y logotipo de la diócesis, enlaces, redes y canal de WhatsApp; debajo, páginas legales (Colabora, cookies, privacidad) | Automático, con los datos de los ajustes; páginas legales, texto fijo | Colabora, Contacto, Política de cookies (UE), Política de privacidad, Protección de datos en formularios |
 
 Tema: hijo de Kadence (D-16). **La portada es una sola página larga con todas las secciones** y menú fijo con enlaces a cada una (D-18); los textos largos siguen en sus páginas, enlazados con «Leer más». Traducción: Polylang gratuito (D-13).
 
@@ -44,7 +44,7 @@ Cada Cursillo y cada actividad tiene **su propia página**:
 - botones para compartir;
 - imagen, fechas y horario, y lugar con «Cómo llegar»;
 - cuenta atrás;
-- inscripción o más información;
+- inscripción (en los Cursillos de la diócesis, el formulario «te llamamos» y las formas de contactar que elija cada diócesis) o más información;
 - organizador, «Añadir a mi calendario» y los siguientes eventos.
 
 ## 4. Cómo se gestiona durante el año
@@ -65,14 +65,14 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 |---|---|---|
 | **WordPress** | Gestor de contenidos, en el hosting del Secretariado | En uso |
 | **The Events Calendar** (gratuito) | Base de los eventos: calendario, lugares, organizadores, suscripción | En uso (D-10) |
-| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | E1: construido |
+| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción, kit para redes con plan de publicación, y redes y canal de WhatsApp de la diócesis | E1 y E4: construido |
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
 | **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | E2: construido |
 | **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): en uso |
 | **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios y mural | E3 (D-21): construido |
 | **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): construido |
-| **Redes** | Publicación asistida en Facebook, Instagram y WhatsApp y canal de WhatsApp, dentro de `decolores-actividades` (D-23) | E4 |
-| **`decolores-inscripcion`** (propio) | Inscripción «te llamamos» a los Cursillos, seguimiento hasta confirmar la plaza y borrado automático; pago solo si lo decide el Secretariado | E5 (D-22): construido |
+| **Redes** | Publicación asistida en Facebook, Instagram y WhatsApp y canal de WhatsApp, dentro de `decolores-actividades` (D-23) | E4: construido |
+| **`decolores-inscripcion`** (propio) | Inscripción «te llamamos» en la página de cada Cursillo, formas de contacto que elige cada diócesis, seguimiento hasta confirmar la plaza y borrado automático; sin pago | E5 (D-22): comprobado en la réplica |
 | **Asistente** | Bot de ayuda que responde con el contenido de la web | E6 |
 | **Zona de dirigentes** | Área privada con la Escuela; LearnPress u otro plugin si hace falta | Más adelante (D-15) |
 
@@ -94,9 +94,9 @@ En `decolores-actividades`:
 - **Kit para redes:** imagen para publicación y para estados, y texto con el enlace, de cada evento; plan de cuándo publicar cada uno (anuncio, una semana antes, víspera y, en los Cursillos, durante el Cursillo), aviso por correo a quien publica y compartir desde el móvil en Instagram, Facebook y WhatsApp.
 - **Redes y canal de WhatsApp** de la diócesis configurables; el tema los muestra en el pie.
 
-En `decolores-tema`: portada de una página con su asistente (portada, «Leer más», menú con el botón «Palancas» y banderas, idiomas), franja de novedades bajo el menú, noticia destacada en la bienvenida, pie único con contacto y enlaces, y diseño común de páginas interiores y noticias.
+En `decolores-tema`: portada de una página con su asistente (portada, «Leer más», menú con el botón «Palancas» y banderas, idiomas, páginas de Inscripción, Palancas y otras diócesis), franja de novedades bajo el menú, noticia destacada en la bienvenida, pie único con contacto, logotipo de la diócesis, enlaces, redes y canal de WhatsApp, páginas de evento a ancho completo y diseño común de páginas interiores y noticias.
 
-En `decolores-inscripcion`: formulario corto para inscribirse (o pedir información sin fecha), avisos al Secretariado, seguimiento de cada persona hasta confirmar su plaza, descarga para la Intendencia y borrado automático de los datos.
+En `decolores-inscripcion`: formulario corto en la página de cada Cursillo, que se abre con «Quiero inscribirme», y página «Inscripción» para quien aún no sabe la fecha; formas de contactar que elige cada diócesis (formulario, teléfono, WhatsApp, correo, en persona); avisos al Secretariado, seguimiento de cada persona hasta confirmar su plaza, descarga para la Intendencia y borrado automático de los datos.
 
 En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo de los Cursillos, palancas al momento para los de la diócesis, mural, próximos Cursillos, y cartas de palanca anónimas por número de participante.
 
@@ -147,7 +147,7 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | E2 · Tema | La web completa con el mapa del sitio, en tres idiomas, sin OceanWP ni Elementor | Hecha en la réplica |
 | E3 · Palancas | «El mundo está de Cursillo» y cartas de palanca anónimas | Construida; validación en la réplica |
 | E4 · Redes | Publicación asistida en Facebook, Instagram y WhatsApp (D-23) y canal de WhatsApp en la web | Construida, sin instalar |
-| E5 · Inscripción | Inscripción a los Cursillos con seguimiento | En pruebas en la réplica |
+| E5 · Inscripción | Inscripción a los Cursillos con seguimiento | Comprobada en la réplica |
 | E6 · Asistente | Bot de ayuda sobre el contenido de la web | Pendiente |
 | Más adelante | Zona de dirigentes y Escuela | — |
 
