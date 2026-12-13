@@ -1,9 +1,9 @@
 === De Colores ===
-Contributors: secretariadocursillosvalencia
+Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.10.1
+Stable tag: 0.10.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,9 +21,14 @@ Colores, logotipo, cabecera (fija o no), pie y menús se configuran en Aparienci
 
 == Copyright ==
 
+De Colores, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
+
 Montserrat (c) The Montserrat Project Authors y Libre Baskerville (c) Impallari Type, con licencia SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt). Imágenes de assets/imagenes: del Secretariado de Cursillos de Cristiandad de Valencia, GPL-2.0-or-later como el resto del tema.
 
 == Changelog ==
+
+= 0.10.2 · 13/12/2026 =
+* Noticias: el título queda debajo de la foto también con la foto «por detrás» de Kadence. Autoría: Madelaine Rosalía Castro Taks.
 
 = 0.10.1 · 13/12/2026 =
 * Imágenes centradas de nuevo centradas; en las noticias, el título ya no queda tapado por la foto.

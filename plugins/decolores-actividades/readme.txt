@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.14.0
+Stable tag: 0.14.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,14 @@ Ajustes en Eventos → De Colores.
 
 Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.txt), reducida a los caracteres del castellano y el valenciano.
 
+== Copyright ==
+
+De Colores · Actividades, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
+
 == Changelog ==
+
+= 0.14.1 · 13/12/2026 =
+* Autoría: Madelaine Rosalía Castro Taks.
 
 = 0.14.0 · 13/12/2026 =
 * Los tipos de Cursillo (Mixto, Hombres, Mujeres, Jóvenes, Matrimonios) salen en el idioma de la página.

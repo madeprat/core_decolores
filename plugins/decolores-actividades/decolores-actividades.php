@@ -2,11 +2,12 @@
 /**
  * Plugin Name:       De Colores · Actividades
  * Description:       Cursillos del servicio nacional del MCC España y actividades desde Excel como eventos de The Events Calendar, con página de evento, cuenta atrás, Cursillos de otras diócesis, calendario de suscripción y kit para redes.
- * Version:           0.14.0
+ * Version:           0.14.1
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Requires Plugins:  the-events-calendar
- * Author:            Madelaine Rosalía Castro
+ * Author:            Madelaine Rosalía Castro Taks
+ * Author URI:        https://prat-cas.com
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Update URI:        https://github.com/madeprat/core_decolores
@@ -23,7 +24,7 @@ if ( defined( 'DECOLORES_ACTIVIDADES_VERSION' ) ) {
 	return;
 }
 
-define( 'DECOLORES_ACTIVIDADES_VERSION', '0.14.0' );
+define( 'DECOLORES_ACTIVIDADES_VERSION', '0.14.1' );
 define( 'DECOLORES_ACTIVIDADES_FILE', __FILE__ );
 define( 'DECOLORES_ACTIVIDADES_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DECOLORES_ACTIVIDADES_URL', plugin_dir_url( __FILE__ ) );
