@@ -3,7 +3,7 @@ Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,9 @@ Necesita The Events Calendar. Los Cursillos son los eventos de la categoría de 
 De Colores · Palancas, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 
 == Changelog ==
+
+= 0.3.1 · 13/12/2026 =
+* El bloque lleva título y explicación, y el aviso de «ninguno abierto» dice que las cartas son para los Cursillos de nuestra diócesis.
 
 = 0.3.0 · 13/12/2026 =
 * Botón «Crear la página» en el panel: página «Palancas» con los bloques «El mundo está de Cursillo» y «Cartas de palanca» (los de los plugins activos), en todos los idiomas.

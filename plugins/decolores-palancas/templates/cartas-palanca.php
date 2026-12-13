@@ -11,12 +11,14 @@ defined( 'ABSPATH' ) || exit;
 $v = $datos['valores'];
 ?>
 <section class="decolores-cartas" id="decolores-cartas">
+	<h2 class="de-cartas__titulo"><?php esc_html_e( 'Cartas de palanca', 'decolores' ); ?></h2>
+	<p class="de-cartas__intro"><?php esc_html_e( 'Escribe una carta a quienes viven un Cursillo de nuestra diócesis: a un participante por su número, nunca por su nombre, o a todos. La recibirán impresa durante el Cursillo.', 'decolores' ); ?></p>
 	<?php if ( $datos['enviada'] ) : ?>
 		<p class="de-cartas__aviso is-ok" role="status"><?php esc_html_e( 'Tu carta ha llegado. La Intendencia la imprimirá y la entregará durante el Cursillo. ¡De Colores!', 'decolores' ); ?></p>
 	<?php endif; ?>
 
 	<?php if ( ! $datos['cursillos'] ) : ?>
-		<p class="de-cartas__vacio"><?php esc_html_e( 'Ahora mismo no hay ningún Cursillo abierto a cartas de palanca. Se abren unos días antes de cada Cursillo.', 'decolores' ); ?></p>
+		<p class="de-cartas__vacio"><?php esc_html_e( 'Las cartas se abren unos días antes de cada Cursillo de nuestra diócesis. Ahora mismo no hay ninguno abierto: vuelve a esta página cuando se acerque el próximo.', 'decolores' ); ?></p>
 	<?php else : ?>
 		<?php if ( $datos['error'] ) : ?>
 			<p class="de-cartas__aviso is-error" role="alert"><?php echo esc_html( $datos['error'] ); ?></p>

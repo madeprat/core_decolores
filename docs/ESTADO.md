@@ -8,7 +8,7 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 
 - **E1 · Cursillos y actividades:** construida e instalada. Falta la comprobación completa (acciones pendientes).
 - **E2 · Tema:** terminada. Portada de una página en castellano, valenciano e inglés; páginas interiores y noticias con diseño común; textos y traducciones aprobados por el Secretariado (D-20); sin OceanWP ni Elementor.
-- **E3 · Palancas:** instalada en la réplica, en pruebas: cartas de palanca anónimas (`decolores-palancas` 0.3.0) y «El mundo está de Cursillo» (`decolores-mundo` 0.4.1, con las funciones de tripodapp); ambos leen los Cursillos propios de los eventos de la web, sincronizados o no (D-21).
+- **E3 · Palancas:** instalada en la réplica, en pruebas: cartas de palanca anónimas (`decolores-palancas` 0.3.1) y «El mundo está de Cursillo» (`decolores-mundo` 0.5.0, rediseñado, con las funciones de tripodapp); ambos leen los Cursillos propios de los eventos de la web, sincronizados o no (D-21).
 
 ## Componentes
 
@@ -16,8 +16,8 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 |---|---|---|---|
 | `decolores-actividades` | 0.15.1 | 0.14.1 instalada (la 0.15.1 funciona igual) | — |
 | `decolores-tema` | 0.14.2 | 0.10.3 comprobada; 0.11.0 por confirmar | — |
-| `decolores-palancas` | 0.3.0 | 0.3.0, en pruebas | — |
-| `decolores-mundo` | 0.4.1 | 0.4.0, en pruebas | — |
+| `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
+| `decolores-mundo` | 0.5.0 | 0.4.1, en pruebas | — |
 
 Los ZIP están en `versiones/`.
 
