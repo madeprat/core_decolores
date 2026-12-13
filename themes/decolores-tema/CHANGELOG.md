@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.23.0 · 13/12/2026
+
+- Pie sin repeticiones: el copyright de Kadence repetía «Secretariado de los Cursillos de Cristiandad · Diócesis de Valencia», que ya está arriba. Ahora el pie lleva su propia línea con el año y los enlaces legales (los documentos de Complianz o, sin Complianz, la política de privacidad de WordPress) y el pie de Kadence se oculta.
+- Con logotipo de la diócesis, no se repite «Diócesis de …» en texto: lo dice el logotipo (y su texto alternativo).
+
 ## 0.22.0 · 13/12/2026
 
 - El pie enlaza el canal de WhatsApp de la diócesis (De Colores · Actividades 0.18.0): en el icono de WhatsApp de «Síguenos» y con «Sigue nuestro canal de WhatsApp». Sin canal, el icono lleva al WhatsApp de contacto, como antes.

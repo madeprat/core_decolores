@@ -2,8 +2,8 @@
 /**
  * Pie de la web, en todas las páginas: franja de colores, contacto y logotipo de la diócesis, enlaces («Descubre» y
  * «Vida de comunidad») y redes. Sustituye a la sección «Contacto» de la portada, que con el pie de Kadence
- * parecía un segundo pie. Debajo queda la fila de Kadence con el copyright y los enlaces legales, con el
- * mismo fondo.
+ * parecía un segundo pie. Debajo, en una sola línea, el año y los enlaces legales; el pie de Kadence se
+ * oculta para no repetir el nombre del Secretariado.
  *
  * @package DeColores\Tema
  */
@@ -26,6 +26,9 @@ final class Pie {
 	public static function registrar(): void {
 		add_action( 'get_footer', array( self::class, 'pintar' ) );
 		add_action( 'customize_register', array( self::class, 'personalizador' ), 20 );
+		// El pie de Kadence (copyright y enlaces legales) repetía lo que ya dice este pie: la línea legal va
+		// aquí y el de Kadence se oculta.
+		add_filter( 'body_class', static fn( array $clases ): array => array_merge( $clases, array( 'dc-pie-propio' ) ) );
 		// Las portadas hechas antes llevan cosas que ya no van ahí (la sección «Contacto», que ahora está
 		// en el pie, y los botones bajo la cuenta atrás): se dejan de pintar.
 		add_filter( 'render_block', array( self::class, 'quitar_contacto' ), 10, 2 );
@@ -142,9 +145,13 @@ final class Pie {
 			<div class="dc-pie__columnas">
 				<div class="dc-pie__columna">
 					<h2 class="dc-pie__titulo"><?php esc_html_e( 'Cursillos de Cristiandad', 'decolores' ); ?></h2>
-					<?php /* translators: %s: nombre de la diócesis */ ?>
-					<p><?php echo esc_html( sprintf( __( 'Diócesis de %s', 'decolores' ), $d['diocesis'] ) ); ?></p>
-					<?php echo self::logo( (string) $d['diocesis'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- imagen de WordPress y dirección escapada. ?>
+					<?php $logo = self::logo( (string) $d['diocesis'] ); ?>
+					<?php if ( '' !== $logo ) : ?>
+						<?php echo $logo; // phpcs:ignore WordPress.Security.EscapeOutput -- imagen de WordPress y dirección escapada. ?>
+					<?php else : ?>
+						<?php /* translators: %s: nombre de la diócesis */ ?>
+						<p><?php echo esc_html( sprintf( __( 'Diócesis de %s', 'decolores' ), $d['diocesis'] ) ); ?></p>
+					<?php endif; ?>
 					<?php if ( '' !== $d['direccion'] ) : ?>
 						<p><?php echo esc_html( $d['direccion'] ); ?></p>
 					<?php endif; ?>
@@ -173,8 +180,27 @@ final class Pie {
 					</div>
 				<?php endif; ?>
 			</div>
+			<div class="dc-pie__legal">
+				<span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?></span>
+				<?php echo self::legales(); // phpcs:ignore WordPress.Security.EscapeOutput -- enlaces de Complianz o de WordPress, ya escapados. ?>
+			</div>
 		</footer>
 		<?php
+	}
+
+	/**
+	 * Enlaces legales: los documentos de Complianz si está activo; si no, la política de privacidad de
+	 * Ajustes → Privacidad.
+	 */
+	private static function legales(): string {
+		if ( shortcode_exists( 'cmplz-document-links' ) ) {
+			$html = trim( (string) do_shortcode( '[cmplz-document-links]' ) );
+			if ( '' !== $html ) {
+				return '<span class="dc-pie__documentos">' . $html . '</span>';
+			}
+		}
+		$privacidad = function_exists( 'get_the_privacy_policy_link' ) ? (string) get_the_privacy_policy_link() : '';
+		return '' !== $privacidad ? '<span class="dc-pie__documentos">' . $privacidad . '</span>' : '';
 	}
 
 	/**

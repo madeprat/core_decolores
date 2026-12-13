@@ -5,7 +5,7 @@ Description:       Tema hijo de Kadence para las webs de los Secretariados de Cu
 Author:            Madelaine Rosalía Castro Taks
 Author URI:        https://prat-cas.com
 Template:          kadence
-Version:           0.22.0
+Version:           0.23.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -1249,5 +1249,41 @@ body.single-tribe_events.content-width-narrow .content-container.site-container 
 .dc-pie .dc-pie__canal a {
 	text-decoration: underline;
 	text-underline-offset: 3px;
+}
+
+/* Línea legal del pie: año y documentos legales en una sola línea. El pie de Kadence se oculta: repetía el
+   nombre del Secretariado que ya está arriba. */
+body.dc-pie-propio #colophon {
+	display: none !important;
+}
+
+.dc-pie .dc-pie__legal {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px 18px;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 18px 24px 26px;
+	border-top: 1px solid rgba(255, 255, 255, 0.14);
+	color: rgba(255, 255, 255, 0.72);
+	font-size: 14px;
+	text-align: center;
+}
+
+.dc-pie .dc-pie__documentos,
+.dc-pie .dc-pie__documentos * {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dc-pie .dc-pie__documentos a {
+	margin: 0 6px;
+}
+
+.dc-pie .dc-pie__documentos br {
+	display: none;
 }
 

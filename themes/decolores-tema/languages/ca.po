@@ -3,7 +3,7 @@ msgstr "Project-Id-Version: decolores\nLanguage: ca\nMIME-Version: 1.0\nContent-
 
 #: functions.php:87
 #: inc/Novedades.php:40
-#: inc/Pie.php:36
+#: inc/Pie.php:39
 msgid "De Colores"
 msgstr "De Colores"
 
@@ -86,7 +86,7 @@ msgid "Noticias"
 msgstr "Notícies"
 
 #: inc/Configurador.php:73
-#: inc/Pie.php:123
+#: inc/Pie.php:126
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
 msgstr "El Moviment"
@@ -175,7 +175,7 @@ msgid "— Ninguna: lleva a la sección —"
 msgstr "— Cap: porta a la secció —"
 
 #: inc/Configurador.php:305
-#: inc/Pie.php:128
+#: inc/Pie.php:131
 #: patterns/seccion-precursillo.php:88
 msgid "Inscripción"
 msgstr "Inscripció"
@@ -185,7 +185,7 @@ msgid "Crear la página «Inscripción» con el formulario en todos los idiomas 
 msgstr "Crear la pàgina «Inscripció» amb el formulari en tots els idiomes (o afegir-li'l si li falta). Els botons «Vull inscriure'm» porten a ella."
 
 #: inc/Configurador.php:310
-#: inc/Pie.php:132
+#: inc/Pie.php:135
 msgid "Palancas"
 msgstr "Palanques"
 
@@ -349,63 +349,63 @@ msgstr "Pròximament"
 msgid "Noticia"
 msgstr "Notícia"
 
-#: inc/Pie.php:46
+#: inc/Pie.php:49
 msgid "Logotipo de la diócesis en el pie"
 msgstr "Logotip de la diòcesi al peu"
 
-#: inc/Pie.php:47
+#: inc/Pie.php:50
 msgid "El de la diócesis o archidiócesis. Sale en el pie de todas las páginas, sobre un fondo blanco. Mejor un PNG de fondo transparente."
 msgstr "El de la diòcesi o arxidiòcesi. Ix al peu de totes les pàgines, sobre un fons blanc. Millor un PNG de fons transparent."
 
-#: inc/Pie.php:57
+#: inc/Pie.php:60
 msgid "Enlace del logotipo de la diócesis"
 msgstr "Enllaç del logotip de la diòcesi"
 
-#: inc/Pie.php:58
+#: inc/Pie.php:61
 msgid "La web de la diócesis. Vacío: el logotipo no lleva enlace."
 msgstr "La web de la diòcesi. Buit: el logotip no porta enllaç."
 
-#: inc/Pie.php:76
-#: inc/Pie.php:146
+#: inc/Pie.php:79
+#: inc/Pie.php:153
 #: patterns/seccion-bienvenida.php:19
 msgid "Diócesis de %s"
 msgstr "Diòcesi de %s"
 
-#: inc/Pie.php:124
+#: inc/Pie.php:127
 msgid "Próximos Cursillos"
 msgstr "Pròxims Cursillos"
 
-#: inc/Pie.php:135
+#: inc/Pie.php:138
 msgid "Ultreyas"
 msgstr "Ultreyes"
 
-#: inc/Pie.php:136
+#: inc/Pie.php:139
 msgid "Escuela"
 msgstr "Escola"
 
-#: inc/Pie.php:137
+#: inc/Pie.php:140
 msgid "Calendario"
 msgstr "Calendari"
 
-#: inc/Pie.php:144
+#: inc/Pie.php:147
 #: patterns/seccion-bienvenida.php:27
 msgid "Cursillos de Cristiandad"
 msgstr "Cursillos de Cristiandad"
 
-#: inc/Pie.php:158
+#: inc/Pie.php:165
 msgid "Descubre"
 msgstr "Descobreix"
 
-#: inc/Pie.php:159
+#: inc/Pie.php:166
 msgid "Vida de comunidad"
 msgstr "Vida de comunitat"
 
-#: inc/Pie.php:162
+#: inc/Pie.php:169
 #: patterns/seccion-contacto.php:56
 msgid "Síguenos"
 msgstr "Segueix-nos"
 
-#: inc/Pie.php:171
+#: inc/Pie.php:178
 msgid "Sigue nuestro canal de WhatsApp"
 msgstr "Seguix el nostre canal de WhatsApp"
 
