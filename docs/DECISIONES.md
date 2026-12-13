@@ -80,3 +80,4 @@
 - 13/12/2026 · E2 · `decolores-actividades` 0.9.0: bloque «Próximas actividades» (todo lo que no es Cursillo, sin anuladas) para Inicio y Postcursillo, con el mismo diseño que el pie de la página de evento; `decolores-tema` 0.2.0 lo usa en sus patrones · D-15 · Claude
 - 13/12/2026 · E2 · `decolores-actividades` 0.10.0 y `decolores-tema` 0.3.0: traducciones al valenciano (`ca`) y al inglés (`en_GB`); textos de los ajustes que se ven en la web traducibles en Polylang («Traducciones de cadenas»). Herramienta `tools/traducciones.py` (sin gettext ni WP-CLI) y paso en la CI · D-13 · Claude
 - 13/12/2026 · E2 · Valenciano con el código `ca` y no `ca_valencia`, por falta de paquete de idioma; eventos sin traducir (visibles en todos los idiomas) · D-13 · Claude
+- 13/12/2026 · E2 · Tema activado en la réplica: la página del Cursillo se ve bien con Kadence sin tocar el plugin. Los ajustes propios de OceanWP del plugin se quitarán cuando se retire OceanWP · D-16 · Made
