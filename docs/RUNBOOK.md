@@ -44,8 +44,9 @@ Primero en la réplica. Antes, una copia de seguridad.
 3. Si avisa de que hay contenidos sin idioma, pulsa **asignarlos al idioma predeterminado**.
 4. **Idiomas → Ajustes → Modificación de la URL**: «El idioma se establece a partir del nombre del directorio» y marca «Ocultar el código de URL para el idioma predeterminado». Así el castellano sigue en las direcciones de siempre y el resto va en `/va/` y `/en/`.
 5. **Idiomas → Ajustes → Tipos de contenido y taxonomías personalizadas**: **no** marques Eventos, Recintos, Organizadores ni Categorías de eventos. Así se ven en todos los idiomas (D-13).
-6. **Apariencia → Menús**: un menú por idioma, asignado a la ubicación de la cabecera de cada idioma. En cada uno, añade el elemento **Selector de idioma**.
-7. Las páginas se traducen desde su lista, con el **+** de la columna de cada idioma.
+6. **Apariencia → Configurar De Colores**, apartado **Idiomas**, marca «Crear o actualizar la portada traducida y su menú» y pulsa **Guardar y configurar**: crea la portada en valenciano y en inglés, enlazada con la de castellano, y los menús «Principal (Valencià)» y «Principal (English)».
+7. **Apariencia → Menús → Gestionar ubicaciones**: asigna a la cabecera de cada idioma su menú «Principal». En cada menú, añade el elemento **Selector de idioma**.
+8. Las demás páginas se traducen desde su lista, con el **+** de la columna de cada idioma. Los «Leer más» de cada portada llevan a la traducción de la página cuando existe; para que la usen, vuelve a pulsar **Guardar y configurar**.
 
 Los textos de los ajustes del plugin que se ven en la web se traducen en **Idiomas → Traducciones de cadenas**, grupo «De Colores».
 

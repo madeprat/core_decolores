@@ -10,8 +10,8 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.12.1 (`versiones/decolores-actividades.zip`) | 0.12.0 instalada; pendiente la 0.12.1 | — |
-| `decolores-tema` | 0.7.3 (`versiones/decolores-tema.zip`) | Activo con la 0.7.2, portada montada y vista bien | — |
+| `decolores-actividades` | 0.13.0 (`versiones/decolores-actividades.zip`) | 0.12.1 instalada; pendiente la 0.13.0 | — |
+| `decolores-tema` | 0.8.0 (`versiones/decolores-tema.zip`) | Activo con la 0.7.2, portada montada y vista bien; pendiente la 0.8.0 | — |
 
 ## Entregas
 
@@ -36,7 +36,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
-| Made | En la réplica: actualizar a `decolores-tema` 0.7.3 (solo estilos); siguiente paso de la E2: Polylang (`RUNBOOK.md`, «Idiomas») |
+| Made | En la réplica: actualizar a `decolores-actividades` 0.13.0 y `decolores-tema` 0.8.0; instalar y configurar Polylang (`RUNBOOK.md`, «Idiomas»), con la portada en cada idioma desde el asistente |
 | Made | Con las páginas en castellano listas: instalar y configurar Polylang en la réplica (`RUNBOOK.md`, «Idiomas») |
 | Secretariado | Revisar las traducciones al valenciano y al inglés (`languages/*.po` o en la propia web) |
 | Made | Nombrar suplentes de cada rol |

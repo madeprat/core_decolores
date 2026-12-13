@@ -13,7 +13,7 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.7.3';
+const VERSION = '0.8.0';
 
 require __DIR__ . '/inc/Configurador.php';
 
@@ -70,8 +70,9 @@ function imagen( string $archivo ): string {
  * @return array<string,string>
  */
 function datos_sitio(): array {
-	$base  = array_fill_keys( array( 'diocesis', 'direccion', 'telefono', 'tel_href', 'email', 'whatsapp', 'contacto_nombre', 'facebook', 'instagram', 'web', 'texto_inscripcion' ), '' );
-	$datos = apply_filters( 'decolores_datos_sitio', $base ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+	$base           = array_fill_keys( array( 'diocesis', 'direccion', 'telefono', 'tel_href', 'email', 'whatsapp', 'contacto_nombre', 'facebook', 'instagram', 'web', 'texto_inscripcion' ), '' );
+	$base['idioma'] = Configurador::idioma();
+	$datos          = apply_filters( 'decolores_datos_sitio', $base ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	$datos = array_map( 'strval', array_merge( $base, is_array( $datos ) ? $datos : array() ) );
 	if ( '' === $datos['diocesis'] ) {
 		$datos['diocesis'] = (string) get_bloginfo( 'name' );

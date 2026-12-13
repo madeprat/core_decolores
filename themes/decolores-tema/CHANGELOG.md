@@ -1,5 +1,11 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.8.0 · 13/12/2026
+
+- Con Polylang activo, el asistente tiene un apartado «Idiomas»: crea o actualiza la portada en cada idioma (con los textos del tema traducidos, la persona de contacto y la inscripción de Traducciones de cadenas y los «Leer más» llevando a la traducción de cada página si existe), la enlaza como traducción de la portada de origen y crea un menú «Principal (idioma)» con las secciones de esa portada. Cada menú se asigna a su idioma en Apariencia → Menús → Gestionar ubicaciones.
+- Las traducciones del tema y del plugin se cargan a mano al generar cada idioma: comparten el dominio «decolores» y WordPress solo recuerda una carpeta por dominio.
+- Necesita De Colores · Actividades 0.13.0 para que los datos de la diócesis salgan en cada idioma.
+
 ## 0.7.3 · 13/12/2026
 
 - «Últimas noticias»: una entrada sin imagen destacada muestra en su lugar una franja azul con el icono de un periódico, del mismo alto que las fotos, para que las tarjetas queden iguales. Solo estilos: no hace falta volver a montar la portada.

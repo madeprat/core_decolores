@@ -1,5 +1,9 @@
 # Changelog · De Colores · Actividades
 
+## 0.13.0 · 13/12/2026
+
+- El filtro `decolores_datos_sitio` acepta la clave `idioma` (código de Polylang, p. ej. `va`): la persona de contacto y el texto de inscripción salen en ese idioma, con lo escrito en Idiomas → Traducciones de cadenas. Lo usa el tema para montar la portada en cada idioma.
+
 ## 0.12.1 · 13/12/2026
 
 - «Próximas actividades» (bloque y pie de la página de evento): una actividad sin imagen destacada muestra en su lugar un recuadro azul con el día y el mes, del mismo tamaño que la foto. Así las tarjetas quedan iguales aunque unas tengan foto y otras no.

@@ -168,12 +168,14 @@ final class Presentacion {
 
 	/**
 	 * Datos de la diócesis para el tema (filtro «decolores_datos_sitio»): nombre de la diócesis, contacto
-	 * del Secretariado y texto de inscripción. Manda lo escrito en los ajustes; lo que falte sale de la ficha del servicio nacional.
+	 * del Secretariado y texto de inscripción. Si el tema pide un idioma (clave «idioma», código de Polylang),
+	 * los textos traducibles salen en ese idioma. Manda lo escrito en los ajustes; lo que falte sale de la ficha del servicio nacional.
 	 *
 	 * @param array<string,string> $datos Valores recibidos.
 	 * @return array<string,string>
 	 */
 	public function datos_sitio( $datos ): array {
+		$idioma   = is_array( $datos ) ? sanitize_key( (string) ( $datos['idioma'] ?? '' ) ) : '';
 		$ficha    = ( new Completador( $this->ajustes ) )->ficha_diocesis( $this->ajustes->get( 'diocesis_id' ), true ) ?? array();
 		$telefono = $this->ajustes->get( 'contacto_telefono' );
 		$telefono = self::telefono_legible( '' !== $telefono ? $telefono : (string) ( $ficha['telefono'] ?? '' ) );
@@ -188,11 +190,11 @@ final class Presentacion {
 				'tel_href'        => $telefono ? 'tel:' . preg_replace( '/[^\d+]/', '', $telefono ) : '',
 				'email'           => sanitize_email( $this->ajustes->get( 'contacto_email' ) ?: (string) ( $ficha['email'] ?? '' ) ),
 				'whatsapp'        => $whatsapp ? 'https://wa.me/' . $whatsapp : '',
-				'contacto_nombre' => $this->ajustes->texto( 'contacto_nombre' ),
+				'contacto_nombre' => $this->ajustes->texto( 'contacto_nombre', $idioma ),
 				'facebook'        => (string) ( $ficha['facebook'] ?? '' ),
 				'instagram'       => (string) ( $ficha['instagram'] ?? '' ),
 				'web'             => (string) ( $ficha['web'] ?? '' ),
-				'texto_inscripcion' => $this->ajustes->texto( 'texto_inscripcion' ),
+				'texto_inscripcion' => $this->ajustes->texto( 'texto_inscripcion', $idioma ),
 			)
 		);
 	}

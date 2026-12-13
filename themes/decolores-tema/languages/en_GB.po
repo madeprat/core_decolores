@@ -5,227 +5,256 @@ msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nConte
 msgid "De Colores"
 msgstr "De Colores"
 
-#: inc/Configurador.php:35
+#: inc/Configurador.php:48
 msgid "El Movimiento («Conoce el Movimiento»)"
 msgstr "The Movement (“Get to know the Movement”)"
 
-#: inc/Configurador.php:36
+#: inc/Configurador.php:49
 #: patterns/seccion-bienvenida.php:40
 msgid "Qué es un Cursillo"
 msgstr "What a Cursillo is"
 
-#: inc/Configurador.php:37
+#: inc/Configurador.php:50
 #: patterns/seccion-precursillo.php:57
 msgid "Haz un Stop en tu vida"
 msgstr "Take a break in your life"
 
-#: inc/Configurador.php:38
+#: inc/Configurador.php:51
 #: patterns/seccion-precursillo.php:61
 msgid "Conoce a Cristo"
 msgstr "Get to know Christ"
 
-#: inc/Configurador.php:39
+#: inc/Configurador.php:52
 #: patterns/seccion-precursillo.php:65
 msgid "Conoce a la Iglesia"
 msgstr "Get to know the Church"
 
-#: inc/Configurador.php:40
+#: inc/Configurador.php:53
 #: patterns/seccion-precursillo.php:69
 msgid "Lánzate hacia una vida mejor"
 msgstr "Launch out towards a better life"
 
-#: inc/Configurador.php:41
+#: inc/Configurador.php:54
 msgid "Cursillos en otras diócesis"
 msgstr "Cursillos in other dioceses"
 
-#: inc/Configurador.php:42
+#: inc/Configurador.php:55
 msgid "La Ultreya"
 msgstr "The Ultreya"
 
-#: inc/Configurador.php:43
+#: inc/Configurador.php:56
 #: patterns/seccion-postcursillo.php:44
 msgid "La Escuela"
 msgstr "The School"
 
-#: inc/Configurador.php:44
+#: inc/Configurador.php:57
 #: patterns/seccion-tripode.php:47
 msgid "Oración"
 msgstr "Prayer"
 
-#: inc/Configurador.php:45
+#: inc/Configurador.php:58
 #: patterns/seccion-tripode.php:51
 msgid "Formación"
 msgstr "Formation"
 
-#: inc/Configurador.php:46
+#: inc/Configurador.php:59
 #: patterns/seccion-tripode.php:55
 msgid "Acción"
 msgstr "Action"
 
-#: inc/Configurador.php:47
+#: inc/Configurador.php:60
 msgid "Noticias"
 msgstr "News"
 
-#: inc/Configurador.php:58
-#: inc/Configurador.php:269
+#: inc/Configurador.php:71
+#: inc/Configurador.php:297
+#: inc/Configurador.php:426
 msgid "Inicio"
 msgstr "Home"
 
-#: inc/Configurador.php:59
+#: inc/Configurador.php:72
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
 msgstr "The Movement"
 
-#: inc/Configurador.php:60
+#: inc/Configurador.php:73
 #: patterns/seccion-precursillo.php:44
 msgid "Precursillo"
 msgstr "Before the Cursillo"
 
-#: inc/Configurador.php:61
+#: inc/Configurador.php:74
 #: patterns/seccion-postcursillo.php:27
 msgid "Postcursillo"
 msgstr "After the Cursillo"
 
-#: inc/Configurador.php:62
+#: inc/Configurador.php:75
 #: patterns/seccion-actualidad.php:19
 msgid "Actualidad"
 msgstr "News and events"
 
-#: inc/Configurador.php:63
+#: inc/Configurador.php:76
 #: patterns/seccion-contacto.php:33
 msgid "Contacto"
 msgstr "Contact"
 
-#: inc/Configurador.php:94
-#: inc/Configurador.php:95
-#: inc/Configurador.php:176
+#: inc/Configurador.php:110
+#: inc/Configurador.php:111
+#: inc/Configurador.php:192
 msgid "Configurar De Colores"
 msgstr "Set up De Colores"
 
-#: inc/Configurador.php:128
+#: inc/Configurador.php:144
 msgid "Hay una versión nueva del diseño de la portada De Colores. Actualízala para ver las mejoras."
 msgstr "There is a new version of the De Colores home page design. Update it to see the improvements."
 
-#: inc/Configurador.php:129
+#: inc/Configurador.php:145
 msgid "El tema De Colores puede montar la portada con todas sus secciones y el menú."
 msgstr "The De Colores theme can build the home page with all its sections and the menu."
 
-#: inc/Configurador.php:131
+#: inc/Configurador.php:147
 msgid "Configurar"
 msgstr "Set up"
 
-#: inc/Configurador.php:162
-#: inc/Configurador.php:245
+#: inc/Configurador.php:178
+#: inc/Configurador.php:273
 msgid "No tienes permiso para hacer esto."
 msgstr "You do not have permission to do this."
 
-#: inc/Configurador.php:184
+#: inc/Configurador.php:200
 msgid "La portada se monta con los datos de la diócesis de %s (nombre, contacto y redes del servicio nacional y de los ajustes de De Colores · Actividades). Después, cualquier texto o foto se cambia editando la página."
 msgstr "The home page is built with the data of the diocese of %s (name, contact details and social media from the national service and the De Colores · Activities settings). Afterwards, any text or photo can be changed by editing the page."
 
-#: inc/Configurador.php:189
+#: inc/Configurador.php:205
 msgid "Portada"
 msgstr "Home page"
 
-#: inc/Configurador.php:192
+#: inc/Configurador.php:208
 msgid "Página de inicio"
 msgstr "Home page"
 
-#: inc/Configurador.php:195
+#: inc/Configurador.php:211
 msgid "Crear una página nueva «Inicio»"
 msgstr "Create a new “Home” page"
 
-#: inc/Configurador.php:198
+#: inc/Configurador.php:214
 msgid "Poner en ella el diseño De Colores con todas las secciones. Si la página ya tenía contenido, se sustituye; la versión anterior queda en sus revisiones."
 msgstr "Put the De Colores design with all its sections on it. If the page already had content, it is replaced; the previous version stays in its revisions."
 
-#: inc/Configurador.php:199
+#: inc/Configurador.php:215
 msgid "Usarla como portada de la web"
 msgstr "Use it as the site home page"
 
-#: inc/Configurador.php:204
+#: inc/Configurador.php:220
 msgid "Enlaces «Leer más»"
 msgstr "“Read more” links"
 
-#: inc/Configurador.php:205
+#: inc/Configurador.php:221
 msgid "Cada sección de la portada enlaza a la página que ya tenga ese contenido. Sin página, el enlace lleva a la propia sección."
 msgstr "Each home page section links to the page that already has that content. With no page, the link goes to the section itself."
 
-#: inc/Configurador.php:212
+#: inc/Configurador.php:228
 msgid "— Ninguna: lleva a la sección —"
 msgstr "— None: goes to the section —"
 
-#: inc/Configurador.php:220
+#: inc/Configurador.php:236
 msgid "Menú"
 msgstr "Menu"
 
-#: inc/Configurador.php:223
+#: inc/Configurador.php:239
 msgid "Menú de la cabecera"
 msgstr "Header menu"
 
-#: inc/Configurador.php:226
+#: inc/Configurador.php:242
 msgid "No tocar los menús"
 msgstr "Leave menus as they are"
 
-#: inc/Configurador.php:227
+#: inc/Configurador.php:243
 msgid "Crear un menú nuevo «Principal»"
 msgstr "Create a new “Principal” menu"
 
-#: inc/Configurador.php:232
+#: inc/Configurador.php:248
 msgid "Se añaden los enlaces a las secciones de la portada (Inicio, El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) que el menú no tenga; lo demás no se toca. Después se ordena arrastrando en Apariencia → Menús."
 msgstr "Links to the home page sections (Home, The Movement, Before the Cursillo, After the Cursillo, News and events, Contact) that the menu lacks are added; nothing else is touched. Then reorder by dragging in Appearance → Menus."
 
-#: inc/Configurador.php:233
+#: inc/Configurador.php:249
 msgid "Poner este menú en la cabecera (escritorio y móvil)"
 msgstr "Place this menu in the header (desktop and mobile)"
 
-#: inc/Configurador.php:237
+#: inc/Configurador.php:254
+msgid "Idiomas"
+msgstr "Languages"
+
+#: inc/Configurador.php:257
+msgid "Otros idiomas"
+msgstr "Other languages"
+
+#: inc/Configurador.php:259
+msgid "Crear o actualizar la portada traducida y su menú en: %s"
+msgstr "Create or update the translated home page and its menu in: %s"
+
+#: inc/Configurador.php:260
+msgid "Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Después, en Apariencia → Menús → Gestionar ubicaciones, asigna a cada idioma su menú «Principal»."
+msgstr "It uses the theme translations and those in Languages → String translations. “Read more” links go to each page’s translation if there is one. Then, in Appearance → Menus → Manage locations, assign each language its “Principal” menu."
+
+#: inc/Configurador.php:265
 msgid "Guardar y configurar"
 msgstr "Save and set up"
 
-#: inc/Configurador.php:261
+#: inc/Configurador.php:289
 msgid "Enlaces «Leer más» guardados."
 msgstr "“Read more” links saved."
 
-#: inc/Configurador.php:276
+#: inc/Configurador.php:304
 msgid "No se ha podido crear la página de inicio: %s"
 msgstr "Could not create the home page: %s"
 
-#: inc/Configurador.php:279
+#: inc/Configurador.php:307
 msgid "Página «Inicio» creada."
 msgstr "“Home” page created."
 
-#: inc/Configurador.php:289
+#: inc/Configurador.php:317
 msgid "La página de inicio estaba hecha con Elementor: ahora muestra el diseño De Colores (lo de Elementor no se ha borrado)."
 msgstr "The home page was built with Elementor: it now shows the De Colores design (the Elementor content has not been deleted)."
 
-#: inc/Configurador.php:300
+#: inc/Configurador.php:328
 msgid "No se ha podido poner el diseño en la página de inicio: %s"
 msgstr "Could not put the design on the home page: %s"
 
-#: inc/Configurador.php:309
+#: inc/Configurador.php:337
 msgid "Diseño De Colores %2$s puesto en la página «%1$s»."
 msgstr "De Colores design %2$s placed on the page “%1$s”."
 
-#: inc/Configurador.php:319
+#: inc/Configurador.php:347
 msgid "La página de inicio es ahora la portada."
 msgstr "The home page is now the site’s front page."
 
-#: inc/Configurador.php:366
+#: inc/Configurador.php:451
+msgid "No se ha podido hacer la portada en %1$s: %2$s"
+msgstr "Could not make the home page in %1$s: %2$s"
+
+#: inc/Configurador.php:461
+msgid "Portada en %s hecha."
+msgstr "Home page in %s done."
+
+#: inc/Configurador.php:491
+msgid "Menú «%s» listo: asígnalo a la cabecera de su idioma en Apariencia → Menús → Gestionar ubicaciones."
+msgstr "Menu “%s” ready: assign it to its language’s header in Appearance → Menus → Manage locations."
+
+#: inc/Configurador.php:531
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "Could not create the “Principal” menu."
 
-#: inc/Configurador.php:369
+#: inc/Configurador.php:534
 msgid "Menú «Principal» creado."
 msgstr "“Principal” menu created."
 
-#: inc/Configurador.php:403
+#: inc/Configurador.php:568
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d section added to the “%2$s” menu."
 msgstr[1] "%1$d sections added to the “%2$s” menu."
 
-#: inc/Configurador.php:412
+#: inc/Configurador.php:577
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menu “%s” placed in the header."
 

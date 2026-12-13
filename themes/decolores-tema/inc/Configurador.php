@@ -19,6 +19,19 @@ final class Configurador {
 	private const MENU   = 'Principal';
 	private const MOD_V  = 'decolores_portada_version';
 
+	/**
+	 * Idioma de Polylang (código, p. ej. «va») con el que se está generando una portada traducida; vacío si no.
+	 */
+	private static string $idioma = '';
+
+	public static function idioma(): string {
+		return self::$idioma;
+	}
+
+	private static function polylang(): bool {
+		return function_exists( 'pll_languages_list' ) && function_exists( 'pll_set_post_language' ) && function_exists( 'pll_save_post_translations' );
+	}
+
 	public function registrar(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_post_' . self::ACCION, array( $this, 'configurar' ) );
@@ -78,6 +91,9 @@ final class Configurador {
 	 */
 	public static function enlace( string $clave ): string {
 		$id = self::pagina_de( $clave );
+		if ( $id && '' !== self::$idioma && function_exists( 'pll_get_post' ) ) {
+			$id = (int) pll_get_post( $id, self::$idioma );
+		}
 		if ( $id ) {
 			return (string) get_permalink( $id );
 		}
@@ -234,6 +250,18 @@ final class Configurador {
 						</td>
 					</tr>
 				</table>
+				<?php if ( self::polylang() ) : ?>
+					<h2><?php esc_html_e( 'Idiomas', 'decolores' ); ?></h2>
+					<table class="form-table" role="presentation">
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Otros idiomas', 'decolores' ); ?></th>
+							<td>
+								<label><input type="checkbox" name="idiomas" value="1" checked> <?php /* translators: %s: idiomas de Polylang */ echo esc_html( sprintf( __( 'Crear o actualizar la portada traducida y su menú en: %s', 'decolores' ), implode( ', ', $this->otros_idiomas_nombres() ) ) ); ?></label>
+								<p class="description"><?php esc_html_e( 'Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Después, en Apariencia → Menús → Gestionar ubicaciones, asigna a cada idioma su menú «Principal».', 'decolores' ); ?></p>
+							</td>
+						</tr>
+					</table>
+				<?php endif; ?>
 				<?php submit_button( __( 'Guardar y configurar', 'decolores' ) ); ?>
 			</form>
 		</div>
@@ -324,9 +352,146 @@ final class Configurador {
 			$resultado = array_merge( $resultado, $this->completar_menu( $menu, ! empty( $_POST['cabecera'] ) ) );
 		}
 
+		if ( $inicio && ! empty( $_POST['idiomas'] ) && self::polylang() ) {
+			$resultado = array_merge( $resultado, $this->traducir_portada( (int) $inicio ) );
+		}
+
 		set_transient( 'decolores_configurar_' . get_current_user_id(), $resultado, 5 * MINUTE_IN_SECONDS );
 		wp_safe_redirect( admin_url( 'themes.php?page=' . self::PAGINA ) );
 		exit;
+	}
+
+	/**
+	 * Idiomas de Polylang distintos del de la portada: código => [nombre, configuración regional].
+	 *
+	 * @return array<string,array{0:string,1:string}>
+	 */
+	private function otros_idiomas( int $inicio = 0 ): array {
+		if ( ! self::polylang() ) {
+			return array();
+		}
+		$base    = $inicio && function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $inicio ) : '';
+		$base    = '' !== $base ? $base : (string) pll_default_language();
+		$codigos = (array) pll_languages_list( array( 'fields' => 'slug' ) );
+		$nombres = (array) pll_languages_list( array( 'fields' => 'name' ) );
+		$locales = (array) pll_languages_list( array( 'fields' => 'locale' ) );
+		$otros   = array();
+		foreach ( $codigos as $i => $codigo ) {
+			if ( $codigo !== $base ) {
+				$otros[ (string) $codigo ] = array( (string) ( $nombres[ $i ] ?? $codigo ), (string) ( $locales[ $i ] ?? '' ) );
+			}
+		}
+		return $otros;
+	}
+
+	/**
+	 * @return string[]
+	 */
+	private function otros_idiomas_nombres(): array {
+		return array_map( static fn( $idioma ) => $idioma[0], $this->otros_idiomas( (int) get_option( 'page_on_front' ) ) );
+	}
+
+	/**
+	 * Carga las traducciones del tema y del plugin (dominio «decolores») de una configuración regional.
+	 * Se cargan a mano porque los dos comparten dominio y WordPress solo recuerda una carpeta por dominio.
+	 */
+	private static function cargar_traducciones( string $locale ): void {
+		unload_textdomain( 'decolores', true );
+		load_textdomain( 'decolores', get_stylesheet_directory() . '/languages/' . $locale . '.mo', $locale );
+		if ( defined( 'DECOLORES_ACTIVIDADES_DIR' ) ) {
+			load_textdomain( 'decolores', DECOLORES_ACTIVIDADES_DIR . 'languages/decolores-' . $locale . '.mo', $locale );
+		}
+	}
+
+	/**
+	 * Crea o actualiza la portada en cada idioma de Polylang, enlazada como traducción de la de origen,
+	 * y un menú «Principal (idioma)» con los enlaces a sus secciones.
+	 *
+	 * @return string[] Líneas para el resultado.
+	 */
+	private function traducir_portada( int $inicio ): array {
+		$resultado = array();
+		$base      = function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $inicio ) : '';
+		if ( '' === $base ) {
+			$base = (string) pll_default_language();
+			pll_set_post_language( $inicio, $base );
+		}
+		$traducciones          = function_exists( 'pll_get_post_translations' ) ? (array) pll_get_post_translations( $inicio ) : array();
+		$traducciones[ $base ] = $inicio;
+		$locale_actual         = determine_locale();
+
+		foreach ( $this->otros_idiomas( $inicio ) as $codigo => $idioma ) {
+			self::cargar_traducciones( $idioma[1] );
+			self::$idioma = $codigo;
+			$titulo       = __( 'Inicio', 'decolores' );
+			$contenido    = $this->contenido_portada();
+			$secciones    = self::menu_secciones();
+			$menu_nombre  = sprintf( 'Principal (%s)', $idioma[0] );
+			self::$idioma = '';
+			self::cargar_traducciones( $locale_actual );
+
+			$id = (int) ( $traducciones[ $codigo ] ?? 0 );
+			if ( $id && get_post( $id ) ) {
+				delete_post_meta( $id, '_elementor_edit_mode' );
+				$hecho = wp_update_post( array( 'ID' => $id, 'post_content' => $contenido ), true );
+			} else {
+				$hecho = wp_insert_post(
+					array(
+						'post_type'    => 'page',
+						'post_status'  => 'publish',
+						'post_title'   => $titulo,
+						'post_content' => $contenido,
+					),
+					true
+				);
+				$id    = is_wp_error( $hecho ) ? 0 : (int) $hecho;
+			}
+			if ( is_wp_error( $hecho ) || ! $id ) {
+				/* translators: 1: idioma, 2: motivo */
+				$resultado[] = sprintf( __( 'No se ha podido hacer la portada en %1$s: %2$s', 'decolores' ), $idioma[0], is_wp_error( $hecho ) ? $hecho->get_error_message() : '' );
+				continue;
+			}
+			pll_set_post_language( $id, $codigo );
+			$traducciones[ $codigo ] = $id;
+			update_post_meta( $id, '_kad_post_layout', 'fullwidth' );
+			update_post_meta( $id, '_kad_post_title', 'hide' );
+			update_post_meta( $id, '_kad_post_content_style', 'unboxed' );
+			update_post_meta( $id, '_kad_post_vertical_padding', 'hide' );
+			/* translators: %s: idioma */
+			$resultado[] = sprintf( __( 'Portada en %s hecha.', 'decolores' ), $idioma[0] );
+
+			// Menú del idioma, con enlaces a las secciones de su portada.
+			$menu    = wp_get_nav_menu_object( $menu_nombre );
+			$menu_id = $menu ? (int) $menu->term_id : wp_create_nav_menu( $menu_nombre );
+			if ( is_wp_error( $menu_id ) || ! $menu_id ) {
+				continue;
+			}
+			$ya = array();
+			foreach ( (array) wp_get_nav_menu_items( (int) $menu_id ) as $item ) {
+				$ya[] = untrailingslashit( (string) ( $item->url ?? '' ) );
+			}
+			$portada = function_exists( 'pll_home_url' ) ? (string) pll_home_url( $codigo ) : home_url( '/' );
+			foreach ( $secciones as $ancla => $nombre ) {
+				$url = untrailingslashit( $portada ) . '/' . $ancla;
+				if ( in_array( untrailingslashit( $url ), $ya, true ) ) {
+					continue;
+				}
+				wp_update_nav_menu_item(
+					(int) $menu_id,
+					0,
+					array(
+						'menu-item-title'  => $nombre,
+						'menu-item-url'    => $url,
+						'menu-item-type'   => 'custom',
+						'menu-item-status' => 'publish',
+					)
+				);
+			}
+			/* translators: %s: nombre del menú */
+			$resultado[] = sprintf( __( 'Menú «%s» listo: asígnalo a la cabecera de su idioma en Apariencia → Menús → Gestionar ubicaciones.', 'decolores' ), $menu_nombre );
+		}
+		pll_save_post_translations( $traducciones );
+		return $resultado;
 	}
 
 	/**

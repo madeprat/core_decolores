@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.12.1
+Stable tag: 0.13.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,9 @@ Ajustes en Eventos → De Colores.
 Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.txt), reducida a los caracteres del castellano y el valenciano.
 
 == Changelog ==
+
+= 0.13.0 · 13/12/2026 =
+* El tema puede pedir los datos de la diócesis en otro idioma de Polylang.
 
 = 0.12.1 · 13/12/2026 =
 * Las actividades sin foto muestran su fecha en un recuadro, para que todas las tarjetas sean iguales.
