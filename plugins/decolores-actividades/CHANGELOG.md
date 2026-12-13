@@ -1,5 +1,11 @@
 # Changelog · De Colores · Actividades
 
+## 0.12.0 · 13/12/2026
+
+- Bloque «Próximo Cursillo»: si tiene foto, la foto va de fondo con un velo azul y encima el título, las fechas, la cuenta atrás y el botón (dorado). Pasa de ocupar una foto 16:9 a todo el ancho a unos 400 px de alto. Sin foto, igual que antes.
+- Bloque «Próximos Cursillos»: cada Cursillo es una tarjeta enlazada con la fecha destacada (días y mes) en un recuadro azul, el título y las fechas con el tipo.
+- El teléfono de contacto que se da al tema sale agrupado («680 52 44 62»).
+
 ## 0.11.0 · 13/12/2026
 
 - Nuevo bloque «Próximos Cursillos» y shortcode `[decolores_proximos_cursillos cantidad="6"]`: lista de los próximos Cursillos de la diócesis con sus fechas, número y tipo, enlazados a su página. Sin Cursillos, muestra el texto de los ajustes para cuando no hay próximo.

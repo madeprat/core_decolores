@@ -4,14 +4,14 @@
 
 ## Fase
 
-Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E2 · Tema en curso:** decidido el tema hijo de Kadence (D-16) y Polylang (D-13); Tema De Colores **activo en la réplica** con Kadence: portada, páginas, calendario y página del Cursillo se ven bien, sin cambios en el plugin. Portada de una sola página (D-18) con el diseño de la maqueta aprobada: tema 0.6.0 y plugin 0.11.0, pendientes de instalar en la réplica.
+Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E2 · Tema en curso:** decidido el tema hijo de Kadence (D-16) y Polylang (D-13); Tema De Colores **activo en la réplica** con Kadence: portada, páginas, calendario y página del Cursillo se ven bien, sin cambios en el plugin. Portada de una sola página (D-18) montada en la réplica con el tema 0.6.0; mejoras de la revisión en el tema 0.7.0 y el plugin 0.12.0.
 
 ## Componentes
 
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.11.0 (`versiones/decolores-actividades.zip`) | 0.8.0 instalada; pendiente la 0.11.0 | — |
-| `decolores-tema` | 0.6.0 (`versiones/decolores-tema.zip`) | Activo con la 0.5.0; pendiente la 0.6.0 | — |
+| `decolores-actividades` | 0.12.0 (`versiones/decolores-actividades.zip`) | 0.11.0 instalada; pendiente la 0.12.0 | — |
+| `decolores-tema` | 0.7.0 (`versiones/decolores-tema.zip`) | Activo con la 0.6.0; pendiente la 0.7.0 | — |
 
 ## Entregas
 
@@ -36,7 +36,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
-| Made | En la réplica: actualizar a `decolores-actividades` 0.11.0 y `decolores-tema` 0.6.0; **Apariencia → Configurar De Colores** (portada, «Leer más» y menú); cabecera fija en el Personalizador; mandar captura de la portada |
+| Made | En la réplica: actualizar a `decolores-actividades` 0.12.0 y `decolores-tema` 0.7.0; importar la paleta (D-17); **Apariencia → Configurar De Colores** con «Poner el diseño» marcado; pie de página sin el crédito de Kadence |
 | Made | Con las páginas en castellano listas: instalar y configurar Polylang en la réplica (`RUNBOOK.md`, «Idiomas») |
 | Secretariado | Revisar las traducciones al valenciano y al inglés (`languages/*.po` o en la propia web) |
 | Made | Nombrar suplentes de cada rol |

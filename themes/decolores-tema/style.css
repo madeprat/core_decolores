@@ -4,7 +4,7 @@ Theme URI:         https://github.com/madeprat/core_decolores
 Description:       Tema hijo de Kadence para las webs de los Secretariados de Cursillos de Cristiandad. Portada de una sola página con sus secciones (bienvenida, próximo Cursillo, El Movimiento, Precursillo, Postcursillo, el Trípode, actualidad y contacto), colores del manual del OMCC y un asistente que la crea con los datos de la diócesis.
 Author:            Secretariado de Cursillos de Cristiandad de Valencia
 Template:          kadence
-Version:           0.6.0
+Version:           0.7.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -97,12 +97,18 @@ h1, h2, h3, h4, h5, h6,
 	color: var(--dc-texto);
 }
 
-.dc-seccion > .dc-contenedor,
+/* Kadence es un tema clásico: WordPress mete el contenido de cada grupo en .wp-block-group__inner-container. */
+.dc-seccion .dc-contenedor,
 .dc-portada .wp-block-cover__inner-container {
 	width: 100%;
-	max-width: 1100px;
+	max-width: 1100px !important;
 	margin-left: auto !important;
 	margin-right: auto !important;
+}
+
+.dc-seccion > .wp-block-group__inner-container {
+	max-width: none !important;
+	padding: 0 !important;
 }
 
 .dc-crema {
@@ -226,10 +232,27 @@ h1, h2, h3, h4, h5, h6,
 	background: var(--dc-crema) !important;
 }
 
-.dc-portada .is-style-outline .wp-block-button__link {
-	border: 1.5px solid rgba(255, 255, 255, 0.75);
-	color: var(--dc-blanco);
-	background: transparent;
+.dc-portada .wp-block-button.is-style-outline > .wp-block-button__link,
+.dc-portada .wp-block-button.is-style-outline > .wp-block-button__link:visited {
+	border: 1.5px solid rgba(255, 255, 255, 0.8) !important;
+	color: var(--dc-blanco) !important;
+	background: transparent !important;
+}
+
+.dc-portada .wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Botones con borde (Kadence les pone su propio color) */
+.dc-seccion .wp-block-button.is-style-outline > .wp-block-button__link,
+.dc-seccion .wp-block-button.is-style-outline > .wp-block-button__link:visited {
+	border: 1.5px solid var(--dc-azul) !important;
+	color: var(--dc-azul) !important;
+	background: transparent !important;
+}
+
+.dc-seccion .wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: var(--dc-celeste-fondo) !important;
 }
 
 /* Cita */
@@ -273,8 +296,26 @@ h1, h2, h3, h4, h5, h6,
 	display: flex;
 }
 
-.dc-tarjeta {
+.dc-tarjeta,
+.dc-tarjeta > .wp-block-group__inner-container {
+	display: flex;
 	flex: 1;
+	flex-direction: column;
+}
+
+.dc-tarjeta .dc-mas {
+	margin-top: auto !important;
+	padding-bottom: 22px;
+	font-size: 15px !important;
+	font-weight: 700;
+}
+
+.dc-tarjeta h3 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.dc-tarjeta {
 	overflow: hidden;
 	border-radius: 18px;
 	background: var(--dc-blanco);
@@ -291,7 +332,8 @@ h1, h2, h3, h4, h5, h6,
 	object-fit: cover;
 }
 
-.dc-tarjeta > :not(.wp-block-image) {
+.dc-tarjeta > :not(.wp-block-image):not(.wp-block-group__inner-container),
+.dc-tarjeta > .wp-block-group__inner-container > :not(.wp-block-image) {
 	padding-left: 22px;
 	padding-right: 22px;
 }
@@ -302,7 +344,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .dc-tarjeta p {
-	margin: 0 0 22px;
+	margin: 0 0 16px;
 	font-size: 15px;
 }
 
@@ -347,6 +389,69 @@ h1, h2, h3, h4, h5, h6,
 
 .dc-caja-azul .wp-block-button__link {
 	padding: 12px 22px;
+	font-size: 15px;
+	white-space: nowrap;
+}
+
+.dc-caja-azul .dc-otros-contactos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin-top: 14px !important;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+/* Noticias */
+.dc-noticias.wp-block-latest-posts {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 22px;
+	margin: 8px 0 24px !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.dc-noticias.wp-block-latest-posts > li {
+	display: flex;
+	flex-direction: column;
+	margin: 0 !important;
+	overflow: hidden;
+	border: 1px solid var(--dc-celeste-fondo);
+	border-radius: 18px;
+	background: var(--dc-blanco);
+}
+
+.dc-noticias .wp-block-latest-posts__featured-image {
+	margin: 0 0 4px !important;
+}
+
+.dc-noticias .wp-block-latest-posts__featured-image img {
+	display: block;
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.dc-noticias .wp-block-latest-posts__post-title {
+	padding: 14px 20px 0;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--dc-azul);
+	text-decoration: none;
+}
+
+.dc-noticias .wp-block-latest-posts__post-date {
+	padding: 4px 20px 0;
+	font-size: 13px;
+	color: var(--dc-suave);
+}
+
+.dc-noticias .wp-block-latest-posts__post-excerpt {
+	margin: 8px 0 0 !important;
+	padding: 0 20px 20px;
 	font-size: 15px;
 }
 

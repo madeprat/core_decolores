@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
 <h3 class="wp-block-heading"><?php esc_html_e( 'Últimas noticias', 'decolores' ); ?></h3>
 <!-- /wp:heading -->
 
-<!-- wp:latest-posts {"postsToShow":3,"displayPostDate":true} /-->
+<!-- wp:latest-posts {"postsToShow":3,"displayPostContent":true,"excerptLength":22,"displayPostDate":true,"postLayout":"grid","columns":3,"displayFeaturedImage":true,"featuredImageSizeSlug":"medium_large","className":"dc-noticias"} /-->
 
 <!-- wp:paragraph -->
 <p><a href="<?php echo esc_url( enlace_pagina( 'actualidad' ) ); ?>"><strong><?php esc_html_e( 'Todas las noticias →', 'decolores' ); ?></strong></a></p>

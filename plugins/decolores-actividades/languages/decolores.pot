@@ -92,7 +92,7 @@ msgid "Sin entradas."
 msgstr ""
 
 #: includes/Ajustes.php:201
-#: includes/Presentacion.php:390
+#: includes/Presentacion.php:408
 msgid "Fecha"
 msgstr ""
 
@@ -521,29 +521,29 @@ msgstr ""
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr ""
 
-#: includes/Presentacion.php:366
+#: includes/Presentacion.php:384
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: includes/Presentacion.php:391
+#: includes/Presentacion.php:409
 #: templates/evento-cursillo.php:136
 msgid "Horario"
 msgstr ""
 
-#: includes/Presentacion.php:392
+#: includes/Presentacion.php:410
 msgid "Todo el día"
 msgstr ""
 
-#: includes/Presentacion.php:400
+#: includes/Presentacion.php:418
 msgid "Hola, me gustaría recibir información sobre «%1$s» (%2$s)."
 msgstr ""
 
-#: includes/Presentacion.php:447
-#: includes/Presentacion.php:501
+#: includes/Presentacion.php:465
+#: includes/Presentacion.php:519
 msgid "Próximo Cursillo"
 msgstr ""
 
-#: includes/Presentacion.php:497
+#: includes/Presentacion.php:515
 msgid "Hola, me gustaría recibir información sobre el %1$s (%2$s)."
 msgstr ""
 

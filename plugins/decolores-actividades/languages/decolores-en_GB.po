@@ -92,7 +92,7 @@ msgid "Sin entradas."
 msgstr "No entries."
 
 #: includes/Ajustes.php:201
-#: includes/Presentacion.php:390
+#: includes/Presentacion.php:408
 msgid "Fecha"
 msgstr "Date"
 
@@ -521,29 +521,29 @@ msgstr "Cursillo %s no longer appears in the national service. It has not been d
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr "Received: %1$d. Created: %2$d · Updated: %3$d · Unchanged: %4$d · Cancelled: %5$d · In trash, untouched: %6$d · Completed with organiser, house, image or excerpt: %7$d."
 
-#: includes/Presentacion.php:366
+#: includes/Presentacion.php:384
 msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
-#: includes/Presentacion.php:391
+#: includes/Presentacion.php:409
 #: templates/evento-cursillo.php:136
 msgid "Horario"
 msgstr "Time"
 
-#: includes/Presentacion.php:392
+#: includes/Presentacion.php:410
 msgid "Todo el día"
 msgstr "All day"
 
-#: includes/Presentacion.php:400
+#: includes/Presentacion.php:418
 msgid "Hola, me gustaría recibir información sobre «%1$s» (%2$s)."
 msgstr "Hello, I would like information about “%1$s” (%2$s)."
 
-#: includes/Presentacion.php:447
-#: includes/Presentacion.php:501
+#: includes/Presentacion.php:465
+#: includes/Presentacion.php:519
 msgid "Próximo Cursillo"
 msgstr "Next Cursillo"
 
-#: includes/Presentacion.php:497
+#: includes/Presentacion.php:515
 msgid "Hola, me gustaría recibir información sobre el %1$s (%2$s)."
 msgstr "Hello, I would like information about %1$s (%2$s)."
 
