@@ -3,7 +3,7 @@ Contributors: secretariadocursillosvalencia
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,9 @@ Colores, logotipo, cabecera (fija o no), pie y menús se configuran en Aparienci
 Montserrat (c) The Montserrat Project Authors y Libre Baskerville (c) Impallari Type, con licencia SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt). Imágenes de assets/imagenes: del Secretariado de Cursillos de Cristiandad de Valencia, GPL-2.0-or-later como el resto del tema.
 
 == Changelog ==
+
+= 0.10.1 · 13/12/2026 =
+* Imágenes centradas de nuevo centradas; en las noticias, el título ya no queda tapado por la foto.
 
 = 0.10.0 · 13/12/2026 =
 * Diseño común para páginas interiores y noticias: cabecera azul, columna de lectura y fondo blanco.
