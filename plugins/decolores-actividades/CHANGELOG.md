@@ -1,5 +1,9 @@
 # Changelog · De Colores · Actividades
 
+## 0.10.2 · 13/12/2026
+
+- Traducido al valenciano y al inglés el recuento «%d Cursillos» de «Cursillos en otras diócesis», que la herramienta de traducciones no detectaba por ser un plural.
+
 ## 0.10.1 · 13/12/2026
 
 - Colores por defecto según el manual de marca del OMCC: principal `#1E3663` (azul del OMCC) y acento dorado `#C88A28`. Solo cambian en instalaciones que no hayan guardado sus propios colores; en las demás se cambian en Eventos → De Colores → Ajustes.

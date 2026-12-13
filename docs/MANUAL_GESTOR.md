@@ -76,7 +76,7 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 ## Páginas con los patrones del tema
 
-**Apariencia → Configurar De Colores** crea de una vez las páginas de las secciones que falten (Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad), ya con su diseño, y el menú «Principal» de la cabecera. Marca «Usar Inicio como portada» si quieres que sea la página de entrada. Lo que ya existe no se toca.
+**Apariencia → Configurar De Colores**: para cada sección (Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad) elige una página que ya exista o «Crear página nueva», que sale ya con su diseño. En «Menú de la cabecera» elige tu menú actual o uno nuevo: se le añaden al final las secciones que falten, y luego las colocas arrastrando en **Apariencia → Menús**. Marca «Usar Inicio como portada» si quieres que sea la página de entrada. Pulsa **Guardar y configurar**. El contenido de lo que ya existe no se toca.
 
 Para poner el diseño de una sección en otra página, a mano:
 

@@ -13,7 +13,7 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 
 require __DIR__ . '/inc/Configurador.php';
 
@@ -48,11 +48,12 @@ add_action(
 );
 
 /**
- * Dirección de una página por su ruta, o la ruta tal cual si aún no existe.
+ * Dirección de la página de una sección: la elegida en «Configurar De Colores», la que tiene
+ * esa ruta o, si aún no existe, la ruta tal cual.
  */
 function enlace_pagina( string $ruta ): string {
-	$pagina = get_page_by_path( $ruta );
-	return $pagina ? (string) get_permalink( $pagina ) : home_url( '/' . $ruta . '/' );
+	$id = Configurador::pagina_de( $ruta );
+	return $id ? (string) get_permalink( $id ) : home_url( '/' . $ruta . '/' );
 }
 
 /**

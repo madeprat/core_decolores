@@ -52,7 +52,9 @@ def extraer(raiz):
                             break
                         args.append(desescapar(mm.group(1)))
                         pos = mm.end()
-                    if len(args) < NUM_ARGS[tipo] or not re.match(r"\s*'" + DOMINIO + "'", src[pos:pos + 40]):
+                    # En _n y _nx, entre los textos y el dominio va el número (una variable o expresión).
+                    dominio = r"\s*(?:[^;]*?,\s*)?'" if tipo in ('n', 'nx') else r"\s*'"
+                    if len(args) < NUM_ARGS[tipo] or not re.match(dominio + DOMINIO + "'", src[pos:pos + 80]):
                         continue
                     if tipo == 's':
                         clave = (None, args[0], None)

@@ -5,115 +5,123 @@ msgstr "Project-Id-Version: decolores\nMIME-Version: 1.0\nContent-Type: text/pla
 msgid "De Colores"
 msgstr ""
 
-#: inc/Configurador.php:33
+#: inc/Configurador.php:34
 msgid "Inicio"
 msgstr ""
 
-#: inc/Configurador.php:34
+#: inc/Configurador.php:35
 #: patterns/inicio.php:57
 msgid "El Movimiento"
 msgstr ""
 
-#: inc/Configurador.php:35
+#: inc/Configurador.php:36
 msgid "Precursillo"
 msgstr ""
 
-#: inc/Configurador.php:36
+#: inc/Configurador.php:37
 msgid "Postcursillo"
 msgstr ""
 
-#: inc/Configurador.php:37
+#: inc/Configurador.php:38
 msgid "Actualidad"
 msgstr ""
 
-#: inc/Configurador.php:47
-#: inc/Configurador.php:48
-#: inc/Configurador.php:95
+#: inc/Configurador.php:61
+#: inc/Configurador.php:62
+#: inc/Configurador.php:122
 msgid "Configurar De Colores"
 msgstr ""
 
-#: inc/Configurador.php:79
+#: inc/Configurador.php:88
 msgid "El tema De Colores puede crear las páginas de las secciones y el menú principal."
 msgstr ""
 
-#: inc/Configurador.php:81
-#: inc/Configurador.php:135
+#: inc/Configurador.php:90
 msgid "Configurar"
 msgstr ""
 
-#: inc/Configurador.php:87
-#: inc/Configurador.php:143
+#: inc/Configurador.php:110
+#: inc/Configurador.php:182
 msgid "No tienes permiso para hacer esto."
 msgstr ""
 
-#: inc/Configurador.php:103
-msgid "Crea lo que falte de la estructura de la web. Lo que ya existe no se toca: ni las páginas, ni sus textos, ni los menús. Se puede usar tantas veces como se quiera."
+#: inc/Configurador.php:130
+msgid "Elige qué página corresponde a cada sección: una que ya exista o una nueva, que se crea con el diseño de la sección. El contenido de las páginas existentes no se toca. Se puede usar tantas veces como se quiera."
 msgstr ""
 
-#: inc/Configurador.php:106
-msgid "Página"
+#: inc/Configurador.php:143
+msgid "Crear página nueva «%s»"
 msgstr ""
 
-#: inc/Configurador.php:106
-msgid "Estado"
+#: inc/Configurador.php:149
+msgid "Ver"
 msgstr ""
 
-#: inc/Configurador.php:114
-#: inc/Configurador.php:124
-msgid "Ya existe"
-msgstr ""
-
-#: inc/Configurador.php:115
+#: inc/Configurador.php:150
+#: inc/Configurador.php:170
 msgid "Portada"
 msgstr ""
 
-#: inc/Configurador.php:117
-#: inc/Configurador.php:124
-msgid "Falta"
+#: inc/Configurador.php:156
+msgid "Menú de la cabecera"
 msgstr ""
 
-#: inc/Configurador.php:123
-msgid "Menú «Principal»"
+#: inc/Configurador.php:159
+msgid "No tocar los menús"
 msgstr ""
 
-#: inc/Configurador.php:132
-msgid "Crear las páginas que faltan, con el patrón de su sección"
+#: inc/Configurador.php:160
+msgid "Crear un menú nuevo «Principal»"
 msgstr ""
 
-#: inc/Configurador.php:133
-msgid "Usar «Inicio» como portada de la web"
+#: inc/Configurador.php:165
+msgid "Se añaden al final del menú las secciones que no tenga; lo que ya tiene no se toca. Después se ordena arrastrando en Apariencia → Menús."
 msgstr ""
 
-#: inc/Configurador.php:134
-msgid "Crear el menú «Principal» con las secciones y ponerlo en la cabecera (el menú actual se conserva en Apariencia → Menús)"
+#: inc/Configurador.php:166
+msgid "Poner este menú en la cabecera (escritorio y móvil)"
 msgstr ""
 
 #: inc/Configurador.php:171
-msgid "No se ha podido crear «%1$s»: %2$s"
+msgid "Usar la página de «Inicio» como portada de la web"
 msgstr ""
 
-#: inc/Configurador.php:176
-msgid "Página «%s» creada."
-msgstr ""
-
-#: inc/Configurador.php:182
-msgid "«Inicio» es ahora la portada."
-msgstr ""
-
-#: inc/Configurador.php:190
-msgid "No había nada que hacer."
+#: inc/Configurador.php:174
+msgid "Guardar y configurar"
 msgstr ""
 
 #: inc/Configurador.php:213
+msgid "No se ha podido crear «%1$s»: %2$s"
+msgstr ""
+
+#: inc/Configurador.php:218
+msgid "Página «%s» creada."
+msgstr ""
+
+#: inc/Configurador.php:221
+msgid "Páginas de las secciones guardadas."
+msgstr ""
+
+#: inc/Configurador.php:229
+msgid "«Inicio» es ahora la portada."
+msgstr ""
+
+#: inc/Configurador.php:274
 msgid "No se ha podido crear el menú «Principal»."
 msgstr ""
 
-#: inc/Configurador.php:217
+#: inc/Configurador.php:277
 msgid "Menú «Principal» creado."
 msgstr ""
 
-#: inc/Configurador.php:260
-msgid "Menú «Principal» puesto en la cabecera."
+#: inc/Configurador.php:310
+msgid "%1$d sección añadida al menú «%2$s»."
+msgid_plural "%1$d secciones añadidas al menú «%2$s»."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Configurador.php:319
+msgid "Menú «%s» puesto en la cabecera."
 msgstr ""
 
 #: patterns/actualidad.php:18

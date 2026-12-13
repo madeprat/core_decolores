@@ -1,8 +1,8 @@
 <?php
 /**
- * Asistente de configuración: crea las páginas de las secciones con sus patrones,
- * pone Inicio como portada y crea el menú «Principal» en la cabecera.
- * Nunca borra ni cambia páginas o menús que ya existen.
+ * Asistente de configuración: asigna a cada sección una página (existente o nueva, con su patrón),
+ * pone Inicio como portada y añade las secciones a un menú de la cabecera.
+ * Nunca borra ni cambia el contenido de páginas o menús que ya existen.
  *
  * @package DeColores\Tema
  */
@@ -15,6 +15,7 @@ final class Configurador {
 
 	public const PAGINA = 'decolores-configurar';
 	private const ACCION = 'decolores_configurar';
+	private const MOD    = 'decolores_secciones';
 	private const MENU   = 'Principal';
 
 	public function registrar(): void {
@@ -38,6 +39,19 @@ final class Configurador {
 		);
 	}
 
+	/**
+	 * Página de una sección: la asignada en el asistente o, si no hay, la que tiene esa ruta. 0 si no hay ninguna.
+	 */
+	public static function pagina_de( string $ruta ): int {
+		$asignadas = (array) get_theme_mod( self::MOD, array() );
+		$id        = absint( $asignadas[ $ruta ] ?? 0 );
+		if ( $id && 'page' === get_post_type( $id ) && 'trash' !== get_post_status( $id ) ) {
+			return $id;
+		}
+		$pagina = get_page_by_path( $ruta, OBJECT, 'page' );
+		return $pagina instanceof \WP_Post && 'trash' !== $pagina->post_status ? (int) $pagina->ID : 0;
+	}
+
 	private function puede(): bool {
 		return current_user_can( 'edit_theme_options' ) && current_user_can( 'publish_pages' );
 	}
@@ -52,14 +66,9 @@ final class Configurador {
 		);
 	}
 
-	private function pagina_existente( string $ruta ): ?\WP_Post {
-		$pagina = get_page_by_path( $ruta, OBJECT, 'page' );
-		return $pagina instanceof \WP_Post && 'trash' !== $pagina->post_status ? $pagina : null;
-	}
-
 	private function faltan_paginas(): bool {
 		foreach ( array_keys( self::secciones() ) as $ruta ) {
-			if ( ! $this->pagina_existente( $ruta ) ) {
+			if ( ! self::pagina_de( $ruta ) ) {
 				return true;
 			}
 		}
@@ -67,7 +76,7 @@ final class Configurador {
 	}
 
 	/**
-	 * Aviso en el escritorio y en Temas mientras falte alguna página de las secciones.
+	 * Aviso en el escritorio y en Temas mientras alguna sección no tenga página.
 	 */
 	public function aviso(): void {
 		$pantalla = get_current_screen();
@@ -82,14 +91,32 @@ final class Configurador {
 		);
 	}
 
+	/**
+	 * Páginas que se pueden elegir para una sección.
+	 *
+	 * @return \WP_Post[]
+	 */
+	private function paginas(): array {
+		return get_pages(
+			array(
+				'post_status' => 'publish,draft,private',
+				'sort_column' => 'post_title',
+			)
+		);
+	}
+
 	public function pantalla(): void {
 		if ( ! $this->puede() ) {
 			wp_die( esc_html__( 'No tienes permiso para hacer esto.', 'decolores' ) );
 		}
-		$resultado = get_transient( 'decolores_configurar_' . get_current_user_id() );
-		delete_transient( 'decolores_configurar_' . get_current_user_id() );
-		$portada = (int) get_option( 'page_on_front' );
-		$menu    = wp_get_nav_menu_object( self::MENU );
+		$clave     = 'decolores_configurar_' . get_current_user_id();
+		$resultado = get_transient( $clave );
+		delete_transient( $clave );
+		$portada  = (int) get_option( 'page_on_front' );
+		$paginas  = $this->paginas();
+		$menus    = wp_get_nav_menus();
+		$cabecera = $this->ubicaciones_cabecera();
+		$en_cab   = $cabecera ? (int) ( get_nav_menu_locations()[ $cabecera[0] ] ?? 0 ) : 0;
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Configurar De Colores', 'decolores' ); ?></h1>
@@ -100,39 +127,51 @@ final class Configurador {
 					<?php endforeach; ?>
 				</ul></div>
 			<?php endif; ?>
-			<p><?php esc_html_e( 'Crea lo que falte de la estructura de la web. Lo que ya existe no se toca: ni las páginas, ni sus textos, ni los menús. Se puede usar tantas veces como se quiera.', 'decolores' ); ?></p>
+			<p><?php esc_html_e( 'Elige qué página corresponde a cada sección: una que ya exista o una nueva, que se crea con el diseño de la sección. El contenido de las páginas existentes no se toca. Se puede usar tantas veces como se quiera.', 'decolores' ); ?></p>
 
-			<table class="widefat striped" style="max-width:720px">
-				<thead><tr><th><?php esc_html_e( 'Página', 'decolores' ); ?></th><th><?php esc_html_e( 'Estado', 'decolores' ); ?></th></tr></thead>
-				<tbody>
-				<?php foreach ( self::secciones() as $ruta => $seccion ) : ?>
-					<?php $pagina = $this->pagina_existente( $ruta ); ?>
-					<tr>
-						<td><?php echo esc_html( $seccion[0] ); ?> <code>/<?php echo esc_html( $ruta ); ?>/</code></td>
-						<td>
-							<?php if ( $pagina ) : ?>
-								<a href="<?php echo esc_url( (string) get_edit_post_link( $pagina->ID ) ); ?>"><?php esc_html_e( 'Ya existe', 'decolores' ); ?></a>
-								<?php echo $pagina->ID === $portada ? ' · ' . esc_html__( 'Portada', 'decolores' ) : ''; ?>
-							<?php else : ?>
-								<?php esc_html_e( 'Falta', 'decolores' ); ?>
-							<?php endif; ?>
-						</td>
-					</tr>
-				<?php endforeach; ?>
-				<tr>
-					<td><?php esc_html_e( 'Menú «Principal»', 'decolores' ); ?></td>
-					<td><?php echo $menu ? esc_html__( 'Ya existe', 'decolores' ) : esc_html__( 'Falta', 'decolores' ); ?></td>
-				</tr>
-				</tbody>
-			</table>
-
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:20px">
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::ACCION ); ?>">
 				<?php wp_nonce_field( self::ACCION ); ?>
-				<p><label><input type="checkbox" name="paginas" value="1" checked> <?php esc_html_e( 'Crear las páginas que faltan, con el patrón de su sección', 'decolores' ); ?></label></p>
-				<p><label><input type="checkbox" name="portada" value="1"> <?php esc_html_e( 'Usar «Inicio» como portada de la web', 'decolores' ); ?></label></p>
-				<p><label><input type="checkbox" name="menu" value="1" checked> <?php esc_html_e( 'Crear el menú «Principal» con las secciones y ponerlo en la cabecera (el menú actual se conserva en Apariencia → Menús)', 'decolores' ); ?></label></p>
-				<?php submit_button( __( 'Configurar', 'decolores' ) ); ?>
+				<table class="form-table" role="presentation">
+					<?php foreach ( self::secciones() as $ruta => $seccion ) : ?>
+						<?php $actual = self::pagina_de( $ruta ); ?>
+						<tr>
+							<th scope="row"><label for="decolores-<?php echo esc_attr( $ruta ); ?>"><?php echo esc_html( $seccion[0] ); ?></label></th>
+							<td>
+								<select id="decolores-<?php echo esc_attr( $ruta ); ?>" name="secciones[<?php echo esc_attr( $ruta ); ?>]">
+									<?php /* translators: %s: título de la sección */ ?>
+									<option value="0"><?php echo esc_html( sprintf( __( 'Crear página nueva «%s»', 'decolores' ), $seccion[0] ) ); ?></option>
+									<?php foreach ( $paginas as $p ) : ?>
+										<option value="<?php echo esc_attr( (string) $p->ID ); ?>" <?php selected( $actual, $p->ID ); ?>><?php echo esc_html( ( '' !== $p->post_title ? $p->post_title : '#' . $p->ID ) . ' — /' . $p->post_name . '/' ); ?></option>
+									<?php endforeach; ?>
+								</select>
+								<?php if ( $actual ) : ?>
+									<a href="<?php echo esc_url( (string) get_permalink( $actual ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Ver', 'decolores' ); ?></a>
+									<?php echo $actual === $portada ? ' · ' . esc_html__( 'Portada', 'decolores' ) : ''; ?>
+								<?php endif; ?>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+					<tr>
+						<th scope="row"><label for="decolores-menu"><?php esc_html_e( 'Menú de la cabecera', 'decolores' ); ?></label></th>
+						<td>
+							<select id="decolores-menu" name="menu">
+								<option value="-1"><?php esc_html_e( 'No tocar los menús', 'decolores' ); ?></option>
+								<option value="0"><?php esc_html_e( 'Crear un menú nuevo «Principal»', 'decolores' ); ?></option>
+								<?php foreach ( $menus as $m ) : ?>
+									<option value="<?php echo esc_attr( (string) $m->term_id ); ?>" <?php selected( $en_cab, $m->term_id ); ?>><?php echo esc_html( $m->name ); ?></option>
+								<?php endforeach; ?>
+							</select>
+							<p class="description"><?php esc_html_e( 'Se añaden al final del menú las secciones que no tenga; lo que ya tiene no se toca. Después se ordena arrastrando en Apariencia → Menús.', 'decolores' ); ?></p>
+							<p><label><input type="checkbox" name="cabecera" value="1" checked> <?php esc_html_e( 'Poner este menú en la cabecera (escritorio y móvil)', 'decolores' ); ?></label></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Portada', 'decolores' ); ?></th>
+						<td><label><input type="checkbox" name="portada" value="1"> <?php esc_html_e( 'Usar la página de «Inicio» como portada de la web', 'decolores' ); ?></label></td>
+					</tr>
+				</table>
+				<?php submit_button( __( 'Guardar y configurar', 'decolores' ) ); ?>
 			</form>
 		</div>
 		<?php
@@ -144,19 +183,22 @@ final class Configurador {
 		}
 		check_admin_referer( self::ACCION );
 
+		$elegidas  = isset( $_POST['secciones'] ) && is_array( $_POST['secciones'] ) ? array_map( 'absint', wp_unslash( $_POST['secciones'] ) ) : array();
 		$resultado = array();
-		$paginas   = array();
+		$asignadas = array();
 
 		foreach ( self::secciones() as $ruta => $seccion ) {
-			$existente = $this->pagina_existente( $ruta );
-			if ( $existente ) {
-				$paginas[ $ruta ] = $existente->ID;
+			$id = absint( $elegidas[ $ruta ] ?? 0 );
+			if ( $id && 'page' === get_post_type( $id ) && 'trash' !== get_post_status( $id ) ) {
+				$asignadas[ $ruta ] = $id;
 				continue;
 			}
-			if ( empty( $_POST['paginas'] ) ) {
+			$existente = get_page_by_path( $ruta, OBJECT, 'page' );
+			if ( $existente instanceof \WP_Post && 'trash' !== $existente->post_status ) {
+				$asignadas[ $ruta ] = (int) $existente->ID;
 				continue;
 			}
-			$id = wp_insert_post(
+			$nueva = wp_insert_post(
 				array(
 					'post_type'    => 'page',
 					'post_status'  => 'publish',
@@ -166,29 +208,32 @@ final class Configurador {
 				),
 				true
 			);
-			if ( is_wp_error( $id ) ) {
+			if ( is_wp_error( $nueva ) ) {
 				/* translators: 1: título de la página, 2: motivo */
-				$resultado[] = sprintf( __( 'No se ha podido crear «%1$s»: %2$s', 'decolores' ), $seccion[0], $id->get_error_message() );
+				$resultado[] = sprintf( __( 'No se ha podido crear «%1$s»: %2$s', 'decolores' ), $seccion[0], $nueva->get_error_message() );
 				continue;
 			}
-			$paginas[ $ruta ] = (int) $id;
+			$asignadas[ $ruta ] = (int) $nueva;
 			/* translators: %s: título de la página */
 			$resultado[] = sprintf( __( 'Página «%s» creada.', 'decolores' ), $seccion[0] );
 		}
+		set_theme_mod( self::MOD, $asignadas );
+		$resultado[] = __( 'Páginas de las secciones guardadas.', 'decolores' );
 
-		if ( ! empty( $_POST['portada'] ) && isset( $paginas['inicio'] ) ) {
+		if ( ! empty( $_POST['portada'] ) && isset( $asignadas['inicio'] ) ) {
 			update_option( 'show_on_front', 'page' );
-			update_option( 'page_on_front', $paginas['inicio'] );
+			update_option( 'page_on_front', $asignadas['inicio'] );
+			if ( (int) get_option( 'page_for_posts' ) === $asignadas['inicio'] ) {
+				update_option( 'page_for_posts', 0 );
+			}
 			$resultado[] = __( '«Inicio» es ahora la portada.', 'decolores' );
 		}
 
-		if ( ! empty( $_POST['menu'] ) ) {
-			$resultado = array_merge( $resultado, $this->menu_principal( $paginas ) );
+		$menu = isset( $_POST['menu'] ) ? (int) $_POST['menu'] : -1;
+		if ( $menu >= 0 ) {
+			$resultado = array_merge( $resultado, $this->completar_menu( $menu, $asignadas, ! empty( $_POST['cabecera'] ) ) );
 		}
 
-		if ( ! $resultado ) {
-			$resultado[] = __( 'No había nada que hacer.', 'decolores' );
-		}
 		set_transient( 'decolores_configurar_' . get_current_user_id(), $resultado, 5 * MINUTE_IN_SECONDS );
 		wp_safe_redirect( admin_url( 'themes.php?page=' . self::PAGINA ) );
 		exit;
@@ -200,22 +245,43 @@ final class Configurador {
 	}
 
 	/**
-	 * Crea el menú «Principal» (o lo completa) y lo pone en la cabecera.
+	 * Ubicaciones de la cabecera de escritorio y de móvil de Kadence; si el tema padre las llama
+	 * de otra forma, la primera que haya.
 	 *
-	 * @param array<string,int> $paginas Ruta => ID de las páginas de las secciones.
+	 * @return string[]
+	 */
+	private function ubicaciones_cabecera(): array {
+		$ubicaciones = array_keys( get_registered_nav_menus() );
+		$destino     = array_values( array_intersect( array( 'primary', 'mobile' ), $ubicaciones ) );
+		return $destino ? $destino : array_slice( $ubicaciones, 0, 1 );
+	}
+
+	/**
+	 * Añade al menú elegido (o a uno nuevo) las secciones que no tenga y, si se pide, lo pone en la cabecera.
+	 *
+	 * @param int               $menu_id  Menú existente, o 0 para crear «Principal».
+	 * @param array<string,int> $paginas  Ruta => ID de las páginas de las secciones.
+	 * @param bool              $cabecera Ponerlo en la cabecera.
 	 * @return string[] Líneas para el resultado.
 	 */
-	private function menu_principal( array $paginas ): array {
+	private function completar_menu( int $menu_id, array $paginas, bool $cabecera ): array {
 		$resultado = array();
-		$menu      = wp_get_nav_menu_object( self::MENU );
-		$menu_id   = $menu ? (int) $menu->term_id : wp_create_nav_menu( self::MENU );
-		if ( is_wp_error( $menu_id ) || ! $menu_id ) {
-			return array( __( 'No se ha podido crear el menú «Principal».', 'decolores' ) );
-		}
-		$menu_id = (int) $menu_id;
+		$menu      = $menu_id ? wp_get_nav_menu_object( $menu_id ) : false;
 		if ( ! $menu ) {
-			$resultado[] = __( 'Menú «Principal» creado.', 'decolores' );
+			$existente = wp_get_nav_menu_object( self::MENU );
+			$nuevo     = $existente ? (int) $existente->term_id : wp_create_nav_menu( self::MENU );
+			if ( is_wp_error( $nuevo ) || ! $nuevo ) {
+				return array( __( 'No se ha podido crear el menú «Principal».', 'decolores' ) );
+			}
+			if ( ! $existente ) {
+				$resultado[] = __( 'Menú «Principal» creado.', 'decolores' );
+			}
+			$menu = wp_get_nav_menu_object( (int) $nuevo );
+			if ( ! $menu ) {
+				return $resultado;
+			}
 		}
+		$menu_id = (int) $menu->term_id;
 
 		$ya = array();
 		foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $item ) {
@@ -240,24 +306,17 @@ final class Configurador {
 			);
 			++$anadidas;
 		}
-		if ( $anadidas ) {
-			/* translators: %d: número de páginas */
-			$resultado[] = sprintf( _n( '%d página añadida al menú.', '%d páginas añadidas al menú.', $anadidas, 'decolores' ), $anadidas );
-		}
+		/* translators: 1: número de secciones, 2: nombre del menú */
+		$resultado[] = sprintf( _n( '%1$d sección añadida al menú «%2$s».', '%1$d secciones añadidas al menú «%2$s».', $anadidas, 'decolores' ), $anadidas, $menu->name );
 
-		// Cabecera de escritorio y de móvil de Kadence; si el tema padre las llama de otra forma, la primera que haya.
-		$ubicaciones = array_keys( get_registered_nav_menus() );
-		$destino     = array_values( array_intersect( array( 'primary', 'mobile' ), $ubicaciones ) );
-		if ( ! $destino && $ubicaciones ) {
-			$destino = array( $ubicaciones[0] );
-		}
-		if ( $destino ) {
+		if ( $cabecera ) {
 			$asignadas = (array) get_theme_mod( 'nav_menu_locations', array() );
-			foreach ( $destino as $ubicacion ) {
+			foreach ( $this->ubicaciones_cabecera() as $ubicacion ) {
 				$asignadas[ $ubicacion ] = $menu_id;
 			}
 			set_theme_mod( 'nav_menu_locations', $asignadas );
-			$resultado[] = __( 'Menú «Principal» puesto en la cabecera.', 'decolores' );
+			/* translators: %s: nombre del menú */
+			$resultado[] = sprintf( __( 'Menú «%s» puesto en la cabecera.', 'decolores' ), $menu->name );
 		}
 		return $resultado;
 	}

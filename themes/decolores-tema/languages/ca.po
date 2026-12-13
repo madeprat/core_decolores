@@ -5,116 +5,124 @@ msgstr "Project-Id-Version: decolores\nLanguage: ca\nMIME-Version: 1.0\nContent-
 msgid "De Colores"
 msgstr "De Colores"
 
-#: inc/Configurador.php:33
+#: inc/Configurador.php:34
 msgid "Inicio"
 msgstr "Inici"
 
-#: inc/Configurador.php:34
+#: inc/Configurador.php:35
 #: patterns/inicio.php:57
 msgid "El Movimiento"
 msgstr "El Moviment"
 
-#: inc/Configurador.php:35
+#: inc/Configurador.php:36
 msgid "Precursillo"
 msgstr "Precursillo"
 
-#: inc/Configurador.php:36
+#: inc/Configurador.php:37
 msgid "Postcursillo"
 msgstr "Postcursillo"
 
-#: inc/Configurador.php:37
+#: inc/Configurador.php:38
 msgid "Actualidad"
 msgstr "Actualitat"
 
-#: inc/Configurador.php:47
-#: inc/Configurador.php:48
-#: inc/Configurador.php:95
+#: inc/Configurador.php:61
+#: inc/Configurador.php:62
+#: inc/Configurador.php:122
 msgid "Configurar De Colores"
 msgstr "Configurar De Colores"
 
-#: inc/Configurador.php:79
+#: inc/Configurador.php:88
 msgid "El tema De Colores puede crear las páginas de las secciones y el menú principal."
 msgstr "El tema De Colores pot crear les pàgines de les seccions i el menú principal."
 
-#: inc/Configurador.php:81
-#: inc/Configurador.php:135
+#: inc/Configurador.php:90
 msgid "Configurar"
 msgstr "Configurar"
 
-#: inc/Configurador.php:87
-#: inc/Configurador.php:143
+#: inc/Configurador.php:110
+#: inc/Configurador.php:182
 msgid "No tienes permiso para hacer esto."
 msgstr "No tens permís per a fer açò."
 
-#: inc/Configurador.php:103
-msgid "Crea lo que falte de la estructura de la web. Lo que ya existe no se toca: ni las páginas, ni sus textos, ni los menús. Se puede usar tantas veces como se quiera."
-msgstr "Crea el que falte de l'estructura de la web. El que ja existix no es toca: ni les pàgines, ni els seus textos, ni els menús. Es pot usar tantes vegades com es vulga."
+#: inc/Configurador.php:130
+msgid "Elige qué página corresponde a cada sección: una que ya exista o una nueva, que se crea con el diseño de la sección. El contenido de las páginas existentes no se toca. Se puede usar tantas veces como se quiera."
+msgstr "Tria quina pàgina correspon a cada secció: una que ja existisca o una nova, que es crea amb el disseny de la secció. El contingut de les pàgines existents no es toca. Es pot usar tantes vegades com es vulga."
 
-#: inc/Configurador.php:106
-msgid "Página"
-msgstr "Pàgina"
+#: inc/Configurador.php:143
+msgid "Crear página nueva «%s»"
+msgstr "Crear pàgina nova «%s»"
 
-#: inc/Configurador.php:106
-msgid "Estado"
-msgstr "Estat"
+#: inc/Configurador.php:149
+msgid "Ver"
+msgstr "Vore"
 
-#: inc/Configurador.php:114
-#: inc/Configurador.php:124
-msgid "Ya existe"
-msgstr "Ja existix"
-
-#: inc/Configurador.php:115
+#: inc/Configurador.php:150
+#: inc/Configurador.php:170
 msgid "Portada"
 msgstr "Portada"
 
-#: inc/Configurador.php:117
-#: inc/Configurador.php:124
-msgid "Falta"
-msgstr "Falta"
+#: inc/Configurador.php:156
+msgid "Menú de la cabecera"
+msgstr "Menú de la capçalera"
 
-#: inc/Configurador.php:123
-msgid "Menú «Principal»"
-msgstr "Menú «Principal»"
+#: inc/Configurador.php:159
+msgid "No tocar los menús"
+msgstr "No tocar els menús"
 
-#: inc/Configurador.php:132
-msgid "Crear las páginas que faltan, con el patrón de su sección"
-msgstr "Crear les pàgines que falten, amb el patró de la seua secció"
+#: inc/Configurador.php:160
+msgid "Crear un menú nuevo «Principal»"
+msgstr "Crear un menú nou «Principal»"
 
-#: inc/Configurador.php:133
-msgid "Usar «Inicio» como portada de la web"
-msgstr "Usar «Inici» com a portada de la web"
+#: inc/Configurador.php:165
+msgid "Se añaden al final del menú las secciones que no tenga; lo que ya tiene no se toca. Después se ordena arrastrando en Apariencia → Menús."
+msgstr "S'afigen al final del menú les seccions que no tinga; el que ja té no es toca. Després s'ordena arrossegant en Aparença → Menús."
 
-#: inc/Configurador.php:134
-msgid "Crear el menú «Principal» con las secciones y ponerlo en la cabecera (el menú actual se conserva en Apariencia → Menús)"
-msgstr "Crear el menú «Principal» amb les seccions i posar-lo en la capçalera (el menú actual es conserva en Aparença → Menús)"
+#: inc/Configurador.php:166
+msgid "Poner este menú en la cabecera (escritorio y móvil)"
+msgstr "Posar este menú en la capçalera (escriptori i mòbil)"
 
 #: inc/Configurador.php:171
+msgid "Usar la página de «Inicio» como portada de la web"
+msgstr "Usar la pàgina d'«Inici» com a portada de la web"
+
+#: inc/Configurador.php:174
+msgid "Guardar y configurar"
+msgstr "Guardar i configurar"
+
+#: inc/Configurador.php:213
 msgid "No se ha podido crear «%1$s»: %2$s"
 msgstr "No s'ha pogut crear «%1$s»: %2$s"
 
-#: inc/Configurador.php:176
+#: inc/Configurador.php:218
 msgid "Página «%s» creada."
 msgstr "Pàgina «%s» creada."
 
-#: inc/Configurador.php:182
+#: inc/Configurador.php:221
+msgid "Páginas de las secciones guardadas."
+msgstr "Pàgines de les seccions guardades."
+
+#: inc/Configurador.php:229
 msgid "«Inicio» es ahora la portada."
 msgstr "«Inici» és ara la portada."
 
-#: inc/Configurador.php:190
-msgid "No había nada que hacer."
-msgstr "No hi havia res a fer."
-
-#: inc/Configurador.php:213
+#: inc/Configurador.php:274
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "No s'ha pogut crear el menú «Principal»."
 
-#: inc/Configurador.php:217
+#: inc/Configurador.php:277
 msgid "Menú «Principal» creado."
 msgstr "Menú «Principal» creat."
 
-#: inc/Configurador.php:260
-msgid "Menú «Principal» puesto en la cabecera."
-msgstr "Menú «Principal» posat en la capçalera."
+#: inc/Configurador.php:310
+msgid "%1$d sección añadida al menú «%2$s»."
+msgid_plural "%1$d secciones añadidas al menú «%2$s»."
+msgstr[0] "%1$d secció afegida al menú «%2$s»."
+msgstr[1] "%1$d seccions afegides al menú «%2$s»."
+
+#: inc/Configurador.php:319
+msgid "Menú «%s» puesto en la cabecera."
+msgstr "Menú «%s» posat en la capçalera."
 
 #: patterns/actualidad.php:18
 #: patterns/inicio.php:32
