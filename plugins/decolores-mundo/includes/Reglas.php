@@ -36,6 +36,20 @@ final class Reglas {
 		return preg_match( '/^(d:[A-Z \-]{2,40}|p:[A-Z]{2})$/', $valor ) && null !== Lugares::origen( $valor ) ? $valor : null;
 	}
 
+	/**
+	 * «15.73, -88.59» (como las copia Google Maps) → [15.73, -88.59]; null si no son coordenadas válidas.
+	 *
+	 * @return array{0: float, 1: float}|null
+	 */
+	public static function coordenadas( string $texto ): ?array {
+		if ( ! preg_match( '/^\s*(-?\d{1,2}(?:\.\d+)?)\s*[,;]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/', $texto, $m ) ) {
+			return null;
+		}
+		$lat = (float) $m[1];
+		$lng = (float) $m[2];
+		return abs( $lat ) <= 90 && abs( $lng ) <= 180 ? array( round( $lat, 4 ), round( $lng, 4 ) ) : null;
+	}
+
 	public static function ficha( int $ahora, string $clave ): string {
 		return $ahora . '.' . substr( hash_hmac( 'sha256', (string) $ahora, $clave ), 0, 20 );
 	}

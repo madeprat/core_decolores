@@ -110,5 +110,46 @@ prueba(
 	}
 );
 
+prueba(
+	'los Cursillos de los eventos son de la diócesis y se sitúan en ella',
+	function () {
+		$eventos = array(
+			array( 'id' => 12, 'titulo' => 'Cursillo nº 85 de Hombres', 'inicio' => '2027-01-14 00:00:00', 'fin' => '2027-01-17 23:59:59', 'numero' => '', 'tipo' => '', 'lat' => '', 'lng' => '' ),
+			array( 'id' => 13, 'titulo' => 'Cursillo de Mujeres', 'inicio' => '2027-03-04 00:00:00', 'fin' => '2027-03-07 23:59:59', 'numero' => '86', 'tipo' => 'Mujeres', 'lat' => '15.2', 'lng' => '-89.1' ),
+		);
+		$lista = Datos::locales( $eventos, '2026-12-20', 'Izabal', array( 15.73, -88.59 ) );
+		igual( 'e12-2027-01-14', $lista[0]['clave'] );
+		igual( 85, $lista[0]['numero'] );
+		igual( 'Izabal', $lista[0]['diocesis'] );
+		igual( array( 15.73, -88.59 ), array( $lista[0]['lat'], $lista[0]['lng'] ) );
+		igual( true, $lista[0]['propio'] );
+		igual( true, $lista[0]['abierto'] );
+		igual( false, $lista[1]['abierto'] );
+		igual( array( 15.2, -89.1 ), array( $lista[1]['lat'], $lista[1]['lng'] ) );
+		igual( 86, $lista[1]['numero'] );
+	}
+);
+
+prueba(
+	'los propios salen de los eventos de la web y los demás del servicio nacional',
+	function () {
+		$json       = '{"cursillos":[{"diocesis_id":"46","diocesis":"VALENCIA","numero":"171","fecha_inicio":"2027-01-14","fecha_final":"2027-01-17"},{"diocesis_id":"28","diocesis":"MADRID","numero":"900","fecha_inicio":"2027-01-21","fecha_final":"2027-01-24"}]}';
+		$nacionales = Datos::cursillos( $json, '2026-12-20', '46' );
+		$locales    = Datos::locales( array( array( 'id' => 5, 'titulo' => 'Cursillo', 'inicio' => '2027-01-14 00:00:00', 'fin' => '2027-01-17 23:59:59' ), array( 'id' => 6, 'titulo' => 'Cursillo', 'inicio' => '2027-02-11 00:00:00', 'fin' => '2027-02-14 23:59:59' ) ), '2026-12-20', 'Valencia', null );
+		$lista      = Datos::combinar( $nacionales, $locales );
+		igual( array( 'e5-2027-01-14', '28-2027-01-21', 'e6-2027-02-11' ), array_column( $lista, 'clave' ) );
+	}
+);
+
+prueba(
+	'las coordenadas se pegan como las copia Google Maps',
+	function () {
+		igual( array( 15.73, -88.59 ), Reglas::coordenadas( '15.73, -88.59' ) );
+		igual( array( 15.7301, -88.5912 ), Reglas::coordenadas( ' 15.730123,-88.591234 ' ) );
+		igual( null, Reglas::coordenadas( 'Puerto Barrios' ) );
+		igual( null, Reglas::coordenadas( '95, 10' ) );
+	}
+);
+
 echo "\n" . ( $total - $fallos ) . "/$total pruebas correctas\n";
 exit( $fallos ? 1 : 0 );
