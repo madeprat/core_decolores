@@ -5,7 +5,7 @@ Description:       Tema hijo de Kadence para las webs de los Secretariados de Cu
 Author:            Madelaine Rosalía Castro Taks
 Author URI:        https://prat-cas.com
 Template:          kadence
-Version:           0.19.0
+Version:           0.20.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -1215,5 +1215,23 @@ body .decolores-proximo.decolores-proximo .dc-boton-info:focus-visible {
 .dc-caja-azul .di-canal--presencial {
 	padding: 6px 0 0;
 	color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Logotipo de la diócesis en el pie: sobre blanco, para que se lea cualquier logotipo en el fondo oscuro */
+.dc-pie .dc-pie__logo {
+	display: inline-block;
+	margin: 6px 0 14px;
+	padding: 10px 14px;
+	border-radius: 10px;
+	background: var(--dc-blanco);
+	line-height: 0;
+}
+
+.dc-pie .dc-pie__logo-img {
+	display: block;
+	width: auto;
+	max-width: 200px;
+	height: auto;
+	max-height: 72px;
 }
 

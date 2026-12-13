@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.20.0 · 13/12/2026
+
+- Logotipo de la diócesis (o archidiócesis) en el pie de todas las páginas, sobre fondo blanco para que se lea en el azul, con enlace opcional a la web de la diócesis. Se elige en Apariencia → Personalizar → De Colores. Sin logotipo, el pie queda como antes.
+
 ## 0.19.0 · 13/12/2026
 
 - «Quiero inscribirme», en la tarjeta del próximo Cursillo, lleva a la inscripción de la página de ese Cursillo (con De Colores · Inscripción 0.2.0).

@@ -3,6 +3,7 @@ msgstr "Project-Id-Version: decolores\nMIME-Version: 1.0\nContent-Type: text/pla
 
 #: functions.php:87
 #: inc/Novedades.php:40
+#: inc/Pie.php:36
 msgid "De Colores"
 msgstr ""
 
@@ -85,7 +86,7 @@ msgid "Noticias"
 msgstr ""
 
 #: inc/Configurador.php:73
-#: inc/Pie.php:61
+#: inc/Pie.php:122
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
 msgstr ""
@@ -174,7 +175,7 @@ msgid "— Ninguna: lleva a la sección —"
 msgstr ""
 
 #: inc/Configurador.php:305
-#: inc/Pie.php:66
+#: inc/Pie.php:127
 #: patterns/seccion-precursillo.php:88
 msgid "Inscripción"
 msgstr ""
@@ -184,7 +185,7 @@ msgid "Crear la página «Inscripción» con el formulario en todos los idiomas 
 msgstr ""
 
 #: inc/Configurador.php:310
-#: inc/Pie.php:70
+#: inc/Pie.php:131
 msgid "Palancas"
 msgstr ""
 
@@ -348,41 +349,58 @@ msgstr ""
 msgid "Noticia"
 msgstr ""
 
-#: inc/Pie.php:62
-msgid "Próximos Cursillos"
+#: inc/Pie.php:46
+msgid "Logotipo de la diócesis en el pie"
 msgstr ""
 
-#: inc/Pie.php:73
-msgid "Ultreyas"
+#: inc/Pie.php:47
+msgid "El de la diócesis o archidiócesis. Sale en el pie de todas las páginas, sobre un fondo blanco. Mejor un PNG de fondo transparente."
 msgstr ""
 
-#: inc/Pie.php:74
-msgid "Escuela"
+#: inc/Pie.php:57
+msgid "Enlace del logotipo de la diócesis"
 msgstr ""
 
-#: inc/Pie.php:75
-msgid "Calendario"
+#: inc/Pie.php:58
+msgid "La web de la diócesis. Vacío: el logotipo no lleva enlace."
 msgstr ""
 
-#: inc/Pie.php:82
-#: patterns/seccion-bienvenida.php:27
-msgid "Cursillos de Cristiandad"
-msgstr ""
-
-#: inc/Pie.php:84
+#: inc/Pie.php:76
+#: inc/Pie.php:145
 #: patterns/seccion-bienvenida.php:19
 msgid "Diócesis de %s"
 msgstr ""
 
-#: inc/Pie.php:95
+#: inc/Pie.php:123
+msgid "Próximos Cursillos"
+msgstr ""
+
+#: inc/Pie.php:134
+msgid "Ultreyas"
+msgstr ""
+
+#: inc/Pie.php:135
+msgid "Escuela"
+msgstr ""
+
+#: inc/Pie.php:136
+msgid "Calendario"
+msgstr ""
+
+#: inc/Pie.php:143
+#: patterns/seccion-bienvenida.php:27
+msgid "Cursillos de Cristiandad"
+msgstr ""
+
+#: inc/Pie.php:157
 msgid "Descubre"
 msgstr ""
 
-#: inc/Pie.php:96
+#: inc/Pie.php:158
 msgid "Vida de comunidad"
 msgstr ""
 
-#: inc/Pie.php:99
+#: inc/Pie.php:161
 #: patterns/seccion-contacto.php:56
 msgid "Síguenos"
 msgstr ""

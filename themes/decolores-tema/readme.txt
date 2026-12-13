@@ -3,7 +3,7 @@ Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.19.0
+Stable tag: 0.20.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,9 @@ De Colores, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 Montserrat (c) The Montserrat Project Authors y Libre Baskerville (c) Impallari Type, con licencia SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt). Imágenes de assets/imagenes: del Secretariado de Cursillos de Cristiandad de Valencia, GPL-2.0-or-later como el resto del tema.
 
 == Changelog ==
+
+= 0.20.0 · 13/12/2026 =
+* Logotipo de la diócesis (o archidiócesis) en el pie, con enlace a su web: Apariencia → Personalizar → De Colores.
 
 = 0.19.0 · 13/12/2026 =
 * «Quiero inscribirme» lleva a la inscripción de la página del Cursillo; el recuadro «Inscripción» de la portada usa el bloque del plugin con las formas de contacto elegidas.
