@@ -141,11 +141,18 @@ final class Presentacion {
 		$cursillos = array();
 		foreach ( $this->siguientes_cursillos( $cantidad ) as $id ) {
 			$d           = $this->datos( $id );
+			$inicio      = substr( (string) get_post_meta( $id, '_EventStartDate', true ), 0, 10 );
+			$fin         = substr( (string) get_post_meta( $id, '_EventEndDate', true ), 0, 10 );
+			$di          = Agenda::dia_y_mes( $inicio );
+			$df          = Agenda::dia_y_mes( $fin ? $fin : $inicio );
+			$mismo_mes   = substr( $inicio, 0, 7 ) === substr( $fin, 0, 7 );
 			$cursillos[] = array(
 				'enlace' => $d['enlace'],
 				'titulo' => $d['titulo'],
 				'fechas' => $d['fechas'],
 				'tipo'   => $d['tipo'],
+				'dia'    => $mismo_mes && $di['dia'] !== $df['dia'] ? $di['dia'] . '–' . $df['dia'] : $di['dia'],
+				'mes'    => $di['mes'] . ' ' . substr( $inicio, 0, 4 ),
 			);
 		}
 		return $this->plantilla(
@@ -169,7 +176,7 @@ final class Presentacion {
 	public function datos_sitio( $datos ): array {
 		$ficha    = ( new Completador( $this->ajustes ) )->ficha_diocesis( $this->ajustes->get( 'diocesis_id' ), true ) ?? array();
 		$telefono = $this->ajustes->get( 'contacto_telefono' );
-		$telefono = '' !== $telefono ? $telefono : (string) ( $ficha['telefono'] ?? '' );
+		$telefono = self::telefono_legible( '' !== $telefono ? $telefono : (string) ( $ficha['telefono'] ?? '' ) );
 		$whatsapp = preg_replace( '/\D/', '', $this->ajustes->get( 'contacto_whatsapp' ) );
 		$cp_pob   = trim( ( $ficha['cp'] ?? '' ) . ' ' . ( $ficha['poblacion'] ?? '' ) );
 		return array_merge(
@@ -188,6 +195,17 @@ final class Presentacion {
 				'texto_inscripcion' => $this->ajustes->texto( 'texto_inscripcion' ),
 			)
 		);
+	}
+
+	/**
+	 * Teléfono español de 9 cifras agrupado para leerlo («680 52 44 62»); cualquier otro, tal cual.
+	 */
+	public static function telefono_legible( string $telefono ): string {
+		$cifras = preg_replace( '/\D/', '', $telefono );
+		if ( 9 === strlen( (string) $cifras ) && preg_match( '/^[6789]/', (string) $cifras ) ) {
+			return preg_replace( '/^(\d{3})(\d{2})(\d{2})(\d{2})$/', '$1 $2 $3 $4', (string) $cifras );
+		}
+		return trim( $telefono );
 	}
 
 	/**

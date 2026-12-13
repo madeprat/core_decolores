@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,6 +30,9 @@ Ajustes en Eventos → De Colores.
 Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.txt), reducida a los caracteres del castellano y el valenciano.
 
 == Changelog ==
+
+= 0.12.0 · 13/12/2026 =
+* «Próximo Cursillo» más compacto con la foto de fondo; «Próximos Cursillos» con fecha destacada; teléfono agrupado.
 
 = 0.11.0 · 13/12/2026 =
 * Bloque «Próximos Cursillos» y datos de la diócesis para el tema De Colores.

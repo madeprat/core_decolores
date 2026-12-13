@@ -33,6 +33,10 @@ final class Configurador {
 		return array(
 			'el-movimiento'  => array( __( 'El Movimiento («Conoce el Movimiento»)', 'decolores' ), '#movimiento' ),
 			'precursillo'    => array( __( 'Qué es un Cursillo', 'decolores' ), '#precursillo' ),
+			'stop'           => array( __( 'Haz un Stop en tu vida', 'decolores' ), '#precursillo' ),
+			'cristo'         => array( __( 'Conoce a Cristo', 'decolores' ), '#precursillo' ),
+			'iglesia'        => array( __( 'Conoce a la Iglesia', 'decolores' ), '#precursillo' ),
+			'vida'           => array( __( 'Lánzate hacia una vida mejor', 'decolores' ), '#precursillo' ),
 			'otras-diocesis' => array( __( 'Cursillos en otras diócesis', 'decolores' ), '#precursillo' ),
 			'postcursillo'   => array( __( 'La Ultreya', 'decolores' ), '#postcursillo' ),
 			'escuela'        => array( __( 'La Escuela', 'decolores' ), '#postcursillo' ),

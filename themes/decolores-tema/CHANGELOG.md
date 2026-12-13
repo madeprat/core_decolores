@@ -1,5 +1,13 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.7.0 · 13/12/2026
+
+- Contenido centrado a 1.100 px: Kadence, como tema clásico, mete cada grupo en `.wp-block-group__inner-container` y el ancho no se aplicaba.
+- El botón «Próximo Cursillo» de la bienvenida y los botones con borde usan los colores del tema (Kadence los pintaba con su azul y no se leían sobre la foto).
+- Precursillo: las cuatro tarjetas tienen la misma altura, la foto llega a los bordes, el título enlaza y «Leer más» queda alineado abajo. Sus páginas se eligen en el asistente (Haz un Stop, Conoce a Cristo, Conoce a la Iglesia, Lánzate).
+- Inscripción: botón para llamar, y enlaces a WhatsApp y al correo.
+- Últimas noticias en tarjetas con foto destacada, fecha y entradilla.
+
 ## 0.6.0 · 13/12/2026
 
 - Portada de una sola página, a partir de la maqueta aprobada: bienvenida a todo el ancho con foto («Bienvenido al Movimiento de Cursillos de Cristiandad · Diócesis de …»), próximo Cursillo con cuenta atrás, El Movimiento con la cita de san Juan Pablo II, Precursillo (cuatro tarjetas, próximos Cursillos e inscripción), Postcursillo («No te quedes solo»), el Trípode, actualidad (próximas actividades y noticias) y contacto. Textos tomados de la web actual.
