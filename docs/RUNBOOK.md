@@ -46,7 +46,12 @@ Primero en la réplica. Antes, una copia de seguridad.
 5. **Idiomas → Ajustes → Tipos de contenido y taxonomías personalizadas**: **no** marques Eventos, Recintos, Organizadores ni Categorías de eventos. Así se ven en todos los idiomas (D-13).
 6. **Apariencia → Configurar De Colores**, apartado **Idiomas**, marca «Crear o actualizar la portada traducida y su menú» y pulsa **Guardar y configurar**: crea la portada en valenciano y en inglés, enlazada con la de castellano, y los menús «Principal (Valencià)» y «Principal (English)».
 7. **Apariencia → Menús → Gestionar ubicaciones**: asigna a la cabecera de cada idioma su menú «Principal». En cada menú, añade el elemento **Selector de idioma**.
-8. Las demás páginas se traducen desde su lista, con el **+** de la columna de cada idioma. Los «Leer más» de cada portada llevan a la traducción de la página cuando existe; para que la usen, vuelve a pulsar **Guardar y configurar**.
+8. Las demás páginas se traducen desde su lista, con el **+** de la columna de cada idioma. Los «Leer más» de cada portada llevan a la traducción de la página cuando existe; para que la usen, vuelve a pulsar **Guardar y configurar** (con «Sustituir también las portadas traducidas…» si esas portadas tienen cambios a mano).
+
+**Traducir muchas páginas de una vez** (así se hizo en la réplica el 13/12/2026):
+1. **Herramientas → Exportar → Páginas**, estado «Publicado»: se descarga un `.xml` con su contenido.
+2. Con ese archivo se prepara otro `.xml` que lleva, por cada página: la original sin cambios (con su `post_id`, título y fecha, para que el importador la reconozca como existente), sus traducciones como páginas nuevas con la categoría `language` (`va`, `en`) y un término `post_translations` que relaciona los tres `post_id`. La fecha de las traducciones debe ser **anterior** a la hora de importar; si es posterior, quedan «Programadas».
+3. **Herramientas → Importar → WordPress** (importador oficial; se puede borrar después), asignando los autores a un usuario existente. Polylang reconoce el `post_translations` y enlaza las traducciones solo.
 
 Los textos de los ajustes del plugin que se ven en la web se traducen en **Idiomas → Traducciones**, grupo «De Colores».
 

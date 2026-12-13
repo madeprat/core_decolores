@@ -103,3 +103,4 @@
 - 13/12/2026 · E2 · Retirados de la réplica OceanWP (y su hijo), Ocean Extra, Ocean Stick Anything, Elementor y Essential Addons, tras comprobar en Páginas que ninguna publicada estaba hecha con Elementor · D-04, D-16 · Made
 - 13/12/2026 · E2 · `decolores-tema` 0.10.0: diseño común de páginas interiores y noticias desde el tema, aprobado en maqueta; las páginas antiguas no se rehacen una a una · D-16, D-18 · Made
 - 13/12/2026 · E2 · Textos de la web aprobados por el Secretariado (documento «Revisión de textos de la web»). `decolores-tema` 0.11.0: el asistente conserva las portadas con cambios hechos a mano · D-20 · Made
+- 13/12/2026 · E2 · Las once páginas que enlaza la portada, traducidas al valenciano y al inglés e importadas en la réplica con el importador de WordPress a partir de su exportación; Polylang las enlazó solas. Aprobadas por el Secretariado · D-13, D-20 · Made
