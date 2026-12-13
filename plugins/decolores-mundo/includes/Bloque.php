@@ -130,6 +130,9 @@ final class Bloque {
 				/* translators: %d: número de Cursillos */
 				'n_cursillos'  => __( '%d Cursillos', 'decolores' ),
 				'csv'          => __( 'Descargar listado (CSV)', 'decolores' ),
+				/* translators: %d: número de Cursillos */
+				'ver_lista'    => __( 'Ver los %d Cursillos', 'decolores' ),
+				'ver_menos'    => __( 'Ver menos', 'decolores' ),
 				'ver'          => __( 'Ver', 'decolores' ),
 				'csv_diocesis' => __( 'Diócesis', 'decolores' ),
 				'csv_numero'   => __( 'Número', 'decolores' ),

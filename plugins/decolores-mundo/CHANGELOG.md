@@ -1,5 +1,10 @@
 # Changelog · De Colores · El mundo está de Cursillo
 
+## 0.4.1 · 13/12/2026
+
+- **Se adapta al ancho que le da el tema**, no al de la pantalla: en una columna estrecha el globo y la lista van uno debajo del otro en lugar de apretarse.
+- **«Cursillos que esperan tu palanca»** muestra los seis primeros y el botón «Ver los N Cursillos» (y «Ver menos»), en lugar de una lista de casi ochenta.
+
 ## 0.4.0 · 13/12/2026
 
 - **Página «Palancas» desde el panel.** Botón «Crear la página», abajo en el panel del plugin: crea la página «Palancas» con los bloques «El mundo está de Cursillo» y «Cartas de palanca» de los plugins que estén activos, en cada idioma de Polylang (con su título traducido y enlazadas como traducciones). Si la página ya existe, el botón pasa a «Añadir los bloques» y pone al final los que falten, sin tocar lo demás. El mismo código está en `decolores-mundo` y `decolores-palancas`: cada uno funciona solo y, si están los dos, comparten la página.

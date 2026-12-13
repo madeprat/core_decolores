@@ -18,6 +18,8 @@
 	font-size: 16px;
 	line-height: 1.55;
 	overflow: hidden;
+	/* Se adapta al ancho que le dé el tema, no al de la pantalla. */
+	container-type: inline-size;
 }
 
 .decolores-mundo::before {
@@ -894,7 +896,7 @@
 	position: static;
 }
 
-@media (max-width: 860px) {
+@container (max-width: 860px) {
 	.decolores-mundo .dm-filtros {
 		grid-template-columns: 1fr 1fr;
 	}
@@ -922,4 +924,9 @@
 	.decolores-mundo .dm-panel {
 		max-height: none;
 	}
+}
+
+.decolores-mundo .dm-listado__mas {
+	display: block;
+	margin: 14px auto 0;
 }

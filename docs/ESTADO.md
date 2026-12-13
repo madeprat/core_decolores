@@ -8,16 +8,16 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 
 - **E1 · Cursillos y actividades:** construida e instalada. Falta la comprobación completa (acciones pendientes).
 - **E2 · Tema:** terminada. Portada de una página en castellano, valenciano e inglés; páginas interiores y noticias con diseño común; textos y traducciones aprobados por el Secretariado (D-20); sin OceanWP ni Elementor.
-- **E3 · Palancas:** construida, sin instalar: cartas de palanca anónimas (`decolores-palancas` 0.3.0) y «El mundo está de Cursillo» (`decolores-mundo` 0.4.0, con las funciones de tripodapp); ambos leen los Cursillos propios de los eventos de la web, sincronizados o no (D-21).
+- **E3 · Palancas:** instalada en la réplica, en pruebas: cartas de palanca anónimas (`decolores-palancas` 0.3.0) y «El mundo está de Cursillo» (`decolores-mundo` 0.4.1, con las funciones de tripodapp); ambos leen los Cursillos propios de los eventos de la web, sincronizados o no (D-21).
 
 ## Componentes
 
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
 | `decolores-actividades` | 0.15.1 | 0.14.1 instalada (la 0.15.1 funciona igual) | — |
-| `decolores-tema` | 0.14.1 | 0.10.3 comprobada; 0.11.0 por confirmar | — |
-| `decolores-palancas` | 0.3.0 | Sin instalar | — |
-| `decolores-mundo` | 0.4.0 | Sin instalar | — |
+| `decolores-tema` | 0.14.2 | 0.10.3 comprobada; 0.11.0 por confirmar | — |
+| `decolores-palancas` | 0.3.0 | 0.3.0, en pruebas | — |
+| `decolores-mundo` | 0.4.1 | 0.4.0, en pruebas | — |
 
 Los ZIP están en `versiones/`.
 
@@ -27,7 +27,7 @@ Los ZIP están en `versiones/`.
 |---|---|
 | Made | Probar «El mundo está de Cursillo» y las cartas de palanca en la página «Palancas» (`MANUAL_GESTOR.md`) |
 | Made | Dejar de ofrecer en tripodapp la carga de boletines de «El mundo está de Cursillo» cuando la web lo sustituya |
-| Made | Instalar `decolores-tema` 0.14.1, `decolores-mundo` y `decolores-palancas`, pasar el asistente (diseño, Palancas, menú e idiomas) y fijar una noticia para ver la destacada |
+| Made | Instalar `decolores-tema` 0.14.2, `decolores-mundo` y `decolores-palancas`, pasar el asistente (diseño, Palancas, menú e idiomas) y fijar una noticia para ver la destacada |
 | Made | Comprobar E1: Sincronizar ahora, página de un Cursillo, carga del Excel de ejemplo (`docs/plantillas/ejemplo_actividades.xlsx`), «Cursillos en otras diócesis» y Eventos → Kit para redes |
 | Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto |
 | Made | Borrar Smart Slider 3 si ninguna página lo usa; llevar a la papelera «Pago de entradas» y «Pedido completado» |

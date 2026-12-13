@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.14.2 · 13/12/2026
+
+- Franja de novedades más discreta: «Próximamente», «Noticia» y «Ahora» van como texto dorado (y un punto rojo para «Ahora»), sin fondo naranja. Solo el botón «Palancas» del menú lleva fondo, separado de las banderas.
+- En una página interior, «El mundo está de Cursillo» sale del ancho de la columna de texto (hasta 1180 px) para que el globo y la lista quepan uno al lado del otro.
+
 ## 0.14.1 · 13/12/2026
 
 - La franja de novedades se veía cortada: la foto de la bienvenida la tapaba. Ahora va por encima, con su altura completa y una sombra suave.

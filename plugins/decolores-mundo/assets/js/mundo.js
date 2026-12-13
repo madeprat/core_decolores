@@ -243,6 +243,8 @@
 		raiz.appendChild( muro );
 
 		var listado = el( 'section', 'dm-listado' );
+		var listaEntera = false;
+		var LISTA_CORTA = 6;
 		raiz.appendChild( listado );
 
 		// ── Globo ───────────────────────────────────────────────────
@@ -623,7 +625,8 @@
 			cab.appendChild( csv );
 			listado.appendChild( cab );
 			var ol = el( 'ol', 'dm-listado__lista' );
-			visibles().forEach( function ( c ) {
+			var todos = visibles();
+			( listaEntera ? todos : todos.slice( 0, LISTA_CORTA ) ).forEach( function ( c ) {
 				var li = el( 'li', 'dm-item' + ( c.propio ? ' is-propio' : '' ) );
 				li.style.setProperty( '--dm-punto', color( c ) );
 				var info = el( 'div', 'dm-item__info' );
@@ -640,6 +643,18 @@
 				ol.appendChild( li );
 			} );
 			listado.appendChild( ol );
+			if ( todos.length > LISTA_CORTA ) {
+				var mas = boton( 'dm-accion dm-listado__mas', listaEntera ? T.ver_menos : formato( T.ver_lista, todos.length ) );
+				mas.setAttribute( 'aria-expanded', listaEntera ? 'true' : 'false' );
+				mas.addEventListener( 'click', function () {
+					listaEntera = ! listaEntera;
+					pintarListado();
+					if ( ! listaEntera ) {
+						listado.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+					}
+				} );
+				listado.appendChild( mas );
+			}
 		}
 
 		function descargarCsv() {
