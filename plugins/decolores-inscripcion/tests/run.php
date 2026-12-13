@@ -51,6 +51,11 @@ prueba(
 		igual( '34612345678', Reglas::telefono_internacional( '612345678' ) );
 		igual( '50255551234', Reglas::telefono_internacional( '55551234', '502' ) );
 		igual( '34612345678', Reglas::telefono_internacional( '+34612345678', '502' ) );
+		igual( 'https://wa.me/34680524462', Reglas::whatsapp_de_telefono( '680 52 44 62' ) );
+		igual( 'https://wa.me/50255551234', Reglas::whatsapp_de_telefono( '5555-1234', '502' ) );
+		igual( 'https://wa.me/34612345678', Reglas::whatsapp_de_telefono( '+34 612 34 56 78', '502' ) );
+		igual( '', Reglas::whatsapp_de_telefono( '' ) );
+		igual( '', Reglas::whatsapp_de_telefono( 'Llamar' ) );
 	}
 );
 

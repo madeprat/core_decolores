@@ -25,7 +25,9 @@ $s = $datos['sitio'];
 	<?php else : ?>
 		<div class="di-cabecera">
 			<h2 class="di-titulo"><?php echo esc_html( $datos['fijo'] ? __( 'Inscríbete en este Cursillo', 'decolores' ) : __( 'Inscríbete en un Cursillo', 'decolores' ) ); ?></h2>
-			<?php if ( $datos['formulario'] ) : ?>
+			<?php if ( $datos['formulario'] && $datos['fijo'] ) : ?>
+				<p class="di-intro"><?php esc_html_e( 'Son dos minutos: déjanos tu nombre y tu teléfono y te llamamos para contarte cómo es y reservar tu plaza. Sin compromiso.', 'decolores' ); ?></p>
+			<?php elseif ( $datos['formulario'] ) : ?>
 				<p class="di-intro"><?php esc_html_e( 'Déjanos tu nombre y tu teléfono y te llamamos: te contamos cómo es, resolvemos tus dudas y reservamos tu plaza. Sin compromiso.', 'decolores' ); ?></p>
 			<?php else : ?>
 				<p class="di-intro"><?php echo esc_html( '' !== $s['texto_inscripcion'] ? $s['texto_inscripcion'] : __( 'Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado.', 'decolores' ) ); ?></p>
@@ -39,6 +41,10 @@ $s = $datos['sitio'];
 		<?php if ( ! $datos['formulario'] ) : ?>
 			<div class="di-solo-canales"><?php echo $datos['canales']; // phpcs:ignore WordPress.Security.EscapeOutput -- escapado en Canales::html(). ?></div>
 		<?php else : ?>
+		<?php if ( $datos['fijo'] ) : ?>
+		<details class="di-desplegable" id="di-desplegable"<?php echo $datos['abierto'] ? ' open' : ''; ?>>
+			<summary class="di-abrir"><?php esc_html_e( 'Quiero inscribirme', 'decolores' ); ?></summary>
+		<?php endif; ?>
 		<div class="di-cuerpo">
 			<form class="di-formulario" method="post" action="#decolores-inscripcion" novalidate>
 				<input type="hidden" name="decolores_inscripcion" value="1">
@@ -152,6 +158,7 @@ $s = $datos['sitio'];
 				<p class="di-enviar"><button type="submit"><?php esc_html_e( 'Enviar mi inscripción', 'decolores' ); ?></button></p>
 			</form>
 
+			<?php if ( ! $datos['fijo'] ) : ?>
 			<aside class="di-lateral">
 				<p class="di-lateral__titulo"><?php esc_html_e( '¿Prefieres hablar ya?', 'decolores' ); ?></p>
 				<div class="di-lateral__canales"><?php echo $datos['canales']; // phpcs:ignore WordPress.Security.EscapeOutput -- escapado en Canales::html(). ?></div>
@@ -161,7 +168,17 @@ $s = $datos['sitio'];
 					<li><?php esc_html_e( 'Si quieres, confirmamos tu plaza.', 'decolores' ); ?></li>
 				</ul>
 			</aside>
+			<?php endif; ?>
 		</div>
+		<?php if ( $datos['fijo'] ) : ?>
+		</details>
+			<?php if ( '' !== trim( wp_strip_all_tags( $datos['canales'] ) ) ) : ?>
+			<div class="di-canales-cerca">
+				<p class="di-canales-cerca__titulo"><?php esc_html_e( '¿Prefieres hablar ya?', 'decolores' ); ?></p>
+				<div class="di-canales-cerca__lista"><?php echo $datos['canales']; // phpcs:ignore WordPress.Security.EscapeOutput -- escapado en Canales::html(). ?></div>
+			</div>
+			<?php endif; ?>
+		<?php endif; ?>
 		<?php endif; ?>
 	<?php endif; ?>
 </section>

@@ -197,11 +197,11 @@ Las cartas van dirigidas a un **número** de participante, nunca a un nombre. So
 
 ## Inscripciones
 
-Quien quiere hacer un Cursillo se inscribe **en la página de ese Cursillo**: deja su nombre y su teléfono y dice cómo y cuándo prefiere que le llamen. A ella lleva **Quiero inscribirme** de la portada. Quien aún no sabe la fecha usa la página **Inscripción**, donde elige el Cursillo o «todavía no sé la fecha».
+Quien quiere hacer un Cursillo se inscribe **en la página de ese Cursillo**: pulsa **Quiero inscribirme** (en la tarjeta «Inscripción abierta» de la derecha o bajo «Inscríbete en este Cursillo»), se abre el formulario y deja su nombre y su teléfono y dice cómo y cuándo prefiere que le llamen. En la misma tarjeta están las demás formas de contactar. A ella lleva **Quiero inscribirme** de la portada. Quien aún no sabe la fecha usa la página **Inscripción**, donde elige el Cursillo o «todavía no sé la fecha».
 
 **Una vez:**
 1. **Apariencia → Configurar De Colores**, casilla **Inscripción** (o **Eventos → Inscripciones**, abajo, **Crear la página**): crea la página «Inscripción» en los tres idiomas.
-2. **Eventos → Inscripciones → Ajustes**, «Cómo se inscribe la gente»: marca las formas que ofrecéis (formulario en la web, teléfono, WhatsApp, correo) y, si también se hace en persona, escribe dónde y cuándo. El teléfono, el WhatsApp y el correo son los de **Eventos → De Colores → Ajustes**. Sin formulario, en la web solo salen las formas de contacto.
+2. **Eventos → Inscripciones → Ajustes**, «Cómo se inscribe la gente»: marca las formas que ofrecéis (formulario en la web, teléfono, WhatsApp, correo) y, si también se hace en persona, escribe dónde y cuándo. El teléfono, el WhatsApp y el correo son los de **Eventos → De Colores → Ajustes**; si no hay enlace de WhatsApp, el botón de WhatsApp usa el teléfono de contacto (debe ser un móvil con WhatsApp). Sin formulario, en la web solo salen las formas de contacto.
 
 **Cada vez que llega una inscripción:**
 1. Llega un correo al Secretariado con el aviso, y en el menú **Eventos → Inscripciones** sale un número con las nuevas (también en el **Escritorio**).

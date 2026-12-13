@@ -121,6 +121,10 @@ $ico = static function ( string $nombre ): string {
 		</div>
 
 		<aside class="de-lateral">
+			<?php
+			// Otro plugin (De Colores · Inscripción) puede poner arriba de la columna lateral su tarjeta.
+			echo $datos['cancelado'] ? '' : (string) apply_filters( 'decolores_evento_lateral', '', (int) $datos['id'], $datos ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals, WordPress.Security.EscapeOutput -- HTML del plugin que lo añade, ya escapado.
+			?>
 			<?php if ( $datos['lugar'] ) : ?>
 				<section class="de-tarjeta">
 					<h2 class="de-tarjeta__titulo"><?php esc_html_e( 'Lugar', 'decolores' ); ?></h2>

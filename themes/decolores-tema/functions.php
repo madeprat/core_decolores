@@ -14,7 +14,7 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.20.0';
+const VERSION = '0.21.0';
 
 require __DIR__ . '/inc/Configurador.php';
 require __DIR__ . '/inc/Noticias.php';
@@ -87,6 +87,20 @@ add_action(
 			array( 'label' => __( 'De Colores', 'decolores' ) )
 		);
 	}
+);
+
+// La página de cada Cursillo o actividad usa el ancho normal del sitio, no la columna estrecha de Kadence: la
+// plantilla del plugin ya tiene su columna lateral.
+add_filter(
+	'kadence_post_layout',
+	static function ( $diseno ) {
+		if ( is_array( $diseno ) && is_singular( 'tribe_events' ) ) {
+			$diseno['layout']  = 'normal';
+			$diseno['sidebar'] = 'none';
+		}
+		return $diseno;
+	},
+	20
 );
 
 /**

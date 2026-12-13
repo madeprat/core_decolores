@@ -29,31 +29,31 @@ msgstr ""
 msgid "Llamar al %s"
 msgstr ""
 
-#: includes/Canales.php:43
+#: includes/Canales.php:44
 msgid "Hola, quiero información para inscribirme en el %s."
 msgstr ""
 
-#: includes/Canales.php:45
+#: includes/Canales.php:46
 msgid "Escribir por WhatsApp"
 msgstr ""
 
-#: includes/Canales.php:49
+#: includes/Canales.php:50
 msgid "Inscripción: %s"
 msgstr ""
 
-#: includes/Canales.php:49
+#: includes/Canales.php:50
 msgid "Inscripción en un Cursillo"
 msgstr ""
 
-#: includes/Canales.php:50
+#: includes/Canales.php:51
 msgid "Escribir un correo"
 msgstr ""
 
-#: includes/Canales.php:68
+#: includes/Canales.php:69
 msgid "En persona:"
 msgstr ""
 
-#: includes/Canales.php:73
+#: includes/Canales.php:74
 msgid "En el ordenador, copia el número"
 msgstr ""
 
@@ -121,117 +121,136 @@ msgstr ""
 msgid "Tu inscripción en los Cursillos de %s"
 msgstr ""
 
-#: includes/Formulario.php:58
-#: templates/inscripcion.php:31
+#: includes/Formulario.php:64
+msgid "Inscripción abierta"
+msgstr ""
+
+#: includes/Formulario.php:65
+msgid "Déjanos tu nombre y tu teléfono: te llamamos, te contamos cómo es y reservamos tu plaza. Sin compromiso."
+msgstr ""
+
+#: includes/Formulario.php:66
+#: templates/inscripcion.php:46
+msgid "Quiero inscribirme"
+msgstr ""
+
+#: includes/Formulario.php:68
+#: templates/inscripcion.php:163
+#: templates/inscripcion.php:177
+msgid "¿Prefieres hablar ya?"
+msgstr ""
+
+#: includes/Formulario.php:83
+#: templates/inscripcion.php:33
 msgid "Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado."
 msgstr ""
 
-#: includes/Formulario.php:63
+#: includes/Formulario.php:88
 msgid "Inscríbete en línea"
 msgstr ""
 
-#: includes/Formulario.php:110
+#: includes/Formulario.php:136
 msgid "No se ha podido guardar la inscripción. Vuelve a intentarlo dentro de un rato o llámanos."
 msgstr ""
 
-#: includes/Formulario.php:123
+#: includes/Formulario.php:149
 msgid "No se ha podido enviar. Recarga la página y vuelve a intentarlo."
 msgstr ""
 
-#: includes/Formulario.php:127
+#: includes/Formulario.php:153
 msgid "Ese Cursillo ya no admite inscripciones. Elige otra fecha o «Todavía no sé la fecha»."
 msgstr ""
 
-#: includes/Formulario.php:131
+#: includes/Formulario.php:157
 msgid "Escribe tu nombre."
 msgstr ""
 
-#: includes/Formulario.php:135
+#: includes/Formulario.php:161
 msgid "Escribe un teléfono válido, con al menos 9 cifras."
 msgstr ""
 
-#: includes/Formulario.php:139
+#: includes/Formulario.php:165
 msgid "El correo no parece correcto. Puedes dejarlo vacío."
 msgstr ""
 
-#: includes/Formulario.php:143
+#: includes/Formulario.php:169
 msgid "Si prefieres que te escribamos por correo, déjanos tu correo."
 msgstr ""
 
-#: includes/Formulario.php:148
+#: includes/Formulario.php:174
 msgid "El comentario es demasiado largo (como mucho %d caracteres)."
 msgstr ""
 
-#: includes/Formulario.php:151
+#: includes/Formulario.php:177
 msgid "Para poder llamarte necesitamos tu consentimiento: marca la casilla de protección de datos."
 msgstr ""
 
-#: includes/Formulario.php:154
+#: includes/Formulario.php:180
 msgid "Se han enviado muchas inscripciones desde esta conexión. Espera una hora o llámanos."
 msgstr ""
 
-#: includes/Formulario.php:191
+#: includes/Formulario.php:217
 msgid "Llamada"
 msgstr ""
 
-#: includes/Formulario.php:192
+#: includes/Formulario.php:218
 #: includes/Panel.php:283
 #: includes/Panel.php:346
 msgid "WhatsApp"
 msgstr ""
 
-#: includes/Formulario.php:193
+#: includes/Formulario.php:219
 #: includes/Panel.php:138
 #: includes/Panel.php:347
 #: includes/Privacidad.php:135
 msgid "Correo"
 msgstr ""
 
-#: includes/Formulario.php:196
+#: includes/Formulario.php:222
 msgid "Por la mañana"
 msgstr ""
 
-#: includes/Formulario.php:197
+#: includes/Formulario.php:223
 msgid "Por la tarde"
 msgstr ""
 
-#: includes/Formulario.php:198
+#: includes/Formulario.php:224
 msgid "Me da igual"
 msgstr ""
 
-#: includes/Formulario.php:201
+#: includes/Formulario.php:227
 msgid "Me ha invitado alguien que ya hizo el Cursillo"
 msgstr ""
 
-#: includes/Formulario.php:202
+#: includes/Formulario.php:228
 msgid "En mi parroquia"
 msgstr ""
 
-#: includes/Formulario.php:203
+#: includes/Formulario.php:229
 msgid "En redes sociales o WhatsApp"
 msgstr ""
 
-#: includes/Formulario.php:204
+#: includes/Formulario.php:230
 msgid "Buscando en internet"
 msgstr ""
 
-#: includes/Formulario.php:205
+#: includes/Formulario.php:231
 msgid "De otra forma"
 msgstr ""
 
-#: includes/Formulario.php:208
+#: includes/Formulario.php:234
 msgid "Nueva"
 msgstr ""
 
-#: includes/Formulario.php:209
+#: includes/Formulario.php:235
 msgid "Contactada"
 msgstr ""
 
-#: includes/Formulario.php:210
+#: includes/Formulario.php:236
 msgid "Plaza confirmada"
 msgstr ""
 
-#: includes/Formulario.php:211
+#: includes/Formulario.php:237
 msgid "No sigue"
 msgstr ""
 
@@ -334,13 +353,13 @@ msgstr ""
 
 #: includes/Panel.php:138
 #: includes/Privacidad.php:133
-#: templates/inscripcion.php:80
+#: templates/inscripcion.php:86
 msgid "Nombre"
 msgstr ""
 
 #: includes/Panel.php:138
 #: includes/Privacidad.php:134
-#: templates/inscripcion.php:84
+#: templates/inscripcion.php:90
 msgid "Teléfono"
 msgstr ""
 
@@ -598,89 +617,89 @@ msgid "Inscríbete en un Cursillo"
 msgstr ""
 
 #: templates/inscripcion.php:29
+msgid "Son dos minutos: déjanos tu nombre y tu teléfono y te llamamos para contarte cómo es y reservar tu plaza. Sin compromiso."
+msgstr ""
+
+#: templates/inscripcion.php:31
 msgid "Déjanos tu nombre y tu teléfono y te llamamos: te contamos cómo es, resolvemos tus dudas y reservamos tu plaza. Sin compromiso."
 msgstr ""
 
-#: templates/inscripcion.php:47
+#: templates/inscripcion.php:53
 msgid "Deja este campo vacío"
 msgstr ""
 
-#: templates/inscripcion.php:53
+#: templates/inscripcion.php:59
 msgid "Te inscribes en:"
 msgstr ""
 
-#: templates/inscripcion.php:56
+#: templates/inscripcion.php:62
 msgid "¿Prefieres otra fecha?"
 msgstr ""
 
-#: templates/inscripcion.php:61
+#: templates/inscripcion.php:67
 msgid "¿A qué Cursillo quieres ir?"
 msgstr ""
 
-#: templates/inscripcion.php:71
+#: templates/inscripcion.php:77
 msgid "Todavía no sé la fecha: quiero que me informéis"
 msgstr ""
 
-#: templates/inscripcion.php:78
+#: templates/inscripcion.php:84
 msgid "Tus datos"
 msgstr ""
 
-#: templates/inscripcion.php:88
+#: templates/inscripcion.php:94
 msgid "Correo (si quieres recibir un acuse)"
 msgstr ""
 
-#: templates/inscripcion.php:94
+#: templates/inscripcion.php:100
 msgid "¿Cómo prefieres que te contactemos?"
 msgstr ""
 
-#: templates/inscripcion.php:103
+#: templates/inscripcion.php:109
 msgid "¿Cuándo te viene mejor?"
 msgstr ""
 
-#: templates/inscripcion.php:115
+#: templates/inscripcion.php:121
 msgid "Si quieres, cuéntanos algo más"
 msgstr ""
 
-#: templates/inscripcion.php:117
+#: templates/inscripcion.php:123
 msgid "¿Cómo nos has conocido?"
 msgstr ""
 
-#: templates/inscripcion.php:119
+#: templates/inscripcion.php:125
 msgid "Prefiero no decirlo"
 msgstr ""
 
-#: templates/inscripcion.php:126
+#: templates/inscripcion.php:132
 msgid "Tu pregunta o comentario"
 msgstr ""
 
-#: templates/inscripcion.php:128
+#: templates/inscripcion.php:134
 msgid "No hace falta que nos cuentes nada personal: lo hablamos por teléfono."
 msgstr ""
 
-#: templates/inscripcion.php:133
+#: templates/inscripcion.php:139
 msgid "Protección de datos"
 msgstr ""
 
-#: templates/inscripcion.php:141
+#: templates/inscripcion.php:147
 msgid "Política de privacidad completa"
 msgstr ""
 
-#: templates/inscripcion.php:152
+#: templates/inscripcion.php:158
 msgid "Enviar mi inscripción"
 msgstr ""
 
-#: templates/inscripcion.php:156
-msgid "¿Prefieres hablar ya?"
-msgstr ""
-
-#: templates/inscripcion.php:159
+#: templates/inscripcion.php:166
 msgid "Te llamamos y te contamos cómo es."
 msgstr ""
 
-#: templates/inscripcion.php:160
+#: templates/inscripcion.php:167
 msgid "Resolvemos tus dudas, sin compromiso."
 msgstr ""
 
-#: templates/inscripcion.php:161
+#: templates/inscripcion.php:168
 msgid "Si quieres, confirmamos tu plaza."
 msgstr ""
