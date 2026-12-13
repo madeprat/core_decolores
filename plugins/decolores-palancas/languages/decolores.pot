@@ -12,9 +12,9 @@ msgid "Formulario para escribir una carta de palanca a un participante del Cursi
 msgstr ""
 
 #: includes/Cartas.php:45
-#: includes/Panel.php:28
-#: includes/Panel.php:29
-#: includes/Panel.php:122
+#: includes/Panel.php:39
+#: includes/Panel.php:40
+#: includes/Panel.php:133
 msgid "Cartas de palanca"
 msgstr ""
 
@@ -54,104 +54,158 @@ msgstr ""
 msgid "Escribe la carta (como mucho %d caracteres)."
 msgstr ""
 
-#: includes/Panel.php:43
-#: includes/Panel.php:67
-#: includes/Panel.php:82
+#: includes/Pagina.php:88
+msgid "Página «Palancas» (%s): bloques añadidos."
+msgstr ""
+
+#: includes/Pagina.php:88
+msgid "Página «Palancas» (%s): ya tenía los bloques."
+msgstr ""
+
+#: includes/Pagina.php:101
+msgid "No se ha podido crear la página «Palancas» (%1$s): %2$s"
+msgstr ""
+
+#: includes/Pagina.php:107
+msgid "Página «Palancas» (%s) creada."
+msgstr ""
+
+#: includes/Pagina.php:127
+msgid "Página «Palancas»"
+msgstr ""
+
+#: includes/Pagina.php:130
+msgid "Ver la página"
+msgstr ""
+
+#: includes/Pagina.php:131
+msgid "Editarla"
+msgstr ""
+
+#: includes/Pagina.php:135
+msgid "A la página le faltan bloques de palancas. Se añaden al final, sin tocar lo demás, en todos los idiomas."
+msgstr ""
+
+#: includes/Pagina.php:135
+msgid "Crea la página «Palancas» con los bloques «El mundo está de Cursillo» y «Cartas de palanca» (los de los plugins activos), en todos los idiomas. Después puedes añadirla al menú."
+msgstr ""
+
+#: includes/Pagina.php:139
+msgid "Añadir los bloques"
+msgstr ""
+
+#: includes/Pagina.php:139
+msgid "Crear la página"
+msgstr ""
+
+#: includes/Pagina.php:167
+#: includes/Pagina.php:176
+msgid "sin idiomas"
+msgstr ""
+
+#: includes/Pagina.php:183
+msgid "Palancas"
+msgstr ""
+
+#: includes/Panel.php:28
+#: includes/Panel.php:54
+#: includes/Panel.php:78
+#: includes/Panel.php:93
 msgid "No tienes permiso para hacer esto."
 msgstr ""
 
-#: includes/Panel.php:87
+#: includes/Panel.php:98
 msgid "Ese Cursillo no existe."
 msgstr ""
 
-#: includes/Panel.php:124
+#: includes/Panel.php:135
 msgid "Cambios guardados."
 msgstr ""
 
-#: includes/Panel.php:126
+#: includes/Panel.php:137
 msgid "Cartas borradas."
 msgstr ""
 
-#: includes/Panel.php:129
+#: includes/Panel.php:147
 msgid "Para cada Cursillo: indica cuántos participantes hay, marca «Abiertas» y guarda. La web genera un código; anúncialo en la Ultreya junto con la lista de números. La lista con los nombres no se sube a la web. Las cartas se escriben desde la página que tenga el bloque «Cartas de palanca»."
 msgstr ""
 
-#: includes/Panel.php:132
+#: includes/Panel.php:150
 msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí los que se publican en Eventos con la categoría de Cursillos, sincronizados con el servicio nacional o creados a mano."
 msgstr ""
 
-#: includes/Panel.php:140
+#: includes/Panel.php:158
 #: templates/cartas-palanca.php:32
 msgid "Cursillo"
 msgstr ""
 
-#: includes/Panel.php:141
+#: includes/Panel.php:159
 msgid "Participantes"
 msgstr ""
 
-#: includes/Panel.php:142
-#: includes/Panel.php:166
+#: includes/Panel.php:160
+#: includes/Panel.php:184
 msgid "Abiertas"
 msgstr ""
 
-#: includes/Panel.php:143
+#: includes/Panel.php:161
 msgid "Código"
 msgstr ""
 
-#: includes/Panel.php:144
+#: includes/Panel.php:162
 msgid "Cartas"
 msgstr ""
 
-#: includes/Panel.php:145
+#: includes/Panel.php:163
 msgid "Se borran el"
 msgstr ""
 
-#: includes/Panel.php:162
+#: includes/Panel.php:180
 msgid "Terminado: ya no se pueden escribir cartas."
 msgstr ""
 
-#: includes/Panel.php:170
+#: includes/Panel.php:188
 msgid "Cambiar"
 msgstr ""
 
-#: includes/Panel.php:172
+#: includes/Panel.php:190
 msgid "Se crea al abrir"
 msgstr ""
 
-#: includes/Panel.php:178
+#: includes/Panel.php:196
 #: templates/imprimir.php:41
 msgid "Imprimir"
 msgstr ""
 
-#: includes/Panel.php:187
+#: includes/Panel.php:205
 msgid "Borrado"
 msgstr ""
 
-#: includes/Panel.php:190
+#: includes/Panel.php:208
 msgid "Borrar las cartas"
 msgstr ""
 
-#: includes/Panel.php:192
+#: includes/Panel.php:210
 msgid "días después de terminar cada Cursillo."
 msgstr ""
 
-#: includes/Panel.php:195
+#: includes/Panel.php:213
 msgid "Guardar"
 msgstr ""
 
-#: includes/Panel.php:198
+#: includes/Panel.php:216
 msgid "Borrar ahora"
 msgstr ""
 
-#: includes/Panel.php:199
+#: includes/Panel.php:217
 msgid "Si ya se han entregado, puedes borrar las cartas de un Cursillo sin esperar al plazo. No se pueden recuperar."
 msgstr ""
 
-#: includes/Panel.php:202
+#: includes/Panel.php:220
 msgid "¿Borrar todas las cartas de este Cursillo? No se pueden recuperar."
 msgstr ""
 
-#: includes/Panel.php:208
+#: includes/Panel.php:226
 msgid "Borrar las cartas de %s"
 msgstr ""
 
