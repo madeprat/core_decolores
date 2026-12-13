@@ -19,8 +19,8 @@ final class Pie {
 
 	public static function registrar(): void {
 		add_action( 'get_footer', array( self::class, 'pintar' ) );
-		// Las portadas hechas antes de esta versión llevan la sección «Contacto»: se deja de pintar,
-		// porque su contenido ya está en el pie.
+		// Las portadas hechas antes llevan cosas que ya no van ahí (la sección «Contacto», que ahora está
+		// en el pie, y los botones bajo la cuenta atrás): se dejan de pintar.
 		add_filter( 'render_block', array( self::class, 'quitar_contacto' ), 10, 2 );
 	}
 
@@ -35,6 +35,10 @@ final class Pie {
 			return '';
 		}
 		if ( 'core/html' === $nombre && str_contains( $html, 'dc-franja alignfull' ) ) {
+			return '';
+		}
+		// Los botones bajo la cuenta atrás de la 0.15.0: ahora van dentro de la tarjeta del próximo Cursillo.
+		if ( 'core/buttons' === $nombre && str_contains( $clase, ' dc-botones-centro ' ) ) {
 			return '';
 		}
 		return $html;

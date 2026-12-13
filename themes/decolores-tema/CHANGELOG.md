@@ -1,5 +1,11 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.17.0 · 13/12/2026
+
+- **Acciones dentro de la tarjeta del próximo Cursillo:** «Quiero inscribirme» (dorado, al recuadro de inscripción de la portada) y «Toda la información» (contorno), en lugar de los botones sueltos debajo. El tema da su propia versión de la plantilla del plugin (`decolores/proximo-cursillo.php`). En las portadas montadas con la 0.15.0 o la 0.16.0, los botones sueltos dejan de pintarse sin pasar el asistente.
+- **Fechas iguales en todas partes:** las actividades con foto llevan también la fecha en el recuadro azul de la lista de Cursillos (`decolores/proximas-actividades.php`).
+- **«Leer más» accesible:** en Precursillo la tarjeta entera es el enlace (con el título como nombre); «Leer más →» queda como indicación visual, sin un segundo enlace igual para los lectores de pantalla. Se aplica al volver a poner el diseño con el asistente.
+
 ## 0.16.0 · 13/12/2026
 
 - **Un solo pie de página, en todas las páginas:** franja de colores, contacto de la diócesis (nombre, dirección, teléfono y correo), «Descubre» (El Movimiento, Próximos Cursillos, Palancas), «Vida de comunidad» (Ultreyas, Escuela, Calendario) y «Síguenos». Lleva el ancla `#contacto`, así que el enlace «Contacto» del menú sigue funcionando. La fila de Kadence con el copyright y los enlaces legales toma el mismo fondo: ya no parece que haya dos pies.
