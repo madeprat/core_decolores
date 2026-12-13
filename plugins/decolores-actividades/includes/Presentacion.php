@@ -37,7 +37,6 @@ final class Presentacion {
 		add_shortcode( self::SHORTCODE, array( $this, 'proximo_cursillo' ) );
 		add_shortcode( 'decolores_cuenta_atras', array( $this, 'cuenta_atras' ) );
 		add_shortcode( 'decolores_cursillos_espana', array( $this, 'cursillos_espana' ) );
-		add_shortcode( 'decolores_mundo_de_cursillo', array( $this, 'mundo_de_cursillo' ) );
 		add_shortcode( 'decolores_proximas_actividades', array( $this, 'proximas_actividades' ) );
 		add_shortcode( 'decolores_proximos_cursillos', array( $this, 'proximos_cursillos' ) );
 		add_filter( 'decolores_datos_sitio', array( $this, 'datos_sitio' ) );
@@ -120,10 +119,6 @@ final class Presentacion {
 		register_block_type(
 			DECOLORES_ACTIVIDADES_DIR . 'blocks/cursillos-espana',
 			array( 'render_callback' => fn() => $this->cursillos_espana() )
-		);
-		register_block_type(
-			DECOLORES_ACTIVIDADES_DIR . 'blocks/mundo-de-cursillo',
-			array( 'render_callback' => fn() => $this->mundo_de_cursillo() )
 		);
 		register_block_type(
 			DECOLORES_ACTIVIDADES_DIR . 'blocks/proximos-cursillos',
@@ -310,56 +305,6 @@ final class Presentacion {
 				'total'            => count( $lista ),
 				'filtros'          => Agenda::filtros( $lista ),
 				'fecha'            => $lectura['fecha'],
-				'sin_cuenta_atras' => true,
-			)
-		);
-	}
-
-	/**
-	 * Shortcode [decolores_mundo_de_cursillo] y bloque «El mundo está de Cursillo»: los Cursillos que se celebran
-	 * ahora en toda España y los que empiezan esta semana, con un enlace para enviar una palanca por correo a su
-	 * diócesis. La web no guarda ni envía nada: abre el correo de quien visita.
-	 */
-	public function mundo_de_cursillo(): string {
-		$lectura     = ( new Nacional( $this->ajustes ) )->leer();
-		$hoy         = current_datetime()->format( 'Y-m-d' );
-		$mundo       = Agenda::mundo( $lectura['cursillos'], $hoy );
-		$completador = new Completador( $this->ajustes );
-		$propia      = $this->ajustes->get( 'diocesis_id' );
-
-		$ficha = function ( Cursillo $c ) use ( $completador, $propia, $hoy ): array {
-			$datos    = $completador->ficha_diocesis( $c->diocesis_id, true ) ?? array();
-			$correo   = sanitize_email( (string) ( $datos['intendencia'] ?? '' ) );
-			$correo   = is_email( $correo ) ? $correo : sanitize_email( (string) ( ( $datos['email'] ?? '' ) ?: $c->email ) );
-			$diocesis = '' !== $c->diocesis ? $c->diocesis : $c->diocesis_id;
-			$titulo   = null === $c->numero
-				/* translators: %s: diócesis */
-				? sprintf( __( 'Cursillo de %s', 'decolores' ), $diocesis )
-				/* translators: 1: número del Cursillo, 2: diócesis */
-				: sprintf( __( 'Cursillo nº %1$d de %2$s', 'decolores' ), $c->numero, $diocesis );
-			$dia      = Agenda::dia_de( $c, $hoy );
-			return array(
-				'diocesis' => $diocesis,
-				'numero'   => $c->numero,
-				'tipo'     => Textos::tipo_cursillo( $c->tipo ),
-				'fechas'   => Fechas::intervalo( $c->fecha_inicio, $c->fecha_final ),
-				'dia'      => $dia['dia'],
-				'total'    => $dia['total'],
-				'propia'   => $c->diocesis_id === $propia,
-				'correo'   => is_email( $correo ) ? $correo : '',
-				/* translators: %s: «Cursillo nº 171 de Valencia» */
-				'asunto'   => sprintf( __( 'Palanca para el %s', 'decolores' ), $titulo ),
-			);
-		};
-
-		return $this->plantilla(
-			'mundo-de-cursillo',
-			array(
-				'estilo'           => $this->estilo(),
-				'texto'            => $this->ajustes->texto( 'texto_mundo' ),
-				'ahora'            => array_map( $ficha, $mundo['ahora'] ),
-				'pronto'           => array_map( $ficha, $mundo['pronto'] ),
-				'leido'            => ! empty( $lectura['cursillos'] ),
 				'sin_cuenta_atras' => true,
 			)
 		);

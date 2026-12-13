@@ -5,7 +5,7 @@ Instalación, actualización y recuperación de los componentes de este reposito
 ## Requisitos del sitio
 
 - WordPress 6.6 o posterior y PHP 8.2 o posterior, con la extensión GD con FreeType para el kit para redes.
-- **The Events Calendar** instalado y activado antes que `decolores-actividades`.
+- **The Events Calendar** instalado y activado antes que `decolores-actividades` y `decolores-palancas`.
 - Tema **Kadence** (gratuito) instalado antes que `decolores-tema`.
 - Límite de subida de archivos suficiente para el ZIP (los componentes caben en 2 MB).
 
@@ -23,6 +23,8 @@ Instalación, actualización y recuperación de los componentes de este reposito
 4. Para activarlo, **Activar**. Para volver atrás, activa de nuevo el tema anterior; páginas, eventos y ajustes de los plugins no cambian.
 
 Con el tema activo, **Apariencia → Configurar De Colores** pone en la página de inicio la portada de una sola página (D-18) con los datos de la diócesis que da el plugin (filtro `decolores_datos_sitio`), guarda los «Leer más» en el ajuste del tema `decolores_secciones` y añade al menú los enlaces a las secciones. También marca la página como ancho completo, sin título y sin caja en los ajustes de página de Kadence; si no se aplica, se hace en la propia página (panel de Kadence del editor). La cabecera fija se activa en **Apariencia → Personalizar → Cabecera** (opción de cabecera fija o «sticky» de Kadence).
+
+Una portada que alguien ha cambiado a mano no se sustituye al volver a pasar el asistente: la casilla del diseño sale sin marcar, con un aviso. Las portadas traducidas, igual, salvo que se marque «Sustituir también las portadas traducidas…» (D-20). El asistente lo sabe por el metadato `_decolores_hecha` de cada portada (fecha de su última escritura).
 
 Colores (D-17): en **Apariencia → Personalizar → Colores y fuentes → Colores**, pestaña **Export/Import**, se pega este texto en **Import**, se pulsa **Import** y después **Publicar**:
 
@@ -45,7 +47,7 @@ Primero en la réplica. Antes, una copia de seguridad.
 4. **Idiomas → Ajustes → Modificación de la URL**: «El idioma se establece a partir del nombre del directorio» y marca «Ocultar el código de URL para el idioma predeterminado». Así el castellano sigue en las direcciones de siempre y el resto va en `/va/` y `/en/`.
 5. **Idiomas → Ajustes → Tipos de contenido y taxonomías personalizadas**: **no** marques Eventos, Recintos, Organizadores ni Categorías de eventos. Así se ven en todos los idiomas (D-13).
 6. **Apariencia → Configurar De Colores**, apartado **Idiomas**, marca «Crear o actualizar la portada traducida y su menú» y pulsa **Guardar y configurar**: crea la portada en valenciano y en inglés, enlazada con la de castellano, y los menús «Principal (Valencià)» y «Principal (English)».
-7. **Apariencia → Menús → Gestionar ubicaciones**: asigna a la cabecera de cada idioma su menú «Principal». En cada menú, añade el elemento **Selector de idioma**.
+7. **Apariencia → Menús → Gestionar ubicaciones**: asigna a la cabecera de cada idioma su menú «Principal» y deja vacías las demás ubicaciones. En cada menú, añade el elemento **Selector de idioma** y, en sus opciones, marca **Mostrar banderas** y desmarca **Mostrar los nombres de idiomas**.
 8. Las demás páginas se traducen desde su lista, con el **+** de la columna de cada idioma. Los «Leer más» de cada portada llevan a la traducción de la página cuando existe; para que la usen, vuelve a pulsar **Guardar y configurar** (con «Sustituir también las portadas traducidas…» si esas portadas tienen cambios a mano).
 
 **Traducir muchas páginas de una vez** (así se hizo en la réplica el 13/12/2026):
@@ -57,7 +59,7 @@ Los textos de los ajustes del plugin que se ven en la web se traducen en **Idiom
 
 ### Traducciones de los componentes
 
-Están en `languages/` de cada componente: `decolores-<idioma>.po` en el plugin y `<idioma>.po` en el tema. Al añadir o cambiar textos en el código:
+Están en `languages/` de cada componente: `decolores-<idioma>.po` en los plugins y `<idioma>.po` en el tema. Los tres componentes comparten el dominio `decolores`: como WordPress solo recuerda una carpeta por dominio, cada uno carga también sus traducciones cuando se cargan las de otro (acción `load_textdomain`) y las recarga cuando Polylang fija el idioma (`pll_language_defined`). Al añadir o cambiar textos en el código:
 
 1. `python3 tools/traducciones.py pot <componente>` actualiza la plantilla `decolores.pot`.
 2. Se traducen los textos nuevos en cada `.po` (con Poedit u otro editor, o a mano).
@@ -103,7 +105,7 @@ Se programa al activar el plugin y se ejecuta una vez al día con el cron de Wor
 
 ### Personalizar las plantillas desde un tema
 
-Un tema puede sustituir las plantillas copiándolas a `decolores/` dentro del tema: `pagina-cursillo.php` y `evento-cursillo.php` (página de cualquier evento: Cursillo o actividad; la variable `$datos['es_cursillo']` distingue), `tarjeta-cursillo.php`, `proximo-cursillo.php`, `parte-cuenta-atras.php`, `cursillos-espana.php` (lista de otras diócesis) y `mundo-de-cursillo.php` («El mundo está de Cursillo»).
+Un tema puede sustituir las plantillas copiándolas a `decolores/` dentro del tema: `pagina-cursillo.php` y `evento-cursillo.php` (página de cualquier evento: Cursillo o actividad; la variable `$datos['es_cursillo']` distingue), `tarjeta-cursillo.php`, `proximo-cursillo.php`, `parte-cuenta-atras.php` y `cursillos-espana.php` (lista de otras diócesis).
 
 ## decolores-palancas
 
