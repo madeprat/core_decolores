@@ -1,5 +1,9 @@
 # Changelog · De Colores · Inscripción
 
+## 0.3.1 · 13/12/2026
+
+- Corregido: en la página del Cursillo, con el formulario desplegado, los campos y el botón «Enviar mi inscripción» se salían por la derecha del recuadro (el contenido de un desplegable no hereda el modo de medir las cajas).
+
 ## 0.3.0 · 13/12/2026
 
 - **Página del Cursillo más ligera:** el formulario queda plegado tras el botón «Quiero inscribirme» y se abre al pulsarlo (o al llegar desde «Quiero inscribirme» de la portada), con el cursor ya en «Nombre». Si al enviar falta algo, vuelve abierto.

@@ -21,10 +21,11 @@
 	container-type: inline-size;
 }
 
+/* border-box directo, no «inherit»: dentro del desplegable (<details>) el contenido no hereda del bloque */
 .decolores-inscripcion *,
 .decolores-inscripcion *::before,
 .decolores-inscripcion *::after {
-	box-sizing: inherit;
+	box-sizing: border-box;
 }
 
 .decolores-inscripcion p,
