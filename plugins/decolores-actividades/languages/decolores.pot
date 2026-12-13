@@ -779,6 +779,26 @@ msgstr ""
 msgid "Error"
 msgstr ""
 
+#: includes/Textos.php:23
+msgid "Mixto"
+msgstr ""
+
+#: includes/Textos.php:25
+msgid "Hombres"
+msgstr ""
+
+#: includes/Textos.php:27
+msgid "Mujeres"
+msgstr ""
+
+#: includes/Textos.php:30
+msgid "Jóvenes"
+msgstr ""
+
+#: includes/Textos.php:32
+msgid "Matrimonios"
+msgstr ""
+
 #: templates/cursillos-espana.php:19
 msgid "Ahora mismo no podemos mostrar los Cursillos de otras diócesis. Vuelve a intentarlo más tarde."
 msgstr ""

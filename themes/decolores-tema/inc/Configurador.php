@@ -92,7 +92,9 @@ final class Configurador {
 	public static function enlace( string $clave ): string {
 		$id = self::pagina_de( $clave );
 		if ( $id && '' !== self::$idioma && function_exists( 'pll_get_post' ) ) {
-			$id = (int) pll_get_post( $id, self::$idioma );
+			// Si la página aún no está traducida, se enlaza la original en lugar de dejar el enlace sin destino.
+			$traducida = (int) pll_get_post( $id, self::$idioma );
+			$id        = $traducida ? $traducida : $id;
 		}
 		if ( $id ) {
 			return (string) get_permalink( $id );

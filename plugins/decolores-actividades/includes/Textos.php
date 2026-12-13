@@ -12,6 +12,28 @@ namespace DeColores\Actividades;
  */
 final class Textos {
 
+	/**
+	 * Tipo de Cursillo del servicio nacional, en el idioma de la página («Mixto» → «Mixed»).
+	 * Un tipo que no se conoce se deja como viene.
+	 */
+	public static function tipo_cursillo( string $tipo ): string {
+		$clave = mb_strtolower( trim( $tipo ), 'UTF-8' );
+		switch ( $clave ) {
+			case 'mixto':
+				return __( 'Mixto', 'decolores' );
+			case 'hombres':
+				return __( 'Hombres', 'decolores' );
+			case 'mujeres':
+				return __( 'Mujeres', 'decolores' );
+			case 'jóvenes':
+			case 'jovenes':
+				return __( 'Jóvenes', 'decolores' );
+			case 'matrimonios':
+				return __( 'Matrimonios', 'decolores' );
+		}
+		return $tipo;
+	}
+
 	private const MINUSCULAS = array( 'de', 'del', 'la', 'las', 'el', 'los', 'y', 'e', 'i' );
 
 	/**

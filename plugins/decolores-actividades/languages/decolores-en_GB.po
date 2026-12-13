@@ -779,6 +779,26 @@ msgstr "Successful, with warnings"
 msgid "Error"
 msgstr "Error"
 
+#: includes/Textos.php:23
+msgid "Mixto"
+msgstr "Mixed"
+
+#: includes/Textos.php:25
+msgid "Hombres"
+msgstr "Men"
+
+#: includes/Textos.php:27
+msgid "Mujeres"
+msgstr "Women"
+
+#: includes/Textos.php:30
+msgid "Jóvenes"
+msgstr "Young people"
+
+#: includes/Textos.php:32
+msgid "Matrimonios"
+msgstr "Married couples"
+
 #: templates/cursillos-espana.php:19
 msgid "Ahora mismo no podemos mostrar los Cursillos de otras diócesis. Vuelve a intentarlo más tarde."
 msgstr "We cannot show Cursillos from other dioceses right now. Please try again later."

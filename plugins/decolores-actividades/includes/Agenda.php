@@ -43,7 +43,7 @@ final class Agenda {
 			$meses[ self::mes( $c->fecha_inicio ) ] = self::nombre_mes( $c->fecha_inicio );
 			$diocesis[ $c->diocesis_id ]            = '' !== $c->diocesis ? $c->diocesis : $c->diocesis_id;
 			if ( '' !== $c->tipo ) {
-				$tipos[ self::clave_tipo( $c->tipo ) ] = $c->tipo;
+				$tipos[ self::clave_tipo( $c->tipo ) ] = Textos::tipo_cursillo( $c->tipo );
 			}
 		}
 		ksort( $meses );
