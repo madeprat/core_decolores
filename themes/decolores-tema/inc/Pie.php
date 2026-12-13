@@ -1,6 +1,6 @@
 <?php
 /**
- * Pie de la web, en todas las páginas: franja de colores, contacto de la diócesis, enlaces («Descubre» y
+ * Pie de la web, en todas las páginas: franja de colores, contacto y logotipo de la diócesis, enlaces («Descubre» y
  * «Vida de comunidad») y redes. Sustituye a la sección «Contacto» de la portada, que con el pie de Kadence
  * parecía un segundo pie. Debajo queda la fila de Kadence con el copyright y los enlaces legales, con el
  * mismo fondo.
@@ -17,11 +17,72 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Pie {
 
+	/** Logotipo de la diócesis (o archidiócesis) en el pie: identificador del adjunto. */
+	public const MOD_LOGO = 'decolores_logo_diocesis';
+
+	/** Adónde lleva ese logotipo (la web de la diócesis). */
+	public const MOD_LOGO_ENLACE = 'decolores_logo_diocesis_enlace';
+
 	public static function registrar(): void {
 		add_action( 'get_footer', array( self::class, 'pintar' ) );
+		add_action( 'customize_register', array( self::class, 'personalizador' ), 20 );
 		// Las portadas hechas antes llevan cosas que ya no van ahí (la sección «Contacto», que ahora está
 		// en el pie, y los botones bajo la cuenta atrás): se dejan de pintar.
 		add_filter( 'render_block', array( self::class, 'quitar_contacto' ), 10, 2 );
+	}
+
+	public static function personalizador( \WP_Customize_Manager $personalizador ): void {
+		if ( ! $personalizador->get_section( 'decolores' ) ) {
+			$personalizador->add_section( 'decolores', array( 'title' => __( 'De Colores', 'decolores' ), 'priority' => 30 ) );
+		}
+		$personalizador->add_setting( self::MOD_LOGO, array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
+		$personalizador->add_control(
+			new \WP_Customize_Media_Control(
+				$personalizador,
+				self::MOD_LOGO,
+				array(
+					'section'     => 'decolores',
+					'mime_type'   => 'image',
+					'label'       => __( 'Logotipo de la diócesis en el pie', 'decolores' ),
+					'description' => __( 'El de la diócesis o archidiócesis. Sale en el pie de todas las páginas, sobre un fondo blanco. Mejor un PNG de fondo transparente.', 'decolores' ),
+				)
+			)
+		);
+		$personalizador->add_setting( self::MOD_LOGO_ENLACE, array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
+		$personalizador->add_control(
+			self::MOD_LOGO_ENLACE,
+			array(
+				'type'        => 'url',
+				'section'     => 'decolores',
+				'label'       => __( 'Enlace del logotipo de la diócesis', 'decolores' ),
+				'description' => __( 'La web de la diócesis. Vacío: el logotipo no lleva enlace.', 'decolores' ),
+			)
+		);
+	}
+
+	/**
+	 * Logotipo de la diócesis, con su enlace si lo tiene; vacío si no se ha elegido.
+	 *
+	 * @param string $diocesis Nombre de la diócesis, para el texto alternativo.
+	 */
+	private static function logo( string $diocesis ): string {
+		$id = (int) get_theme_mod( self::MOD_LOGO, 0 );
+		if ( ! $id || ! wp_attachment_is_image( $id ) ) {
+			return '';
+		}
+		$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+		if ( '' === $alt ) {
+			/* translators: %s: nombre de la diócesis */
+			$alt = sprintf( __( 'Diócesis de %s', 'decolores' ), $diocesis );
+		}
+		$img = wp_get_attachment_image( $id, 'medium', false, array( 'class' => 'dc-pie__logo-img', 'alt' => $alt, 'loading' => 'lazy' ) );
+		if ( '' === $img ) {
+			return '';
+		}
+		$enlace = (string) get_theme_mod( self::MOD_LOGO_ENLACE, '' );
+		return '' !== $enlace
+			? '<a class="dc-pie__logo" href="' . esc_url( $enlace ) . '" rel="noopener">' . $img . '</a>'
+			: '<span class="dc-pie__logo">' . $img . '</span>';
 	}
 
 	/**
@@ -82,6 +143,7 @@ final class Pie {
 					<h2 class="dc-pie__titulo"><?php esc_html_e( 'Cursillos de Cristiandad', 'decolores' ); ?></h2>
 					<?php /* translators: %s: nombre de la diócesis */ ?>
 					<p><?php echo esc_html( sprintf( __( 'Diócesis de %s', 'decolores' ), $d['diocesis'] ) ); ?></p>
+					<?php echo self::logo( (string) $d['diocesis'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- imagen de WordPress y dirección escapada. ?>
 					<?php if ( '' !== $d['direccion'] ) : ?>
 						<p><?php echo esc_html( $d['direccion'] ); ?></p>
 					<?php endif; ?>

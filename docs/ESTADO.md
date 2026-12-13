@@ -16,7 +16,7 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
 | `decolores-actividades` | 0.16.0 | 0.14.1 instalada | — |
-| `decolores-tema` | 0.19.0 | 0.14.2 instalada | — |
+| `decolores-tema` | 0.20.0 | 0.14.2 instalada | — |
 | `decolores-inscripcion` | 0.2.0 | Sin instalar | — |
 | `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
 | `decolores-mundo` | 0.5.1 | 0.4.1, en pruebas | — |
@@ -28,7 +28,7 @@ Los ZIP están en `versiones/`.
 | Quién | Acción |
 |---|---|
 | Made | Dejar de ofrecer en tripodapp la carga de boletines de «El mundo está de Cursillo» cuando la web lo sustituya |
-| Made | Instalar las últimas versiones de `decolores-actividades`, el tema, `decolores-mundo`, `decolores-palancas` y `decolores-inscripcion`, elegir en Eventos → Inscripciones → Ajustes las formas de inscribirse, pasar el asistente (diseño, Inscripción, Palancas, menú e idiomas) y probar la página «Palancas», la inscripción de punta a punta y la noticia destacada |
+| Made | Instalar las últimas versiones de `decolores-actividades`, el tema, `decolores-mundo`, `decolores-palancas` y `decolores-inscripcion`, elegir en Eventos → Inscripciones → Ajustes las formas de inscribirse, poner el logotipo de la archidiócesis en Apariencia → Personalizar → De Colores, pasar el asistente (diseño, Inscripción, Palancas, menú e idiomas) y probar la página «Palancas», la inscripción de punta a punta y la noticia destacada |
 | Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
 | Made | Nombrar suplentes de cada rol |

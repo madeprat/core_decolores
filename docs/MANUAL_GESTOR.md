@@ -78,7 +78,7 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una. La tarjeta del próximo Cursillo lleva **Quiero inscribirme**, que abre la página **Inscripción** con ese Cursillo ya elegido (sin el plugin de inscripción, baja al recuadro de inscripción con el teléfono, el WhatsApp y el correo de **Eventos → De Colores**). En el ordenador, los botones de teléfono copian el número; en el móvil, llaman.
 
-**El pie de la web** es igual en todas las páginas: contacto de la diócesis, enlaces («Descubre» y «Vida de comunidad») y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente; el copyright y los enlaces legales de debajo se cambian en **Apariencia → Personalizar → Pie de página**.
+**El pie de la web** es igual en todas las páginas: contacto y logotipo de la diócesis, enlaces («Descubre» y «Vida de comunidad») y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente. El logotipo de la diócesis (o archidiócesis) y la web a la que lleva se eligen en **Apariencia → Personalizar → De Colores**; el copyright y los enlaces legales de debajo se cambian en **Apariencia → Personalizar → Pie de página**.
 
 **Lo que se mueve solo:** bajo el menú pasa una franja con el Cursillo en marcha, la próxima actividad y las últimas noticias; se actualiza sola al publicar. Para quitarla: **Apariencia → Personalizar → De Colores**.
 
