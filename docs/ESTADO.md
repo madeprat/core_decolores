@@ -9,15 +9,15 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 - **E1 · Cursillos y actividades:** hecha y comprobada en la réplica.
 - **E2 · Tema:** terminada. Portada de una página en castellano, valenciano e inglés; páginas interiores y noticias con diseño común; textos y traducciones aprobados por el Secretariado (D-20); sin OceanWP ni Elementor.
 - **E3 · Palancas:** instalada en la réplica, en pruebas: cartas de palanca anónimas (`decolores-palancas`) y «El mundo está de Cursillo» (`decolores-mundo`); ambos leen los Cursillos propios de los eventos de la web, sincronizados o no (D-21).
-- **E5 · Inscripción:** construida, sin instalar (`decolores-inscripcion`): formulario «te llamamos», seguimiento hasta confirmar la plaza y borrado automático (D-22). Se adelanta a la E4 (redes) a petición de Made.
+- **E5 · Inscripción:** construida, sin instalar (`decolores-inscripcion`): formulario «te llamamos» en la página de cada Cursillo, formas de contacto configurables, seguimiento hasta confirmar la plaza y borrado automático (D-22). Se adelanta a la E4 (redes) a petición de Made.
 
 ## Componentes
 
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
-| `decolores-actividades` | 0.15.1 | 0.14.1 instalada (la 0.15.1 funciona igual) | — |
-| `decolores-tema` | 0.18.0 | 0.14.2 instalada | — |
-| `decolores-inscripcion` | 0.1.0 | Sin instalar | — |
+| `decolores-actividades` | 0.16.0 | 0.14.1 instalada | — |
+| `decolores-tema` | 0.19.0 | 0.14.2 instalada | — |
+| `decolores-inscripcion` | 0.2.0 | Sin instalar | — |
 | `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
 | `decolores-mundo` | 0.5.1 | 0.4.1, en pruebas | — |
 
@@ -28,7 +28,7 @@ Los ZIP están en `versiones/`.
 | Quién | Acción |
 |---|---|
 | Made | Dejar de ofrecer en tripodapp la carga de boletines de «El mundo está de Cursillo» cuando la web lo sustituya |
-| Made | Instalar las últimas versiones del tema, `decolores-mundo`, `decolores-palancas` y `decolores-inscripcion`, pasar el asistente (diseño, Inscripción, Palancas, menú e idiomas) y probar la página «Palancas», la inscripción de punta a punta y la noticia destacada |
+| Made | Instalar las últimas versiones de `decolores-actividades`, el tema, `decolores-mundo`, `decolores-palancas` y `decolores-inscripcion`, elegir en Eventos → Inscripciones → Ajustes las formas de inscribirse, pasar el asistente (diseño, Inscripción, Palancas, menú e idiomas) y probar la página «Palancas», la inscripción de punta a punta y la noticia destacada |
 | Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
 | Made | Nombrar suplentes de cada rol |

@@ -1,5 +1,9 @@
 # Changelog · De Colores · Actividades
 
+## 0.16.0 · 13/12/2026
+
+- La página de cada evento deja que otro plugin ponga su propia inscripción en lugar del apartado «Inscripción» (filtro `decolores_inscripcion_evento`, con el id del evento y sus datos). Lo usa De Colores · Inscripción para poner el formulario en la página de cada Cursillo. Sin ese plugin, nada cambia. El apartado lleva el ancla `#inscripcion`.
+
 ## 0.15.1 · 13/12/2026
 
 - Se retira el bloque «El mundo está de Cursillo», su ajuste de texto y sus estilos, añadidos en la 0.15.0: pasa a un plugin propio para no mezclar funciones (D-21). El plugin queda igual que en la 0.14.1. La 0.15.0 no llegó a instalarse.

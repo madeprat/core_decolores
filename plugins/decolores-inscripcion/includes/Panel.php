@@ -101,6 +101,11 @@ final class Panel {
 				'meses'          => max( 1, min( 24, absint( $_POST['meses'] ?? 6 ) ) ),
 				'prefijo'        => substr( (string) preg_replace( '/\D/', '', wp_unslash( (string) ( $_POST['prefijo'] ?? '34' ) ) ), 0, 4 ),
 				'responsable'    => mb_substr( sanitize_text_field( wp_unslash( (string) ( $_POST['responsable'] ?? '' ) ) ), 0, 160 ),
+				'canal_formulario' => ! empty( $_POST['canal_formulario'] ),
+				'canal_telefono'   => ! empty( $_POST['canal_telefono'] ),
+				'canal_whatsapp'   => ! empty( $_POST['canal_whatsapp'] ),
+				'canal_correo'     => ! empty( $_POST['canal_correo'] ),
+				'presencial'       => mb_substr( sanitize_textarea_field( wp_unslash( (string) ( $_POST['presencial'] ?? '' ) ) ), 0, 300 ),
 			),
 			false
 		);
@@ -332,6 +337,21 @@ final class Panel {
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<?php self::campo_oculto( 'ajustes', '' ); ?>
 				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Cómo se inscribe la gente', 'decolores' ); ?></th>
+						<td>
+							<fieldset>
+								<label><input type="checkbox" name="canal_formulario" value="1" <?php checked( $ajustes['canal_formulario'] ); ?>> <?php esc_html_e( 'Formulario en la web (en la página de cada Cursillo y en la página «Inscripción»)', 'decolores' ); ?></label><br>
+								<label><input type="checkbox" name="canal_telefono" value="1" <?php checked( $ajustes['canal_telefono'] ); ?>> <?php esc_html_e( 'Teléfono (en el móvil llama; en el ordenador copia el número)', 'decolores' ); ?></label><br>
+								<label><input type="checkbox" name="canal_whatsapp" value="1" <?php checked( $ajustes['canal_whatsapp'] ); ?>> <?php esc_html_e( 'WhatsApp', 'decolores' ); ?></label><br>
+								<label><input type="checkbox" name="canal_correo" value="1" <?php checked( $ajustes['canal_correo'] ); ?>> <?php esc_html_e( 'Correo', 'decolores' ); ?></label>
+							</fieldset>
+							<p class="description"><?php esc_html_e( 'El teléfono, el WhatsApp y el correo son los de Eventos → De Colores → Ajustes; si alguno está vacío, no sale.', 'decolores' ); ?></p>
+							<p><label for="di-presencial"><strong><?php esc_html_e( 'En persona', 'decolores' ); ?></strong></label><br>
+							<textarea id="di-presencial" name="presencial" rows="2" class="large-text" maxlength="300" placeholder="<?php esc_attr_e( 'Por ejemplo: en la sede del Secretariado, calle…, los martes de 18 a 20 h', 'decolores' ); ?>"><?php echo esc_textarea( $ajustes['presencial'] ); ?></textarea></p>
+							<p class="description"><?php esc_html_e( 'Si se inscriben también en persona, escribe dónde y cuándo. Vacío: no sale.', 'decolores' ); ?></p>
+						</td>
+					</tr>
 					<tr>
 						<th scope="row"><label for="di-aviso"><?php esc_html_e( 'Correo de aviso', 'decolores' ); ?></label></th>
 						<td>

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       De Colores · Inscripción
  * Description:       Inscripción a los Cursillos de la diócesis: un formulario corto («te llamamos»), avisos al Secretariado, seguimiento de cada persona hasta confirmar su plaza y borrado automático de los datos.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Requires Plugins:  the-events-calendar
@@ -23,7 +23,7 @@ if ( defined( 'DECOLORES_INSCRIPCION_VERSION' ) ) {
 	return;
 }
 
-define( 'DECOLORES_INSCRIPCION_VERSION', '0.1.0' );
+define( 'DECOLORES_INSCRIPCION_VERSION', '0.2.0' );
 define( 'DECOLORES_INSCRIPCION_FILE', __FILE__ );
 define( 'DECOLORES_INSCRIPCION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DECOLORES_INSCRIPCION_URL', plugin_dir_url( __FILE__ ) );

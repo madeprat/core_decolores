@@ -5,7 +5,7 @@ Description:       Tema hijo de Kadence para las webs de los Secretariados de Cu
 Author:            Madelaine Rosalía Castro Taks
 Author URI:        https://prat-cas.com
 Template:          kadence
-Version:           0.18.0
+Version:           0.19.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -1192,5 +1192,28 @@ body .decolores-proximo.decolores-proximo .dc-boton-info:focus-visible {
 
 .dc-caja-azul .wp-block-buttons + .wp-block-buttons {
 	margin-top: 10px !important;
+}
+
+/* Recuadro de inscripción de la portada con el bloque de De Colores · Inscripción */
+.dc-caja-azul .di-canal,
+.dc-caja-azul .di-canal:visited {
+	color: var(--dc-blanco) !important;
+	border-color: rgba(255, 255, 255, 0.85);
+}
+
+.dc-caja-azul .di-canal:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.dc-caja-azul .di-canal.is-principal,
+.dc-caja-azul .di-canal.is-principal:visited {
+	border-color: var(--dc-dorado);
+	background: var(--dc-dorado);
+	color: #1d2733 !important;
+}
+
+.dc-caja-azul .di-canal--presencial {
+	padding: 6px 0 0;
+	color: rgba(255, 255, 255, 0.92) !important;
 }
 

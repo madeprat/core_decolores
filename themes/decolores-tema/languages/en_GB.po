@@ -508,23 +508,19 @@ msgstr "Upcoming Cursillos in %s"
 msgid "¿Otra fecha? Cursillos en otras diócesis →"
 msgstr "Another date? Cursillos in other dioceses →"
 
-#: patterns/seccion-precursillo.php:93
+#: patterns/seccion-precursillo.php:95
 msgid "Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado."
 msgstr "To register or ask any question, contact the Secretariat."
 
-#: patterns/seccion-precursillo.php:99
-msgid "Inscríbete aquí"
-msgstr "Sign up here"
-
-#: patterns/seccion-precursillo.php:108
+#: patterns/seccion-precursillo.php:101
 msgid "Llamar a %s"
 msgstr "Call %s"
 
-#: patterns/seccion-precursillo.php:115
+#: patterns/seccion-precursillo.php:108
 msgid "Escribir por WhatsApp"
 msgstr "Message on WhatsApp"
 
-#: patterns/seccion-precursillo.php:115
+#: patterns/seccion-precursillo.php:108
 msgid "Escribir un correo"
 msgstr "Send an email"
 

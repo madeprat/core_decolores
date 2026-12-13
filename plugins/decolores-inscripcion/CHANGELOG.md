@@ -1,5 +1,13 @@
 # Changelog · De Colores · Inscripción
 
+## 0.2.0 · 13/12/2026
+
+- **La inscripción va en la página de cada Cursillo:** en los Cursillos de la diócesis que aún no han empezado, sustituye al apartado «Inscripción» de De Colores · Actividades (filtro de la 0.16.0), con el Cursillo ya elegido y el enlace «¿Prefieres otra fecha?» a la página «Inscripción». Así no hay dos formas distintas de inscribirse según la página.
+- **Formas de inscribirse configurables** (Eventos → Inscripciones → Ajustes, «Cómo se inscribe la gente»): formulario en la web, teléfono, WhatsApp, correo y «en persona» (texto libre: dónde y cuándo). El teléfono, el WhatsApp y el correo son los de Eventos → De Colores. Sin formulario, la página y el recuadro muestran solo las formas de contacto elegidas. El WhatsApp y el correo llevan ya escrito el Cursillo.
+- **Bloque «Inscripción: cómo contactar»** (y `[decolores_inscripcion_contacto]`): texto de inscripción, botón «Inscríbete en línea» y las formas de contacto; lo usa la portada del tema De Colores.
+- En el ordenador, el botón de teléfono dice al pasar el ratón que copia el número.
+- El formulario se adapta al ancho que le dé la página: en la columna estrecha del evento, los botones de contacto van debajo.
+
 ## 0.1.0 · 13/12/2026
 
 - **Formulario de inscripción** (bloque y shortcode): Cursillo (o «todavía no sé la fecha»), nombre, teléfono, correo opcional, cómo y cuándo prefiere que le contactemos, cómo nos ha conocido y un comentario opcional. Junto al formulario, «¿Prefieres hablar ya?» con el teléfono y el WhatsApp de la diócesis y los tres pasos de lo que pasa después.

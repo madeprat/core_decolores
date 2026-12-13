@@ -133,7 +133,8 @@ Se instala como cualquier plugin (`versiones/decolores-inscripcion.zip`). Necesi
 ### Datos que guarda
 
 - Cada inscripción es una entrada privada de tipo `decolores_inscripcion`, hija del evento del Cursillo (`post_parent`, 0 si no eligió fecha): nombre en el título, comentario en el contenido y, en metadatos, `_decolores_telefono`, `_decolores_correo`, `_decolores_contacto`, `_decolores_franja`, `_decolores_origen_contacto`, `_decolores_estado` (nueva, contactada, confirmada, no_sigue), `_decolores_borrar` (fecha de borrado) y `_decolores_consentimiento` (fecha y huella del texto aceptado). No se guarda IP ni usuario.
-- Opción `decolores_inscripcion` (`aviso`, `datos_en_aviso`, `dias` 30, `meses` 6, `prefijo` 34, `responsable`).
+- Opción `decolores_inscripcion` (`aviso`, `datos_en_aviso`, `dias` 30, `meses` 6, `prefijo` 34, `responsable`, `canal_formulario`, `canal_telefono`, `canal_whatsapp`, `canal_correo`, `presencial`).
+- En la página de cada Cursillo abierto, la inscripción sustituye al apartado «Inscripción» de `decolores-actividades` mediante su filtro `decolores_inscripcion_evento` (actividades 0.16.0 o posterior). Bloques: «Inscripción a un Cursillo» y «Inscripción: cómo contactar» (`[decolores_inscripcion_contacto]`).
 - Tarea diaria `decolores_inscripcion_borrar`: borra las inscripciones cuya fecha de borrado ha pasado.
 - Herramientas de privacidad de WordPress: exportador y borrador «Inscripciones a los Cursillos», por el correo de la persona. Texto propuesto para la política de privacidad en Ajustes → Privacidad.
 - El formulario no usa nonce de WordPress, por la caché; lo sustituyen el campo trampa, una ficha firmada (HMAC) con un mínimo de 3 segundos y el límite de 5 envíos por hora y conexión (transitorio `decolores_inscripcion_<huella>`, sin la IP). Las acciones del panel llevan nonce y exigen `manage_options` (filtro `decolores_inscripcion_capacidad` para darlo a otro rol).

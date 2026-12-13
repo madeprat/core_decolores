@@ -17,21 +17,28 @@ $s = $datos['sitio'];
 		<div class="di-gracias" role="status">
 			<p class="di-gracias__titulo"><?php esc_html_e( '¡Gracias! Hemos recibido tu inscripción.', 'decolores' ); ?></p>
 			<p><?php esc_html_e( 'En los próximos días te llamaremos para contarte cómo es el Cursillo, resolver tus dudas y confirmar tu plaza. Si nos dejaste tu correo, te hemos enviado un acuse.', 'decolores' ); ?></p>
-			<?php if ( '' !== $s['telefono'] ) : ?>
+			<?php if ( '' !== $s['telefono'] && \DeColores\Inscripcion\Inscripciones::ajustes()['canal_telefono'] ) : ?>
 				<?php /* translators: %s: teléfono */ ?>
 				<p><?php echo esc_html( sprintf( __( 'Si prefieres adelantarte, llámanos al %s.', 'decolores' ), $s['telefono'] ) ); ?></p>
 			<?php endif; ?>
 		</div>
 	<?php else : ?>
 		<div class="di-cabecera">
-			<h2 class="di-titulo"><?php esc_html_e( 'Inscríbete en un Cursillo', 'decolores' ); ?></h2>
-			<p class="di-intro"><?php esc_html_e( 'Déjanos tu nombre y tu teléfono y te llamamos: te contamos cómo es, resolvemos tus dudas y reservamos tu plaza. Sin compromiso.', 'decolores' ); ?></p>
+			<h2 class="di-titulo"><?php echo esc_html( $datos['fijo'] ? __( 'Inscríbete en este Cursillo', 'decolores' ) : __( 'Inscríbete en un Cursillo', 'decolores' ) ); ?></h2>
+			<?php if ( $datos['formulario'] ) : ?>
+				<p class="di-intro"><?php esc_html_e( 'Déjanos tu nombre y tu teléfono y te llamamos: te contamos cómo es, resolvemos tus dudas y reservamos tu plaza. Sin compromiso.', 'decolores' ); ?></p>
+			<?php else : ?>
+				<p class="di-intro"><?php echo esc_html( '' !== $s['texto_inscripcion'] ? $s['texto_inscripcion'] : __( 'Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado.', 'decolores' ) ); ?></p>
+			<?php endif; ?>
 		</div>
 
 		<?php if ( $datos['error'] ) : ?>
 			<p class="di-aviso" role="alert"><?php echo esc_html( $datos['error'] ); ?></p>
 		<?php endif; ?>
 
+		<?php if ( ! $datos['formulario'] ) : ?>
+			<div class="di-solo-canales"><?php echo $datos['canales']; // phpcs:ignore WordPress.Security.EscapeOutput -- escapado en Canales::html(). ?></div>
+		<?php else : ?>
 		<div class="di-cuerpo">
 			<form class="di-formulario" method="post" action="#decolores-inscripcion" novalidate>
 				<input type="hidden" name="decolores_inscripcion" value="1">
@@ -40,6 +47,16 @@ $s = $datos['sitio'];
 					<label><?php esc_html_e( 'Deja este campo vacío', 'decolores' ); ?> <input type="text" name="web" value="" tabindex="-1" autocomplete="off"></label>
 				</p>
 
+				<?php if ( $datos['fijo'] ) : ?>
+					<input type="hidden" name="cursillo" value="<?php echo esc_attr( (string) $datos['fijo']['id'] ); ?>">
+					<p class="di-fijo">
+						<span><?php esc_html_e( 'Te inscribes en:', 'decolores' ); ?></span>
+						<strong><?php echo esc_html( $datos['fijo']['nombre'] ); ?></strong>
+						<?php if ( $datos['otra_fecha'] ) : ?>
+							<a href="<?php echo esc_url( $datos['otra_fecha'] ); ?>"><?php esc_html_e( '¿Prefieres otra fecha?', 'decolores' ); ?></a>
+						<?php endif; ?>
+					</p>
+				<?php else : ?>
 				<fieldset class="di-grupo">
 					<legend><?php esc_html_e( '¿A qué Cursillo quieres ir?', 'decolores' ); ?></legend>
 					<div class="di-opciones di-opciones--cursillos">
@@ -55,6 +72,7 @@ $s = $datos['sitio'];
 						</label>
 					</div>
 				</fieldset>
+				<?php endif; ?>
 
 				<fieldset class="di-grupo">
 					<legend><?php esc_html_e( 'Tus datos', 'decolores' ); ?></legend>
@@ -136,22 +154,7 @@ $s = $datos['sitio'];
 
 			<aside class="di-lateral">
 				<p class="di-lateral__titulo"><?php esc_html_e( '¿Prefieres hablar ya?', 'decolores' ); ?></p>
-				<?php if ( '' !== $s['telefono'] ) : ?>
-					<p><a class="di-lateral__boton" href="<?php echo esc_url( $s['tel_href'] ); ?>">
-						<?php
-						echo esc_html(
-							'' !== $s['contacto_nombre']
-								/* translators: 1: persona de contacto, 2: teléfono */
-								? sprintf( __( 'Llamar a %1$s · %2$s', 'decolores' ), $s['contacto_nombre'], $s['telefono'] )
-								/* translators: %s: teléfono */
-								: sprintf( __( 'Llamar al %s', 'decolores' ), $s['telefono'] )
-						);
-						?>
-					</a></p>
-				<?php endif; ?>
-				<?php if ( '' !== $s['whatsapp'] ) : ?>
-					<p><a class="di-lateral__boton di-lateral__boton--claro" href="<?php echo esc_url( $s['whatsapp'] ); ?>"><?php esc_html_e( 'Escribir por WhatsApp', 'decolores' ); ?></a></p>
-				<?php endif; ?>
+				<div class="di-lateral__canales"><?php echo $datos['canales']; // phpcs:ignore WordPress.Security.EscapeOutput -- escapado en Canales::html(). ?></div>
 				<ul class="di-pasos">
 					<li><?php esc_html_e( 'Te llamamos y te contamos cómo es.', 'decolores' ); ?></li>
 					<li><?php esc_html_e( 'Resolvemos tus dudas, sin compromiso.', 'decolores' ); ?></li>
@@ -159,5 +162,6 @@ $s = $datos['sitio'];
 				</ul>
 			</aside>
 		</div>
+		<?php endif; ?>
 	<?php endif; ?>
 </section>

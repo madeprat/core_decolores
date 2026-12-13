@@ -23,6 +23,17 @@
 		setTimeout( function () { aviso.remove(); }, 2600 );
 	}
 
+	// En el ordenador, el botón dice al pasar el ratón que copia el número.
+	if ( esOrdenador() ) {
+		document.addEventListener( 'DOMContentLoaded', function () {
+			document.querySelectorAll( 'a[href^="tel:"]' ).forEach( function ( a ) {
+				if ( ! a.title ) {
+					a.title = a.getAttribute( 'data-copiar' ) || ( ( document.documentElement.lang || 'es' ).indexOf( 'en' ) === 0 ? 'Copy the number' : 'Copiar el número' );
+				}
+			} );
+		} );
+	}
+
 	document.addEventListener( 'click', function ( e ) {
 		var enlace = e.target.closest ? e.target.closest( 'a[href^="tel:"]' ) : null;
 		if ( ! enlace || ! esOrdenador() || ! navigator.clipboard ) {
