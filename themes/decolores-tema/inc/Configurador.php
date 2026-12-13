@@ -18,6 +18,7 @@ final class Configurador {
 	private const MOD    = 'decolores_secciones';
 	private const MENU   = 'Principal';
 	private const MOD_V  = 'decolores_portada_version';
+	private const META_H = '_decolores_hecha';
 
 	/**
 	 * Idioma de Polylang (código, p. ej. «va») con el que se está generando una portada traducida; vacío si no.
@@ -123,6 +124,22 @@ final class Configurador {
 	}
 
 	/**
+	 * Anota que el asistente acaba de escribir la página, para reconocer después si alguien la ha cambiado a mano.
+	 */
+	private static function marcar_hecha( int $id ): void {
+		clean_post_cache( $id );
+		update_post_meta( $id, self::META_H, (string) get_post_field( 'post_modified_gmt', $id ) );
+	}
+
+	/**
+	 * La página se ha cambiado a mano desde que el asistente la escribió (o no consta que la escribiera él).
+	 */
+	public static function editada( int $id ): bool {
+		$hecha = (string) get_post_meta( $id, self::META_H, true );
+		return '' === $hecha || (string) get_post_field( 'post_modified_gmt', $id ) !== $hecha;
+	}
+
+	/**
 	 * La portada se montó con una versión anterior del tema: su diseño se puede actualizar.
 	 */
 	private function portada_antigua(): bool {
@@ -137,7 +154,7 @@ final class Configurador {
 		if ( ! $pantalla || ! in_array( $pantalla->id, array( 'dashboard', 'themes' ), true ) || ! $this->puede() ) {
 			return;
 		}
-		if ( $this->portada_hecha() && ! $this->portada_antigua() ) {
+		if ( $this->portada_hecha() && ( ! $this->portada_antigua() || self::editada( (int) get_option( 'page_on_front' ) ) ) ) {
 			return;
 		}
 		printf(
@@ -213,7 +230,11 @@ final class Configurador {
 								<option value="0"><?php esc_html_e( 'Crear una página nueva «Inicio»', 'decolores' ); ?></option>
 								<?php $this->opciones( $paginas, $inicio ); ?>
 							</select>
-							<p><label><input type="checkbox" name="diseno" value="1" <?php checked( ! $this->portada_hecha() || $this->portada_antigua() ); ?>> <?php esc_html_e( 'Poner en ella el diseño De Colores con todas las secciones. Si la página ya tenía contenido, se sustituye; la versión anterior queda en sus revisiones.', 'decolores' ); ?></label></p>
+							<?php $editada = $this->portada_hecha() && self::editada( (int) get_option( 'page_on_front' ) ); ?>
+							<p><label><input type="checkbox" name="diseno" value="1" <?php checked( ! $this->portada_hecha() || ( $this->portada_antigua() && ! $editada ) ); ?>> <?php esc_html_e( 'Poner en ella el diseño De Colores con todas las secciones. Si la página ya tenía contenido, se sustituye; la versión anterior queda en sus revisiones.', 'decolores' ); ?></label></p>
+							<?php if ( $editada ) : ?>
+								<p class="description"><strong><?php esc_html_e( 'La portada tiene cambios hechos a mano. Deja esta casilla sin marcar para conservarlos: si la marcas, se sustituyen por el diseño original.', 'decolores' ); ?></strong></p>
+							<?php endif; ?>
 							<p><label><input type="checkbox" name="portada" value="1" checked> <?php esc_html_e( 'Usarla como portada de la web', 'decolores' ); ?></label></p>
 						</td>
 					</tr>
@@ -259,6 +280,7 @@ final class Configurador {
 							<th scope="row"><?php esc_html_e( 'Otros idiomas', 'decolores' ); ?></th>
 							<td>
 								<label><input type="checkbox" name="idiomas" value="1" checked> <?php /* translators: %s: idiomas de Polylang */ echo esc_html( sprintf( __( 'Crear o actualizar la portada traducida y su menú en: %s', 'decolores' ), implode( ', ', $this->otros_idiomas_nombres() ) ) ); ?></label>
+								<p><label><input type="checkbox" name="idiomas_editadas" value="1"> <?php esc_html_e( 'Sustituir también las portadas traducidas que tengan cambios hechos a mano', 'decolores' ); ?></label></p>
 								<p class="description"><?php esc_html_e( 'Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Después, en Apariencia → Menús → Gestionar ubicaciones, asigna a cada idioma su menú «Principal».', 'decolores' ); ?></p>
 							</td>
 						</tr>
@@ -335,6 +357,7 @@ final class Configurador {
 				update_post_meta( $inicio, '_kad_post_content_style', 'unboxed' );
 				update_post_meta( $inicio, '_kad_post_vertical_padding', 'hide' );
 				set_theme_mod( self::MOD_V, VERSION );
+				self::marcar_hecha( (int) $inicio );
 				/* translators: 1: título de la página, 2: versión del tema */
 				$resultado[] = sprintf( __( 'Diseño De Colores %2$s puesto en la página «%1$s».', 'decolores' ), get_the_title( $inicio ), VERSION );
 			}
@@ -432,8 +455,14 @@ final class Configurador {
 			self::$idioma = '';
 			self::cargar_traducciones( $locale_actual );
 
-			$id = (int) ( $traducciones[ $codigo ] ?? 0 );
-			if ( $id && get_post( $id ) ) {
+			$id        = (int) ( $traducciones[ $codigo ] ?? 0 );
+			$sin_tocar = false;
+			if ( $id && get_post( $id ) && self::editada( $id ) && empty( $_POST['idiomas_editadas'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- comprobado en configurar().
+				/* translators: %s: idioma */
+				$resultado[] = sprintf( __( 'Portada en %s sin tocar: tiene cambios hechos a mano.', 'decolores' ), $idioma[0] );
+				$hecho     = $id;
+				$sin_tocar = true;
+			} elseif ( $id && get_post( $id ) ) {
 				delete_post_meta( $id, '_elementor_edit_mode' );
 				$hecho = wp_update_post( array( 'ID' => $id, 'post_content' => $contenido ), true );
 			} else {
@@ -459,8 +488,11 @@ final class Configurador {
 			update_post_meta( $id, '_kad_post_title', 'hide' );
 			update_post_meta( $id, '_kad_post_content_style', 'unboxed' );
 			update_post_meta( $id, '_kad_post_vertical_padding', 'hide' );
-			/* translators: %s: idioma */
-			$resultado[] = sprintf( __( 'Portada en %s hecha.', 'decolores' ), $idioma[0] );
+			if ( ! $sin_tocar ) {
+				self::marcar_hecha( $id );
+				/* translators: %s: idioma */
+				$resultado[] = sprintf( __( 'Portada en %s hecha.', 'decolores' ), $idioma[0] );
+			}
 
 			// Menú del idioma, con enlaces a las secciones de su portada.
 			$menu    = wp_get_nav_menu_object( $menu_nombre );

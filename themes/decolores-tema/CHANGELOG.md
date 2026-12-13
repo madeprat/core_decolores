@@ -1,5 +1,11 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.11.0 · 13/12/2026
+
+- El asistente reconoce si la portada se ha cambiado a mano desde que él la escribió. En ese caso deja sin marcar «Poner en ella el diseño De Colores», avisa de que marcarla sustituye los cambios, y el escritorio ya no invita a actualizar el diseño tras una versión nueva del tema (D-20).
+- En «Idiomas», las portadas traducidas con cambios hechos a mano no se tocan (sí sus menús), salvo que se marque «Sustituir también las portadas traducidas que tengan cambios hechos a mano».
+- Una portada que el asistente escribió antes de esta versión cuenta como cambiada a mano, para no arriesgar nada; se vuelve a reconocer la próxima vez que el asistente la escriba.
+
 ## 0.10.3 · 13/12/2026
 
 - «Publicaciones similares», al pie de las noticias: sus títulos y fotos vuelven a su tamaño (la 0.10.2 les aplicaba el estilo del título de la noticia).
