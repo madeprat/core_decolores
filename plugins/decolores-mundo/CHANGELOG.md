@@ -1,5 +1,10 @@
 # Changelog · De Colores · El mundo está de Cursillo
 
+## 0.3.0 · 13/12/2026
+
+- **Los Cursillos de la diócesis salen de los eventos de la web**: los publicados en Eventos con la categoría de Cursillos de De Colores · Actividades, no anulados, se hayan sincronizado con el servicio nacional o creado a mano. Del servicio nacional solo se toman los de las demás diócesis. Así el globo muestra lo mismo que la web, la diócesis no necesita sincronizar si no quiere y sirve también a las que no están en el servicio nacional, como las de fuera de España. Con Polylang, cada Cursillo cuenta una vez aunque esté traducido.
+- Ajustes nuevos en Eventos → Palancas del mundo: **nombre de la diócesis** (vacío: el del servicio nacional o, si no está, el de la web) y **lugar en el globo** (coordenadas pegadas desde Google Maps; solo hace falta fuera de España). Si el recinto del evento tiene coordenadas (The Events Calendar Pro), se usan las suyas.
+
 ## 0.2.0 · 13/12/2026
 
 - Se traen las funciones de «El mundo está de Cursillo» de tripodapp:

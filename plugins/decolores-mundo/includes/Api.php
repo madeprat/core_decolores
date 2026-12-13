@@ -55,10 +55,9 @@ final class Api {
 			return $error( __( 'Se han enviado muchas palancas desde esta conexión. Espera una hora y vuelve a intentarlo.', 'decolores' ), 429 );
 		}
 
-		$fuente   = Datos::leer();
 		$hoy      = current_datetime()->format( 'Y-m-d' );
 		$cursillo = null;
-		foreach ( Datos::cursillos( $fuente['json'], $hoy, $fuente['propia'] ) as $c ) {
+		foreach ( Datos::todos( $hoy ) as $c ) {
 			if ( $c['clave'] === (string) $peticion['clave'] ) {
 				$cursillo = $c;
 				break;

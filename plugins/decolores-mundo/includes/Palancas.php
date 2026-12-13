@@ -68,7 +68,9 @@ final class Palancas {
 					'Os acompañamos desde nuestra Ultreya',
 				)
 			) ),
-			'dias'     => max( 1, min( 365, (int) ( $guardado['dias'] ?? 30 ) ) ),
+			'dias'        => max( 1, min( 365, (int) ( $guardado['dias'] ?? 30 ) ) ),
+			'nombre'      => (string) ( $guardado['nombre'] ?? '' ),
+			'coordenadas' => (string) ( $guardado['coordenadas'] ?? '' ),
 		);
 	}
 

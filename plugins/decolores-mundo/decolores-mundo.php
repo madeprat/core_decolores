@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       De Colores · El mundo está de Cursillo
  * Description:       Globo terráqueo que gira con los Cursillos de toda España (servicio nacional), los de la diócesis destacados, y palancas sin datos personales para los Cursillos de la diócesis; las de otras diócesis se remiten a su correo.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Author:            Madelaine Rosalía Castro Taks
@@ -22,7 +22,7 @@ if ( defined( 'DECOLORES_MUNDO_VERSION' ) ) {
 	return;
 }
 
-define( 'DECOLORES_MUNDO_VERSION', '0.2.0' );
+define( 'DECOLORES_MUNDO_VERSION', '0.3.0' );
 define( 'DECOLORES_MUNDO_FILE', __FILE__ );
 define( 'DECOLORES_MUNDO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DECOLORES_MUNDO_URL', plugin_dir_url( __FILE__ ) );

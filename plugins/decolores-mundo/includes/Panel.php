@@ -36,16 +36,21 @@ final class Panel {
 			wp_die( esc_html__( 'No tienes permiso para hacer esto.', 'decolores' ), 403 );
 		}
 		check_admin_referer( 'decolores_mundo_guardar' );
-		$mensajes = Reglas::mensajes( sanitize_textarea_field( wp_unslash( (string) ( $_POST['mensajes'] ?? '' ) ) ) );
+		$mensajes    = Reglas::mensajes( sanitize_textarea_field( wp_unslash( (string) ( $_POST['mensajes'] ?? '' ) ) ) );
+		$coordenadas = trim( sanitize_text_field( wp_unslash( (string) ( $_POST['coordenadas'] ?? '' ) ) ) );
+		$punto       = Reglas::coordenadas( $coordenadas );
 		update_option(
 			Palancas::OPCION,
 			array(
-				'mensajes' => implode( "\n", $mensajes ),
-				'dias'     => max( 1, min( 365, absint( $_POST['dias'] ?? 30 ) ) ),
+				'mensajes'    => implode( "\n", $mensajes ),
+				'dias'        => max( 1, min( 365, absint( $_POST['dias'] ?? 30 ) ) ),
+				'nombre'      => mb_substr( sanitize_text_field( wp_unslash( (string) ( $_POST['nombre'] ?? '' ) ) ), 0, 80 ),
+				'coordenadas' => $punto ? $punto[0] . ', ' . $punto[1] : '',
 			),
 			false
 		);
-		wp_safe_redirect( add_query_arg( array( 'page' => self::PAGINA, 'aviso' => 'guardado' ), admin_url( 'edit.php?post_type=tribe_events' ) ) );
+		$aviso = '' !== $coordenadas && ! $punto ? 'coordenadas' : 'guardado';
+		wp_safe_redirect( add_query_arg( array( 'page' => self::PAGINA, 'aviso' => $aviso ), admin_url( 'edit.php?post_type=tribe_events' ) ) );
 		exit;
 	}
 
@@ -55,9 +60,8 @@ final class Panel {
 		}
 		$ajustes = Palancas::ajustes();
 		$todas   = Palancas::todas();
-		$fuente  = Datos::leer();
 		$nombres = array();
-		foreach ( Datos::cursillos( $fuente['json'], '1970-01-01', $fuente['propia'] ) as $c ) {
+		foreach ( Datos::todos( current_datetime()->format( 'Y-m-d' ), '1970-01-01' ) as $c ) {
 			$nombres[ $c['clave'] ] = ( null === $c['numero'] ? __( 'Cursillo', 'decolores' ) : sprintf( /* translators: %d: número */ __( 'Cursillo nº %d', 'decolores' ), $c['numero'] ) ) . ' · ' . $c['diocesis'];
 		}
 		$por_cursillo = array();
@@ -73,8 +77,11 @@ final class Panel {
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Palancas del mundo', 'decolores' ); ?></h1>
-			<?php if ( isset( $_GET['aviso'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+			<?php $aviso = isset( $_GET['aviso'] ) ? sanitize_key( wp_unslash( $_GET['aviso'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+			<?php if ( 'guardado' === $aviso ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Cambios guardados.', 'decolores' ); ?></p></div>
+			<?php elseif ( 'coordenadas' === $aviso ) : ?>
+				<div class="notice notice-warning is-dismissible"><p><?php esc_html_e( 'Cambios guardados, pero las coordenadas no eran válidas y se han dejado vacías. Cópialas de nuevo desde Google Maps: dos números separados por una coma.', 'decolores' ); ?></p></div>
 			<?php endif; ?>
 			<p><?php esc_html_e( 'Palancas enviadas desde el globo «El mundo está de Cursillo» para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista.', 'decolores' ); ?></p>
 
@@ -107,6 +114,20 @@ final class Panel {
 						<td>
 							<textarea id="dm-mensajes" name="mensajes" rows="8" class="large-text"><?php echo esc_textarea( $ajustes['mensajes'] ); ?></textarea>
 							<p class="description"><?php esc_html_e( 'Uno por línea, como mucho 12. Quien envía una palanca elige uno: no puede escribir texto libre. Sus traducciones, en Idiomas → Traducciones, grupo «De Colores».', 'decolores' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="dm-nombre"><?php esc_html_e( 'Nombre de la diócesis', 'decolores' ); ?></label></th>
+						<td>
+							<input id="dm-nombre" type="text" class="regular-text" name="nombre" maxlength="80" value="<?php echo esc_attr( $ajustes['nombre'] ); ?>">
+							<p class="description"><?php esc_html_e( 'Cómo se llama esta diócesis en el globo. Vacío: el nombre que da el servicio nacional o, si la diócesis no está en él, el nombre de la web.', 'decolores' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="dm-coordenadas"><?php esc_html_e( 'Lugar en el globo', 'decolores' ); ?></label></th>
+						<td>
+							<input id="dm-coordenadas" type="text" class="regular-text" name="coordenadas" placeholder="15.7300, -88.5900" value="<?php echo esc_attr( $ajustes['coordenadas'] ); ?>">
+							<p class="description"><?php esc_html_e( 'Solo hace falta si la diócesis no es de España. En Google Maps, pulsa con el botón derecho sobre la ciudad de la diócesis y haz clic en los dos números que aparecen arriba: se copian. Pégalos aquí.', 'decolores' ); ?></p>
 						</td>
 					</tr>
 					<tr>

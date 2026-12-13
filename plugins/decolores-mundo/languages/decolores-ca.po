@@ -19,300 +19,300 @@ msgstr "No s'ha pogut enviar la palanca. Recarrega la pàgina i torna a intentar
 msgid "Se han enviado muchas palancas desde esta conexión. Espera una hora y vuelve a intentarlo."
 msgstr "S'han enviat moltes palanques des d'esta connexió. Espera una hora i torna a intentar-ho."
 
-#: includes/Api.php:68
+#: includes/Api.php:67
 msgid "Este Cursillo no recibe palancas desde esta web."
 msgstr "Este Cursillo no rep palanques des d'esta web."
 
-#: includes/Api.php:75
+#: includes/Api.php:74
 msgid "Elige desde dónde rezas y tu mensaje."
 msgstr "Tria des d'on reses i el teu missatge."
 
-#: includes/Api.php:79
+#: includes/Api.php:78
 msgid "No se ha podido guardar la palanca. Vuelve a intentarlo dentro de un rato."
 msgstr "No s'ha pogut guardar la palanca. Torna a intentar-ho d'ací a una estona."
 
-#: includes/Bloque.php:81
+#: includes/Bloque.php:80
 msgid "El mundo está de Cursillo"
 msgstr "El món està de Cursillo"
 
-#: includes/Bloque.php:82
+#: includes/Bloque.php:81
 msgid "Mientras lees esto, en algún lugar hay personas viviendo su Cursillo. Acompáñalas con tu oración: una palanca llega hasta ellas."
 msgstr "Mentre llegeixes açò, en algun lloc hi ha persones vivint el seu Cursillo. Acompanya-les amb la teua oració: una palanca arriba fins a elles."
 
-#: includes/Bloque.php:83
+#: includes/Bloque.php:82
 msgid "De Cursillo ahora"
 msgstr "De Cursillo ara"
 
-#: includes/Bloque.php:84
+#: includes/Bloque.php:83
 msgid "Próximos Cursillos"
 msgstr "Pròxims Cursillos"
 
-#: includes/Bloque.php:85
+#: includes/Bloque.php:84
 msgid "Palancas enviadas"
 msgstr "Palanques enviades"
 
-#: includes/Bloque.php:86
+#: includes/Bloque.php:85
 msgid "En curso"
 msgstr "En curs"
 
-#: includes/Bloque.php:87
+#: includes/Bloque.php:86
 msgid "Próximamente"
 msgstr "Pròximament"
 
-#: includes/Bloque.php:88
-#: includes/Panel.php:61
+#: includes/Bloque.php:87
+#: includes/Panel.php:65
 msgid "Cursillo"
 msgstr "Cursillo"
 
-#: includes/Bloque.php:90
-#: includes/Panel.php:61
+#: includes/Bloque.php:89
+#: includes/Panel.php:65
 msgid "Cursillo nº %d"
 msgstr "Cursillo núm. %d"
 
-#: includes/Bloque.php:91
+#: includes/Bloque.php:90
 msgid "Toca un punto del globo para ver su Cursillo."
 msgstr "Toca un punt del globus per a veure el seu Cursillo."
 
-#: includes/Bloque.php:92
+#: includes/Bloque.php:91
 msgid "Rezo desde"
 msgstr "Rese des de"
 
-#: includes/Bloque.php:93
+#: includes/Bloque.php:92
 msgid "Diócesis de España"
 msgstr "Diòcesis d'Espanya"
 
-#: includes/Bloque.php:94
+#: includes/Bloque.php:93
 msgid "Otros países"
 msgstr "Altres països"
 
-#: includes/Bloque.php:95
+#: includes/Bloque.php:94
 msgid "Mi palanca"
 msgstr "La meua palanca"
 
-#: includes/Bloque.php:96
+#: includes/Bloque.php:95
 msgid "Enviar mi palanca"
 msgstr "Enviar la meua palanca"
 
-#: includes/Bloque.php:97
+#: includes/Bloque.php:96
 msgid "Enviando…"
 msgstr "Enviant…"
 
-#: includes/Bloque.php:98
+#: includes/Bloque.php:97
 msgid "¡Tu palanca ha llegado! De Colores."
 msgstr "La teua palanca ha arribat! De Colores."
 
-#: includes/Bloque.php:99
+#: includes/Bloque.php:98
 msgid "Las palancas para este Cursillo se envían a su diócesis por correo."
 msgstr "Les palanques per a este Cursillo s'envien a la seua diòcesi per correu."
 
-#: includes/Bloque.php:100
+#: includes/Bloque.php:99
 msgid "Enviar una palanca por correo"
 msgstr "Enviar una palanca per correu"
 
-#: includes/Bloque.php:101
+#: includes/Bloque.php:100
 msgid "Su diócesis no ha publicado un correo para palancas."
 msgstr "La seua diòcesi no ha publicat un correu per a palanques."
 
-#: includes/Bloque.php:102
+#: includes/Bloque.php:101
 msgid "Las palancas desde la web se abren 30 días antes del Cursillo."
 msgstr "Les palanques des de la web s'obrin 30 dies abans del Cursillo."
 
-#: includes/Bloque.php:104
+#: includes/Bloque.php:103
 msgid "Palanca para el %s"
 msgstr "Palanca per al %s"
 
-#: includes/Bloque.php:105
+#: includes/Bloque.php:104
 msgid "Tu palanca aparecerá en el mural con el lugar y el mensaje. No guardamos tu nombre, tu correo ni tu dirección IP."
 msgstr "La teua palanca apareixerà en el mural amb el lloc i el missatge. No guardem el teu nom, el teu correu ni la teua adreça IP."
 
-#: includes/Bloque.php:106
+#: includes/Bloque.php:105
 msgid "Palancas que han llegado"
 msgstr "Palanques que han arribat"
 
-#: includes/Bloque.php:107
+#: includes/Bloque.php:106
 msgid "Aún no hay palancas en el mural. ¡Sé la primera luz!"
 msgstr "Encara no hi ha palanques en el mural. Sigues la primera llum!"
 
-#: includes/Bloque.php:108
+#: includes/Bloque.php:107
 msgid "Giro automático"
 msgstr "Gir automàtic"
 
-#: includes/Bloque.php:109
+#: includes/Bloque.php:108
 msgid "Filtros"
 msgstr "Filtres"
 
-#: includes/Bloque.php:110
+#: includes/Bloque.php:109
 msgid "Buscar diócesis o número…"
 msgstr "Cercar diòcesi o número…"
 
-#: includes/Bloque.php:111
+#: includes/Bloque.php:110
 msgid "Estado"
 msgstr "Estat"
 
-#: includes/Bloque.php:112
+#: includes/Bloque.php:111
 msgid "Todos los estados"
 msgstr "Tots els estats"
 
-#: includes/Bloque.php:113
+#: includes/Bloque.php:112
 msgid "Tipo"
 msgstr "Tipus"
 
-#: includes/Bloque.php:114
+#: includes/Bloque.php:113
 msgid "Todos los tipos"
 msgstr "Tots els tipus"
 
-#: includes/Bloque.php:115
+#: includes/Bloque.php:114
 msgid "Limpiar"
 msgstr "Netejar"
 
-#: includes/Bloque.php:116
+#: includes/Bloque.php:115
 msgid "Ningún Cursillo coincide con los filtros."
 msgstr "Cap Cursillo coincidix amb els filtres."
 
-#: includes/Bloque.php:117
+#: includes/Bloque.php:116
 msgid "Modo presentación"
 msgstr "Mode presentació"
 
-#: includes/Bloque.php:118
+#: includes/Bloque.php:117
 msgid "Detener presentación"
 msgstr "Aturar la presentació"
 
-#: includes/Bloque.php:119
+#: includes/Bloque.php:118
 msgid "Pantalla completa"
 msgstr "Pantalla completa"
 
-#: includes/Bloque.php:120
+#: includes/Bloque.php:119
 msgid "Compartir"
 msgstr "Compartir"
 
-#: includes/Bloque.php:121
+#: includes/Bloque.php:120
 msgid "Compartir este Cursillo"
 msgstr "Compartir este Cursillo"
 
-#: includes/Bloque.php:122
+#: includes/Bloque.php:121
 msgid "Guardar recuerdo"
 msgstr "Guardar record"
 
-#: includes/Bloque.php:123
+#: includes/Bloque.php:122
 msgid "Acercar"
 msgstr "Acostar"
 
-#: includes/Bloque.php:124
+#: includes/Bloque.php:123
 msgid "Alejar"
 msgstr "Allunyar"
 
-#: includes/Bloque.php:125
+#: includes/Bloque.php:124
 msgid "Centrar el Cursillo elegido"
 msgstr "Centrar el Cursillo triat"
 
-#: includes/Bloque.php:126
+#: includes/Bloque.php:125
 msgid "Vista mundial"
 msgstr "Vista mundial"
 
-#: includes/Bloque.php:127
+#: includes/Bloque.php:126
 msgid "En directo"
 msgstr "En directe"
 
-#: includes/Bloque.php:128
+#: includes/Bloque.php:127
 msgid "Ver todas"
 msgstr "Veure-les totes"
 
-#: includes/Bloque.php:129
+#: includes/Bloque.php:128
 msgid "Solo este Cursillo"
 msgstr "Només este Cursillo"
 
-#: includes/Bloque.php:130
+#: includes/Bloque.php:129
 msgid "Cursillos que esperan tu palanca"
 msgstr "Cursillos que esperen la teua palanca"
 
-#: includes/Bloque.php:132
+#: includes/Bloque.php:131
 msgid "%d Cursillos"
 msgstr "%d Cursillos"
 
-#: includes/Bloque.php:133
+#: includes/Bloque.php:132
 msgid "Descargar listado (CSV)"
 msgstr "Descarregar el llistat (CSV)"
 
-#: includes/Bloque.php:134
+#: includes/Bloque.php:133
 msgid "Ver"
 msgstr "Veure"
 
-#: includes/Bloque.php:135
+#: includes/Bloque.php:134
 msgid "Diócesis"
 msgstr "Diòcesi"
 
-#: includes/Bloque.php:136
+#: includes/Bloque.php:135
 msgid "Número"
 msgstr "Número"
 
-#: includes/Bloque.php:137
+#: includes/Bloque.php:136
 msgid "Inicio"
 msgstr "Inici"
 
-#: includes/Bloque.php:138
+#: includes/Bloque.php:137
 msgid "Fin"
 msgstr "Fi"
 
-#: includes/Bloque.php:139
+#: includes/Bloque.php:138
 msgid "Escanéalo con la cámara del móvil para abrir esta página."
 msgstr "Escaneja'l amb la càmera del mòbil per a obrir esta pàgina."
 
-#: includes/Bloque.php:140
+#: includes/Bloque.php:139
 msgid "Copiar enlace"
 msgstr "Copiar l'enllaç"
 
-#: includes/Bloque.php:141
+#: includes/Bloque.php:140
 msgid "Enlace copiado."
 msgstr "Enllaç copiat."
 
-#: includes/Bloque.php:142
+#: includes/Bloque.php:141
 msgid "No se pudo copiar. Selecciona el enlace y cópialo."
 msgstr "No s'ha pogut copiar. Selecciona l'enllaç i copia'l."
 
-#: includes/Bloque.php:143
+#: includes/Bloque.php:142
 msgid "Descargar QR"
 msgstr "Descarregar el QR"
 
-#: includes/Bloque.php:145
+#: includes/Bloque.php:144
 msgid "%d palancas a la vista, y muchas más ofrecidas en silencio."
 msgstr "%d palanques a la vista, i moltes més oferides en silenci."
 
-#: includes/Bloque.php:146
+#: includes/Bloque.php:145
 msgid "Muchos rezan por vosotros en silencio."
 msgstr "Molts resen per vosaltres en silenci."
 
-#: includes/Bloque.php:147
+#: includes/Bloque.php:146
 msgid "Tu navegador no puede mostrar el globo. Aquí tienes la lista de Cursillos."
 msgstr "El teu navegador no pot mostrar el globus. Ací tens la llista de Cursillos."
 
-#: includes/Bloque.php:148
+#: includes/Bloque.php:147
 msgid "Ahora mismo no podemos mostrar los Cursillos. Vuelve a intentarlo más tarde."
 msgstr "Ara mateix no podem mostrar els Cursillos. Torna a intentar-ho més tard."
 
-#: includes/Bloque.php:149
+#: includes/Bloque.php:148
 msgid "No se ha podido enviar la palanca. Vuelve a intentarlo."
 msgstr "No s'ha pogut enviar la palanca. Torna a intentar-ho."
 
-#: includes/Bloque.php:150
+#: includes/Bloque.php:149
 msgid "Nuestra diócesis"
 msgstr "La nostra diòcesi"
 
-#: includes/Bloque.php:151
+#: includes/Bloque.php:150
 msgid "Cerrar"
 msgstr "Tancar"
 
 #: includes/Palancas.php:36
 #: includes/Panel.php:26
 #: includes/Panel.php:27
-#: includes/Panel.php:75
+#: includes/Panel.php:79
 msgid "Palancas del mundo"
 msgstr "Palanques del món"
 
-#: includes/Palancas.php:211
+#: includes/Palancas.php:213
 msgid "De Colores · El mundo está de Cursillo"
 msgstr "De Colores · El món està de Cursillo"
 
-#: includes/Palancas.php:215
+#: includes/Palancas.php:217
 msgid "Las palancas que se envían desde el globo guardan solo el Cursillo, el lugar desde el que se reza (una diócesis o un país, elegidos de una lista) y un mensaje de una lista cerrada, y se muestran en el mural de la web. No se guarda el nombre, el correo ni la dirección IP de quien la envía. Se borran %d días después de terminar el Cursillo."
 msgstr "Les palanques que s'envien des del globus guarden només el Cursillo, el lloc des d'on es resa (una diòcesi o un país, triats d'una llista) i un missatge d'una llista tancada, i es mostren en el mural de la web. No es guarda el nom, el correu ni l'adreça IP de qui l'envia. S'esborren %d dies després d'acabar el Cursillo."
 
@@ -320,57 +320,77 @@ msgstr "Les palanques que s'envien des del globus guarden només el Cursillo, el
 msgid "No tienes permiso para hacer esto."
 msgstr "No tens permís per a fer açò."
 
-#: includes/Panel.php:77
+#: includes/Panel.php:82
 msgid "Cambios guardados."
 msgstr "Canvis guardats."
 
-#: includes/Panel.php:79
+#: includes/Panel.php:84
+msgid "Cambios guardados, pero las coordenadas no eran válidas y se han dejado vacías. Cópialas de nuevo desde Google Maps: dos números separados por una coma."
+msgstr "Canvis guardats, però les coordenades no eren vàlides i s'han deixat buides. Copia-les de nou des de Google Maps: dos números separats per una coma."
+
+#: includes/Panel.php:86
 msgid "Palancas enviadas desde el globo «El mundo está de Cursillo» para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista."
 msgstr "Palanques enviades des del globus «El món està de Cursillo» per als Cursillos de la diòcesi. Es poden enviar des de 30 dies abans de cada Cursillo fins al seu últim dia. No porten nom ni correu: només el lloc des d'on es resa i un missatge de la llista."
 
-#: includes/Panel.php:82
+#: includes/Panel.php:89
 msgid "Todavía no ha llegado ninguna palanca."
 msgstr "Encara no ha arribat cap palanca."
 
-#: includes/Panel.php:85
+#: includes/Panel.php:92
 msgid "%d palanca"
 msgid_plural "%d palancas"
 msgstr[0] "%d palanca"
 msgstr[1] "%d palanques"
 
-#: includes/Panel.php:87
+#: includes/Panel.php:94
 msgid "Fecha"
 msgstr "Data"
 
-#: includes/Panel.php:87
+#: includes/Panel.php:94
 msgid "Desde"
 msgstr "Des de"
 
-#: includes/Panel.php:87
+#: includes/Panel.php:94
 msgid "Mensaje"
 msgstr "Missatge"
 
-#: includes/Panel.php:100
+#: includes/Panel.php:107
 msgid "Ajustes"
 msgstr "Ajustos"
 
-#: includes/Panel.php:106
+#: includes/Panel.php:113
 msgid "Mensajes que se pueden elegir"
 msgstr "Missatges que es poden triar"
 
-#: includes/Panel.php:109
+#: includes/Panel.php:116
 msgid "Uno por línea, como mucho 12. Quien envía una palanca elige uno: no puede escribir texto libre. Sus traducciones, en Idiomas → Traducciones, grupo «De Colores»."
 msgstr "Un per línia, com a màxim 12. Qui envia una palanca en tria un: no pot escriure text lliure. Les seues traduccions, en Idiomes → Traduccions, grup «De Colores»."
 
-#: includes/Panel.php:113
+#: includes/Panel.php:120
+msgid "Nombre de la diócesis"
+msgstr "Nom de la diòcesi"
+
+#: includes/Panel.php:123
+msgid "Cómo se llama esta diócesis en el globo. Vacío: el nombre que da el servicio nacional o, si la diócesis no está en él, el nombre de la web."
+msgstr "Com s'anomena esta diòcesi en el globus. Buit: el nom que dona el servei nacional o, si la diòcesi no hi és, el nom de la web."
+
+#: includes/Panel.php:127
+msgid "Lugar en el globo"
+msgstr "Lloc en el globus"
+
+#: includes/Panel.php:130
+msgid "Solo hace falta si la diócesis no es de España. En Google Maps, pulsa con el botón derecho sobre la ciudad de la diócesis y haz clic en los dos números que aparecen arriba: se copian. Pégalos aquí."
+msgstr "Només cal si la diòcesi no és d'Espanya. A Google Maps, prem amb el botó dret sobre la ciutat de la diòcesi i fes clic en els dos números que apareixen a dalt: es copien. Apega'ls ací."
+
+#: includes/Panel.php:134
 msgid "Borrar las palancas"
 msgstr "Esborrar les palanques"
 
-#: includes/Panel.php:114
+#: includes/Panel.php:135
 msgid "días después de terminar cada Cursillo."
 msgstr "dies després d'acabar cada Cursillo."
 
-#: includes/Panel.php:117
+#: includes/Panel.php:138
 msgid "Guardar"
 msgstr "Guardar"
 

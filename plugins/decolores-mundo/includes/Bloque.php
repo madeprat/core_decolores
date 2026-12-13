@@ -50,9 +50,8 @@ final class Bloque {
 		wp_enqueue_style( 'decolores-mundo' );
 		wp_enqueue_script( 'decolores-mundo' );
 
-		$fuente    = Datos::leer();
 		$hoy       = current_datetime()->format( 'Y-m-d' );
-		$cursillos = Datos::cursillos( $fuente['json'], $hoy, $fuente['propia'] );
+		$cursillos = Datos::todos( $hoy );
 		$mensajes  = array_map( array( Palancas::class, 'traducir' ), Palancas::mensajes() );
 		$propia    = '';
 		foreach ( $cursillos as $c ) {

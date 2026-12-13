@@ -132,10 +132,14 @@ Se instala como cualquier plugin (`versiones/decolores-mundo.zip`, unos 1,2 MB).
 
 Solo lee, sin cambiar nada, lo que guarda `decolores-actividades`: la lista nacional (transitorio `decolores_actividades_nacional` u opción `decolores_actividades_nacional_copia`) y la diócesis de sus ajustes (`decolores_actividades` → `diocesis_id`). Si esos nombres cambian en actividades, hay que cambiarlos en `includes/Datos.php`. Las coordenadas de cada diócesis y de cada país están en `includes/Lugares.php`; una diócesis que no esté ahí sale en la lista pero no en el globo.
 
+De la lista nacional solo toma las demás diócesis. Los Cursillos propios los lee de la propia web (`includes/Eventos.php`): eventos `tribe_events` publicados, de la categoría de Cursillos de actividades (`decolores_actividades` → `categoria`) y no anulados, sincronizados o creados a mano. Clave `e<ID del evento en el idioma principal>-<inicio>`. Nombre y lugar: opción `decolores_mundo` → `nombre` y `coordenadas`; si no, el nombre del servicio o de la web y las coordenadas de `Lugares.php`; las del recinto si las tiene (`_VenueLat`/`_VenueLng`, The Events Calendar Pro).
+
+**Diócesis fuera del servicio nacional (por ejemplo, Izabal):** en Eventos → Ajustes de De Colores, «Número de la diócesis» = `0` (ninguna diócesis lo tiene: el globo muestra todos los Cursillos de España como de otras diócesis) y sin sincronización diaria si no quiere la lista nacional en sus eventos; sus Cursillos se publican a mano en Eventos con la categoría Cursillo; en Eventos → Palancas del mundo, nombre y coordenadas.
+
 ### Datos que guarda
 
-- Cada palanca es una entrada privada `decolores_palanca` con el mensaje en el contenido y `_decolores_clave` (diócesis-fecha de inicio del servicio nacional), `_decolores_origen` (`d:<DIÓCESIS>` o `p:<país ISO>`) y `_decolores_fin`. Sin autor, correo ni IP.
-- Opción `decolores_mundo` (`mensajes`, `dias`); resumen público en caché en `decolores_mundo_resumen` (una hora, se vacía con cada palanca); límite de envíos en `decolores_mundo_<huella>` (una hora).
+- Cada palanca es una entrada privada `decolores_palanca` con el mensaje en el contenido y `_decolores_clave` (diócesis-fecha de inicio del servicio nacional, o `e<evento>-<inicio>`), `_decolores_origen` (`d:<DIÓCESIS>` o `p:<país ISO>`) y `_decolores_fin`. Sin autor, correo ni IP.
+- Opción `decolores_mundo` (`mensajes`, `dias`, `nombre`, `coordenadas`); resumen público en caché en `decolores_mundo_resumen` (una hora, se vacía con cada palanca); límite de envíos en `decolores_mundo_<huella>` (una hora).
 - Ruta REST pública `POST /wp-json/decolores-mundo/v1/palanca`, protegida por ficha firmada, campo trampa, listas cerradas y 20 envíos por hora y conexión.
 - Tarea diaria `decolores_mundo_borrar`: borra las palancas de Cursillos terminados hace más de `dias`.
 - Al desinstalar se borran las palancas, la opción, las cachés y la tarea.
