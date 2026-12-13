@@ -126,7 +126,7 @@ Plantillas sustituibles desde el tema: `decolores/cartas-palanca.php`.
 
 ## decolores-mundo
 
-Se instala como cualquier plugin (`versiones/decolores-mundo.zip`, unos 1,2 MB). Lleva dentro globe.gl 2.46.2 (MIT, con three.js) y la imagen nocturna de la Tierra (NASA): no carga nada de fuera. Para actualizar globe.gl: `npm pack globe.gl@<versión>` y copiar `dist/globe.gl.min.js` a `assets/vendor/`.
+Se instala como cualquier plugin (`versiones/decolores-mundo.zip`, unos 1,2 MB). Lleva dentro globe.gl 2.46.2 (MIT, con three.js), qrcode-generator 2.0.4 (MIT) y la imagen nocturna de la Tierra (NASA): no carga nada de fuera. Para actualizar globe.gl: `npm pack globe.gl@<versión>` y copiar `dist/globe.gl.min.js` a `assets/vendor/`.
 
 ### De dónde saca los datos
 

@@ -24,7 +24,8 @@ final class Bloque {
 
 	public static function recursos(): void {
 		wp_register_script( 'decolores-globe', DECOLORES_MUNDO_URL . 'assets/vendor/globe.gl.min.js', array(), '2.46.2', array( 'in_footer' => true ) );
-		wp_register_script( 'decolores-mundo', DECOLORES_MUNDO_URL . 'assets/js/mundo.js', array( 'decolores-globe' ), DECOLORES_MUNDO_VERSION, array( 'in_footer' => true ) );
+		wp_register_script( 'decolores-qr', DECOLORES_MUNDO_URL . 'assets/vendor/qrcode-generator-2.0.4.js', array(), '2.0.4', array( 'in_footer' => true ) );
+		wp_register_script( 'decolores-mundo', DECOLORES_MUNDO_URL . 'assets/js/mundo.js', array( 'decolores-globe', 'decolores-qr' ), DECOLORES_MUNDO_VERSION, array( 'in_footer' => true ) );
 		wp_register_style( 'decolores-mundo', DECOLORES_MUNDO_URL . 'assets/css/mundo.css', array(), DECOLORES_MUNDO_VERSION );
 	}
 
@@ -104,8 +105,45 @@ final class Bloque {
 				'privacidad'   => __( 'Tu palanca aparecerá en el mural con el lugar y el mensaje. No guardamos tu nombre, tu correo ni tu dirección IP.', 'decolores' ),
 				'muro'         => __( 'Palancas que han llegado', 'decolores' ),
 				'muro_vacio'   => __( 'Aún no hay palancas en el mural. ¡Sé la primera luz!', 'decolores' ),
-				'girar'        => __( 'Girar', 'decolores' ),
-				'parar'        => __( 'Parar', 'decolores' ),
+				'girar'        => __( 'Giro automático', 'decolores' ),
+				'filtros'      => __( 'Filtros', 'decolores' ),
+				'buscar'       => __( 'Buscar diócesis o número…', 'decolores' ),
+				'estado'       => __( 'Estado', 'decolores' ),
+				'todos_estados' => __( 'Todos los estados', 'decolores' ),
+				'tipo'         => __( 'Tipo', 'decolores' ),
+				'todos_tipos'  => __( 'Todos los tipos', 'decolores' ),
+				'limpiar'      => __( 'Limpiar', 'decolores' ),
+				'sin_resultados' => __( 'Ningún Cursillo coincide con los filtros.', 'decolores' ),
+				'presentar'    => __( 'Modo presentación', 'decolores' ),
+				'detener'      => __( 'Detener presentación', 'decolores' ),
+				'pantalla'     => __( 'Pantalla completa', 'decolores' ),
+				'compartir'    => __( 'Compartir', 'decolores' ),
+				'compartir_este' => __( 'Compartir este Cursillo', 'decolores' ),
+				'recuerdo'     => __( 'Guardar recuerdo', 'decolores' ),
+				'acercar'      => __( 'Acercar', 'decolores' ),
+				'alejar'       => __( 'Alejar', 'decolores' ),
+				'centrar'      => __( 'Centrar el Cursillo elegido', 'decolores' ),
+				'vista_mundo'  => __( 'Vista mundial', 'decolores' ),
+				'directo'      => __( 'En directo', 'decolores' ),
+				'ver_todas'    => __( 'Ver todas', 'decolores' ),
+				'ver_este'     => __( 'Solo este Cursillo', 'decolores' ),
+				'esperan'      => __( 'Cursillos que esperan tu palanca', 'decolores' ),
+				/* translators: %d: número de Cursillos */
+				'n_cursillos'  => __( '%d Cursillos', 'decolores' ),
+				'csv'          => __( 'Descargar listado (CSV)', 'decolores' ),
+				'ver'          => __( 'Ver', 'decolores' ),
+				'csv_diocesis' => __( 'Diócesis', 'decolores' ),
+				'csv_numero'   => __( 'Número', 'decolores' ),
+				'csv_inicio'   => __( 'Inicio', 'decolores' ),
+				'csv_fin'      => __( 'Fin', 'decolores' ),
+				'qr_ayuda'     => __( 'Escanéalo con la cámara del móvil para abrir esta página.', 'decolores' ),
+				'copiar'       => __( 'Copiar enlace', 'decolores' ),
+				'copiado'      => __( 'Enlace copiado.', 'decolores' ),
+				'no_copiado'   => __( 'No se pudo copiar. Selecciona el enlace y cópialo.', 'decolores' ),
+				'descargar_qr' => __( 'Descargar QR', 'decolores' ),
+				/* translators: %d: número de palancas */
+				'sosten'       => __( '%d palancas a la vista, y muchas más ofrecidas en silencio.', 'decolores' ),
+				'silencio'     => __( 'Muchos rezan por vosotros en silencio.', 'decolores' ),
 				'sin_3d'       => __( 'Tu navegador no puede mostrar el globo. Aquí tienes la lista de Cursillos.', 'decolores' ),
 				'vacio'        => __( 'Ahora mismo no podemos mostrar los Cursillos. Vuelve a intentarlo más tarde.', 'decolores' ),
 				'error'        => __( 'No se ha podido enviar la palanca. Vuelve a intentarlo.', 'decolores' ),
