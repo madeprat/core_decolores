@@ -11,18 +11,18 @@ msgctxt "block description"
 msgid "Formulario para escribir una carta de palanca a un participante del Cursillo por su número, o para todos. Pide el código del Cursillo."
 msgstr "Form to write a palanca letter to a Cursillo participant by their number, or to everyone. Asks for the Cursillo code."
 
-#: includes/Cartas.php:43
+#: includes/Cartas.php:45
 #: includes/Panel.php:28
 #: includes/Panel.php:29
 #: includes/Panel.php:122
 msgid "Cartas de palanca"
 msgstr "Palanca letters"
 
-#: includes/Cartas.php:246
+#: includes/Cartas.php:271
 msgid "De Colores · Palancas"
 msgstr "De Colores · Palancas"
 
-#: includes/Cartas.php:250
+#: includes/Cartas.php:275
 msgid "Las cartas de palanca se dirigen a un número de participante, nunca a un nombre. La web guarda solo el texto de la carta y el número; no guarda el nombre, el correo ni la dirección IP de quien escribe. Las cartas solo las ven los administradores de la web para imprimirlas y entregarlas, y se borran automáticamente %d días después de terminar el Cursillo."
 msgstr "Palanca letters are addressed to a participant number, never to a name. The website stores only the text of the letter and the number; it does not store the writer's name, email or IP address. Only the website administrators see the letters, to print and deliver them, and they are deleted automatically %d days after the Cursillo ends."
 
@@ -77,8 +77,8 @@ msgid "Para cada Cursillo: indica cuántos participantes hay, marca «Abiertas»
 msgstr "For each Cursillo: enter how many participants there are, tick «Open» and save. The website creates a code; announce it at the Ultreya together with the list of numbers. The list with the names is never uploaded to the website. Letters are written from the page that has the «Palanca letters» block."
 
 #: includes/Panel.php:132
-msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí cuando la sincronización con el servicio nacional los trae."
-msgstr "There are no upcoming Cursillos in the diocese. They appear here when the sync with the national service brings them in."
+msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí los que se publican en Eventos con la categoría de Cursillos, sincronizados con el servicio nacional o creados a mano."
+msgstr "There are no upcoming Cursillos in the diocese. Those published in Events with the Cursillos category appear here, whether synchronised with the national service or created by hand."
 
 #: includes/Panel.php:140
 #: templates/cartas-palanca.php:32

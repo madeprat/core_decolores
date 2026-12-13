@@ -3,7 +3,7 @@ Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,13 +18,16 @@ Cada participante del Cursillo es un número. El Secretariado da a conocer la li
 * No guarda el nombre, el correo ni la dirección IP de quien escribe. Las cartas solo las ven los administradores y se borran solas a los 7 días de terminar el Cursillo (plazo configurable).
 * Protección contra spam: código del Cursillo, campo trampa, ficha firmada con tiempo mínimo y un máximo de 10 envíos por hora y conexión.
 
-Necesita The Events Calendar y los Cursillos sincronizados por De Colores · Actividades.
+Necesita The Events Calendar. Los Cursillos son los eventos de la categoría de Cursillos de De Colores · Actividades, sincronizados con el servicio nacional o creados a mano.
 
 == Copyright ==
 
 De Colores · Palancas, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 
 == Changelog ==
+
+= 0.2.0 · 13/12/2026 =
+* Los Cursillos se leen de los eventos de la categoría de Cursillos, sincronizados o creados a mano, no solo de los sincronizados con el servicio nacional.
 
 = 0.1.0 · 13/12/2026 =
 * Primera versión: cartas anónimas por número o para todos, con código, panel de la Intendencia, hoja para imprimir y borrado automático.

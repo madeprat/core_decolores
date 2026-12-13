@@ -110,3 +110,4 @@
 - 13/12/2026 · E3 · `decolores-mundo` 0.1.0: globo con los Cursillos del servicio nacional y palancas sin datos personales para los de la diócesis; las demás, por correo a su diócesis · D-21 · Made
 - 13/12/2026 · E3 · `decolores-mundo` 0.2.0: se traen de tripodapp el modo presentación, la pantalla completa, los filtros, las herramientas del globo, compartir con QR, el enlace directo, el mural por Cursillo, el listado con CSV y «Guardar recuerdo» · D-21 · Made
 - 13/12/2026 · E3 · `decolores-mundo` 0.3.0: los Cursillos propios se leen de los eventos de la web, sincronicen o no con el servicio nacional (caso Izabal); del servicio nacional, solo los de otras diócesis; nombre y lugar de la diócesis configurables · D-21 · Made
+- 13/12/2026 · E3 · `decolores-palancas` 0.2.0: las cartas también se leen de los eventos de la categoría de Cursillos, sincronizados o creados a mano · D-21 · Made

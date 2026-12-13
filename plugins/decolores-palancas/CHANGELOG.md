@@ -1,5 +1,9 @@
 # Changelog · De Colores · Palancas
 
+## 0.2.0 · 13/12/2026
+
+- Los Cursillos con cartas son los eventos publicados de la categoría de Cursillos de De Colores · Actividades, no anulados, **sincronizados con el servicio nacional o creados a mano**; antes solo los sincronizados. Así sirve a las diócesis que no están en el servicio nacional o no quieren sincronizar, igual que «El mundo está de Cursillo». Con Polylang, las cartas van al evento del idioma principal.
+
 ## 0.1.0 · 13/12/2026
 
 - Primera versión (E3, D-21). Cartas de palanca anónimas: cada participante es un número y quien escribe necesita el código del Cursillo, que el Secretariado anuncia en la Ultreya con la lista de números.
