@@ -164,6 +164,31 @@ Quien la visite puede filtrar por mes, diócesis y tipo, y ve el correo, el tel�
 
 El texto que aparece encima de la lista se cambia en **Eventos → De Colores → Ajustes**, en «Texto de “Cursillos en otras diócesis”».
 
+## El mundo está de Cursillo
+
+Muestra los Cursillos que se están celebrando ahora en toda España y los que empiezan esta semana, para acompañarlos con la oración. Se actualiza sola cada día.
+
+1. Crea una página (por ejemplo, «Palancas») o edita la que quieras.
+2. Pulsa **+**, busca **El mundo está de Cursillo** y añádelo.
+3. Publica o guarda.
+
+Cada Cursillo tiene el botón **Enviar una palanca**: abre el correo de quien visita, dirigido a la intendencia de esa diócesis. La web no guarda ni envía nada. El texto de arriba se cambia en **Eventos → De Colores → Ajustes**, en «Texto de “El mundo está de Cursillo”».
+
+## Cartas de palanca
+
+Las cartas van dirigidas a un **número** de participante, nunca a un nombre. Solo los administradores de la web las ven, para imprimirlas, y se borran solas 7 días después del Cursillo.
+
+**Una vez, para tener la página:** crea una página (o usa la de «Palancas»), pulsa **+**, busca **Cartas de palanca** y publícala.
+
+**Para cada Cursillo, unos días antes:**
+1. Asigna un número a cada participante (1, 2, 3…) en vuestra lista, fuera de la web.
+2. En **Eventos → Cartas de palanca**, escribe en su fila cuántos participantes hay, marca **Abiertas** y pulsa **Guardar**. Aparece un **código** de 6 letras y números.
+3. En la Ultreya, da a conocer la lista de números (con los nombres, de palabra o en papel) y el código. Quien quiera escribir entra en la página, elige el Cursillo, pone el código, elige el número (o «Todos los participantes») y escribe.
+
+**Durante el Cursillo:** en **Eventos → Cartas de palanca**, pulsa **Imprimir** en su fila. Se abre una hoja por participante con sus cartas; las de «para todos» se repiten en cada hoja (en la barra de arriba se puede cambiar para imprimirlas aparte). Pulsa **Imprimir**.
+
+**Después:** las cartas se borran solas a los 7 días (el plazo se cambia abajo, en «Borrado»). Si ya están entregadas, se pueden borrar antes con **Borrar las cartas de…**. Si el código se ha difundido donde no debía, marca **Cambiar** y guarda: el anterior deja de valer.
+
 ## Ajustes
 
 En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto (los del botón de inscripción), el nombre del organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos y actividades.

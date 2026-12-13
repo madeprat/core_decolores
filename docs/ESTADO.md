@@ -4,14 +4,15 @@
 
 ## Fase
 
-Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E2 · Tema: diseño terminado** en la réplica (portada de una página en tres idiomas, páginas interiores y noticias, sin OceanWP ni Elementor). Textos aprobados por el Secretariado el 13/12/2026 (D-20). Las once páginas que enlaza la portada, traducidas al valenciano y al inglés, importadas en la réplica y aprobadas por el Secretariado.
+Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E3 · Palancas construida** (D-21), pendiente de probar en la réplica. **E2 · Tema: terminada** en la réplica (portada de una página en tres idiomas, páginas interiores y noticias, sin OceanWP ni Elementor). Textos aprobados por el Secretariado el 13/12/2026 (D-20). Las once páginas que enlaza la portada, traducidas al valenciano y al inglés, importadas en la réplica y aprobadas por el Secretariado.
 
 ## Componentes
 
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.14.1 (`versiones/decolores-actividades.zip`) | 0.14.0 instalada; bloques, fechas y tipos comprobados en castellano e inglés; pendiente la 0.14.1 (solo autoría) | — |
+| `decolores-actividades` | 0.15.0 (`versiones/decolores-actividades.zip`) | 0.14.1 instalada; pendiente la 0.15.0 («El mundo está de Cursillo») | — |
 | `decolores-tema` | 0.11.0 (`versiones/decolores-tema.zip`) | 0.10.3 activa: portada, menú con banderas, páginas interiores y noticias comprobadas; pendiente la 0.11.0 (portadas cambiadas a mano se conservan) | — |
+| `decolores-palancas` | 0.1.0 (`versiones/decolores-palancas.zip`) | Pendiente de instalar | — |
 
 ## Entregas
 
@@ -23,7 +24,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | **E1.3 · Compartir** | Botones para compartir, «Añadir a mi calendario», suscripción al calendario de Cursillos y kit para redes | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
 | **E1.4 · Otras diócesis** | Próximos Cursillos de toda España con filtros y contacto de cada Secretariado | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
 | E2 · Tema | Tema hijo de Kadence (D-16) con el mapa del sitio de D-15, en castellano, valenciano e inglés con Polylang, sin OceanWP ni Elementor | En curso: portada de una página en los tres idiomas comprobada en la réplica; OceanWP, Elementor y sus complementos ya retirados. Páginas interiores y noticias con diseño común. Textos aprobados por el Secretariado (D-20). Páginas que enlaza la portada traducidas y aprobadas. Quedan en castellano, sin necesidad de traducir (D-19): Calendario, Colabora, Contacto, Oración de la Ultreya y Ultreya de San Pablo |
-| E3 · Palancas | «El mundo está de Cursillo», envío de palancas y estudio de las cartas de palanca (D-12) | Pendiente |
+| E3 · Palancas | «El mundo está de Cursillo» y cartas de palanca anónimas por número (D-21) | Construida: `decolores-actividades` 0.15.0 y `decolores-palancas` 0.1.0; pendiente de instalar y probar en la réplica |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
 | E5 · Inscripción | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | Pendiente |
 | E6 · Asistente | Bot de ayuda sobre el contenido de la web | Pendiente |
@@ -32,6 +33,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 
 | Quién | Acción |
 |---|---|
+| Made | En la réplica: instalar `decolores-actividades` 0.15.0 y `decolores-palancas` 0.1.0; crear la página «Palancas» con los bloques «El mundo está de Cursillo» y «Cartas de palanca»; probar con un Cursillo próximo (abrir, código, carta de prueba, imprimir, borrar) |
 | Made | Comprobar en la réplica (0.8.0 ya instalada): Sincronizar ahora, página de un Cursillo, carga del Excel de ejemplo (`docs/plantillas/ejemplo_actividades.xlsx`), página «Cursillos en otras diócesis» con su bloque, y Eventos → Kit para redes |
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |

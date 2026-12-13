@@ -1,0 +1,229 @@
+msgid ""
+msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: blocks/cartas-palanca/block.json
+msgctxt "block title"
+msgid "Cartas de palanca"
+msgstr "Palanca letters"
+
+#: blocks/cartas-palanca/block.json
+msgctxt "block description"
+msgid "Formulario para escribir una carta de palanca a un participante del Cursillo por su número, o para todos. Pide el código del Cursillo."
+msgstr "Form to write a palanca letter to a Cursillo participant by their number, or to everyone. Asks for the Cursillo code."
+
+#: includes/Cartas.php:43
+#: includes/Panel.php:28
+#: includes/Panel.php:29
+#: includes/Panel.php:122
+msgid "Cartas de palanca"
+msgstr "Palanca letters"
+
+#: includes/Cartas.php:246
+msgid "De Colores · Palancas"
+msgstr "De Colores · Palancas"
+
+#: includes/Cartas.php:250
+msgid "Las cartas de palanca se dirigen a un número de participante, nunca a un nombre. La web guarda solo el texto de la carta y el número; no guarda el nombre, el correo ni la dirección IP de quien escribe. Las cartas solo las ven los administradores de la web para imprimirlas y entregarlas, y se borran automáticamente %d días después de terminar el Cursillo."
+msgstr "Palanca letters are addressed to a participant number, never to a name. The website stores only the text of the letter and the number; it does not store the writer's name, email or IP address. Only the website administrators see the letters, to print and deliver them, and they are deleted automatically %d days after the Cursillo ends."
+
+#: includes/Formulario.php:69
+msgid "No se ha podido guardar la carta. Vuelve a intentarlo dentro de un rato."
+msgstr "The letter could not be saved. Please try again in a while."
+
+#: includes/Formulario.php:80
+msgid "No se ha podido enviar la carta. Recarga la página y vuelve a intentarlo."
+msgstr "The letter could not be sent. Reload the page and try again."
+
+#: includes/Formulario.php:85
+msgid "Se han enviado muchas cartas desde esta conexión. Espera una hora y vuelve a intentarlo."
+msgstr "Many letters have been sent from this connection. Wait an hour and try again."
+
+#: includes/Formulario.php:89
+msgid "Las cartas para ese Cursillo no están abiertas."
+msgstr "Letters for that Cursillo are not open."
+
+#: includes/Formulario.php:92
+msgid "El código del Cursillo no es correcto. Lo da a conocer el Secretariado junto con la lista de números."
+msgstr "The Cursillo code is not correct. The Secretariat announces it together with the list of numbers."
+
+#: includes/Formulario.php:95
+msgid "Elige para quién es la carta."
+msgstr "Choose who the letter is for."
+
+#: includes/Formulario.php:99
+msgid "Escribe la carta (como mucho %d caracteres)."
+msgstr "Write the letter (up to %d characters)."
+
+#: includes/Panel.php:43
+#: includes/Panel.php:67
+#: includes/Panel.php:82
+msgid "No tienes permiso para hacer esto."
+msgstr "You do not have permission to do this."
+
+#: includes/Panel.php:87
+msgid "Ese Cursillo no existe."
+msgstr "That Cursillo does not exist."
+
+#: includes/Panel.php:124
+msgid "Cambios guardados."
+msgstr "Changes saved."
+
+#: includes/Panel.php:126
+msgid "Cartas borradas."
+msgstr "Letters deleted."
+
+#: includes/Panel.php:129
+msgid "Para cada Cursillo: indica cuántos participantes hay, marca «Abiertas» y guarda. La web genera un código; anúncialo en la Ultreya junto con la lista de números. La lista con los nombres no se sube a la web. Las cartas se escriben desde la página que tenga el bloque «Cartas de palanca»."
+msgstr "For each Cursillo: enter how many participants there are, tick «Open» and save. The website creates a code; announce it at the Ultreya together with the list of numbers. The list with the names is never uploaded to the website. Letters are written from the page that has the «Palanca letters» block."
+
+#: includes/Panel.php:132
+msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí cuando la sincronización con el servicio nacional los trae."
+msgstr "There are no upcoming Cursillos in the diocese. They appear here when the sync with the national service brings them in."
+
+#: includes/Panel.php:140
+#: templates/cartas-palanca.php:32
+msgid "Cursillo"
+msgstr "Cursillo"
+
+#: includes/Panel.php:141
+msgid "Participantes"
+msgstr "Participants"
+
+#: includes/Panel.php:142
+#: includes/Panel.php:166
+msgid "Abiertas"
+msgstr "Open"
+
+#: includes/Panel.php:143
+msgid "Código"
+msgstr "Code"
+
+#: includes/Panel.php:144
+msgid "Cartas"
+msgstr "Letters"
+
+#: includes/Panel.php:145
+msgid "Se borran el"
+msgstr "Deleted on"
+
+#: includes/Panel.php:162
+msgid "Terminado: ya no se pueden escribir cartas."
+msgstr "Finished: letters can no longer be written."
+
+#: includes/Panel.php:170
+msgid "Cambiar"
+msgstr "Change"
+
+#: includes/Panel.php:172
+msgid "Se crea al abrir"
+msgstr "Created when opened"
+
+#: includes/Panel.php:178
+#: templates/imprimir.php:41
+msgid "Imprimir"
+msgstr "Print"
+
+#: includes/Panel.php:187
+msgid "Borrado"
+msgstr "Deletion"
+
+#: includes/Panel.php:190
+msgid "Borrar las cartas"
+msgstr "Delete the letters"
+
+#: includes/Panel.php:192
+msgid "días después de terminar cada Cursillo."
+msgstr "days after each Cursillo ends."
+
+#: includes/Panel.php:195
+msgid "Guardar"
+msgstr "Save"
+
+#: includes/Panel.php:198
+msgid "Borrar ahora"
+msgstr "Delete now"
+
+#: includes/Panel.php:199
+msgid "Si ya se han entregado, puedes borrar las cartas de un Cursillo sin esperar al plazo. No se pueden recuperar."
+msgstr "Once delivered, you can delete a Cursillo's letters without waiting for the deadline. They cannot be recovered."
+
+#: includes/Panel.php:202
+msgid "¿Borrar todas las cartas de este Cursillo? No se pueden recuperar."
+msgstr "Delete all the letters for this Cursillo? They cannot be recovered."
+
+#: includes/Panel.php:208
+msgid "Borrar las cartas de %s"
+msgstr "Delete the letters for %s"
+
+#: templates/cartas-palanca.php:15
+msgid "Tu carta ha llegado. La Intendencia la imprimirá y la entregará durante el Cursillo. ¡De Colores!"
+msgstr "Your letter has arrived. The Intendencia will print it and deliver it during the Cursillo. De Colores!"
+
+#: templates/cartas-palanca.php:19
+msgid "Ahora mismo no hay ningún Cursillo abierto a cartas de palanca. Se abren unos días antes de cada Cursillo."
+msgstr "No Cursillo is open for palanca letters right now. They open a few days before each Cursillo."
+
+#: templates/cartas-palanca.php:28
+msgid "Deja este campo vacío"
+msgstr "Leave this field empty"
+
+#: templates/cartas-palanca.php:41
+msgid "Código del Cursillo"
+msgstr "Cursillo code"
+
+#: templates/cartas-palanca.php:43
+msgid "Lo da a conocer el Secretariado en la Ultreya, junto con la lista de números."
+msgstr "The Secretariat announces it at the Ultreya, together with the list of numbers."
+
+#: templates/cartas-palanca.php:47
+msgid "Para"
+msgstr "To"
+
+#: templates/cartas-palanca.php:50
+msgid "Todos los participantes"
+msgstr "All participants"
+
+#: templates/cartas-palanca.php:55
+#: templates/imprimir.php:56
+msgid "Participante nº %d"
+msgstr "Participant no. %d"
+
+#: templates/cartas-palanca.php:60
+msgid "Cada participante tiene un número. Aquí nunca aparece su nombre."
+msgstr "Each participant has a number. Their name never appears here."
+
+#: templates/cartas-palanca.php:64
+msgid "Tu carta"
+msgstr "Your letter"
+
+#: templates/cartas-palanca.php:66
+msgid "Fírmala al final como quieras: con tu nombre, tus iniciales o «Un hermano en Cristo»."
+msgstr "Sign it at the end however you like: with your name, your initials or «A brother or sister in Christ»."
+
+#: templates/cartas-palanca.php:72
+msgid "Solo guardamos el texto de la carta y el número al que va. No guardamos tu nombre, tu correo ni tu dirección IP. La leen únicamente quienes la imprimen, y se borra %d días después del Cursillo."
+msgstr "We store only the text of the letter and the number it goes to. We do not store your name, email or IP address. Only those who print it read it, and it is deleted %d days after the Cursillo."
+
+#: templates/cartas-palanca.php:76
+msgid "Enviar la carta"
+msgstr "Send the letter"
+
+#: templates/imprimir.php:19
+msgid "Cartas de palanca · %s"
+msgstr "Palanca letters · %s"
+
+#: templates/imprimir.php:42
+msgid "Poner las cartas para todos en una hoja aparte"
+msgstr "Put the letters for everyone on a separate page"
+
+#: templates/imprimir.php:42
+msgid "Repetir las cartas para todos en la hoja de cada participante"
+msgstr "Repeat the letters for everyone on each participant's page"
+
+#: templates/imprimir.php:47
+msgid "Para todos los participantes"
+msgstr "For all participants"
+
+#: templates/imprimir.php:61
+msgid "Sin cartas."
+msgstr "No letters."

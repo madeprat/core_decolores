@@ -37,6 +37,7 @@ final class Ajustes {
 			'texto_sin_proximo' => 'Muy pronto anunciaremos el próximo Cursillo.',
 			'extracto'          => 'Cursillo de Cristiandad {tipo} de la diócesis de {diocesis}. {fechas}.',
 			'texto_otras_diocesis' => 'Si te viene mejor otra fecha, estos son los próximos Cursillos de toda España. Antes de inscribirte en otra diócesis, habla con tu padrino o con nuestro Secretariado: te ayudarán con la inscripción.',
+			'texto_mundo'          => 'Ahora mismo se están celebrando estos Cursillos. Acompáñalos con tu oración y envíales tu palanca: es el apoyo de toda la comunidad a quienes viven estos días.',
 			'texto_redes_cursillo'  => "{titulo} · Cursillo de Cristiandad {tipo}\nFechas: {fechas}\nLugar: {lugar}\n\n¿Te animas a vivir tu Cursillo? Toda la información y la inscripción, aquí:\n{enlace}\n\n#DeColores #CursillosDeCristiandad",
 			'texto_redes_actividad' => "{tipo}: {titulo}\nFecha: {fechas}\nHorario: {horario}\nLugar: {lugar}\n\n{resumen}\n\nMás información: {enlace}\n\n#DeColores",
 			'color_principal'   => '#1E3663',
@@ -53,7 +54,7 @@ final class Ajustes {
 	 * Textos de los ajustes que se ven en la web y cambian de idioma con Polylang
 	 * (Idiomas → Traducciones de cadenas, grupo «De Colores»).
 	 */
-	public const TRADUCIBLES = array( 'texto_inscripcion', 'texto_sin_proximo', 'texto_otras_diocesis', 'contacto_nombre' );
+	public const TRADUCIBLES = array( 'texto_inscripcion', 'texto_sin_proximo', 'texto_otras_diocesis', 'texto_mundo', 'contacto_nombre' );
 
 	/**
 	 * Valor de un texto de los ajustes en el idioma de la página o, si se indica, en el idioma de Polylang
@@ -133,6 +134,7 @@ final class Ajustes {
 		$salida['texto_inscripcion'] = sanitize_textarea_field( (string) ( $entrada['texto_inscripcion'] ?? '' ) );
 		$salida['extracto']          = sanitize_textarea_field( (string) ( $entrada['extracto'] ?? '' ) );
 		$salida['texto_otras_diocesis'] = sanitize_textarea_field( (string) ( $entrada['texto_otras_diocesis'] ?? '' ) );
+		$salida['texto_mundo']          = sanitize_textarea_field( (string) ( $entrada['texto_mundo'] ?? '' ) );
 		$salida['texto_redes_cursillo']  = sanitize_textarea_field( (string) ( $entrada['texto_redes_cursillo'] ?? '' ) );
 		$salida['texto_redes_actividad'] = sanitize_textarea_field( (string) ( $entrada['texto_redes_actividad'] ?? '' ) );
 		$salida['contacto_telefono'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_telefono'] ?? '' ) );
@@ -260,6 +262,13 @@ final class Ajustes {
 						<td>
 							<textarea id="decolores-texto-otras" class="large-text" rows="3" name="<?php echo esc_attr( $o ); ?>[texto_otras_diocesis]"><?php echo esc_textarea( $this->get( 'texto_otras_diocesis' ) ); ?></textarea>
 							<p class="description"><?php esc_html_e( 'Aparece encima de la lista de Cursillos de toda España (bloque «Cursillos en otras diócesis» o shortcode [decolores_cursillos_espana]).', 'decolores' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="decolores-texto-mundo"><?php esc_html_e( 'Texto de «El mundo está de Cursillo»', 'decolores' ); ?></label></th>
+						<td>
+							<textarea id="decolores-texto-mundo" class="large-text" rows="3" name="<?php echo esc_attr( $o ); ?>[texto_mundo]"><?php echo esc_textarea( $this->get( 'texto_mundo' ) ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'Aparece encima de los Cursillos que se celebran ahora en toda España (bloque «El mundo está de Cursillo» o shortcode [decolores_mundo_de_cursillo]).', 'decolores' ); ?></p>
 						</td>
 					</tr>
 					<?php foreach ( array( 'texto_redes_cursillo' => __( 'Texto para redes: Cursillos', 'decolores' ), 'texto_redes_actividad' => __( 'Texto para redes: actividades', 'decolores' ) ) as $clave => $etiqueta ) : ?>

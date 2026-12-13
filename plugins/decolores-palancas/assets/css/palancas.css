@@ -1,0 +1,129 @@
+/* Cartas de palanca */
+.decolores-cartas {
+	box-sizing: border-box;
+	max-width: 720px;
+	margin: 0 auto 48px;
+	color: #1f2a37;
+	font-size: 16px;
+	line-height: 1.55;
+}
+
+.decolores-cartas *,
+.decolores-cartas *::before,
+.decolores-cartas *::after {
+	box-sizing: inherit;
+}
+
+.decolores-cartas .de-cartas__formulario {
+	padding: 28px;
+	background: #fff;
+	border: 1px solid #e6e8ec;
+	border-top: 4px solid var(--global-palette1, #1e3663);
+	border-radius: 18px;
+}
+
+.decolores-cartas .de-cartas__campo {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0 0 20px !important;
+}
+
+.decolores-cartas label {
+	font-weight: 600;
+	color: var(--global-palette3, #20303b);
+}
+
+.decolores-cartas select,
+.decolores-cartas input[type="text"],
+.decolores-cartas textarea {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #cfd4db;
+	border-radius: 10px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+}
+
+.decolores-cartas #de-cartas-codigo {
+	max-width: 12em;
+	letter-spacing: .15em;
+	text-transform: uppercase;
+}
+
+.decolores-cartas textarea {
+	min-height: 220px;
+	font-family: var(--dc-serif, Georgia, serif);
+	line-height: 1.7;
+}
+
+.decolores-cartas select:focus,
+.decolores-cartas input:focus,
+.decolores-cartas textarea:focus {
+	outline: 2px solid var(--global-palette1, #1e3663);
+	outline-offset: 1px;
+}
+
+.decolores-cartas .de-cartas__ayuda,
+.decolores-cartas .de-cartas__privacidad {
+	color: #5b6675;
+	font-size: 14px;
+	font-weight: 400;
+}
+
+.decolores-cartas .de-cartas__privacidad {
+	margin: 0 0 20px !important;
+	padding: 12px 14px;
+	border-radius: 10px;
+	background: var(--global-palette7, #e9f1f9);
+}
+
+.decolores-cartas .de-cartas__enviar {
+	padding: 12px 26px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--global-palette1, #1e3663);
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.decolores-cartas .de-cartas__enviar:hover,
+.decolores-cartas .de-cartas__enviar:focus-visible {
+	filter: brightness(1.15);
+}
+
+.decolores-cartas .de-cartas__trampa {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.decolores-cartas .de-cartas__aviso {
+	margin: 0 0 20px !important;
+	padding: 14px 18px;
+	border-radius: 12px;
+	font-weight: 600;
+}
+
+.decolores-cartas .de-cartas__aviso.is-ok {
+	background: #e7f4ea;
+	color: #1d5e2f;
+}
+
+.decolores-cartas .de-cartas__aviso.is-error {
+	background: #fbe9e9;
+	color: #8a1f1f;
+}
+
+.decolores-cartas .de-cartas__vacio {
+	padding: 18px;
+	border: 1px dashed #cfd4db;
+	border-radius: 14px;
+	text-align: center;
+	color: #5b6675;
+}

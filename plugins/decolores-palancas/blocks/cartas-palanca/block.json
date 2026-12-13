@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "decolores/cartas-palanca",
+	"title": "Cartas de palanca",
+	"category": "widgets",
+	"icon": "email-alt",
+	"description": "Formulario para escribir una carta de palanca a un participante del Cursillo por su número, o para todos. Pide el código del Cursillo.",
+	"keywords": [ "palanca", "carta", "cursillo", "intendencia" ],
+	"textdomain": "decolores",
+	"supports": { "html": false, "multiple": false },
+	"editorScript": "file:./index.js"
+}

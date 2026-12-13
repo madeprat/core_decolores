@@ -60,6 +60,44 @@ final class Agenda {
 	}
 
 	/**
+	 * «El mundo está de Cursillo»: los que se celebran hoy y los que empiezan en los próximos días, sin los anulados.
+	 *
+	 * @param Cursillo[] $cursillos Cursillos del servicio nacional.
+	 * @param string     $hoy       Fecha Y-m-d.
+	 * @param int        $dias      Días por delante para «muy pronto».
+	 * @return array{ahora: Cursillo[], pronto: Cursillo[]}
+	 */
+	public static function mundo( array $cursillos, string $hoy, int $dias = 7 ): array {
+		$limite = gmdate( 'Y-m-d', strtotime( $hoy . ' 12:00:00 UTC' ) + $dias * 86400 );
+		$ahora  = array();
+		$pronto = array();
+		foreach ( self::proximos( $cursillos, $hoy ) as $c ) {
+			if ( $c->anulado ) {
+				continue;
+			}
+			if ( self::en_curso( $c, $hoy ) ) {
+				$ahora[] = $c;
+			} elseif ( $c->fecha_inicio > $hoy && $c->fecha_inicio <= $limite ) {
+				$pronto[] = $c;
+			}
+		}
+		return array( 'ahora' => $ahora, 'pronto' => $pronto );
+	}
+
+	/**
+	 * Día del Cursillo en que se está y cuántos días dura: «día 2 de 4».
+	 *
+	 * @return array{dia: int, total: int}
+	 */
+	public static function dia_de( Cursillo $c, string $hoy ): array {
+		$dias = static fn( string $a, string $b ): int => (int) round( ( strtotime( $b . ' 12:00:00 UTC' ) - strtotime( $a . ' 12:00:00 UTC' ) ) / 86400 );
+		return array(
+			'dia'   => $dias( $c->fecha_inicio, $hoy ) + 1,
+			'total' => $dias( $c->fecha_inicio, $c->fecha_final ) + 1,
+		);
+	}
+
+	/**
 	 * «2027-02».
 	 */
 	public static function mes( string $fecha ): string {

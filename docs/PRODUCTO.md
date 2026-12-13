@@ -67,11 +67,12 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 |---|---|---|
 | **WordPress** | Gestor de contenidos, en el hosting del Secretariado | En uso |
 | **The Events Calendar** (gratuito) | Base de los eventos: calendario, lugares, organizadores, suscripción | Instalado en la réplica (D-10) |
-| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.14.0 construida; 0.13.2 instalada en la réplica |
+| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.15.0 construida; 0.14.1 instalada en la réplica |
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
-| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.9.0 construida; 0.8.2 activa en la réplica con la portada en los tres idiomas |
-| **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): traducciones de los componentes hechas; pendiente de instalar |
-| **Palancas** (propio) | «El mundo está de Cursillo» y envío de palancas; estudio de las cartas de palanca | E3 |
+| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.11.0 construida; 0.10.3 activa en la réplica con la portada en los tres idiomas |
+| **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): instalado en la réplica, portada y páginas principales en los tres idiomas |
+| **«El mundo está de Cursillo»** (en `decolores-actividades`) | Cursillos que se celebran ahora en España, con un enlace para enviarles una palanca por correo | E3 (D-21): v0.15.0 construida |
+| **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): v0.1.0 construida |
 | **Redes** | Publicación en Facebook e Instagram y canal de WhatsApp | E4 |
 | **Inscripción** | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | E5 |
 | **Asistente** | Bot de ayuda que responde con el contenido de la web | E6 |
@@ -138,8 +139,8 @@ En `decolores-actividades` (0.12.1 instalada en la réplica; 0.13.0 construida):
 |---|---|---|
 | E0 · Cimientos | Método, diagnóstico, repositorio, CI y empaquetado | Hecha |
 | E1 · Cursillos y actividades | Todo lo del apartado 6 | Construida; validación en la réplica |
-| E2 · Tema | La web completa con el mapa del sitio, en tres idiomas, sin OceanWP ni Elementor | En curso |
-| E3 · Palancas | «El mundo está de Cursillo» y palancas | Pendiente |
+| E2 · Tema | La web completa con el mapa del sitio, en tres idiomas, sin OceanWP ni Elementor | Hecha en la réplica |
+| E3 · Palancas | «El mundo está de Cursillo» y cartas de palanca anónimas | Construida; validación en la réplica |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
 | E5 · Inscripción | Preinscripción a los Cursillos | Pendiente |
 | E6 · Asistente | Bot de ayuda sobre el contenido de la web | Pendiente |
