@@ -164,6 +164,15 @@ Quien la visite puede filtrar por mes, diócesis y tipo, y ve el correo, el tel�
 
 El texto que aparece encima de la lista se cambia en **Eventos → De Colores → Ajustes**, en «Texto de “Cursillos en otras diócesis”».
 
+## El mundo está de Cursillo
+
+Globo que gira con los Cursillos de toda España: los nuestros en dorado, los que se celebran ahora en rojo y los próximos en azul. Se actualiza solo con la sincronización diaria.
+
+1. Crea una página (por ejemplo, «Palancas»), pulsa **+**, busca **El mundo está de Cursillo** y publícala. En el editor se ve un recuadro; el globo aparece al ver la página.
+2. Quien visita toca un Cursillo. Si es nuestro y faltan 30 días o menos, puede enviar una palanca: elige desde dónde reza y un mensaje de la lista. La palanca viaja al globo y sale en el mural. Si es de otra diócesis, el botón abre su correo hacia el correo de palancas de esa diócesis.
+
+En **Eventos → Palancas del mundo** se ven las palancas de cada Cursillo (para leerlas en el Cursillo) y se cambian los mensajes de la lista (uno por línea) y el plazo de borrado (30 días tras el Cursillo). Las traducciones de los mensajes se escriben en **Idiomas → Traducciones**, grupo **De Colores**.
+
 ## Cartas de palanca
 
 Las cartas van dirigidas a un **número** de participante, nunca a un nombre. Solo los administradores de la web las ven, para imprimirlas, y se borran solas 7 días después del Cursillo.

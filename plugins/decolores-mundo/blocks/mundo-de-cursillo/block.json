@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "decolores/mundo-de-cursillo",
+	"title": "El mundo está de Cursillo",
+	"category": "widgets",
+	"icon": "admin-site-alt3",
+	"description": "Globo que gira con los Cursillos de toda España y palancas para los de la diócesis.",
+	"keywords": [ "cursillo", "palanca", "globo", "mundo" ],
+	"textdomain": "decolores",
+	"supports": { "html": false, "multiple": false, "align": [ "wide", "full" ] },
+	"editorScript": "file:./index.js"
+}

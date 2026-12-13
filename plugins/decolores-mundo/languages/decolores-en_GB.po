@@ -1,0 +1,239 @@
+msgid ""
+msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: blocks/mundo-de-cursillo/block.json
+msgctxt "block title"
+msgid "El mundo está de Cursillo"
+msgstr "The world is on Cursillo"
+
+#: blocks/mundo-de-cursillo/block.json
+msgctxt "block description"
+msgid "Globo que gira con los Cursillos de toda España y palancas para los de la diócesis."
+msgstr "Spinning globe with the Cursillos across Spain and palancas for the diocese's own."
+
+#: includes/Api.php:52
+msgid "No se ha podido enviar la palanca. Recarga la página y vuelve a intentarlo."
+msgstr "The palanca could not be sent. Reload the page and try again."
+
+#: includes/Api.php:55
+msgid "Se han enviado muchas palancas desde esta conexión. Espera una hora y vuelve a intentarlo."
+msgstr "Many palancas have been sent from this connection. Wait an hour and try again."
+
+#: includes/Api.php:68
+msgid "Este Cursillo no recibe palancas desde esta web."
+msgstr "This Cursillo does not receive palancas from this website."
+
+#: includes/Api.php:75
+msgid "Elige desde dónde rezas y tu mensaje."
+msgstr "Choose where you pray from and your message."
+
+#: includes/Api.php:79
+msgid "No se ha podido guardar la palanca. Vuelve a intentarlo dentro de un rato."
+msgstr "The palanca could not be saved. Please try again in a while."
+
+#: includes/Bloque.php:80
+msgid "El mundo está de Cursillo"
+msgstr "The world is on Cursillo"
+
+#: includes/Bloque.php:81
+msgid "Mientras lees esto, en algún lugar hay personas viviendo su Cursillo. Acompáñalas con tu oración: una palanca llega hasta ellas."
+msgstr "As you read this, somewhere people are living their Cursillo. Walk with them in prayer: a palanca reaches them."
+
+#: includes/Bloque.php:82
+msgid "De Cursillo ahora"
+msgstr "On Cursillo now"
+
+#: includes/Bloque.php:83
+msgid "Próximos Cursillos"
+msgstr "Upcoming Cursillos"
+
+#: includes/Bloque.php:84
+msgid "Palancas enviadas"
+msgstr "Palancas sent"
+
+#: includes/Bloque.php:85
+msgid "En curso"
+msgstr "In progress"
+
+#: includes/Bloque.php:86
+msgid "Próximamente"
+msgstr "Coming soon"
+
+#: includes/Bloque.php:87
+#: includes/Panel.php:61
+msgid "Cursillo"
+msgstr "Cursillo"
+
+#: includes/Bloque.php:89
+#: includes/Panel.php:61
+msgid "Cursillo nº %d"
+msgstr "Cursillo no. %d"
+
+#: includes/Bloque.php:90
+msgid "Toca un punto del globo para ver su Cursillo."
+msgstr "Tap a point on the globe to see its Cursillo."
+
+#: includes/Bloque.php:91
+msgid "Rezo desde"
+msgstr "I pray from"
+
+#: includes/Bloque.php:92
+msgid "Diócesis de España"
+msgstr "Dioceses of Spain"
+
+#: includes/Bloque.php:93
+msgid "Otros países"
+msgstr "Other countries"
+
+#: includes/Bloque.php:94
+msgid "Mi palanca"
+msgstr "My palanca"
+
+#: includes/Bloque.php:95
+msgid "Enviar mi palanca"
+msgstr "Send my palanca"
+
+#: includes/Bloque.php:96
+msgid "Enviando…"
+msgstr "Sending…"
+
+#: includes/Bloque.php:97
+msgid "¡Tu palanca ha llegado! De Colores."
+msgstr "Your palanca has arrived! De Colores."
+
+#: includes/Bloque.php:98
+msgid "Las palancas para este Cursillo se envían a su diócesis por correo."
+msgstr "Palancas for this Cursillo are sent to its diocese by email."
+
+#: includes/Bloque.php:99
+msgid "Enviar una palanca por correo"
+msgstr "Send a palanca by email"
+
+#: includes/Bloque.php:100
+msgid "Su diócesis no ha publicado un correo para palancas."
+msgstr "Its diocese has not published an email for palancas."
+
+#: includes/Bloque.php:101
+msgid "Las palancas desde la web se abren 30 días antes del Cursillo."
+msgstr "Palancas from the website open 30 days before the Cursillo."
+
+#: includes/Bloque.php:103
+msgid "Palanca para el %s"
+msgstr "Palanca for the %s"
+
+#: includes/Bloque.php:104
+msgid "Tu palanca aparecerá en el mural con el lugar y el mensaje. No guardamos tu nombre, tu correo ni tu dirección IP."
+msgstr "Your palanca will appear on the wall with the place and the message. We do not store your name, email or IP address."
+
+#: includes/Bloque.php:105
+msgid "Palancas que han llegado"
+msgstr "Palancas that have arrived"
+
+#: includes/Bloque.php:106
+msgid "Aún no hay palancas en el mural. ¡Sé la primera luz!"
+msgstr "No palancas on the wall yet. Be the first light!"
+
+#: includes/Bloque.php:107
+msgid "Girar"
+msgstr "Spin"
+
+#: includes/Bloque.php:108
+msgid "Parar"
+msgstr "Stop"
+
+#: includes/Bloque.php:109
+msgid "Tu navegador no puede mostrar el globo. Aquí tienes la lista de Cursillos."
+msgstr "Your browser cannot show the globe. Here is the list of Cursillos."
+
+#: includes/Bloque.php:110
+msgid "Ahora mismo no podemos mostrar los Cursillos. Vuelve a intentarlo más tarde."
+msgstr "We cannot show the Cursillos right now. Please try again later."
+
+#: includes/Bloque.php:111
+msgid "No se ha podido enviar la palanca. Vuelve a intentarlo."
+msgstr "The palanca could not be sent. Please try again."
+
+#: includes/Bloque.php:112
+msgid "Nuestra diócesis"
+msgstr "Our diocese"
+
+#: includes/Bloque.php:113
+msgid "Cerrar"
+msgstr "Close"
+
+#: includes/Palancas.php:36
+#: includes/Panel.php:26
+#: includes/Panel.php:27
+#: includes/Panel.php:75
+msgid "Palancas del mundo"
+msgstr "World palancas"
+
+#: includes/Palancas.php:211
+msgid "De Colores · El mundo está de Cursillo"
+msgstr "De Colores · The world is on Cursillo"
+
+#: includes/Palancas.php:215
+msgid "Las palancas que se envían desde el globo guardan solo el Cursillo, el lugar desde el que se reza (una diócesis o un país, elegidos de una lista) y un mensaje de una lista cerrada, y se muestran en el mural de la web. No se guarda el nombre, el correo ni la dirección IP de quien la envía. Se borran %d días después de terminar el Cursillo."
+msgstr "Palancas sent from the globe store only the Cursillo, the place prayed from (a diocese or a country, chosen from a list) and a message from a closed list, and are shown on the website's wall. The sender's name, email and IP address are not stored. They are deleted %d days after the Cursillo ends."
+
+#: includes/Panel.php:36
+msgid "No tienes permiso para hacer esto."
+msgstr "You do not have permission to do this."
+
+#: includes/Panel.php:77
+msgid "Cambios guardados."
+msgstr "Changes saved."
+
+#: includes/Panel.php:79
+msgid "Palancas enviadas desde el globo «El mundo está de Cursillo» para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista."
+msgstr "Palancas sent from the «The world is on Cursillo» globe for the diocese's Cursillos. They can be sent from 30 days before each Cursillo until its last day. They carry no name or email: only the place prayed from and a message from the list."
+
+#: includes/Panel.php:82
+msgid "Todavía no ha llegado ninguna palanca."
+msgstr "No palancas have arrived yet."
+
+#: includes/Panel.php:85
+msgid "%d palanca"
+msgid_plural "%d palancas"
+msgstr[0] "%d palanca"
+msgstr[1] "%d palancas"
+
+#: includes/Panel.php:87
+msgid "Fecha"
+msgstr "Date"
+
+#: includes/Panel.php:87
+msgid "Desde"
+msgstr "From"
+
+#: includes/Panel.php:87
+msgid "Mensaje"
+msgstr "Message"
+
+#: includes/Panel.php:100
+msgid "Ajustes"
+msgstr "Settings"
+
+#: includes/Panel.php:106
+msgid "Mensajes que se pueden elegir"
+msgstr "Messages to choose from"
+
+#: includes/Panel.php:109
+msgid "Uno por línea, como mucho 12. Quien envía una palanca elige uno: no puede escribir texto libre. Sus traducciones, en Idiomas → Traducciones, grupo «De Colores»."
+msgstr "One per line, up to 12. The sender chooses one: free text cannot be written. Their translations are in Languages → Translations, group «De Colores»."
+
+#: includes/Panel.php:113
+msgid "Borrar las palancas"
+msgstr "Delete the palancas"
+
+#: includes/Panel.php:114
+msgid "días después de terminar cada Cursillo."
+msgstr "days after each Cursillo ends."
+
+#: includes/Panel.php:117
+msgid "Guardar"
+msgstr "Save"
+
+#: templates/mundo-de-cursillo.php:12
+msgid "Activa JavaScript para ver el globo."
+msgstr "Turn on JavaScript to see the globe."

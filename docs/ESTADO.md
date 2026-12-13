@@ -8,7 +8,7 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 
 - **E1 · Cursillos y actividades:** construida e instalada. Falta la comprobación completa (acciones pendientes).
 - **E2 · Tema:** terminada. Portada de una página en castellano, valenciano e inglés; páginas interiores y noticias con diseño común; textos y traducciones aprobados por el Secretariado (D-20); sin OceanWP ni Elementor.
-- **E3 · Palancas:** cartas de palanca anónimas construidas (`decolores-palancas` 0.1.0), sin instalar. «El mundo está de Cursillo» se rehace como plugin propio (D-21): pendiente de definir con Made.
+- **E3 · Palancas:** construida, sin instalar: cartas de palanca anónimas (`decolores-palancas` 0.1.0) y «El mundo está de Cursillo» (`decolores-mundo` 0.1.0) (D-21).
 
 ## Componentes
 
@@ -17,6 +17,7 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 | `decolores-actividades` | 0.15.1 | 0.14.1 instalada (la 0.15.1 funciona igual) | — |
 | `decolores-tema` | 0.11.0 | 0.10.3 comprobada; 0.11.0 por confirmar | — |
 | `decolores-palancas` | 0.1.0 | Sin instalar | — |
+| `decolores-mundo` | 0.1.0 | Sin instalar | — |
 
 Los ZIP están en `versiones/`.
 
@@ -24,8 +25,8 @@ Los ZIP están en `versiones/`.
 
 | Quién | Acción |
 |---|---|
-| Made | Definir «El mundo está de Cursillo»: datos del OMCC, mundo que gira y paso de tripodapp al Secretariado |
-| Made | Instalar `decolores-palancas` 0.1.0, crear la página «Palancas» con el bloque «Cartas de palanca» y probarlo con un Cursillo próximo (`MANUAL_GESTOR.md`, «Cartas de palanca») |
+| Made | Instalar `decolores-palancas` y `decolores-mundo`, crear la página «Palancas» con los bloques «El mundo está de Cursillo» y «Cartas de palanca» y probarlos (`MANUAL_GESTOR.md`) |
+| Made | Dejar de ofrecer en tripodapp la carga de boletines de «El mundo está de Cursillo» cuando la web lo sustituya |
 | Made | Confirmar que está instalado `decolores-tema` 0.11.0 |
 | Made | Comprobar E1: Sincronizar ahora, página de un Cursillo, carga del Excel de ejemplo (`docs/plantillas/ejemplo_actividades.xlsx`), «Cursillos en otras diócesis» y Eventos → Kit para redes |
 | Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto |

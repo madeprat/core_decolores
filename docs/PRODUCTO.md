@@ -71,7 +71,7 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
 | **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.11.0 construida; 0.10.3 activa en la réplica con la portada en los tres idiomas |
 | **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): instalado en la réplica, portada y páginas principales en los tres idiomas |
-| **«El mundo está de Cursillo»** (propio) | El mundo girando con los Cursillos que se celebran, con los datos del OMCC; lo que hoy hace tripodapp, en la web del Secretariado | E3 (D-21): por definir |
+| **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos del servicio nacional, palancas para los de la diócesis y mural | E3 (D-21): v0.1.0 construida |
 | **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): v0.1.0 construida |
 | **Redes** | Publicación en Facebook e Instagram y canal de WhatsApp | E4 |
 | **Inscripción** | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | E5 |
@@ -140,7 +140,7 @@ En `decolores-actividades` (0.12.1 instalada en la réplica; 0.13.0 construida):
 | E0 · Cimientos | Método, diagnóstico, repositorio, CI y empaquetado | Hecha |
 | E1 · Cursillos y actividades | Todo lo del apartado 6 | Construida; validación en la réplica |
 | E2 · Tema | La web completa con el mapa del sitio, en tres idiomas, sin OceanWP ni Elementor | Hecha en la réplica |
-| E3 · Palancas | «El mundo está de Cursillo» y cartas de palanca anónimas | En curso: cartas construidas; «El mundo está de Cursillo» por definir |
+| E3 · Palancas | «El mundo está de Cursillo» y cartas de palanca anónimas | Construida; validación en la réplica |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
 | E5 · Inscripción | Preinscripción a los Cursillos | Pendiente |
 | E6 · Asistente | Bot de ayuda sobre el contenido de la web | Pendiente |

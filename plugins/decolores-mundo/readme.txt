@@ -1,0 +1,30 @@
+=== De Colores · El mundo está de Cursillo ===
+Contributors: madeprat
+Requires at least: 6.6
+Tested up to: 7.3
+Requires PHP: 8.2
+Stable tag: 0.1.0
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Globo terráqueo que gira con los Cursillos de toda España y palancas para los Cursillos de la diócesis.
+
+== Description ==
+
+* Bloque «El mundo está de Cursillo» (o shortcode `[decolores_mundo_de_cursillo]`): globo 3D que gira con los Cursillos del servicio nacional que aún no han terminado. Los de la diócesis, en dorado; los que se celebran ahora, en rojo; los próximos, en azul.
+* Palancas para los Cursillos de la diócesis, desde 30 días antes hasta el último día: quien reza elige desde dónde (una diócesis de España o un país) y un mensaje de una lista cerrada. Llegan al globo como un arco y al mural. No se guarda nombre, correo ni IP.
+* Para los Cursillos de otras diócesis, un botón abre el correo de quien visita hacia el correo de palancas de esa diócesis.
+* Eventos → Palancas del mundo: palancas recibidas por Cursillo, mensajes de la lista y plazo de borrado (30 días después del Cursillo).
+
+Lee los datos que guarda De Colores · Actividades (lista nacional y diócesis de los ajustes); no la modifica. Si cada diócesis instala el plugin, todas muestran y reciben sus palancas igual, hasta que el OMCC tenga un lugar central.
+
+== Copyright ==
+
+De Colores · El mundo está de Cursillo, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
+
+Incluye globe.gl 2.46.2 (c) Vasco Asturiano, licencia MIT (assets/vendor/LICENSE-globe.gl.txt), con three.js (MIT), y la imagen nocturna de la Tierra de three-globe, de la NASA (dominio público).
+
+== Changelog ==
+
+= 0.1.0 · 13/12/2026 =
+* Primera versión: globo con los Cursillos de España, palancas sin datos personales para los de la diócesis, mural y panel.
