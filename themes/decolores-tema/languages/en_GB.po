@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: functions.php:55
+#: functions.php:77
 msgid "De Colores"
 msgstr "De Colores"
 
@@ -236,25 +236,25 @@ msgstr "Could not make the home page in %1$s: %2$s"
 msgid "Portada en %s hecha."
 msgstr "Home page in %s done."
 
-#: inc/Configurador.php:491
+#: inc/Configurador.php:504
 msgid "Menú «%s» listo: asígnalo a la cabecera de su idioma en Apariencia → Menús → Gestionar ubicaciones."
 msgstr "Menu “%s” ready: assign it to its language’s header in Appearance → Menus → Manage locations."
 
-#: inc/Configurador.php:531
+#: inc/Configurador.php:544
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "Could not create the “Principal” menu."
 
-#: inc/Configurador.php:534
+#: inc/Configurador.php:547
 msgid "Menú «Principal» creado."
 msgstr "“Principal” menu created."
 
-#: inc/Configurador.php:568
+#: inc/Configurador.php:581
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d section added to the “%2$s” menu."
 msgstr[1] "%1$d sections added to the “%2$s” menu."
 
-#: inc/Configurador.php:577
+#: inc/Configurador.php:590
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menu “%s” placed in the header."
 

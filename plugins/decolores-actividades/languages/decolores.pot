@@ -71,7 +71,7 @@ msgid "Sincronización con el servicio nacional"
 msgstr ""
 
 #: includes/Ajustes.php:185
-#: includes/Plugin.php:76
+#: includes/Plugin.php:79
 msgid "Última sincronización: %s."
 msgstr ""
 
@@ -483,7 +483,7 @@ msgstr ""
 
 #: includes/Importador.php:36
 #: includes/KitRedes.php:90
-#: includes/Plugin.php:114
+#: includes/Plugin.php:132
 msgid "No tienes permiso para hacer esto."
 msgstr ""
 
@@ -553,7 +553,7 @@ msgid "Cuándo"
 msgstr ""
 
 #: includes/Importador.php:250
-#: includes/Plugin.php:64
+#: includes/Plugin.php:67
 #: templates/cursillos-espana.php:42
 #: templates/evento-cursillo.php:139
 msgid "Tipo"
@@ -640,7 +640,7 @@ msgstr ""
 #: includes/KitRedes.php:149
 #: includes/KitRedes.php:172
 #: includes/KitRedes.php:280
-#: includes/Plugin.php:66
+#: includes/Plugin.php:69
 #: includes/Presentacion.php:81
 #: templates/cursillos-espana.php:77
 #: templates/evento-cursillo.php:147
@@ -695,49 +695,49 @@ msgstr ""
 msgid "Los textos se cambian en Eventos → De Colores → Ajustes («Texto para redes»). Los colores de las imágenes, en esos mismos ajustes."
 msgstr ""
 
-#: includes/Plugin.php:56
+#: includes/Plugin.php:59
 msgid "Datos del servicio nacional"
 msgstr ""
 
-#: includes/Plugin.php:63
+#: includes/Plugin.php:66
 #: templates/evento-cursillo.php:142
 msgid "Número"
 msgstr ""
 
-#: includes/Plugin.php:65
+#: includes/Plugin.php:68
 #: templates/evento-cursillo.php:134
 msgid "Fechas"
 msgstr ""
 
-#: includes/Plugin.php:66
+#: includes/Plugin.php:69
 msgid "Sí"
 msgstr ""
 
-#: includes/Plugin.php:66
+#: includes/Plugin.php:69
 msgid "No"
 msgstr ""
 
-#: includes/Plugin.php:67
+#: includes/Plugin.php:70
 msgid "Correo de palancas"
 msgstr ""
 
-#: includes/Plugin.php:78
+#: includes/Plugin.php:81
 msgid "Estos datos llegan del servicio nacional y se corrigen allí. Si se cambian aquí, la próxima sincronización los volverá a poner como estén en el servicio. La casa, el organizador, la imagen y el texto del evento sí se gestionan aquí."
 msgstr ""
 
-#: includes/Plugin.php:102
+#: includes/Plugin.php:120
 msgid "De Colores · Actividades necesita el plugin The Events Calendar instalado y activado."
 msgstr ""
 
-#: includes/Plugin.php:142
+#: includes/Plugin.php:160
 msgid "Ya había una sincronización en curso. Inténtalo de nuevo en unos minutos."
 msgstr ""
 
-#: includes/Plugin.php:173
+#: includes/Plugin.php:191
 msgid "El Cursillo %s ya no aparece en el servicio nacional. No se ha borrado: revísalo."
 msgstr ""
 
-#: includes/Plugin.php:178
+#: includes/Plugin.php:196
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr ""
 

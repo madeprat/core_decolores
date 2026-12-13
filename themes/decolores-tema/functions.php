@@ -13,7 +13,7 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.8.1';
+const VERSION = '0.8.2';
 
 require __DIR__ . '/inc/Configurador.php';
 
@@ -36,6 +36,28 @@ add_action(
 		load_child_theme_textdomain( 'decolores', get_stylesheet_directory() . '/languages' );
 	},
 	10
+);
+
+// El plugin De Colores · Actividades comparte el dominio «decolores» y WordPress solo recuerda una carpeta
+// por dominio: cada vez que se cargan las traducciones del plugin, se cargan también las del tema.
+add_action(
+	'load_textdomain',
+	static function ( string $dominio, string $archivo ): void {
+		static $cargando = false;
+		if ( 'decolores' !== $dominio || $cargando ) {
+			return;
+		}
+		$locale = preg_replace( '/^decolores-/', '', basename( $archivo, '.mo' ) );
+		$propio = get_stylesheet_directory() . '/languages/' . $locale . '.mo';
+		if ( wp_normalize_path( $archivo ) === wp_normalize_path( $propio ) || ! is_readable( $propio ) ) {
+			return;
+		}
+		$cargando = true;
+		load_textdomain( 'decolores', $propio, $locale );
+		$cargando = false;
+	},
+	10,
+	2
 );
 
 // Kadence no carga la hoja del tema hijo: se añade después de las suyas.

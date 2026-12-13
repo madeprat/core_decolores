@@ -466,24 +466,37 @@ final class Configurador {
 			if ( is_wp_error( $menu_id ) || ! $menu_id ) {
 				continue;
 			}
+			// Cada sección se reconoce por su ancla (#movimiento…): si ya está en el menú se actualiza su enlace y
+			// se quitan las repetidas, aunque la dirección de la portada haya cambiado entre una vez y otra.
 			$ya = array();
 			foreach ( (array) wp_get_nav_menu_items( (int) $menu_id ) as $item ) {
-				$ya[] = untrailingslashit( (string) ( $item->url ?? '' ) );
+				if ( 'custom' !== ( $item->type ?? '' ) ) {
+					continue;
+				}
+				$fragmento = (string) wp_parse_url( (string) ( $item->url ?? '' ), PHP_URL_FRAGMENT );
+				$clave     = '' !== $fragmento ? '#' . $fragmento : ( ( $item->title ?? '' ) === $secciones[''] ? '' : null );
+				if ( null === $clave || ! isset( $secciones[ $clave ] ) ) {
+					continue;
+				}
+				if ( isset( $ya[ $clave ] ) ) {
+					wp_delete_post( (int) $item->ID, true );
+					continue;
+				}
+				$ya[ $clave ] = $item;
 			}
 			$portada = function_exists( 'pll_home_url' ) ? (string) pll_home_url( $codigo ) : home_url( '/' );
 			foreach ( $secciones as $ancla => $nombre ) {
-				$url = untrailingslashit( $portada ) . '/' . $ancla;
-				if ( in_array( untrailingslashit( $url ), $ya, true ) ) {
-					continue;
-				}
+				$url  = untrailingslashit( $portada ) . '/' . $ancla;
+				$item = $ya[ $ancla ] ?? null;
 				wp_update_nav_menu_item(
 					(int) $menu_id,
-					0,
+					$item ? (int) $item->ID : 0,
 					array(
-						'menu-item-title'  => $nombre,
-						'menu-item-url'    => $url,
-						'menu-item-type'   => 'custom',
-						'menu-item-status' => 'publish',
+						'menu-item-position' => $item ? (int) $item->menu_order : 0,
+						'menu-item-title'    => $nombre,
+						'menu-item-url'      => $url,
+						'menu-item-type'     => 'custom',
+						'menu-item-status'   => 'publish',
 					)
 				);
 			}

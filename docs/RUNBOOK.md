@@ -48,7 +48,7 @@ Primero en la réplica. Antes, una copia de seguridad.
 7. **Apariencia → Menús → Gestionar ubicaciones**: asigna a la cabecera de cada idioma su menú «Principal». En cada menú, añade el elemento **Selector de idioma**.
 8. Las demás páginas se traducen desde su lista, con el **+** de la columna de cada idioma. Los «Leer más» de cada portada llevan a la traducción de la página cuando existe; para que la usen, vuelve a pulsar **Guardar y configurar**.
 
-Los textos de los ajustes del plugin que se ven en la web se traducen en **Idiomas → Traducciones de cadenas**, grupo «De Colores».
+Los textos de los ajustes del plugin que se ven en la web se traducen en **Idiomas → Traducciones**, grupo «De Colores».
 
 ### Traducciones de los componentes
 
