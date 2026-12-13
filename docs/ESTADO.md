@@ -15,9 +15,9 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
-| `decolores-actividades` | 0.17.0 | 0.16.0, en pruebas | — |
-| `decolores-tema` | 0.21.0 | 0.20.0, en pruebas | — |
-| `decolores-inscripcion` | 0.3.0 | 0.2.0, en pruebas | — |
+| `decolores-actividades` | 0.17.0 | 0.17.0, en pruebas | — |
+| `decolores-tema` | 0.21.0 | 0.21.0, en pruebas | — |
+| `decolores-inscripcion` | 0.3.1 | 0.3.0, en pruebas | — |
 | `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
 | `decolores-mundo` | 0.5.1 | 0.4.1, en pruebas | — |
 
