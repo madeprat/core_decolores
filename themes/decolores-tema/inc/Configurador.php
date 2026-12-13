@@ -282,6 +282,12 @@ final class Configurador {
 		}
 
 		if ( $inicio && ! empty( $_POST['diseno'] ) ) {
+			// Una página en modo Elementor muestra lo que guardó Elementor y no su contenido (D-04).
+			// Se quita solo el modo; sus datos se quedan por si se quiere volver.
+			if ( 'builder' === get_post_meta( $inicio, '_elementor_edit_mode', true ) ) {
+				delete_post_meta( $inicio, '_elementor_edit_mode' );
+				$resultado[] = __( 'La página de inicio estaba hecha con Elementor: ahora muestra el diseño De Colores (lo de Elementor no se ha borrado).', 'decolores' );
+			}
 			$hecho = wp_update_post(
 				array(
 					'ID'           => $inicio,
@@ -299,7 +305,8 @@ final class Configurador {
 				update_post_meta( $inicio, '_kad_post_content_style', 'unboxed' );
 				update_post_meta( $inicio, '_kad_post_vertical_padding', 'hide' );
 				set_theme_mod( self::MOD_V, VERSION );
-				$resultado[] = __( 'Diseño De Colores puesto en la página de inicio.', 'decolores' );
+				/* translators: 1: título de la página, 2: versión del tema */
+				$resultado[] = sprintf( __( 'Diseño De Colores %2$s puesto en la página «%1$s».', 'decolores' ), get_the_title( $inicio ), VERSION );
 			}
 		}
 

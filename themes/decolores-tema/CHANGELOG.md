@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.7.2 · 13/12/2026
+
+- Al poner el diseño en la página de inicio, si estaba marcada como página de Elementor se le quita esa marca: con ella, la web mostraba lo guardado por Elementor y no el contenido nuevo. Los datos de Elementor no se borran.
+- El resultado dice en qué página y con qué versión del tema se ha puesto el diseño.
+
 ## 0.7.1 · 13/12/2026
 
 - El asistente recuerda con qué versión del tema se montó la portada. Si hay una más nueva, la casilla «Poner en ella el diseño De Colores» viene marcada y el Escritorio avisa de que se puede actualizar. Antes, con la portada ya montada, la casilla venía sin marcar y las mejoras no llegaban a la página.
