@@ -1,5 +1,9 @@
 # Changelog · De Colores · Actividades
 
+## 0.14.0 · 13/12/2026
+
+- Los tipos de Cursillo del servicio nacional (Mixto, Hombres, Mujeres, Jóvenes, Matrimonios) se muestran en el idioma de la página: en «Próximo Cursillo», la lista de próximos Cursillos, la página del Cursillo y el filtro de otras diócesis. Un tipo desconocido sale como viene (D-19).
+
 ## 0.13.2 · 13/12/2026
 
 - El plugin y el tema comparten el dominio de traducción `decolores`, y WordPress solo recuerda una carpeta por dominio: cuando Polylang recargaba las traducciones de la página, solo volvían las del tema y los bloques del plugin salían en castellano. Ahora, cada vez que se cargan las del tema, se cargan también las del plugin.

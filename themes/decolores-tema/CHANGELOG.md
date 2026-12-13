@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.9.0 · 13/12/2026
+
+- Con Polylang, «Últimas noticias» muestra las noticias del idioma principal mientras no haya ninguna en el idioma de la página, con su idioma marcado (`lang`). En cuanto se publica una noticia en ese idioma, se muestran solo las de ese idioma (D-19).
+- Los «Leer más» y «Todas las noticias» de las portadas en otros idiomas enlazan la página original cuando todavía no está traducida. Hay que volver a pasar el apartado «Idiomas» del asistente para que las portadas lo recojan.
+
 ## 0.8.2 · 13/12/2026
 
 - Asistente, apartado «Idiomas»: al volver a pasarlo, las secciones del menú «Principal (idioma)» se reconocen por su ancla (o por el título, en «Inicio»); se actualiza su enlace y se quitan las repetidas en lugar de añadirlas otra vez.

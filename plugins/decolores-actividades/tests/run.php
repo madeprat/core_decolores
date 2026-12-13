@@ -305,6 +305,7 @@ prueba( 'opciones de los filtros sin repetir', function () use ( $agenda ) {
 	igual( 2, count( $f['tipos'] ) );
 } );
 
+prueba( 'tipo de Cursillo conocido y desconocido', fn() => igual( array( 'Mixto', 'Jóvenes', 'Otro' ), array( Textos::tipo_cursillo( 'MIXTO' ), Textos::tipo_cursillo( 'jovenes' ), Textos::tipo_cursillo( 'Otro' ) ) ) );
 prueba( 'día y mes abreviado', fn() => igual( array( 'dia' => '4', 'mes' => 'mar' ), Agenda::dia_y_mes( '2027-03-04' ) ) );
 
 echo "\nCalendario de suscripción\n";

@@ -94,6 +94,7 @@ Con los idiomas activados (Polylang):
 
 - **Páginas:** en **Páginas**, cada página tiene una columna por idioma. Pulsa el **+** del idioma para crear su traducción y escríbela.
 - **Cursillos y actividades:** no se traducen. Se ven en todos los idiomas, y sus botones y rótulos salen solos en el idioma de quien visita.
+- **Noticias y páginas sin traducir:** no es obligatorio traducirlas. Mientras no haya ninguna noticia en valenciano o en inglés, la portada de ese idioma muestra las noticias en castellano; en cuanto publiques una en ese idioma (desde la noticia, en la caja **Idiomas**, pulsa **+** junto al idioma), se mostrarán solo las de ese idioma. Los «Leer más» llevan a la página traducida si existe y, si no, a la original.
 - **Textos de los ajustes** (inscripción, «no hay próximo Cursillo», otras diócesis, persona de contacto): **Idiomas → Traducciones**, grupo **De Colores** (deja vacía la casilla «Español»). Escribe la traducción en cada idioma y pulsa **Guardar cambios**. Si cambias el texto en castellano en los ajustes, vuelve aquí a traducirlo. La inscripción y la persona de contacto también forman parte de la portada de cada idioma: después de traducirlas, pasa otra vez **Apariencia → Configurar De Colores → Idiomas**.
 
 ## Cargar la programación de actividades

@@ -13,9 +13,12 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.8.2';
+const VERSION = '0.9.0';
 
 require __DIR__ . '/inc/Configurador.php';
+require __DIR__ . '/inc/Noticias.php';
+
+Noticias::registrar();
 
 if ( is_admin() ) {
 	( new Configurador() )->registrar();
