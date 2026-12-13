@@ -12,7 +12,6 @@ namespace DeColores\Actividades;
  */
 final class Agenda {
 
-	private const MESES = array( 1 => 'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre' );
 
 	/**
 	 * Cursillos que no han terminado, por fecha de inicio y, el mismo día, por diócesis.
@@ -71,7 +70,12 @@ final class Agenda {
 	 * «Febrero de 2027».
 	 */
 	public static function nombre_mes( string $fecha ): string {
-		return ucfirst( self::MESES[ (int) substr( $fecha, 5, 2 ) ] ) . ' de ' . substr( $fecha, 0, 4 );
+		/* translators: 1: mes en mayúscula inicial («Febrero»), 2: año */
+		return sprintf( __( '%1$s de %2$d', 'decolores' ), self::mayuscula( Fechas::mes( (int) substr( $fecha, 5, 2 ) ) ), (int) substr( $fecha, 0, 4 ) );
+	}
+
+	private static function mayuscula( string $texto ): string {
+		return mb_strtoupper( mb_substr( $texto, 0, 1 ) ) . mb_substr( $texto, 1 );
 	}
 
 	/**
@@ -82,7 +86,7 @@ final class Agenda {
 	public static function dia_y_mes( string $fecha ): array {
 		return array(
 			'dia' => (string) (int) substr( $fecha, 8, 2 ),
-			'mes' => mb_substr( self::MESES[ (int) substr( $fecha, 5, 2 ) ], 0, 3 ),
+			'mes' => Fechas::mes_corto( (int) substr( $fecha, 5, 2 ) ),
 		);
 	}
 

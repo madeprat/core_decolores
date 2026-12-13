@@ -1,5 +1,10 @@
 # Changelog · De Colores · Actividades
 
+## 0.13.1 · 13/12/2026
+
+- Las fechas salen en el idioma de la página: meses, días de la semana, abreviaturas y la forma de escribir los intervalos («Del 18 al 21 de febrero de 2027», «Del 18 al 21 de febrer de 2027», «18–21 February 2027»).
+- Con Polylang, los textos del plugin se cargan en el idioma de la página una vez que Polylang lo ha decidido; antes podían salir en castellano en las páginas en valenciano o inglés.
+
 ## 0.13.0 · 13/12/2026
 
 - El filtro `decolores_datos_sitio` acepta la clave `idioma` (código de Polylang, p. ej. `va`): la persona de contacto y el texto de inscripción salen en ese idioma, con lo escrito en Idiomas → Traducciones de cadenas. Lo usa el tema para montar la portada en cada idioma.

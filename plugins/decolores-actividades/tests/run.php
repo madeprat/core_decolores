@@ -25,6 +25,8 @@ use DeColores\Actividades\Parser;
 use DeColores\Actividades\ServicioException;
 use DeColores\Actividades\Sincronizador;
 
+require __DIR__ . '/stubs.php';
+
 $base = dirname( __DIR__ ) . '/includes/';
 foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical', 'Actividad', 'LectorHoja', 'Programacion', 'PlanCarga', 'EscritorHoja', 'ImagenEvento' ) as $clase ) {
 	require $base . $clase . '.php';

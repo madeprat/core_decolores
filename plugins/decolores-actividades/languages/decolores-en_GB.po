@@ -41,6 +41,10 @@ msgctxt "block description"
 msgid "Lista de los próximos Cursillos de la diócesis, con sus fechas y enlace a cada uno."
 msgstr "List of the diocese’s upcoming Cursillos, with their dates and a link to each one."
 
+#: includes/Agenda.php:74
+msgid "%1$s de %2$d"
+msgstr "%1$s %2$d"
+
 #: includes/Ajustes.php:114
 msgid "Indica el número de la diócesis en el servicio nacional."
 msgstr "Enter the diocese number in the national service."
@@ -67,7 +71,7 @@ msgid "Sincronización con el servicio nacional"
 msgstr "Sync with the national service"
 
 #: includes/Ajustes.php:185
-#: includes/Plugin.php:74
+#: includes/Plugin.php:76
 msgid "Última sincronización: %s."
 msgstr "Last sync: %s."
 
@@ -261,9 +265,225 @@ msgstr "Use these images"
 msgid "Cursillos · %s"
 msgstr "Cursillos · %s"
 
+#: includes/Fechas.php:20
+msgid "enero"
+msgstr "January"
+
+#: includes/Fechas.php:21
+msgid "febrero"
+msgstr "February"
+
+#: includes/Fechas.php:22
+msgid "marzo"
+msgstr "March"
+
+#: includes/Fechas.php:23
+msgid "abril"
+msgstr "April"
+
+#: includes/Fechas.php:24
+msgid "mayo"
+msgstr "May"
+
+#: includes/Fechas.php:25
+msgid "junio"
+msgstr "June"
+
+#: includes/Fechas.php:26
+msgid "julio"
+msgstr "July"
+
+#: includes/Fechas.php:27
+msgid "agosto"
+msgstr "August"
+
+#: includes/Fechas.php:28
+msgid "septiembre"
+msgstr "September"
+
+#: includes/Fechas.php:29
+msgid "octubre"
+msgstr "October"
+
+#: includes/Fechas.php:30
+msgid "noviembre"
+msgstr "November"
+
+#: includes/Fechas.php:31
+msgid "diciembre"
+msgstr "December"
+
+#: includes/Fechas.php:41
+msgctxt "detrás del día"
+msgid "de enero"
+msgstr "January"
+
+#: includes/Fechas.php:42
+msgctxt "detrás del día"
+msgid "de febrero"
+msgstr "February"
+
+#: includes/Fechas.php:43
+msgctxt "detrás del día"
+msgid "de marzo"
+msgstr "March"
+
+#: includes/Fechas.php:44
+msgctxt "detrás del día"
+msgid "de abril"
+msgstr "April"
+
+#: includes/Fechas.php:45
+msgctxt "detrás del día"
+msgid "de mayo"
+msgstr "May"
+
+#: includes/Fechas.php:46
+msgctxt "detrás del día"
+msgid "de junio"
+msgstr "June"
+
+#: includes/Fechas.php:47
+msgctxt "detrás del día"
+msgid "de julio"
+msgstr "July"
+
+#: includes/Fechas.php:48
+msgctxt "detrás del día"
+msgid "de agosto"
+msgstr "August"
+
+#: includes/Fechas.php:49
+msgctxt "detrás del día"
+msgid "de septiembre"
+msgstr "September"
+
+#: includes/Fechas.php:50
+msgctxt "detrás del día"
+msgid "de octubre"
+msgstr "October"
+
+#: includes/Fechas.php:51
+msgctxt "detrás del día"
+msgid "de noviembre"
+msgstr "November"
+
+#: includes/Fechas.php:52
+msgctxt "detrás del día"
+msgid "de diciembre"
+msgstr "December"
+
+#: includes/Fechas.php:62
+msgctxt "mes abreviado"
+msgid "ene"
+msgstr "Jan"
+
+#: includes/Fechas.php:63
+msgctxt "mes abreviado"
+msgid "feb"
+msgstr "Feb"
+
+#: includes/Fechas.php:64
+msgctxt "mes abreviado"
+msgid "mar"
+msgstr "Mar"
+
+#: includes/Fechas.php:65
+msgctxt "mes abreviado"
+msgid "abr"
+msgstr "Apr"
+
+#: includes/Fechas.php:66
+msgctxt "mes abreviado"
+msgid "may"
+msgstr "May"
+
+#: includes/Fechas.php:67
+msgctxt "mes abreviado"
+msgid "jun"
+msgstr "Jun"
+
+#: includes/Fechas.php:68
+msgctxt "mes abreviado"
+msgid "jul"
+msgstr "Jul"
+
+#: includes/Fechas.php:69
+msgctxt "mes abreviado"
+msgid "ago"
+msgstr "Aug"
+
+#: includes/Fechas.php:70
+msgctxt "mes abreviado"
+msgid "sep"
+msgstr "Sep"
+
+#: includes/Fechas.php:71
+msgctxt "mes abreviado"
+msgid "oct"
+msgstr "Oct"
+
+#: includes/Fechas.php:72
+msgctxt "mes abreviado"
+msgid "nov"
+msgstr "Nov"
+
+#: includes/Fechas.php:73
+msgctxt "mes abreviado"
+msgid "dic"
+msgstr "Dec"
+
+#: includes/Fechas.php:80
+msgid "domingo"
+msgstr "Sunday"
+
+#: includes/Fechas.php:81
+msgid "lunes"
+msgstr "Monday"
+
+#: includes/Fechas.php:82
+msgid "martes"
+msgstr "Tuesday"
+
+#: includes/Fechas.php:83
+msgid "miércoles"
+msgstr "Wednesday"
+
+#: includes/Fechas.php:84
+msgid "jueves"
+msgstr "Thursday"
+
+#: includes/Fechas.php:85
+msgid "viernes"
+msgstr "Friday"
+
+#: includes/Fechas.php:86
+msgid "sábado"
+msgstr "Saturday"
+
+#: includes/Fechas.php:100
+msgid "%1$s, %2$d %3$s de %4$d"
+msgstr "%1$s %2$d %3$s %4$d"
+
+#: includes/Fechas.php:116
+msgid "%1$d %2$s de %3$d"
+msgstr "%1$d %2$s %3$d"
+
+#: includes/Fechas.php:120
+msgid "Del %1$d %2$s de %3$d al %4$d %5$s de %6$d"
+msgstr "%1$d %2$s %3$d – %4$d %5$s %6$d"
+
+#: includes/Fechas.php:124
+msgid "Del %1$d %2$s al %3$d %4$s de %5$d"
+msgstr "%1$d %2$s – %3$d %4$s %5$d"
+
+#: includes/Fechas.php:127
+msgid "Del %1$d al %2$d %3$s de %4$d"
+msgstr "%1$d–%2$d %3$s %4$d"
+
 #: includes/Importador.php:36
 #: includes/KitRedes.php:90
-#: includes/Plugin.php:99
+#: includes/Plugin.php:114
 msgid "No tienes permiso para hacer esto."
 msgstr "You do not have permission to do this."
 
@@ -333,7 +553,7 @@ msgid "Cuándo"
 msgstr "When"
 
 #: includes/Importador.php:250
-#: includes/Plugin.php:62
+#: includes/Plugin.php:64
 #: templates/cursillos-espana.php:42
 #: templates/evento-cursillo.php:139
 msgid "Tipo"
@@ -420,7 +640,7 @@ msgstr "The server cannot generate images (the PHP GD extension with FreeType is
 #: includes/KitRedes.php:149
 #: includes/KitRedes.php:172
 #: includes/KitRedes.php:280
-#: includes/Plugin.php:64
+#: includes/Plugin.php:66
 #: includes/Presentacion.php:81
 #: templates/cursillos-espana.php:77
 #: templates/evento-cursillo.php:147
@@ -475,49 +695,49 @@ msgstr "Social media text"
 msgid "Los textos se cambian en Eventos → De Colores → Ajustes («Texto para redes»). Los colores de las imágenes, en esos mismos ajustes."
 msgstr "Texts are changed in Events → De Colores → Settings (“Social media text”). Image colours, in the same settings."
 
-#: includes/Plugin.php:54
+#: includes/Plugin.php:56
 msgid "Datos del servicio nacional"
 msgstr "National service data"
 
-#: includes/Plugin.php:61
+#: includes/Plugin.php:63
 #: templates/evento-cursillo.php:142
 msgid "Número"
 msgstr "Number"
 
-#: includes/Plugin.php:63
+#: includes/Plugin.php:65
 #: templates/evento-cursillo.php:134
 msgid "Fechas"
 msgstr "Dates"
 
-#: includes/Plugin.php:64
+#: includes/Plugin.php:66
 msgid "Sí"
 msgstr "Yes"
 
-#: includes/Plugin.php:64
+#: includes/Plugin.php:66
 msgid "No"
 msgstr "No"
 
-#: includes/Plugin.php:65
+#: includes/Plugin.php:67
 msgid "Correo de palancas"
 msgstr "Palancas email"
 
-#: includes/Plugin.php:76
+#: includes/Plugin.php:78
 msgid "Estos datos llegan del servicio nacional y se corrigen allí. Si se cambian aquí, la próxima sincronización los volverá a poner como estén en el servicio. La casa, el organizador, la imagen y el texto del evento sí se gestionan aquí."
 msgstr "This data comes from the national service and is corrected there. If changed here, the next sync will set it back to what the service says. The house, organiser, image and event text are managed here."
 
-#: includes/Plugin.php:87
+#: includes/Plugin.php:102
 msgid "De Colores · Actividades necesita el plugin The Events Calendar instalado y activado."
 msgstr "De Colores · Activities needs The Events Calendar plugin installed and activated."
 
-#: includes/Plugin.php:127
+#: includes/Plugin.php:142
 msgid "Ya había una sincronización en curso. Inténtalo de nuevo en unos minutos."
 msgstr "A sync was already running. Try again in a few minutes."
 
-#: includes/Plugin.php:158
+#: includes/Plugin.php:173
 msgid "El Cursillo %s ya no aparece en el servicio nacional. No se ha borrado: revísalo."
 msgstr "Cursillo %s no longer appears in the national service. It has not been deleted: please check it."
 
-#: includes/Plugin.php:163
+#: includes/Plugin.php:178
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr "Received: %1$d. Created: %2$d · Updated: %3$d · Unchanged: %4$d · Cancelled: %5$d · In trash, untouched: %6$d · Completed with organiser, house, image or excerpt: %7$d."
 
