@@ -13,7 +13,7 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.11.0';
+const VERSION = '0.12.0';
 
 require __DIR__ . '/inc/Configurador.php';
 require __DIR__ . '/inc/Noticias.php';

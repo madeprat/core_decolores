@@ -5,7 +5,7 @@ Description:       Tema hijo de Kadence para las webs de los Secretariados de Cu
 Author:            Madelaine Rosalía Castro Taks
 Author URI:        https://prat-cas.com
 Template:          kadence
-Version:           0.11.0
+Version:           0.12.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -114,6 +114,11 @@ h1, h2, h3, h4, h5, h6,
 
 .dc-crema {
 	background: var(--dc-crema);
+}
+
+/* Sobre fondo crema, las tarjetas de actividades van en blanco, como las de noticias. */
+.dc-crema .decolores-evento {
+	--de-fondo: var(--dc-blanco);
 }
 
 .dc-celeste {

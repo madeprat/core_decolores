@@ -70,10 +70,10 @@ final class Configurador {
 	public static function menu_secciones(): array {
 		return array(
 			''              => __( 'Inicio', 'decolores' ),
+			'#actualidad'   => __( 'Actualidad', 'decolores' ),
 			'#movimiento'   => __( 'El Movimiento', 'decolores' ),
 			'#precursillo'  => __( 'Precursillo', 'decolores' ),
 			'#postcursillo' => __( 'Postcursillo', 'decolores' ),
-			'#actualidad'   => __( 'Actualidad', 'decolores' ),
 			'#contacto'     => __( 'Contacto', 'decolores' ),
 		);
 	}
@@ -534,6 +534,7 @@ final class Configurador {
 					)
 				);
 			}
+			self::ordenar_secciones( (int) $menu_id, $portada );
 			/* translators: %s: nombre del menú */
 			$resultado[] = sprintf( __( 'Menú «%s» listo: asígnalo a la cabecera de su idioma en Apariencia → Menús → Gestionar ubicaciones.', 'decolores' ), $menu_nombre );
 		}
@@ -611,6 +612,7 @@ final class Configurador {
 			);
 			++$anadidas;
 		}
+		self::ordenar_secciones( $menu_id, home_url( '/' ) );
 		/* translators: 1: número de secciones, 2: nombre del menú */
 		$resultado[] = sprintf( _n( '%1$d sección añadida al menú «%2$s».', '%1$d secciones añadidas al menú «%2$s».', $anadidas, 'decolores' ), $anadidas, $menu->name );
 
@@ -624,5 +626,35 @@ final class Configurador {
 			$resultado[] = sprintf( __( 'Menú «%s» puesto en la cabecera.', 'decolores' ), $menu->name );
 		}
 		return $resultado;
+	}
+
+	/**
+	 * Pone los enlaces a las secciones de la portada en el orden de menu_secciones(), en los mismos huecos que
+	 * ocupaban: el resto de elementos del menú no se mueve.
+	 */
+	private static function ordenar_secciones( int $menu_id, string $portada ): void {
+		$base   = untrailingslashit( $portada );
+		$orden  = array_flip( array_keys( self::menu_secciones() ) );
+		$items  = array();
+		$huecos = array();
+		foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $item ) {
+			if ( 'custom' !== ( $item->type ?? '' ) || ! empty( $item->menu_item_parent ) ) {
+				continue;
+			}
+			$url   = untrailingslashit( (string) ( $item->url ?? '' ) );
+			$clave = $url === $base ? '' : ( str_starts_with( $url, $base . '/#' ) ? substr( $url, strlen( $base ) + 1 ) : null );
+			if ( null === $clave || ! isset( $orden[ $clave ] ) || isset( $items[ $clave ] ) ) {
+				continue;
+			}
+			$items[ $clave ] = $item;
+			$huecos[]        = (int) $item->menu_order;
+		}
+		sort( $huecos );
+		uksort( $items, static fn( string $a, string $b ): int => $orden[ $a ] <=> $orden[ $b ] );
+		foreach ( array_values( $items ) as $i => $item ) {
+			if ( (int) $item->menu_order !== $huecos[ $i ] ) {
+				wp_update_post( array( 'ID' => (int) $item->ID, 'menu_order' => $huecos[ $i ] ) );
+			}
+		}
 	}
 }

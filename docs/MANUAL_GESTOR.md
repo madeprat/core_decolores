@@ -81,7 +81,7 @@ La portada es una sola página larga con todas las secciones; el menú de arriba
 **Montarla o rehacerla:** **Apariencia → Configurar De Colores**.
 1. En **Página de inicio**, elige la página (o «Crear una página nueva») y deja marcadas «Poner en ella el diseño De Colores» y «Usarla como portada». Si la página tenía contenido, se sustituye; lo anterior se recupera desde sus **Revisiones**.
 2. En **Enlaces «Leer más»**, elige qué página abre cada enlace (por ejemplo, «Qué es un Cursillo» → *El Cursillo*). Sin página, el enlace lleva a la sección.
-3. En **Menú**, elige el menú de la cabecera: se le añaden los enlaces a las secciones que falten. Ordénalo después arrastrando en **Apariencia → Menús**.
+3. En **Menú**, elige el menú de la cabecera: se le añaden los enlaces a las secciones que falten y se ponen en el orden de la portada (Inicio, Actualidad, El Movimiento, Precursillo, Postcursillo, Contacto), sin mover lo demás. Puedes cambiarlo arrastrando en **Apariencia → Menús**.
 4. Pulsa **Guardar y configurar**.
 
 **Cambiar textos y fotos:** una vez montada, la portada es una página más y se cambia a mano, sin ayuda técnica.
