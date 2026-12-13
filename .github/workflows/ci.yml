@@ -55,6 +55,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Comprobar las traducciones
+        run: python3 tools/traducciones.py comprobar
       - name: Empaquetar y comprobar que versiones/ está al día
         run: bash tools/build-zip.sh --comprobar
       - uses: actions/upload-artifact@v4

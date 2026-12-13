@@ -3,7 +3,7 @@ Contributors: secretariadocursillosvalencia
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,9 @@ Necesita el tema Kadence (gratuito, del directorio de WordPress) instalado. Aña
 Colores, tipografía, logotipo, cabecera, pie y menús se configuran en Apariencia → Personalizar, con las opciones de Kadence. Los datos y sus plantillas viven en los plugins: cambiar de tema no borra nada.
 
 == Changelog ==
+
+= 0.3.0 · 13/12/2026 =
+* Traducciones al valenciano y al inglés de los patrones.
 
 = 0.2.0 · 13/12/2026 =
 * Inicio y Postcursillo muestran las próximas actividades con el bloque del plugin.

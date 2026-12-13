@@ -1,5 +1,11 @@
 # Changelog · De Colores · Actividades
 
+## 0.10.0 · 13/12/2026
+
+- Traducciones al valenciano (código de idioma `ca`) y al inglés (`en_GB`) de todos los textos del plugin, en `languages/`. Con Polylang, cada página muestra el plugin en su idioma.
+- Con Polylang activo, los textos de los ajustes que se ven en la web (texto de inscripción, texto cuando no hay próximo Cursillo, texto de «Cursillos en otras diócesis» y persona de contacto) aparecen en Idiomas → Traducciones de cadenas, grupo «De Colores», y se muestran en el idioma de la página. Sin Polylang, todo sigue igual.
+- Los títulos y descripciones de los bloques también se traducen. Los dos textos del panel lateral del bloque «Próximas actividades» en el editor siguen en castellano.
+
 ## 0.9.0 · 13/12/2026
 
 - Nuevo bloque «Próximas actividades» y shortcode `[decolores_proximas_actividades cantidad="3"]`: las próximas actividades que no son Cursillos (Ultreyas, Escuela, retiros…), sin las anuladas, con su tipo, fechas e imagen si la tienen, y un botón «Ver el calendario». En el editor se elige cuántas mostrar (de 1 a 12). Si no hay ninguna, lo dice.

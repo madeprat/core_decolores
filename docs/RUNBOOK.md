@@ -24,6 +24,33 @@ Instalación, actualización y recuperación de los componentes de este reposito
 
 Los patrones aparecen al editar una página: botón **+** → **Patrones** → categoría **De Colores**.
 
+### Idiomas (Polylang)
+
+Primero en la réplica. Antes, una copia de seguridad.
+
+1. **Plugins → Añadir nuevo**, busca «Polylang», **Instalar** y **Activar**. Si se abre el asistente, se puede cerrar: todo se hace en los pasos siguientes.
+2. **Idiomas → Idiomas**, añade en este orden:
+   - **Español** (`es_ES`), que será el predeterminado;
+   - **Valencià**: en «Elige un idioma» escoge **Català** y cambia «Nombre completo» por `Valencià` y «Código de idioma» por `va`. La configuración regional se queda en `ca`;
+   - **English** (`en_GB`).
+3. Si avisa de que hay contenidos sin idioma, pulsa **asignarlos al idioma predeterminado**.
+4. **Idiomas → Ajustes → Modificación de la URL**: «El idioma se establece a partir del nombre del directorio» y marca «Ocultar el código de URL para el idioma predeterminado». Así el castellano sigue en las direcciones de siempre y el resto va en `/va/` y `/en/`.
+5. **Idiomas → Ajustes → Tipos de contenido y taxonomías personalizadas**: **no** marques Eventos, Recintos, Organizadores ni Categorías de eventos. Así se ven en todos los idiomas (D-13).
+6. **Apariencia → Menús**: un menú por idioma, asignado a la ubicación de la cabecera de cada idioma. En cada uno, añade el elemento **Selector de idioma**.
+7. Las páginas se traducen desde su lista, con el **+** de la columna de cada idioma.
+
+Los textos de los ajustes del plugin que se ven en la web se traducen en **Idiomas → Traducciones de cadenas**, grupo «De Colores».
+
+### Traducciones de los componentes
+
+Están en `languages/` de cada componente: `decolores-<idioma>.po` en el plugin y `<idioma>.po` en el tema. Al añadir o cambiar textos en el código:
+
+1. `python3 tools/traducciones.py pot <componente>` actualiza la plantilla `decolores.pot`.
+2. Se traducen los textos nuevos en cada `.po` (con Poedit u otro editor, o a mano).
+3. `python3 tools/traducciones.py mo <componente>` genera los `.mo`.
+
+La CI falla si falta alguna traducción, si un `.mo` no corresponde a su `.po` o si una traducción pierde un `%s` o un `{marcador}`.
+
 ## Actualizar un componente
 
 1. Haz una copia de seguridad del sitio.

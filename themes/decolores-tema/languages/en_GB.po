@@ -1,0 +1,148 @@
+msgid ""
+msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: functions.php:39
+msgid "De Colores"
+msgstr "De Colores"
+
+#: patterns/actualidad.php:18
+#: patterns/inicio.php:32
+msgid "Calendario"
+msgstr "Calendar"
+
+#: patterns/actualidad.php:23
+msgid "Ver el calendario completo"
+msgstr "View the full calendar"
+
+#: patterns/actualidad.php:30
+msgid "Noticias"
+msgstr "News"
+
+#: patterns/el-movimiento.php:16
+msgid "Qué es el Movimiento"
+msgstr "What the Movement is"
+
+#: patterns/el-movimiento.php:19
+msgid "Qué es el Movimiento de Cursillos de Cristiandad"
+msgstr "What the Cursillos de Cristiandad Movement is"
+
+#: patterns/el-movimiento.php:26
+msgid "Nuestro carisma"
+msgstr "Our charism"
+
+#: patterns/el-movimiento.php:29
+msgid "El carisma del Movimiento"
+msgstr "The Movement's charism"
+
+#: patterns/el-movimiento.php:38
+msgid "Conoce a Cristo"
+msgstr "Get to know Christ"
+
+#: patterns/el-movimiento.php:41
+msgid "Texto de «Conoce a Cristo»"
+msgstr "“Get to know Christ” text"
+
+#: patterns/el-movimiento.php:48
+msgid "Conoce a la Iglesia"
+msgstr "Get to know the Church"
+
+#: patterns/el-movimiento.php:51
+msgid "Texto de «Conoce a la Iglesia»"
+msgstr "“Get to know the Church” text"
+
+#: patterns/inicio.php:22
+msgid "Qué es un Cursillo, en una frase"
+msgstr "What a Cursillo is, in one sentence"
+
+#: patterns/inicio.php:28
+#: patterns/precursillo.php:16
+msgid "Qué es un Cursillo"
+msgstr "What a Cursillo is"
+
+#: patterns/inicio.php:39
+#: patterns/precursillo.php:36
+msgid "Próximo Cursillo"
+msgstr "Next Cursillo"
+
+#: patterns/inicio.php:47
+msgid "Próximas actividades"
+msgstr "Upcoming activities"
+
+#: patterns/inicio.php:57
+msgid "El Movimiento"
+msgstr "The Movement"
+
+#: patterns/inicio.php:60
+msgid "Una frase sobre el Movimiento"
+msgstr "One sentence about the Movement"
+
+#: patterns/inicio.php:65
+msgid "Conoce el Movimiento"
+msgstr "Get to know the Movement"
+
+#: patterns/inicio.php:71
+msgid "Después del Cursillo"
+msgstr "After the Cursillo"
+
+#: patterns/inicio.php:74
+msgid "Una frase sobre la Ultreya y la Escuela"
+msgstr "One sentence about the Ultreya and the School"
+
+#: patterns/inicio.php:79
+msgid "Ultreya, Escuela y actividades"
+msgstr "Ultreya, School and activities"
+
+#: patterns/inicio.php:85
+msgid "Síguenos"
+msgstr "Follow us"
+
+#: patterns/postcursillo.php:18
+msgid "La Ultreya"
+msgstr "The Ultreya"
+
+#: patterns/postcursillo.php:21
+msgid "Qué es la Ultreya, dónde y cuándo"
+msgstr "What the Ultreya is, where and when"
+
+#: patterns/postcursillo.php:28
+msgid "La Escuela"
+msgstr "The School"
+
+#: patterns/postcursillo.php:31
+msgid "Qué es la Escuela de Dirigentes"
+msgstr "What the School of Leaders is"
+
+#: patterns/postcursillo.php:42
+#: patterns/postcursillo.php:45
+msgid "Formación"
+msgstr "Formation"
+
+#: patterns/postcursillo.php:52
+#: patterns/postcursillo.php:55
+msgid "Oración"
+msgstr "Prayer"
+
+#: patterns/postcursillo.php:62
+#: patterns/postcursillo.php:65
+msgid "Acción"
+msgstr "Action"
+
+#: patterns/postcursillo.php:74
+msgid "Calendario de actividades"
+msgstr "Activity calendar"
+
+#: patterns/precursillo.php:19
+msgid "Qué es un Cursillo y qué se vive en él"
+msgstr "What a Cursillo is and what you experience in it"
+
+#: patterns/precursillo.php:26
+msgid "Cómo inscribirse"
+msgstr "How to register"
+
+#: patterns/precursillo.php:29
+msgid "Pasos para inscribirse: padrino, Secretariado, contacto"
+msgstr "Steps to register: sponsor, Secretariat, contact"
+
+#: patterns/precursillo.php:44
+msgid "Cursillos en otras diócesis"
+msgstr "Cursillos in other dioceses"

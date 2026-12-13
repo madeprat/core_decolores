@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.9.0
+Stable tag: 0.10.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,9 @@ Ajustes en Eventos → De Colores.
 Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.txt), reducida a los caracteres del castellano y el valenciano.
 
 == Changelog ==
+
+= 0.10.0 · 13/12/2026 =
+* Traducciones al valenciano y al inglés, y textos de los ajustes traducibles con Polylang.
 
 = 0.9.0 · 13/12/2026 =
 * Bloque y shortcode «Próximas actividades» para la portada y Postcursillo.

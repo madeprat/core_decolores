@@ -49,6 +49,35 @@ final class Ajustes {
 		return (string) ( $valores[ $clave ] ?? '' );
 	}
 
+	/**
+	 * Textos de los ajustes que se ven en la web y cambian de idioma con Polylang
+	 * (Idiomas → Traducciones de cadenas, grupo «De Colores»).
+	 */
+	public const TRADUCIBLES = array( 'texto_inscripcion', 'texto_sin_proximo', 'texto_otras_diocesis', 'contacto_nombre' );
+
+	/**
+	 * Valor de un texto de los ajustes en el idioma de la página. Sin Polylang, el valor tal cual.
+	 */
+	public function texto( string $clave ): string {
+		$valor = $this->get( $clave );
+		return '' !== $valor && function_exists( 'pll__' ) ? (string) pll__( $valor ) : $valor;
+	}
+
+	/**
+	 * Da a conocer a Polylang los textos traducibles para que aparezcan en «Traducciones de cadenas».
+	 */
+	public function registrar_cadenas(): void {
+		if ( ! function_exists( 'pll_register_string' ) ) {
+			return;
+		}
+		foreach ( self::TRADUCIBLES as $clave ) {
+			$valor = $this->get( $clave );
+			if ( '' !== $valor ) {
+				pll_register_string( 'decolores_' . $clave, $valor, 'De Colores', str_contains( $valor, "\n" ) || strlen( $valor ) > 80 );
+			}
+		}
+	}
+
 	public function registrar(): void {
 		register_setting(
 			self::PAGINA,
