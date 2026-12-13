@@ -13,7 +13,7 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.8.0';
+const VERSION = '0.8.1';
 
 require __DIR__ . '/inc/Configurador.php';
 
@@ -26,6 +26,16 @@ add_action(
 	static function (): void {
 		load_child_theme_textdomain( 'decolores', get_stylesheet_directory() . '/languages' );
 	}
+);
+
+// Con Polylang, el idioma de la página se conoce después: se cargan también las de ese idioma
+// (el plugin De Colores · Actividades recarga antes las suyas, con prioridad 5).
+add_action(
+	'pll_language_defined',
+	static function (): void {
+		load_child_theme_textdomain( 'decolores', get_stylesheet_directory() . '/languages' );
+	},
+	10
 );
 
 // Kadence no carga la hoja del tema hijo: se añade después de las suyas.

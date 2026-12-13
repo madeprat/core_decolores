@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.8.1 · 13/12/2026
+
+- Con Polylang, los textos del tema se cargan también en el idioma de la página una vez que Polylang lo ha decidido.
+
 ## 0.8.0 · 13/12/2026
 
 - Con Polylang activo, el asistente tiene un apartado «Idiomas»: crea o actualiza la portada en cada idioma (con los textos del tema traducidos, la persona de contacto y la inscripción de Traducciones de cadenas y los «Leer más» llevando a la traducción de cada página si existe), la enlaza como traducción de la portada de origen y crea un menú «Principal (idioma)» con las secciones de esa portada. Cada menú se asigna a su idioma en Apariencia → Menús → Gestionar ubicaciones.

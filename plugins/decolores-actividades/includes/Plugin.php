@@ -16,7 +16,9 @@ final class Plugin {
 	private const BLOQUEO           = 'decolores_actividades_sync_en_curso';
 
 	public static function boot(): void {
-		load_plugin_textdomain( 'decolores', false, dirname( plugin_basename( DECOLORES_ACTIVIDADES_FILE ) ) . '/languages' );
+		self::cargar_traducciones();
+		// Con Polylang, el idioma de la página se conoce después: se recargan en ese idioma.
+		add_action( 'pll_language_defined', array( self::class, 'recargar_traducciones' ), 5 );
 
 		if ( ! self::tec_activo() ) {
 			add_action( 'admin_notices', array( self::class, 'aviso_sin_tec' ) );
@@ -74,6 +76,19 @@ final class Plugin {
 			echo '<p class="description">' . esc_html( sprintf( __( 'Última sincronización: %s.', 'decolores' ), wp_date( 'j/m/Y H:i', $ultima ) ) ) . '</p>';
 		}
 		echo '<p class="description">' . esc_html__( 'Estos datos llegan del servicio nacional y se corrigen allí. Si se cambian aquí, la próxima sincronización los volverá a poner como estén en el servicio. La casa, el organizador, la imagen y el texto del evento sí se gestionan aquí.', 'decolores' ) . '</p>';
+	}
+
+	public static function cargar_traducciones(): void {
+		load_plugin_textdomain( 'decolores', false, dirname( plugin_basename( DECOLORES_ACTIVIDADES_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Vuelve a cargar las traducciones en el idioma que ha fijado Polylang. El tema De Colores, que comparte
+	 * el dominio «decolores», recarga las suyas después (prioridad 10).
+	 */
+	public static function recargar_traducciones(): void {
+		unload_textdomain( 'decolores', true );
+		self::cargar_traducciones();
 	}
 
 	public static function tec_activo(): bool {

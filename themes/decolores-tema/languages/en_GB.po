@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: functions.php:45
+#: functions.php:55
 msgid "De Colores"
 msgstr "De Colores"
 
