@@ -18,6 +18,17 @@ final class Panel {
 	public static function registrar(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 31 );
 		add_action( 'admin_post_decolores_mundo_guardar', array( self::class, 'guardar' ) );
+		add_action( 'admin_post_decolores_mundo_pagina', array( self::class, 'pagina' ) );
+	}
+
+	public static function pagina(): void {
+		if ( ! current_user_can( self::CAPACIDAD ) || ! current_user_can( 'publish_pages' ) ) {
+			wp_die( esc_html__( 'No tienes permiso para hacer esto.', 'decolores' ), 403 );
+		}
+		check_admin_referer( 'decolores_mundo_pagina' );
+		set_transient( 'decolores_mundo_pagina_' . get_current_user_id(), Pagina::hacer(), MINUTE_IN_SECONDS * 5 );
+		wp_safe_redirect( add_query_arg( array( 'page' => self::PAGINA ), admin_url( 'edit.php?post_type=tribe_events' ) ) );
+		exit;
 	}
 
 	public static function menu(): void {
@@ -83,6 +94,7 @@ final class Panel {
 			<?php elseif ( 'coordenadas' === $aviso ) : ?>
 				<div class="notice notice-warning is-dismissible"><p><?php esc_html_e( 'Cambios guardados, pero las coordenadas no eran válidas y se han dejado vacías. Cópialas de nuevo desde Google Maps: dos números separados por una coma.', 'decolores' ); ?></p></div>
 			<?php endif; ?>
+			<?php self::resultado_pagina( 'decolores_mundo_pagina_' ); ?>
 			<p><?php esc_html_e( 'Palancas enviadas desde el globo «El mundo está de Cursillo» para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista.', 'decolores' ); ?></p>
 
 			<?php if ( ! $por_cursillo ) : ?>
@@ -103,6 +115,8 @@ final class Panel {
 					</tbody>
 				</table>
 			<?php endforeach; ?>
+
+			<?php Pagina::recuadro( 'decolores_mundo_pagina' ); ?>
 
 			<h2><?php esc_html_e( 'Ajustes', 'decolores' ); ?></h2>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -139,5 +153,17 @@ final class Panel {
 			</form>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Lo que se ha hecho al crear la página, una vez.
+	 */
+	private static function resultado_pagina( string $prefijo ): void {
+		$lineas = get_transient( $prefijo . get_current_user_id() );
+		if ( ! is_array( $lineas ) ) {
+			return;
+		}
+		delete_transient( $prefijo . get_current_user_id() );
+		echo '<div class="notice notice-success is-dismissible"><p>' . implode( '<br>', array_map( 'esc_html', $lineas ) ) . '</p></div>';
 	}
 }

@@ -60,12 +60,12 @@ msgid "Próximamente"
 msgstr "Coming soon"
 
 #: includes/Bloque.php:87
-#: includes/Panel.php:65
+#: includes/Panel.php:76
 msgid "Cursillo"
 msgstr "Cursillo"
 
 #: includes/Bloque.php:89
-#: includes/Panel.php:65
+#: includes/Panel.php:76
 msgid "Cursillo nº %d"
 msgstr "Cursillo no. %d"
 
@@ -301,10 +301,63 @@ msgstr "Our diocese"
 msgid "Cerrar"
 msgstr "Close"
 
+#: includes/Pagina.php:88
+msgid "Página «Palancas» (%s): bloques añadidos."
+msgstr "“Palancas” page (%s): blocks added."
+
+#: includes/Pagina.php:88
+msgid "Página «Palancas» (%s): ya tenía los bloques."
+msgstr "“Palancas” page (%s): it already had the blocks."
+
+#: includes/Pagina.php:101
+msgid "No se ha podido crear la página «Palancas» (%1$s): %2$s"
+msgstr "The “Palancas” page (%1$s) could not be created: %2$s"
+
+#: includes/Pagina.php:107
+msgid "Página «Palancas» (%s) creada."
+msgstr "“Palancas” page (%s) created."
+
+#: includes/Pagina.php:127
+msgid "Página «Palancas»"
+msgstr "“Palancas” page"
+
+#: includes/Pagina.php:130
+msgid "Ver la página"
+msgstr "View the page"
+
+#: includes/Pagina.php:131
+msgid "Editarla"
+msgstr "Edit it"
+
+#: includes/Pagina.php:135
+msgid "A la página le faltan bloques de palancas. Se añaden al final, sin tocar lo demás, en todos los idiomas."
+msgstr "The page is missing some palanca blocks. They are added at the end, leaving everything else untouched, in every language."
+
+#: includes/Pagina.php:135
+msgid "Crea la página «Palancas» con los bloques «El mundo está de Cursillo» y «Cartas de palanca» (los de los plugins activos), en todos los idiomas. Después puedes añadirla al menú."
+msgstr "Create the “Palancas” page with the “The world is on Cursillo” and “Palanca letters” blocks (those of the active plugins), in every language. You can then add it to the menu."
+
+#: includes/Pagina.php:139
+msgid "Añadir los bloques"
+msgstr "Add the blocks"
+
+#: includes/Pagina.php:139
+msgid "Crear la página"
+msgstr "Create the page"
+
+#: includes/Pagina.php:167
+#: includes/Pagina.php:176
+msgid "sin idiomas"
+msgstr "no languages"
+
+#: includes/Pagina.php:183
+msgid "Palancas"
+msgstr "Palancas"
+
 #: includes/Palancas.php:36
-#: includes/Panel.php:26
-#: includes/Panel.php:27
-#: includes/Panel.php:79
+#: includes/Panel.php:37
+#: includes/Panel.php:38
+#: includes/Panel.php:90
 msgid "Palancas del mundo"
 msgstr "World palancas"
 
@@ -316,81 +369,82 @@ msgstr "De Colores · The world is on Cursillo"
 msgid "Las palancas que se envían desde el globo guardan solo el Cursillo, el lugar desde el que se reza (una diócesis o un país, elegidos de una lista) y un mensaje de una lista cerrada, y se muestran en el mural de la web. No se guarda el nombre, el correo ni la dirección IP de quien la envía. Se borran %d días después de terminar el Cursillo."
 msgstr "Palancas sent from the globe store only the Cursillo, the place prayed from (a diocese or a country, chosen from a list) and a message from a closed list, and are shown on the website's wall. The sender's name, email and IP address are not stored. They are deleted %d days after the Cursillo ends."
 
-#: includes/Panel.php:36
+#: includes/Panel.php:26
+#: includes/Panel.php:47
 msgid "No tienes permiso para hacer esto."
 msgstr "You do not have permission to do this."
 
-#: includes/Panel.php:82
+#: includes/Panel.php:93
 msgid "Cambios guardados."
 msgstr "Changes saved."
 
-#: includes/Panel.php:84
+#: includes/Panel.php:95
 msgid "Cambios guardados, pero las coordenadas no eran válidas y se han dejado vacías. Cópialas de nuevo desde Google Maps: dos números separados por una coma."
 msgstr "Changes saved, but the coordinates were not valid and have been left empty. Copy them again from Google Maps: two numbers separated by a comma."
 
-#: includes/Panel.php:86
+#: includes/Panel.php:98
 msgid "Palancas enviadas desde el globo «El mundo está de Cursillo» para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista."
 msgstr "Palancas sent from the «The world is on Cursillo» globe for the diocese's Cursillos. They can be sent from 30 days before each Cursillo until its last day. They carry no name or email: only the place prayed from and a message from the list."
 
-#: includes/Panel.php:89
+#: includes/Panel.php:101
 msgid "Todavía no ha llegado ninguna palanca."
 msgstr "No palancas have arrived yet."
 
-#: includes/Panel.php:92
+#: includes/Panel.php:104
 msgid "%d palanca"
 msgid_plural "%d palancas"
 msgstr[0] "%d palanca"
 msgstr[1] "%d palancas"
 
-#: includes/Panel.php:94
+#: includes/Panel.php:106
 msgid "Fecha"
 msgstr "Date"
 
-#: includes/Panel.php:94
+#: includes/Panel.php:106
 msgid "Desde"
 msgstr "From"
 
-#: includes/Panel.php:94
+#: includes/Panel.php:106
 msgid "Mensaje"
 msgstr "Message"
 
-#: includes/Panel.php:107
+#: includes/Panel.php:121
 msgid "Ajustes"
 msgstr "Settings"
 
-#: includes/Panel.php:113
+#: includes/Panel.php:127
 msgid "Mensajes que se pueden elegir"
 msgstr "Messages to choose from"
 
-#: includes/Panel.php:116
+#: includes/Panel.php:130
 msgid "Uno por línea, como mucho 12. Quien envía una palanca elige uno: no puede escribir texto libre. Sus traducciones, en Idiomas → Traducciones, grupo «De Colores»."
 msgstr "One per line, up to 12. The sender chooses one: free text cannot be written. Their translations are in Languages → Translations, group «De Colores»."
 
-#: includes/Panel.php:120
+#: includes/Panel.php:134
 msgid "Nombre de la diócesis"
 msgstr "Diocese name"
 
-#: includes/Panel.php:123
+#: includes/Panel.php:137
 msgid "Cómo se llama esta diócesis en el globo. Vacío: el nombre que da el servicio nacional o, si la diócesis no está en él, el nombre de la web."
 msgstr "Name of this diocese on the globe. Empty: the name given by the national service or, if the diocese is not in it, the site name."
 
-#: includes/Panel.php:127
+#: includes/Panel.php:141
 msgid "Lugar en el globo"
 msgstr "Location on the globe"
 
-#: includes/Panel.php:130
+#: includes/Panel.php:144
 msgid "Solo hace falta si la diócesis no es de España. En Google Maps, pulsa con el botón derecho sobre la ciudad de la diócesis y haz clic en los dos números que aparecen arriba: se copian. Pégalos aquí."
 msgstr "Only needed if the diocese is not in Spain. In Google Maps, right-click on the diocese’s city and click the two numbers shown at the top: they are copied. Paste them here."
 
-#: includes/Panel.php:134
+#: includes/Panel.php:148
 msgid "Borrar las palancas"
 msgstr "Delete the palancas"
 
-#: includes/Panel.php:135
+#: includes/Panel.php:149
 msgid "días después de terminar cada Cursillo."
 msgstr "days after each Cursillo ends."
 
-#: includes/Panel.php:138
+#: includes/Panel.php:152
 msgid "Guardar"
 msgstr "Save"
 

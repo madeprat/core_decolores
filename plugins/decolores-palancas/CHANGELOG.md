@@ -1,5 +1,9 @@
 # Changelog · De Colores · Palancas
 
+## 0.3.0 · 13/12/2026
+
+- **Página «Palancas» desde el panel.** Botón «Crear la página», abajo en el panel del plugin: crea la página «Palancas» con los bloques «El mundo está de Cursillo» y «Cartas de palanca» de los plugins que estén activos, en cada idioma de Polylang (con su título traducido y enlazadas como traducciones). Si la página ya existe, el botón pasa a «Añadir los bloques» y pone al final los que falten, sin tocar lo demás. El mismo código está en `decolores-mundo` y `decolores-palancas`: cada uno funciona solo y, si están los dos, comparten la página.
+
 ## 0.2.0 · 13/12/2026
 
 - Los Cursillos con cartas son los eventos publicados de la categoría de Cursillos de De Colores · Actividades, no anulados, **sincronizados con el servicio nacional o creados a mano**; antes solo los sincronizados. Así sirve a las diócesis que no están en el servicio nacional o no quieren sincronizar, igual que «El mundo está de Cursillo». Con Polylang, las cartas van al evento del idioma principal.

@@ -168,7 +168,7 @@ El texto que aparece encima de la lista se cambia en **Eventos → De Colores �
 
 Globo que gira con los Cursillos de toda España: los nuestros en dorado, los que se celebran ahora en rojo y los próximos en azul. Se actualiza solo con la sincronización diaria. Nuestros Cursillos salen de **Eventos** (categoría **Cursillo**), tal como estén en la web: si uno se anula o se despublica, desaparece del globo.
 
-1. Crea una página (por ejemplo, «Palancas»), pulsa **+**, busca **El mundo está de Cursillo** y publícala. En el editor se ve un recuadro; el globo aparece al ver la página.
+1. En **Eventos → Palancas del mundo** (o en **Eventos → Cartas de palanca**), abajo, pulsa **Crear la página**. Se crea la página «Palancas» con el globo y las cartas de palanca, en los tres idiomas. Después, añádela al menú en **Apariencia → Menús**. Si más adelante se instala el otro plugin de palancas, el mismo botón aparece como **Añadir los bloques** y los pone al final sin tocar lo demás. En el editor el globo se ve como un recuadro; aparece al ver la página.
 2. Quien visita toca un Cursillo. Si es nuestro y faltan 30 días o menos, puede enviar una palanca: elige desde dónde reza y un mensaje de la lista. La palanca viaja al globo y sale en el mural. Si es de otra diócesis, el botón abre su correo hacia el correo de palancas de esa diócesis.
 
 Encima del globo están **Filtros**, **Modo presentación** (recorre los Cursillos solo, para proyectarlo en una Ultreya; mejor con **Pantalla completa**), **Compartir** (enlace, WhatsApp y QR para imprimir o proyectar) y **Guardar recuerdo**. Debajo, el listado de Cursillos con su descarga en CSV. El enlace de «Compartir este Cursillo» abre directamente su ficha y, si es nuestro, el formulario de la palanca.
@@ -179,7 +179,7 @@ En **Eventos → Palancas del mundo** se ven las palancas de cada Cursillo (para
 
 Las cartas van dirigidas a un **número** de participante, nunca a un nombre. Solo los administradores de la web las ven, para imprimirlas, y se borran solas 7 días después del Cursillo.
 
-**Una vez, para tener la página:** crea una página (por ejemplo, «Palancas»), pulsa **+**, busca **Cartas de palanca** y publícala.
+**Una vez, para tener la página:** en **Eventos → Cartas de palanca**, abajo, pulsa **Crear la página** (es la misma página «Palancas» del globo; si ya existe, el botón no aparece o pone **Añadir los bloques**).
 
 **Para cada Cursillo, unos días antes:**
 1. Asigna un número a cada participante (1, 2, 3…) en vuestra lista, fuera de la web.

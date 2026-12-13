@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       De Colores · Palancas
  * Description:       Cartas de palanca anónimas para los Cursillos de la diócesis: cada participante es un número, quien escribe necesita el código del Cursillo, y las cartas solo las ven los administradores para imprimirlas y se borran solas después del Cursillo.
- * Version:           0.2.0
+ * Version:           0.3.0
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Requires Plugins:  the-events-calendar
@@ -23,7 +23,7 @@ if ( defined( 'DECOLORES_PALANCAS_VERSION' ) ) {
 	return;
 }
 
-define( 'DECOLORES_PALANCAS_VERSION', '0.2.0' );
+define( 'DECOLORES_PALANCAS_VERSION', '0.3.0' );
 define( 'DECOLORES_PALANCAS_FILE', __FILE__ );
 define( 'DECOLORES_PALANCAS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DECOLORES_PALANCAS_URL', plugin_dir_url( __FILE__ ) );

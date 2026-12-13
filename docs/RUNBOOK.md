@@ -146,3 +146,7 @@ De la lista nacional solo toma las demás diócesis. Los Cursillos propios los l
 
 Plantilla sustituible desde el tema: `decolores/mundo-de-cursillo.php`.
 
+### Página «Palancas»
+
+`includes/Pagina.php`, igual en `decolores-mundo` y `decolores-palancas` (si se cambia en uno, se copia en el otro): el botón «Crear la página» de los dos paneles crea la página en cada idioma de Polylang, enlazada como traducción y marcada con `_decolores_pagina = palancas`, con los bloques de los plugins activos; si ya existe, solo añade al final los bloques que falten. Al desinstalar no se borra: es contenido de la web.
+

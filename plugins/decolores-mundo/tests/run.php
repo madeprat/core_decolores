@@ -151,5 +151,17 @@ prueba(
 	}
 );
 
+prueba(
+	'la página «Palancas» se hace con el mismo código en decolores-mundo y decolores-palancas',
+	function () {
+		$otro = dirname( __DIR__, 2 ) . '/decolores-palancas/includes/Pagina.php';
+		if ( ! is_readable( $otro ) ) {
+			return;
+		}
+		$igualar = static fn( string $f ): string => str_replace( array( 'Palancas;', 'Mundo;', 'DeColores\\Palancas', 'DeColores\\Mundo' ), 'X', (string) file_get_contents( $f ) );
+		igual( $igualar( dirname( __DIR__ ) . '/includes/Pagina.php' ), $igualar( $otro ) );
+	}
+);
+
 echo "\n" . ( $total - $fallos ) . "/$total pruebas correctas\n";
 exit( $fallos ? 1 : 0 );

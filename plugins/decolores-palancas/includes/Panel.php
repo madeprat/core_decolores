@@ -20,6 +20,17 @@ final class Panel {
 		add_action( 'admin_post_decolores_palancas_guardar', array( $this, 'guardar' ) );
 		add_action( 'admin_post_decolores_palancas_borrar', array( $this, 'borrar' ) );
 		add_action( 'admin_post_decolores_palancas_imprimir', array( $this, 'imprimir' ) );
+		add_action( 'admin_post_decolores_palancas_pagina', array( $this, 'pagina' ) );
+	}
+
+	public function pagina(): void {
+		if ( ! current_user_can( self::CAPACIDAD ) || ! current_user_can( 'publish_pages' ) ) {
+			wp_die( esc_html__( 'No tienes permiso para hacer esto.', 'decolores' ), 403 );
+		}
+		check_admin_referer( 'decolores_palancas_pagina' );
+		set_transient( 'decolores_palancas_pagina_' . get_current_user_id(), Pagina::hacer(), MINUTE_IN_SECONDS * 5 );
+		wp_safe_redirect( add_query_arg( array( 'page' => self::PAGINA ), admin_url( 'edit.php?post_type=tribe_events' ) ) );
+		exit;
 	}
 
 	public function menu(): void {
@@ -125,6 +136,13 @@ final class Panel {
 			<?php elseif ( 'borradas' === $aviso ) : ?>
 				<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Cartas borradas.', 'decolores' ); ?></p></div>
 			<?php endif; ?>
+			<?php
+			$lineas = get_transient( 'decolores_palancas_pagina_' . get_current_user_id() );
+			if ( is_array( $lineas ) ) {
+				delete_transient( 'decolores_palancas_pagina_' . get_current_user_id() );
+				echo '<div class="notice notice-success is-dismissible"><p>' . implode( '<br>', array_map( 'esc_html', $lineas ) ) . '</p></div>';
+			}
+			?>
 
 			<p><?php esc_html_e( 'Para cada Cursillo: indica cuántos participantes hay, marca «Abiertas» y guarda. La web genera un código; anúncialo en la Ultreya junto con la lista de números. La lista con los nombres no se sube a la web. Las cartas se escriben desde la página que tenga el bloque «Cartas de palanca».', 'decolores' ); ?></p>
 
@@ -211,6 +229,8 @@ final class Panel {
 					<?php endif; ?>
 				<?php endforeach; ?>
 			<?php endif; ?>
+
+			<?php Pagina::recuadro( 'decolores_palancas_pagina' ); ?>
 		</div>
 		<?php
 	}
