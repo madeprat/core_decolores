@@ -15,7 +15,7 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
 | `decolores-actividades` | 0.15.1 | 0.14.1 instalada (la 0.15.1 funciona igual) | — |
-| `decolores-tema` | 0.13.0 | 0.10.3 comprobada; 0.11.0 por confirmar | — |
+| `decolores-tema` | 0.14.0 | 0.10.3 comprobada; 0.11.0 por confirmar | — |
 | `decolores-palancas` | 0.3.0 | Sin instalar | — |
 | `decolores-mundo` | 0.4.0 | Sin instalar | — |
 
@@ -25,9 +25,9 @@ Los ZIP están en `versiones/`.
 
 | Quién | Acción |
 |---|---|
-| Made | Instalar `decolores-palancas` y `decolores-mundo`, pulsar «Crear la página» en Eventos → Palancas del mundo y probarlos (`MANUAL_GESTOR.md`) |
+| Made | Probar «El mundo está de Cursillo» y las cartas de palanca en la página «Palancas» (`MANUAL_GESTOR.md`) |
 | Made | Dejar de ofrecer en tripodapp la carga de boletines de «El mundo está de Cursillo» cuando la web lo sustituya |
-| Made | Instalar `decolores-tema` 0.13.0, pasar el asistente («Aplicar diseño» e «Idiomas») y fijar una noticia en la portada para ver la destacada |
+| Made | Instalar `decolores-tema` 0.14.0, `decolores-mundo` y `decolores-palancas`, pasar el asistente (diseño, Palancas, menú e idiomas) y fijar una noticia para ver la destacada |
 | Made | Comprobar E1: Sincronizar ahora, página de un Cursillo, carga del Excel de ejemplo (`docs/plantillas/ejemplo_actividades.xlsx`), «Cursillos en otras diócesis» y Eventos → Kit para redes |
 | Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto |
 | Made | Borrar Smart Slider 3 si ninguna página lo usa; llevar a la papelera «Pago de entradas» y «Pedido completado» |

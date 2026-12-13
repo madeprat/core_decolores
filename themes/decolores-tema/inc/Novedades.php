@@ -21,8 +21,11 @@ final class Novedades {
 	private const VERSION    = 'decolores_franja_version';
 	private const NOTICIAS   = 3;
 
+	private static bool $pintada = false;
+
 	public static function registrar(): void {
 		add_action( 'kadence_after_header', array( self::class, 'franja' ) );
+		add_action( 'wp_footer', array( self::class, 'respaldo' ), 1 );
 		add_filter( 'render_block', array( self::class, 'destacada' ), 10, 2 );
 		add_action( 'customize_register', array( self::class, 'personalizador' ) );
 		add_action( 'save_post', array( self::class, 'renovar' ) );
@@ -63,10 +66,29 @@ final class Novedades {
 		update_option( self::VERSION, (string) microtime( true ), false );
 	}
 
-	public static function franja(): void {
-		if ( ! get_theme_mod( self::MOD_FRANJA, true ) || is_admin() ) {
+	/**
+	 * Si la cabecera no ha avisado (otra versión de Kadence, otra cabecera), la franja se pinta al final
+	 * y se coloca justo detrás de la cabecera.
+	 */
+	public static function respaldo(): void {
+		if ( self::$pintada ) {
 			return;
 		}
+		ob_start();
+		self::franja();
+		$html = (string) ob_get_clean();
+		if ( '' === $html ) {
+			return;
+		}
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- escapado en franja().
+		echo '<script>(function(){var f=document.querySelectorAll(".dc-franja"),c=document.querySelector("#masthead,header.site-header,body>header");if(f.length&&c){c.after(f[f.length-1]);}})();</script>';
+	}
+
+	public static function franja(): void {
+		if ( self::$pintada || ! get_theme_mod( self::MOD_FRANJA, true ) || is_admin() ) {
+			return;
+		}
+		self::$pintada = true;
 		$elementos = self::elementos();
 		if ( ! $elementos ) {
 			return;

@@ -63,13 +63,13 @@ final class Configurador {
 	}
 
 	/**
-	 * Secciones de la portada que van al menú: ancla => título.
+	 * Secciones de la portada que van al menú: ancla => título. «Inicio» no va: el logotipo ya lleva a la portada
+	 * y así el menú cabe en una línea con el botón «Palancas».
 	 *
 	 * @return array<string,string>
 	 */
 	public static function menu_secciones(): array {
 		return array(
-			''              => __( 'Inicio', 'decolores' ),
 			'#movimiento'   => __( 'El Movimiento', 'decolores' ),
 			'#precursillo'  => __( 'Precursillo', 'decolores' ),
 			'#postcursillo' => __( 'Postcursillo', 'decolores' ),
@@ -256,6 +256,11 @@ final class Configurador {
 					<?php endforeach; ?>
 				</table>
 
+				<?php if ( '' !== self::clase_palancas() ) : ?>
+					<h2><?php esc_html_e( 'Palancas', 'decolores' ); ?></h2>
+					<p><label><input type="checkbox" name="palancas" value="1" checked> <?php esc_html_e( 'Crear la página «Palancas» con «El mundo está de Cursillo» y «Cartas de palanca» (o añadirle los bloques que le falten) en todos los idiomas, y ponerla en el menú como botón.', 'decolores' ); ?></label></p>
+				<?php endif; ?>
+
 				<h2><?php esc_html_e( 'Menú', 'decolores' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
@@ -268,7 +273,7 @@ final class Configurador {
 									<option value="<?php echo esc_attr( (string) $m->term_id ); ?>" <?php selected( $en_cab, $m->term_id ); ?>><?php echo esc_html( $m->name ); ?></option>
 								<?php endforeach; ?>
 							</select>
-							<p class="description"><?php esc_html_e( 'Se añaden los enlaces a las secciones de la portada (Inicio, El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) que el menú no tenga; lo demás no se toca. Después se ordena arrastrando en Apariencia → Menús.', 'decolores' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Se ponen los enlaces a las secciones de la portada (El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) y, si existe la página «Palancas», su botón. El enlace «Inicio» se quita: lo hace el logotipo. Lo demás no se toca.', 'decolores' ); ?></p>
 							<p><label><input type="checkbox" name="cabecera" value="1" checked> <?php esc_html_e( 'Poner este menú en la cabecera (escritorio y móvil)', 'decolores' ); ?></label></p>
 						</td>
 					</tr>
@@ -281,7 +286,7 @@ final class Configurador {
 							<td>
 								<label><input type="checkbox" name="idiomas" value="1" checked> <?php /* translators: %s: idiomas de Polylang */ echo esc_html( sprintf( __( 'Crear o actualizar la portada traducida y su menú en: %s', 'decolores' ), implode( ', ', $this->otros_idiomas_nombres() ) ) ); ?></label>
 								<p><label><input type="checkbox" name="idiomas_editadas" value="1"> <?php esc_html_e( 'Sustituir también las portadas traducidas que tengan cambios hechos a mano', 'decolores' ); ?></label></p>
-								<p class="description"><?php esc_html_e( 'Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Después, en Apariencia → Menús → Gestionar ubicaciones, asigna a cada idioma su menú «Principal».', 'decolores' ); ?></p>
+								<p class="description"><?php esc_html_e( 'Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Cada menú se pone en la cabecera de su idioma.', 'decolores' ); ?></p>
 							</td>
 						</tr>
 					</table>
@@ -370,6 +375,11 @@ final class Configurador {
 				update_option( 'page_for_posts', 0 );
 			}
 			$resultado[] = __( 'La página de inicio es ahora la portada.', 'decolores' );
+		}
+
+		$pagina_palancas = self::clase_palancas();
+		if ( '' !== $pagina_palancas && ! empty( $_POST['palancas'] ) ) {
+			$resultado = array_merge( $resultado, (array) call_user_func( array( $pagina_palancas, 'hacer' ) ) );
 		}
 
 		$menu = isset( $_POST['menu'] ) ? (int) $_POST['menu'] : -1;
@@ -508,7 +518,11 @@ final class Configurador {
 					continue;
 				}
 				$fragmento = (string) wp_parse_url( (string) ( $item->url ?? '' ), PHP_URL_FRAGMENT );
-				$clave     = '' !== $fragmento ? '#' . $fragmento : ( ( $item->title ?? '' ) === $secciones[''] ? '' : null );
+				if ( '' === $fragmento && empty( $item->menu_item_parent ) && self::es_portada( (string) ( $item->url ?? '' ) ) ) {
+					wp_delete_post( (int) $item->ID, true ); // El enlace «Inicio» de versiones anteriores.
+					continue;
+				}
+				$clave = '' !== $fragmento ? '#' . $fragmento : null;
 				if ( null === $clave || ! isset( $secciones[ $clave ] ) ) {
 					continue;
 				}
@@ -535,8 +549,11 @@ final class Configurador {
 				);
 			}
 			self::ordenar_secciones( (int) $menu_id, $portada );
+			self::boton_palancas( (int) $menu_id, $codigo );
+			self::selector_idioma( (int) $menu_id );
+			self::asignar_cabecera( (int) $menu_id, $codigo, $this->ubicaciones_cabecera() );
 			/* translators: %s: nombre del menú */
-			$resultado[] = sprintf( __( 'Menú «%s» listo: asígnalo a la cabecera de su idioma en Apariencia → Menús → Gestionar ubicaciones.', 'decolores' ), $menu_nombre );
+			$resultado[] = sprintf( __( 'Menú «%s» listo y puesto en la cabecera de su idioma.', 'decolores' ), $menu_nombre );
 		}
 		pll_save_post_translations( $traducciones );
 		return $resultado;
@@ -590,6 +607,10 @@ final class Configurador {
 
 		$ya = array();
 		foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $item ) {
+			if ( 'custom' === ( $item->type ?? '' ) && empty( $item->menu_item_parent ) && self::es_portada( (string) ( $item->url ?? '' ) ) ) {
+				wp_delete_post( (int) $item->ID, true ); // El enlace «Inicio» de versiones anteriores: lo hace el logotipo.
+				continue;
+			}
 			if ( isset( $item->url ) ) {
 				$ya[] = untrailingslashit( (string) $item->url );
 			}
@@ -613,6 +634,10 @@ final class Configurador {
 			++$anadidas;
 		}
 		self::ordenar_secciones( $menu_id, home_url( '/' ) );
+		if ( self::boton_palancas( $menu_id, self::polylang() ? (string) pll_default_language() : '' ) ) {
+			$resultado[] = __( 'Botón «Palancas» puesto en el menú.', 'decolores' );
+		}
+		self::selector_idioma( $menu_id );
 		/* translators: 1: número de secciones, 2: nombre del menú */
 		$resultado[] = sprintf( _n( '%1$d sección añadida al menú «%2$s».', '%1$d secciones añadidas al menú «%2$s».', $anadidas, 'decolores' ), $anadidas, $menu->name );
 
@@ -622,6 +647,9 @@ final class Configurador {
 				$asignadas[ $ubicacion ] = $menu_id;
 			}
 			set_theme_mod( 'nav_menu_locations', $asignadas );
+			if ( self::polylang() ) {
+				self::asignar_cabecera( $menu_id, (string) pll_default_language(), $this->ubicaciones_cabecera() );
+			}
 			/* translators: %s: nombre del menú */
 			$resultado[] = sprintf( __( 'Menú «%s» puesto en la cabecera.', 'decolores' ), $menu->name );
 		}
@@ -655,6 +683,130 @@ final class Configurador {
 			if ( (int) $item->menu_order !== $huecos[ $i ] ) {
 				wp_update_post( array( 'ID' => (int) $item->ID, 'menu_order' => $huecos[ $i ] ) );
 			}
+		}
+	}
+
+	/**
+	 * Clase que crea la página «Palancas» (de decolores-mundo o de decolores-palancas), o '' si no hay ninguno.
+	 */
+	private static function clase_palancas(): string {
+		foreach ( array( '\\DeColores\\Mundo\\Pagina', '\\DeColores\\Palancas\\Pagina' ) as $clase ) {
+			if ( class_exists( $clase ) && method_exists( $clase, 'hacer' ) && method_exists( $clase, 'id' ) ) {
+				return $clase;
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Pone al final del menú el botón «Palancas» (la página del idioma), si la página existe y no está ya.
+	 */
+	private static function boton_palancas( int $menu_id, string $idioma ): bool {
+		$clase = self::clase_palancas();
+		$id    = '' !== $clase ? (int) call_user_func( array( $clase, 'id' ) ) : 0;
+		if ( $id && '' !== $idioma && function_exists( 'pll_get_post' ) ) {
+			$id = (int) pll_get_post( $id, $idioma );
+		}
+		if ( ! $id || 'publish' !== get_post_status( $id ) ) {
+			return false;
+		}
+		foreach ( (array) wp_get_nav_menu_items( $menu_id ) as $item ) {
+			if ( 'post_type' === ( $item->type ?? '' ) && (int) $item->object_id === $id ) {
+				return false;
+			}
+		}
+		wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-object'    => 'page',
+				'menu-item-object-id' => $id,
+				'menu-item-type'      => 'post_type',
+				'menu-item-classes'   => 'dc-menu-boton',
+				'menu-item-status'    => 'publish',
+			)
+		);
+		return true;
+	}
+
+	/**
+	 * Con Polylang, cada idioma tiene su menú en la cabecera: se guarda donde lo guarda Polylang
+	 * (opción «polylang», nav_menus → tema → ubicación → idioma), lo mismo que hace su pantalla de ubicaciones.
+	 *
+	 * @param string[] $ubicaciones Ubicaciones de la cabecera.
+	 */
+	private static function asignar_cabecera( int $menu_id, string $idioma, array $ubicaciones ): void {
+		$opciones = get_option( 'polylang' );
+		if ( '' === $idioma || ! is_array( $opciones ) ) {
+			return;
+		}
+		$tema = get_stylesheet();
+		foreach ( $ubicaciones as $ubicacion ) {
+			$opciones['nav_menus'][ $tema ][ $ubicacion ][ $idioma ] = $menu_id;
+		}
+		update_option( 'polylang', $opciones );
+	}
+
+	/**
+	 * ¿La dirección es la de una portada (de cualquier idioma)?
+	 */
+	private static function es_portada( string $url ): bool {
+		$url      = untrailingslashit( $url );
+		$portadas = array( untrailingslashit( home_url( '/' ) ) );
+		if ( function_exists( 'pll_languages_list' ) && function_exists( 'pll_home_url' ) ) {
+			foreach ( (array) pll_languages_list( array( 'fields' => 'slug' ) ) as $codigo ) {
+				$portadas[] = untrailingslashit( (string) pll_home_url( (string) $codigo ) );
+			}
+		}
+		return in_array( $url, $portadas, true );
+	}
+
+	/**
+	 * Con Polylang, el selector de idioma (solo banderas) al final del menú: se añade si no está y se pone el último.
+	 * Es el elemento de menú de Polylang: enlace «#pll_switcher» con sus opciones en el metadato _pll_menu_item.
+	 */
+	private static function selector_idioma( int $menu_id ): void {
+		if ( ! self::polylang() ) {
+			return;
+		}
+		$items    = (array) wp_get_nav_menu_items( $menu_id );
+		$selector = null;
+		$ultimo   = 0;
+		foreach ( $items as $item ) {
+			$ultimo = max( $ultimo, (int) $item->menu_order );
+			if ( '#pll_switcher' === ( $item->url ?? '' ) ) {
+				$selector = $item;
+			}
+		}
+		if ( $selector ) {
+			if ( (int) $selector->menu_order < $ultimo ) {
+				wp_update_post( array( 'ID' => (int) $selector->ID, 'menu_order' => $ultimo + 1 ) );
+			}
+			return;
+		}
+		$id = wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'  => __( 'Idiomas', 'decolores' ),
+				'menu-item-url'    => '#pll_switcher',
+				'menu-item-type'   => 'custom',
+				'menu-item-status' => 'publish',
+			)
+		);
+		if ( ! is_wp_error( $id ) && $id ) {
+			update_post_meta(
+				(int) $id,
+				'_pll_menu_item',
+				array(
+					'hide_if_no_translation' => 0,
+					'hide_current'           => 0,
+					'force_home'             => 0,
+					'show_flags'             => 1,
+					'show_names'             => 0,
+					'dropdown'               => 0,
+				)
+			);
 		}
 	}
 }

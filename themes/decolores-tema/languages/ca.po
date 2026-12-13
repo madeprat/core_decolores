@@ -2,7 +2,7 @@ msgid ""
 msgstr "Project-Id-Version: decolores\nLanguage: ca\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: functions.php:83
-#: inc/Novedades.php:37
+#: inc/Novedades.php:40
 msgid "De Colores"
 msgstr "De Colores"
 
@@ -67,12 +67,6 @@ msgstr "Acció"
 msgid "Noticias"
 msgstr "Notícies"
 
-#: inc/Configurador.php:72
-#: inc/Configurador.php:321
-#: inc/Configurador.php:451
-msgid "Inicio"
-msgstr "Inici"
-
 #: inc/Configurador.php:73
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
@@ -117,7 +111,7 @@ msgid "Configurar"
 msgstr "Configurar"
 
 #: inc/Configurador.php:197
-#: inc/Configurador.php:297
+#: inc/Configurador.php:302
 msgid "No tienes permiso para hacer esto."
 msgstr "No tens permís per a fer açò."
 
@@ -161,145 +155,163 @@ msgstr "Cada secció de la portada enllaça a la pàgina que ja tinga eixe conti
 msgid "— Ninguna: lleva a la sección —"
 msgstr "— Cap: porta a la secció —"
 
-#: inc/Configurador.php:259
+#: inc/Configurador.php:260
+msgid "Palancas"
+msgstr "Palanques"
+
+#: inc/Configurador.php:261
+msgid "Crear la página «Palancas» con «El mundo está de Cursillo» y «Cartas de palanca» (o añadirle los bloques que le falten) en todos los idiomas, y ponerla en el menú como botón."
+msgstr "Crear la pàgina «Palanques» amb «El món està de Cursillo» i «Cartes de palanca» (o afegir-li els blocs que li falten) en tots els idiomes, i posar-la al menú com a botó."
+
+#: inc/Configurador.php:264
 msgid "Menú"
 msgstr "Menú"
 
-#: inc/Configurador.php:262
+#: inc/Configurador.php:267
 msgid "Menú de la cabecera"
 msgstr "Menú de la capçalera"
 
-#: inc/Configurador.php:265
+#: inc/Configurador.php:270
 msgid "No tocar los menús"
 msgstr "No tocar els menús"
 
-#: inc/Configurador.php:266
+#: inc/Configurador.php:271
 msgid "Crear un menú nuevo «Principal»"
 msgstr "Crear un menú nou «Principal»"
 
-#: inc/Configurador.php:271
-msgid "Se añaden los enlaces a las secciones de la portada (Inicio, El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) que el menú no tenga; lo demás no se toca. Después se ordena arrastrando en Apariencia → Menús."
-msgstr "S'afigen els enllaços a les seccions de la portada (Inici, El Moviment, Precursillo, Postcursillo, Actualitat i Contacte) que el menú no tinga; la resta no es toca. Després s'ordena arrossegant en Aparença → Menús."
+#: inc/Configurador.php:276
+msgid "Se ponen los enlaces a las secciones de la portada (El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) y, si existe la página «Palancas», su botón. El enlace «Inicio» se quita: lo hace el logotipo. Lo demás no se toca."
+msgstr "Es posen els enllaços a les seccions de la portada (El Moviment, Precursillo, Postcursillo, Actualitat i Contacte) i, si existeix la pàgina «Palanques», el seu botó. L'enllaç «Inici» es lleva: el fa el logotip. La resta no es toca."
 
-#: inc/Configurador.php:272
+#: inc/Configurador.php:277
 msgid "Poner este menú en la cabecera (escritorio y móvil)"
 msgstr "Posar este menú en la capçalera (escriptori i mòbil)"
 
-#: inc/Configurador.php:277
+#: inc/Configurador.php:282
+#: inc/Configurador.php:791
 msgid "Idiomas"
 msgstr "Idiomes"
 
-#: inc/Configurador.php:280
+#: inc/Configurador.php:285
 msgid "Otros idiomas"
 msgstr "Altres idiomes"
 
-#: inc/Configurador.php:282
+#: inc/Configurador.php:287
 msgid "Crear o actualizar la portada traducida y su menú en: %s"
 msgstr "Crear o actualitzar la portada traduïda i el seu menú en: %s"
 
-#: inc/Configurador.php:283
+#: inc/Configurador.php:288
 msgid "Sustituir también las portadas traducidas que tengan cambios hechos a mano"
 msgstr "Substituir també les portades traduïdes que tinguen canvis fets a mà"
 
-#: inc/Configurador.php:284
-msgid "Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Después, en Apariencia → Menús → Gestionar ubicaciones, asigna a cada idioma su menú «Principal»."
-msgstr "Usa les traduccions del tema i les d'Idiomes → Traduccions de cadenes. Els «Llegir més» porten a la traducció de cada pàgina si existix. Després, en Aparença → Menús → Gestionar ubicacions, assigna a cada idioma el seu menú «Principal»."
-
 #: inc/Configurador.php:289
+msgid "Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Cada menú se pone en la cabecera de su idioma."
+msgstr "Usa les traduccions del tema i les d'Idiomes → Traduccions de cadenes. Els «Llegir més» porten a la traducció de cada pàgina si existeix. Cada menú es posa a la capçalera del seu idioma."
+
+#: inc/Configurador.php:294
 msgid "Guardar y configurar"
 msgstr "Guardar i configurar"
 
-#: inc/Configurador.php:313
+#: inc/Configurador.php:318
 msgid "Enlaces «Leer más» guardados."
 msgstr "Enllaços «Llegir més» guardats."
 
-#: inc/Configurador.php:328
+#: inc/Configurador.php:326
+#: inc/Configurador.php:461
+msgid "Inicio"
+msgstr "Inici"
+
+#: inc/Configurador.php:333
 msgid "No se ha podido crear la página de inicio: %s"
 msgstr "No s'ha pogut crear la pàgina d'inici: %s"
 
-#: inc/Configurador.php:331
+#: inc/Configurador.php:336
 msgid "Página «Inicio» creada."
 msgstr "Pàgina «Inici» creada."
 
-#: inc/Configurador.php:341
+#: inc/Configurador.php:346
 msgid "La página de inicio estaba hecha con Elementor: ahora muestra el diseño De Colores (lo de Elementor no se ha borrado)."
 msgstr "La pàgina d'inici estava feta amb Elementor: ara mostra el disseny De Colores (el d'Elementor no s'ha esborrat)."
 
-#: inc/Configurador.php:352
+#: inc/Configurador.php:357
 msgid "No se ha podido poner el diseño en la página de inicio: %s"
 msgstr "No s'ha pogut posar el disseny en la pàgina d'inici: %s"
 
-#: inc/Configurador.php:362
+#: inc/Configurador.php:367
 msgid "Diseño De Colores %2$s puesto en la página «%1$s»."
 msgstr "Disseny De Colores %2$s posat en la pàgina «%1$s»."
 
-#: inc/Configurador.php:372
+#: inc/Configurador.php:377
 msgid "La página de inicio es ahora la portada."
 msgstr "La pàgina d'inici és ara la portada."
 
-#: inc/Configurador.php:462
+#: inc/Configurador.php:472
 msgid "Portada en %s sin tocar: tiene cambios hechos a mano."
 msgstr "Portada en %s sense tocar: té canvis fets a mà."
 
-#: inc/Configurador.php:482
+#: inc/Configurador.php:492
 msgid "No se ha podido hacer la portada en %1$s: %2$s"
 msgstr "No s'ha pogut fer la portada en %1$s: %2$s"
 
-#: inc/Configurador.php:494
+#: inc/Configurador.php:504
 msgid "Portada en %s hecha."
 msgstr "Portada en %s feta."
 
-#: inc/Configurador.php:539
-msgid "Menú «%s» listo: asígnalo a la cabecera de su idioma en Apariencia → Menús → Gestionar ubicaciones."
-msgstr "Menú «%s» preparat: assigna’l a la capçalera del seu idioma en Aparença → Menús → Gestionar ubicacions."
+#: inc/Configurador.php:556
+msgid "Menú «%s» listo y puesto en la cabecera de su idioma."
+msgstr "Menú «%s» llest i posat a la capçalera del seu idioma."
 
-#: inc/Configurador.php:579
+#: inc/Configurador.php:596
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "No s'ha pogut crear el menú «Principal»."
 
-#: inc/Configurador.php:582
+#: inc/Configurador.php:599
 msgid "Menú «Principal» creado."
 msgstr "Menú «Principal» creat."
 
-#: inc/Configurador.php:617
+#: inc/Configurador.php:638
+msgid "Botón «Palancas» puesto en el menú."
+msgstr "Botó «Palanques» posat al menú."
+
+#: inc/Configurador.php:642
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d secció afegida al menú «%2$s»."
 msgstr[1] "%1$d seccions afegides al menú «%2$s»."
 
-#: inc/Configurador.php:626
+#: inc/Configurador.php:654
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menú «%s» posat en la capçalera."
 
-#: inc/Novedades.php:53
+#: inc/Novedades.php:56
 msgid "Mostrar la franja de novedades bajo el menú"
 msgstr "Mostrar la franja de novetats davall del menú"
 
-#: inc/Novedades.php:54
+#: inc/Novedades.php:57
 msgid "Pasan el Cursillo en marcha, la próxima actividad y las últimas noticias."
 msgstr "Hi passen el Cursillo en marxa, la pròxima activitat i les últimes notícies."
 
-#: inc/Novedades.php:80
+#: inc/Novedades.php:102
 msgid "Novedades"
 msgstr "Novetats"
 
-#: inc/Novedades.php:117
+#: inc/Novedades.php:139
 msgid "Destacado"
 msgstr "Destacat"
 
-#: inc/Novedades.php:145
+#: inc/Novedades.php:167
 msgid "Ahora"
 msgstr "Ara"
 
-#: inc/Novedades.php:146
+#: inc/Novedades.php:168
 msgid "Está en marcha. ¡Reza por quienes lo viven!"
 msgstr "Està en marxa. Resa per qui l'està vivint!"
 
-#: inc/Novedades.php:160
+#: inc/Novedades.php:182
 msgid "Próximamente"
 msgstr "Pròximament"
 
-#: inc/Novedades.php:187
+#: inc/Novedades.php:209
 msgid "Noticia"
 msgstr "Notícia"
 
