@@ -45,22 +45,22 @@ msgid "La Ultreya"
 msgstr ""
 
 #: inc/Configurador.php:57
-#: patterns/seccion-postcursillo.php:44
+#: patterns/seccion-postcursillo.php:54
 msgid "La Escuela"
 msgstr ""
 
 #: inc/Configurador.php:58
-#: patterns/seccion-tripode.php:47
+#: patterns/seccion-tripode.php:51
 msgid "Oración"
 msgstr ""
 
 #: inc/Configurador.php:59
-#: patterns/seccion-tripode.php:51
+#: patterns/seccion-tripode.php:55
 msgid "Formación"
 msgstr ""
 
 #: inc/Configurador.php:60
-#: patterns/seccion-tripode.php:55
+#: patterns/seccion-tripode.php:59
 msgid "Acción"
 msgstr ""
 
@@ -69,6 +69,7 @@ msgid "Noticias"
 msgstr ""
 
 #: inc/Configurador.php:73
+#: inc/Pie.php:57
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
 msgstr ""
@@ -157,6 +158,7 @@ msgid "— Ninguna: lleva a la sección —"
 msgstr ""
 
 #: inc/Configurador.php:260
+#: inc/Pie.php:62
 msgid "Palancas"
 msgstr ""
 
@@ -316,8 +318,43 @@ msgstr ""
 msgid "Noticia"
 msgstr ""
 
-#: inc/Pie.php:41
-msgid "Mostrar el contacto al pie de las páginas interiores"
+#: inc/Pie.php:58
+msgid "Próximos Cursillos"
+msgstr ""
+
+#: inc/Pie.php:65
+msgid "Ultreyas"
+msgstr ""
+
+#: inc/Pie.php:66
+msgid "Escuela"
+msgstr ""
+
+#: inc/Pie.php:67
+msgid "Calendario"
+msgstr ""
+
+#: inc/Pie.php:74
+#: patterns/seccion-bienvenida.php:27
+msgid "Cursillos de Cristiandad"
+msgstr ""
+
+#: inc/Pie.php:76
+#: patterns/seccion-bienvenida.php:19
+msgid "Diócesis de %s"
+msgstr ""
+
+#: inc/Pie.php:87
+msgid "Descubre"
+msgstr ""
+
+#: inc/Pie.php:88
+msgid "Vida de comunidad"
+msgstr ""
+
+#: inc/Pie.php:91
+#: patterns/seccion-contacto.php:56
+msgid "Síguenos"
 msgstr ""
 
 #: patterns/seccion-actualidad.php:23
@@ -332,16 +369,8 @@ msgstr ""
 msgid "Todas las noticias →"
 msgstr ""
 
-#: patterns/seccion-bienvenida.php:19
-msgid "Diócesis de %s"
-msgstr ""
-
 #: patterns/seccion-bienvenida.php:23
 msgid "Bienvenido al Movimiento de"
-msgstr ""
-
-#: patterns/seccion-bienvenida.php:27
-msgid "Cursillos de Cristiandad"
 msgstr ""
 
 #: patterns/seccion-bienvenida.php:35
@@ -359,10 +388,6 @@ msgstr ""
 
 #: patterns/seccion-contacto.php:37
 msgid "Cursillos de Cristiandad · Diócesis de %s"
-msgstr ""
-
-#: patterns/seccion-contacto.php:56
-msgid "Síguenos"
 msgstr ""
 
 #: patterns/seccion-movimiento.php:24
@@ -402,6 +427,22 @@ msgid "La fe no se puede vivir en soledad. Necesitamos una comunidad cristiana e
 msgstr ""
 
 #: patterns/seccion-postcursillo.php:40
+msgid "Ultreya:"
+msgstr ""
+
+#: patterns/seccion-postcursillo.php:40
+msgid "un espacio de encuentro y comunidad para compartir la fe."
+msgstr ""
+
+#: patterns/seccion-postcursillo.php:44
+msgid "Escuela:"
+msgstr ""
+
+#: patterns/seccion-postcursillo.php:44
+msgid "un espacio para crecer, formarse y profundizar en el carisma cursillista."
+msgstr ""
+
+#: patterns/seccion-postcursillo.php:50
 msgid "Conoce la Ultreya"
 msgstr ""
 
@@ -461,10 +502,22 @@ msgstr ""
 msgid "Quiero inscribirme"
 msgstr ""
 
-#: patterns/seccion-tripode.php:38
+#: patterns/seccion-tripode.php:42
 msgid "El trípode que sustenta la fe"
 msgstr ""
 
-#: patterns/seccion-tripode.php:42
+#: patterns/seccion-tripode.php:46
 msgid "Si la fe no se alimenta se va apagando poco a poco."
+msgstr ""
+
+#: patterns/seccion-tripode.php:51
+msgid "Cultiva tu relación personal con Dios."
+msgstr ""
+
+#: patterns/seccion-tripode.php:55
+msgid "Profundiza en tu fe."
+msgstr ""
+
+#: patterns/seccion-tripode.php:59
+msgid "Lleva el Evangelio a tus ambientes."
 msgstr ""

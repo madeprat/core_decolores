@@ -35,6 +35,16 @@ defined( 'ABSPATH' ) || exit;
 <p><?php esc_html_e( 'La fe no se puede vivir en soledad. Necesitamos una comunidad cristiana en la que compartir la vida y crecer juntos. Si todavía no formas parte de una, la Ultreya te está esperando.', 'decolores' ); ?></p>
 <!-- /wp:paragraph -->
 
+<!-- wp:list {"className":"dc-explica"} -->
+<ul class="wp-block-list dc-explica"><!-- wp:list-item -->
+<li><strong><?php esc_html_e( 'Ultreya:', 'decolores' ); ?></strong> <?php esc_html_e( 'un espacio de encuentro y comunidad para compartir la fe.', 'decolores' ); ?></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong><?php esc_html_e( 'Escuela:', 'decolores' ); ?></strong> <?php esc_html_e( 'un espacio para crecer, formarse y profundizar en el carisma cursillista.', 'decolores' ); ?></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
 <div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( enlace_pagina( 'postcursillo' ) ); ?>"><?php esc_html_e( 'Conoce la Ultreya', 'decolores' ); ?></a></div>
