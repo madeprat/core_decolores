@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.8.2 · 13/12/2026
+
+- Asistente, apartado «Idiomas»: al volver a pasarlo, las secciones del menú «Principal (idioma)» se reconocen por su ancla (o por el título, en «Inicio»); se actualiza su enlace y se quitan las repetidas en lugar de añadirlas otra vez.
+- Las traducciones del tema se cargan también cada vez que se cargan las del plugin De Colores · Actividades (comparten el dominio `decolores`).
+
 ## 0.8.1 · 13/12/2026
 
 - Con Polylang, los textos del tema se cargan también en el idioma de la página una vez que Polylang lo ha decidido.

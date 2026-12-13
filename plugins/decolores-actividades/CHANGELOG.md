@@ -1,5 +1,9 @@
 # Changelog · De Colores · Actividades
 
+## 0.13.2 · 13/12/2026
+
+- El plugin y el tema comparten el dominio de traducción `decolores`, y WordPress solo recuerda una carpeta por dominio: cuando Polylang recargaba las traducciones de la página, solo volvían las del tema y los bloques del plugin salían en castellano. Ahora, cada vez que se cargan las del tema, se cargan también las del plugin.
+
 ## 0.13.1 · 13/12/2026
 
 - Las fechas salen en el idioma de la página: meses, días de la semana, abreviaturas y la forma de escribir los intervalos («Del 18 al 21 de febrero de 2027», «Del 18 al 21 de febrer de 2027», «18–21 February 2027»).

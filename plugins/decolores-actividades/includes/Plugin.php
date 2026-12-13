@@ -19,6 +19,9 @@ final class Plugin {
 		self::cargar_traducciones();
 		// Con Polylang, el idioma de la página se conoce después: se recargan en ese idioma.
 		add_action( 'pll_language_defined', array( self::class, 'recargar_traducciones' ), 5 );
+		// El tema De Colores comparte el dominio «decolores» y WordPress solo recuerda una carpeta por dominio:
+		// cada vez que se cargan las traducciones del tema (también cuando Polylang las recarga), se cargan las del plugin.
+		add_action( 'load_textdomain', array( self::class, 'acompanar_traducciones' ), 10, 2 );
 
 		if ( ! self::tec_activo() ) {
 			add_action( 'admin_notices', array( self::class, 'aviso_sin_tec' ) );
@@ -86,6 +89,21 @@ final class Plugin {
 	 * Vuelve a cargar las traducciones en el idioma que ha fijado Polylang. El tema De Colores, que comparte
 	 * el dominio «decolores», recarga las suyas después (prioridad 10).
 	 */
+	public static function acompanar_traducciones( string $dominio, string $archivo ): void {
+		static $cargando = false;
+		if ( 'decolores' !== $dominio || $cargando ) {
+			return;
+		}
+		$locale = preg_replace( '/^decolores-/', '', basename( $archivo, '.mo' ) );
+		$propio = dirname( DECOLORES_ACTIVIDADES_FILE ) . '/languages/decolores-' . $locale . '.mo';
+		if ( wp_normalize_path( $archivo ) === wp_normalize_path( $propio ) || ! is_readable( $propio ) ) {
+			return;
+		}
+		$cargando = true;
+		load_textdomain( 'decolores', $propio, $locale );
+		$cargando = false;
+	}
+
 	public static function recargar_traducciones(): void {
 		unload_textdomain( 'decolores', true );
 		self::cargar_traducciones();
