@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: functions.php:83
+#: functions.php:85
 #: inc/Novedades.php:40
 msgid "De Colores"
 msgstr "De Colores"
@@ -12,6 +12,7 @@ msgstr "The Movement (“Get to know the Movement”)"
 
 #: inc/Configurador.php:50
 #: patterns/seccion-bienvenida.php:40
+#: patterns/seccion-proximo.php:24
 msgid "Qué es un Cursillo"
 msgstr "What a Cursillo is"
 
@@ -315,6 +316,10 @@ msgstr "Coming up"
 msgid "Noticia"
 msgstr "News"
 
+#: inc/Pie.php:41
+msgid "Mostrar el contacto al pie de las páginas interiores"
+msgstr "Show contact details at the foot of inner pages"
+
 #: patterns/seccion-actualidad.php:23
 msgid "Próximas actividades"
 msgstr "Upcoming activities"
@@ -451,6 +456,10 @@ msgstr "Message on WhatsApp"
 #: patterns/seccion-precursillo.php:105
 msgid "Escribir un correo"
 msgstr "Send an email"
+
+#: patterns/seccion-proximo.php:20
+msgid "Quiero inscribirme"
+msgstr "I want to sign up"
 
 #: patterns/seccion-tripode.php:38
 msgid "El trípode que sustenta la fe"

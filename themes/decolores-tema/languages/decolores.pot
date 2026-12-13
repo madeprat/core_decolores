@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: decolores\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: functions.php:83
+#: functions.php:85
 #: inc/Novedades.php:40
 msgid "De Colores"
 msgstr ""
@@ -12,6 +12,7 @@ msgstr ""
 
 #: inc/Configurador.php:50
 #: patterns/seccion-bienvenida.php:40
+#: patterns/seccion-proximo.php:24
 msgid "Qué es un Cursillo"
 msgstr ""
 
@@ -315,6 +316,10 @@ msgstr ""
 msgid "Noticia"
 msgstr ""
 
+#: inc/Pie.php:41
+msgid "Mostrar el contacto al pie de las páginas interiores"
+msgstr ""
+
 #: patterns/seccion-actualidad.php:23
 msgid "Próximas actividades"
 msgstr ""
@@ -450,6 +455,10 @@ msgstr ""
 
 #: patterns/seccion-precursillo.php:105
 msgid "Escribir un correo"
+msgstr ""
+
+#: patterns/seccion-proximo.php:20
+msgid "Quiero inscribirme"
 msgstr ""
 
 #: patterns/seccion-tripode.php:38

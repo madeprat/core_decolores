@@ -1,5 +1,16 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.15.0 · 13/12/2026
+
+Tras revisar el análisis de experiencia de uso de la portada (13/12/2026).
+
+- **Inscripción más visible:** bajo la cuenta atrás del próximo Cursillo, botones «Quiero inscribirme» (lleva al recuadro de inscripción, ahora con el ancla `#inscripcion`) y «Qué es un Cursillo». Hace falta volver a poner el diseño con el asistente.
+- **Tarjetas pulsables enteras** (Precursillo y Trípode), con realce al pasar el ratón y foco visible con el teclado.
+- **Bienvenida con más luz:** el velo oscuro pasa a un degradado que solo oscurece el lado del texto; en el móvil, velo uniforme para que el texto se lea.
+- **Contacto al pie de las páginas interiores:** la misma sección «Contacto» de la portada, para poder llamar o escribir desde cualquier página. Se quita en Apariencia → Personalizar → De Colores.
+- Secciones algo más juntas (72 px), textos de las tarjetas a 16 px, fechas de noticias a 14 px, Trípode más compacto y noticias sin foto con una imagen corporativa (degradado azul con la franja de colores).
+- **Corrección:** la franja de colores sobre el contacto y la franja de novedades compartían clase (`dc-franja`) y la primera salía más gruesa. La de novedades pasa a llamarse `dc-novedades`.
+
 ## 0.14.2 · 13/12/2026
 
 - Franja de novedades más discreta: «Próximamente», «Noticia» y «Ahora» van como texto dorado (y un punto rojo para «Ahora»), sin fondo naranja. Solo el botón «Palancas» del menú lleva fondo, separado de las banderas.
