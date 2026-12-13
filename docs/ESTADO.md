@@ -15,7 +15,7 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
 | `decolores-actividades` | 0.15.1 | 0.14.1 instalada (la 0.15.1 funciona igual) | — |
-| `decolores-tema` | 0.17.0 | 0.14.2 instalada | — |
+| `decolores-tema` | 0.17.1 | 0.14.2 instalada | — |
 | `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
 | `decolores-mundo` | 0.5.0 | 0.4.1, en pruebas | — |
 

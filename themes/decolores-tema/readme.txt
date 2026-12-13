@@ -3,7 +3,7 @@ Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.17.0
+Stable tag: 0.17.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,9 @@ De Colores, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 Montserrat (c) The Montserrat Project Authors y Libre Baskerville (c) Impallari Type, con licencia SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt). Imágenes de assets/imagenes: del Secretariado de Cursillos de Cristiandad de Valencia, GPL-2.0-or-later como el resto del tema.
 
 == Changelog ==
+
+= 0.17.1 · 13/12/2026 =
+* «Toda la información» ya no se queda en blanco al pasar el ratón.
 
 = 0.17.0 · 13/12/2026 =
 * «Quiero inscribirme» y «Toda la información» dentro de la tarjeta del próximo Cursillo; fecha en recuadro también sobre la foto de cada actividad; «Leer más» sin enlace repetido (la tarjeta entera es el enlace).

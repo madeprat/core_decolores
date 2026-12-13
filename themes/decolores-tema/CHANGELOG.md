@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.17.1 · 13/12/2026
+
+- «Toda la información», en la tarjeta del próximo Cursillo, se quedaba en blanco al pasar el ratón: la hoja del plugin se carga después que la del tema y le ponía fondo blanco. Los estilos del tema para esos botones pesan ahora más.
+
 ## 0.17.0 · 13/12/2026
 
 - **Acciones dentro de la tarjeta del próximo Cursillo:** «Quiero inscribirme» (dorado, al recuadro de inscripción de la portada) y «Toda la información» (contorno), en lugar de los botones sueltos debajo. El tema da su propia versión de la plantilla del plugin (`decolores/proximo-cursillo.php`). En las portadas montadas con la 0.15.0 o la 0.16.0, los botones sueltos dejan de pintarse sin pasar el asistente.
