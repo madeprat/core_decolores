@@ -1,7 +1,8 @@
 msgid ""
 msgstr "Project-Id-Version: decolores\nLanguage: ca\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: functions.php:80
+#: functions.php:83
+#: inc/Novedades.php:37
 msgid "De Colores"
 msgstr "De Colores"
 
@@ -248,27 +249,59 @@ msgstr "No s'ha pogut fer la portada en %1$s: %2$s"
 msgid "Portada en %s hecha."
 msgstr "Portada en %s feta."
 
-#: inc/Configurador.php:538
+#: inc/Configurador.php:539
 msgid "Menú «%s» listo: asígnalo a la cabecera de su idioma en Apariencia → Menús → Gestionar ubicaciones."
 msgstr "Menú «%s» preparat: assigna’l a la capçalera del seu idioma en Aparença → Menús → Gestionar ubicacions."
 
-#: inc/Configurador.php:578
+#: inc/Configurador.php:579
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "No s'ha pogut crear el menú «Principal»."
 
-#: inc/Configurador.php:581
+#: inc/Configurador.php:582
 msgid "Menú «Principal» creado."
 msgstr "Menú «Principal» creat."
 
-#: inc/Configurador.php:615
+#: inc/Configurador.php:617
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d secció afegida al menú «%2$s»."
 msgstr[1] "%1$d seccions afegides al menú «%2$s»."
 
-#: inc/Configurador.php:624
+#: inc/Configurador.php:626
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menú «%s» posat en la capçalera."
+
+#: inc/Novedades.php:53
+msgid "Mostrar la franja de novedades bajo el menú"
+msgstr "Mostrar la franja de novetats davall del menú"
+
+#: inc/Novedades.php:54
+msgid "Pasan el Cursillo en marcha, la próxima actividad y las últimas noticias."
+msgstr "Hi passen el Cursillo en marxa, la pròxima activitat i les últimes notícies."
+
+#: inc/Novedades.php:80
+msgid "Novedades"
+msgstr "Novetats"
+
+#: inc/Novedades.php:117
+msgid "Destacado"
+msgstr "Destacat"
+
+#: inc/Novedades.php:145
+msgid "Ahora"
+msgstr "Ara"
+
+#: inc/Novedades.php:146
+msgid "Está en marcha. ¡Reza por quienes lo viven!"
+msgstr "Està en marxa. Resa per qui l'està vivint!"
+
+#: inc/Novedades.php:160
+msgid "Próximamente"
+msgstr "Pròximament"
+
+#: inc/Novedades.php:187
+msgid "Noticia"
+msgstr "Notícia"
 
 #: patterns/seccion-actualidad.php:23
 msgid "Próximas actividades"

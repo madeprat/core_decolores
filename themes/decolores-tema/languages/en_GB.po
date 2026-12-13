@@ -1,7 +1,8 @@
 msgid ""
 msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: functions.php:80
+#: functions.php:83
+#: inc/Novedades.php:37
 msgid "De Colores"
 msgstr "De Colores"
 
@@ -248,27 +249,59 @@ msgstr "Could not make the home page in %1$s: %2$s"
 msgid "Portada en %s hecha."
 msgstr "Home page in %s done."
 
-#: inc/Configurador.php:538
+#: inc/Configurador.php:539
 msgid "Menú «%s» listo: asígnalo a la cabecera de su idioma en Apariencia → Menús → Gestionar ubicaciones."
 msgstr "Menu “%s” ready: assign it to its language’s header in Appearance → Menus → Manage locations."
 
-#: inc/Configurador.php:578
+#: inc/Configurador.php:579
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "Could not create the “Principal” menu."
 
-#: inc/Configurador.php:581
+#: inc/Configurador.php:582
 msgid "Menú «Principal» creado."
 msgstr "“Principal” menu created."
 
-#: inc/Configurador.php:615
+#: inc/Configurador.php:617
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d section added to the “%2$s” menu."
 msgstr[1] "%1$d sections added to the “%2$s” menu."
 
-#: inc/Configurador.php:624
+#: inc/Configurador.php:626
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menu “%s” placed in the header."
+
+#: inc/Novedades.php:53
+msgid "Mostrar la franja de novedades bajo el menú"
+msgstr "Show the news strip below the menu"
+
+#: inc/Novedades.php:54
+msgid "Pasan el Cursillo en marcha, la próxima actividad y las últimas noticias."
+msgstr "It shows the Cursillo in progress, the next activity and the latest news."
+
+#: inc/Novedades.php:80
+msgid "Novedades"
+msgstr "News"
+
+#: inc/Novedades.php:117
+msgid "Destacado"
+msgstr "Featured"
+
+#: inc/Novedades.php:145
+msgid "Ahora"
+msgstr "Now"
+
+#: inc/Novedades.php:146
+msgid "Está en marcha. ¡Reza por quienes lo viven!"
+msgstr "It is under way. Pray for those taking part!"
+
+#: inc/Novedades.php:160
+msgid "Próximamente"
+msgstr "Coming up"
+
+#: inc/Novedades.php:187
+msgid "Noticia"
+msgstr "News"
 
 #: patterns/seccion-actualidad.php:23
 msgid "Próximas actividades"
