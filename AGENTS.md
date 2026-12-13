@@ -18,16 +18,16 @@ Lo decidido no se vuelve a preguntar.
 
 | Documento | Se actualiza | Cuándo |
 |---|---|---|
-| `docs/ESTADO.md` | Siempre | Al cerrar cada entrega o versión. Una página como máximo |
-| `docs/DECISIONES.md` | Si se decide algo | En el momento: la decisión vigente arriba y una línea en el registro |
-| `docs/PRODUCTO.md` | Si cambia qué se construye | Al cambiar el alcance, una pieza o su estado (apartados 5, 6 y 9) |
+| `docs/ESTADO.md` | Siempre | Al cerrar cada entrega o versión. Una página como máximo. Es el único sitio con versiones y acciones pendientes |
+| `docs/DECISIONES.md` | Si se decide algo | En el momento: la decisión vigente arriba y una línea en el registro. Solo decisiones: lo que trae cada versión va en su changelog |
+| `docs/PRODUCTO.md` | Si cambia qué se construye | Al cambiar el alcance, una pieza o la entrega en que está (apartados 5, 6 y 9). Sin números de versión |
 | `docs/MANUAL_GESTOR.md` | Si cambia lo que hace una persona en el panel | Con la versión que lo cambia |
 | `docs/RUNBOOK.md` | Si cambia la instalación o los datos que guarda un plugin | Con la versión que lo cambia |
 | `docs/METODO_MADE_WORDPRESS.md` | Solo si cambia la forma de trabajar | Con aprobación de Made |
 | `docs/historico/` | Nunca | Son fotos de un momento: diagnóstico inicial y guías de partida |
 | `CHANGELOG.md` y `readme.txt` del plugin | Con cada versión | Junto con la cabecera y la constante de versión |
 
-No se crean documentos nuevos en `docs/` sin necesidad: lo nuevo va en uno de los anteriores. Antes de cerrar una entrega se comprueba que los documentos que se han tocado no se contradicen entre sí.
+No se crean documentos nuevos en `docs/` sin necesidad: lo nuevo va en uno de los anteriores. Cada dato vive en un solo documento. Al cerrar una entrega se releen enteros `ESTADO.md` y los documentos tocados, no solo la línea cambiada, y se comprueba que no se contradicen entre sí ni repiten lo que ya está hecho.
 
 ## Reglas
 

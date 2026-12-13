@@ -5,7 +5,7 @@ Description:       Tema hijo de Kadence para las webs de los Secretariados de Cu
 Author:            Madelaine Rosalía Castro Taks
 Author URI:        https://prat-cas.com
 Template:          kadence
-Version:           0.16.0
+Version:           0.17.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -305,6 +305,9 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .dc-tarjeta .dc-mas {
+	color: var(--dc-azul);
+	text-decoration: underline;
+	text-underline-offset: 3px;
 	margin-top: auto !important;
 	padding-bottom: 22px;
 	font-size: 15px !important;
@@ -989,10 +992,76 @@ body:not(.home) .single-content > .decolores-mundo {
 	}
 }
 
-/* Botones bajo la cuenta atrás del próximo Cursillo */
-.dc-botones-centro {
+/* Acciones de la tarjeta del próximo Cursillo (decolores/proximo-cursillo.php) */
+.decolores-proximo .dc-proximo-acciones {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
-	margin-top: 24px !important;
+	gap: 12px;
+	margin: 0 !important;
+}
+
+.decolores-proximo.decolores-proximo .dc-boton-inscribirme,
+.decolores-proximo.decolores-proximo .dc-boton-inscribirme:visited {
+	background: var(--dc-dorado) !important;
+	color: #1d2733 !important;
+}
+
+.decolores-proximo.decolores-proximo .dc-boton-inscribirme:hover,
+.decolores-proximo.decolores-proximo .dc-boton-inscribirme:focus-visible {
+	background: #e0a640 !important;
+}
+
+.decolores-proximo.decolores-proximo .dc-boton-info,
+.decolores-proximo.decolores-proximo .dc-boton-info:visited {
+	background: transparent !important;
+	color: var(--dc-azul) !important;
+	box-shadow: inset 0 0 0 2px var(--dc-azul) !important;
+}
+
+.decolores-proximo.tiene-imagen.tiene-imagen .dc-boton-info,
+.decolores-proximo.tiene-imagen.tiene-imagen .dc-boton-info:visited {
+	background: transparent !important;
+	color: #fff !important;
+	box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85) !important;
+}
+
+.decolores-proximo.decolores-proximo .dc-boton-info:hover,
+.decolores-proximo.decolores-proximo .dc-boton-info:focus-visible {
+	background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Fecha en recuadro también sobre la foto de cada actividad, como en la lista de Cursillos */
+.decolores-evento .dc-con-fecha {
+	position: relative;
+	display: block;
+}
+
+.decolores-evento .dc-fecha {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 58px;
+	padding: 6px 8px;
+	border-radius: 10px;
+	background: var(--decolores-principal, #1e3663);
+	color: #fff;
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	line-height: 1.1;
+	text-transform: uppercase;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.decolores-evento .dc-fecha b {
+	font-size: 22px;
+	letter-spacing: 0;
 }
 
 /* Ultreya y Escuela, explicadas */

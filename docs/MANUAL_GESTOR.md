@@ -76,7 +76,7 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 ## La portada
 
-La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una.
+La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una. La tarjeta del próximo Cursillo lleva **Quiero inscribirme**, que baja al recuadro de inscripción (teléfono, WhatsApp y correo de **Eventos → De Colores**).
 
 **El pie de la web** es igual en todas las páginas: contacto de la diócesis, enlaces («Descubre» y «Vida de comunidad») y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente; el copyright y los enlaces legales de debajo se cambian en **Apariencia → Personalizar → Pie de página**.
 

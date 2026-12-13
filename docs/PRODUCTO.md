@@ -1,6 +1,6 @@
 # De Colores Digital · Descripción del producto
 
-**Actualizado el 13/12/2026.** Describe qué web tendrá el Secretariado de Cursillos de Cristiandad de Valencia cuando terminen las entregas previstas, de qué piezas está hecha y en qué estado está cada una. Es la referencia del producto: el método de trabajo está en `METODO_MADE_WORDPRESS.md`, las decisiones en `DECISIONES.md` y el avance en `ESTADO.md`.
+**Actualizado el 13/12/2026.** Describe qué web tendrá el Secretariado de Cursillos de Cristiandad de Valencia cuando terminen las entregas previstas, de qué piezas está hecha y en qué entrega se construye cada una. Es la referencia del producto: el método de trabajo está en `METODO_MADE_WORDPRESS.md`, las decisiones en `DECISIONES.md` y el avance, con las versiones, en `ESTADO.md`.
 
 ## 1. Qué es
 
@@ -38,8 +38,6 @@ Navegación decidida en D-15, en **castellano, valenciano e inglés** (D-13). La
 | **Actualidad** | Calendario completo y noticias | Automático; noticias solo cuando las haya | Calendario, Noticias, Entradas |
 | Pie | Colabora, Contacto, páginas legales | Texto fijo | Colabora, Contacto, Política de cookies (UE), Política de privacidad, Protección de datos en formularios |
 
-Sobran **Pago de entradas** y **Pedido completado** (las creó el plugin Event Tickets al instalarlo en la réplica) ; **Avisos** (borrador de Elementor sin publicar) ya está en la papelera.
-
 Tema: hijo de Kadence (D-16). **La portada es una sola página larga con todas las secciones** y menú fijo con enlaces a cada una (D-18); los textos largos siguen en sus páginas, enlazados con «Leer más». Traducción: Polylang gratuito (D-13).
 
 Cada Cursillo y cada actividad tiene **su propia página**:
@@ -66,13 +64,13 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | Pieza | Qué es | Estado |
 |---|---|---|
 | **WordPress** | Gestor de contenidos, en el hosting del Secretariado | En uso |
-| **The Events Calendar** (gratuito) | Base de los eventos: calendario, lugares, organizadores, suscripción | Instalado en la réplica (D-10) |
-| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.15.1 construida; 0.14.1 instalada en la réplica |
+| **The Events Calendar** (gratuito) | Base de los eventos: calendario, lugares, organizadores, suscripción | En uso (D-10) |
+| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | E1: construido |
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
-| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.16.0 construida (franja de novedades, noticia destacada, pie único con contacto y enlaces; el asistente monta también la página «Palancas» y los menús por idioma); 0.14.2 activa en la réplica con la portada en los tres idiomas |
-| **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): instalado en la réplica, portada y páginas principales en los tres idiomas |
-| **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios y mural | E3 (D-21): v0.5.0 construida, en pruebas en la réplica |
-| **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): v0.3.1 construida, en pruebas en la réplica |
+| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | E2: construido |
+| **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): en uso |
+| **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios y mural | E3 (D-21): construido |
+| **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): construido |
 | **Redes** | Publicación en Facebook e Instagram y canal de WhatsApp | E4 |
 | **Inscripción** | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | E5 |
 | **Asistente** | Bot de ayuda que responde con el contenido de la web | E6 |
@@ -82,22 +80,22 @@ Reglas de las piezas propias: los datos viven en los plugins y el tema solo pres
 
 ## 6. Qué ya funciona
 
-En `decolores-actividades` (0.14.1 instalada en la réplica; 0.15.1 construida, igual en funciones):
+En `decolores-actividades`:
 
 - **Cursillos automáticos:** sincronización diaria con el servicio nacional, con altas, cambios y anulaciones; organizador por diócesis; casa habitual, imagen y resumen automáticos.
 - **Página de evento** para Cursillos y actividades, con compartir, cuenta atrás, «Cómo llegar», contacto, «Añadir a mi calendario» y siguientes eventos.
 - **Bloque «Próximo Cursillo»** con cuenta atrás, para la portada.
-- **Bloque «Próximas actividades»**, para la portada y Postcursillo (0.9.0).
-- **Bloque «Próximos Cursillos»** y datos de la diócesis para el tema (0.11.0).
-- **Traducciones** al valenciano y al inglés de todo el plugin y del tema, y textos de los ajustes traducibles con Polylang (0.10.0).
+- **Bloque «Próximas actividades»**, para la portada y Postcursillo.
+- **Bloque «Próximos Cursillos»** y datos de la diócesis para el tema.
+- **Traducciones** al valenciano y al inglés de todo el plugin y del tema, y textos de los ajustes traducibles con Polylang.
 - **Cursillos en otras diócesis:** lista de toda España con filtros y contacto de cada Secretariado.
 - **Calendario de suscripción** de todos los Cursillos para Google Calendar, iPhone y Outlook.
 - **Programación desde Excel:** subir, ver qué cambia, confirmar; descargar la programación actual para corregirla.
-
-En `decolores-tema` (0.16.0): portada de una página con su asistente (portada, «Leer más», menú con el botón «Palancas» y banderas, idiomas), franja de novedades bajo el menú, noticia destacada en la bienvenida, pie único con contacto y enlaces, y diseño común de páginas interiores y noticias.
-
-En `decolores-mundo` (0.5.0) y `decolores-palancas` (0.3.1): página «Palancas» con el globo de los Cursillos, palancas al momento para los de la diócesis, mural, próximos Cursillos, y cartas de palanca anónimas por número de participante.
 - **Kit para redes:** imagen para publicación y para estados, y texto con el enlace, de cada evento.
+
+En `decolores-tema`: portada de una página con su asistente (portada, «Leer más», menú con el botón «Palancas» y banderas, idiomas), franja de novedades bajo el menú, noticia destacada en la bienvenida, pie único con contacto y enlaces, y diseño común de páginas interiores y noticias.
+
+En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo de los Cursillos, palancas al momento para los de la diócesis, mural, próximos Cursillos, y cartas de palanca anónimas por número de participante.
 
 ## 7. Origen de las ideas
 
@@ -142,7 +140,7 @@ En `decolores-mundo` (0.5.0) y `decolores-palancas` (0.3.1): página «Palancas�
 | Entrega | Resultado | Estado |
 |---|---|---|
 | E0 · Cimientos | Método, diagnóstico, repositorio, CI y empaquetado | Hecha |
-| E1 · Cursillos y actividades | Todo lo del apartado 6 | Construida; validación en la réplica |
+| E1 · Cursillos y actividades | Lo de `decolores-actividades` del apartado 6 | Hecha en la réplica |
 | E2 · Tema | La web completa con el mapa del sitio, en tres idiomas, sin OceanWP ni Elementor | Hecha en la réplica |
 | E3 · Palancas | «El mundo está de Cursillo» y cartas de palanca anónimas | Construida; validación en la réplica |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |

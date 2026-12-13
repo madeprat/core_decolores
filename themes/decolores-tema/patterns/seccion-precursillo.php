@@ -32,7 +32,7 @@ $dc_tarjeta = static function ( string $foto, string $titulo, string $texto, str
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"dc-mas"} -->
-<p class="dc-mas"><a href="<?php echo esc_url( enlace_pagina( $clave ) ); ?>"><?php esc_html_e( 'Leer más →', 'decolores' ); ?></a></p>
+<p class="dc-mas" aria-hidden="true"><?php esc_html_e( 'Leer más →', 'decolores' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 	<?php

@@ -6,13 +6,28 @@ msgstr "Project-Id-Version: decolores\nMIME-Version: 1.0\nContent-Type: text/pla
 msgid "De Colores"
 msgstr ""
 
+#: decolores/proximas-actividades.php:33
+msgid "No hay actividades programadas en las próximas semanas."
+msgstr ""
+
+#: decolores/proximas-actividades.php:36
+msgid "Ver el calendario"
+msgstr ""
+
+#: decolores/proximo-cursillo.php:36
+msgid "Quiero inscribirme"
+msgstr ""
+
+#: decolores/proximo-cursillo.php:37
+msgid "Toda la información"
+msgstr ""
+
 #: inc/Configurador.php:49
 msgid "El Movimiento («Conoce el Movimiento»)"
 msgstr ""
 
 #: inc/Configurador.php:50
 #: patterns/seccion-bienvenida.php:40
-#: patterns/seccion-proximo.php:24
 msgid "Qué es un Cursillo"
 msgstr ""
 
@@ -69,7 +84,7 @@ msgid "Noticias"
 msgstr ""
 
 #: inc/Configurador.php:73
-#: inc/Pie.php:57
+#: inc/Pie.php:61
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
 msgstr ""
@@ -158,7 +173,7 @@ msgid "— Ninguna: lleva a la sección —"
 msgstr ""
 
 #: inc/Configurador.php:260
-#: inc/Pie.php:62
+#: inc/Pie.php:66
 msgid "Palancas"
 msgstr ""
 
@@ -318,41 +333,41 @@ msgstr ""
 msgid "Noticia"
 msgstr ""
 
-#: inc/Pie.php:58
+#: inc/Pie.php:62
 msgid "Próximos Cursillos"
 msgstr ""
 
-#: inc/Pie.php:65
+#: inc/Pie.php:69
 msgid "Ultreyas"
 msgstr ""
 
-#: inc/Pie.php:66
+#: inc/Pie.php:70
 msgid "Escuela"
 msgstr ""
 
-#: inc/Pie.php:67
+#: inc/Pie.php:71
 msgid "Calendario"
 msgstr ""
 
-#: inc/Pie.php:74
+#: inc/Pie.php:78
 #: patterns/seccion-bienvenida.php:27
 msgid "Cursillos de Cristiandad"
 msgstr ""
 
-#: inc/Pie.php:76
+#: inc/Pie.php:80
 #: patterns/seccion-bienvenida.php:19
 msgid "Diócesis de %s"
 msgstr ""
 
-#: inc/Pie.php:87
+#: inc/Pie.php:91
 msgid "Descubre"
 msgstr ""
 
-#: inc/Pie.php:88
+#: inc/Pie.php:92
 msgid "Vida de comunidad"
 msgstr ""
 
-#: inc/Pie.php:91
+#: inc/Pie.php:95
 #: patterns/seccion-contacto.php:56
 msgid "Síguenos"
 msgstr ""
@@ -496,10 +511,6 @@ msgstr ""
 
 #: patterns/seccion-precursillo.php:105
 msgid "Escribir un correo"
-msgstr ""
-
-#: patterns/seccion-proximo.php:20
-msgid "Quiero inscribirme"
 msgstr ""
 
 #: patterns/seccion-tripode.php:42
