@@ -15,6 +15,7 @@ msgstr ""
 #: includes/Panel.php:39
 #: includes/Panel.php:40
 #: includes/Panel.php:133
+#: templates/cartas-palanca.php:14
 msgid "Cartas de palanca"
 msgstr ""
 
@@ -135,7 +136,7 @@ msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí los que se pub
 msgstr ""
 
 #: includes/Panel.php:158
-#: templates/cartas-palanca.php:32
+#: templates/cartas-palanca.php:34
 msgid "Cursillo"
 msgstr ""
 
@@ -210,55 +211,59 @@ msgid "Borrar las cartas de %s"
 msgstr ""
 
 #: templates/cartas-palanca.php:15
+msgid "Escribe una carta a quienes viven un Cursillo de nuestra diócesis: a un participante por su número, nunca por su nombre, o a todos. La recibirán impresa durante el Cursillo."
+msgstr ""
+
+#: templates/cartas-palanca.php:17
 msgid "Tu carta ha llegado. La Intendencia la imprimirá y la entregará durante el Cursillo. ¡De Colores!"
 msgstr ""
 
-#: templates/cartas-palanca.php:19
-msgid "Ahora mismo no hay ningún Cursillo abierto a cartas de palanca. Se abren unos días antes de cada Cursillo."
+#: templates/cartas-palanca.php:21
+msgid "Las cartas se abren unos días antes de cada Cursillo de nuestra diócesis. Ahora mismo no hay ninguno abierto: vuelve a esta página cuando se acerque el próximo."
 msgstr ""
 
-#: templates/cartas-palanca.php:28
+#: templates/cartas-palanca.php:30
 msgid "Deja este campo vacío"
 msgstr ""
 
-#: templates/cartas-palanca.php:41
+#: templates/cartas-palanca.php:43
 msgid "Código del Cursillo"
 msgstr ""
 
-#: templates/cartas-palanca.php:43
+#: templates/cartas-palanca.php:45
 msgid "Lo da a conocer el Secretariado en la Ultreya, junto con la lista de números."
 msgstr ""
 
-#: templates/cartas-palanca.php:47
+#: templates/cartas-palanca.php:49
 msgid "Para"
 msgstr ""
 
-#: templates/cartas-palanca.php:50
+#: templates/cartas-palanca.php:52
 msgid "Todos los participantes"
 msgstr ""
 
-#: templates/cartas-palanca.php:55
+#: templates/cartas-palanca.php:57
 #: templates/imprimir.php:56
 msgid "Participante nº %d"
 msgstr ""
 
-#: templates/cartas-palanca.php:60
+#: templates/cartas-palanca.php:62
 msgid "Cada participante tiene un número. Aquí nunca aparece su nombre."
 msgstr ""
 
-#: templates/cartas-palanca.php:64
+#: templates/cartas-palanca.php:66
 msgid "Tu carta"
 msgstr ""
 
-#: templates/cartas-palanca.php:66
+#: templates/cartas-palanca.php:68
 msgid "Fírmala al final como quieras: con tu nombre, tus iniciales o «Un hermano en Cristo»."
 msgstr ""
 
-#: templates/cartas-palanca.php:72
+#: templates/cartas-palanca.php:74
 msgid "Solo guardamos el texto de la carta y el número al que va. No guardamos tu nombre, tu correo ni tu dirección IP. La leen únicamente quienes la imprimen, y se borra %d días después del Cursillo."
 msgstr ""
 
-#: templates/cartas-palanca.php:76
+#: templates/cartas-palanca.php:78
 msgid "Enviar la carta"
 msgstr ""
 

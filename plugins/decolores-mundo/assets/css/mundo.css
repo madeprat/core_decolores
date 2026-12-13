@@ -1,112 +1,284 @@
-/* «El mundo está de Cursillo» */
+/* «El mundo está de Cursillo»: página clara, con el fondo oscuro solo en el globo. */
 .decolores-mundo {
-	--dm-fondo: #0a1430;
-	--dm-tinta: #eef2fb;
-	--dm-suave: #a9b6d3;
-	--dm-borde: rgba(255, 255, 255, 0.12);
+	--dm-azul: #1e3663;
 	--dm-dorado: #c88a28;
+	--dm-dorado-oscuro: #9a6614;
+	--dm-texto: #1f2a37;
+	--dm-suave: #4f5b6b;
+	--dm-borde: #e1e6ee;
+	--dm-claro: #f5f7fb;
+	--dm-noche: #0b1633;
+	--dm-noche-tinta: #eef2fb;
+	--dm-noche-suave: #c3cde3;
+	--dm-noche-borde: rgba(255, 255, 255, 0.16);
 	box-sizing: border-box;
 	position: relative;
-	margin: 0 auto 48px;
-	padding: clamp(28px, 4vw, 56px) clamp(16px, 3vw, 40px);
-	border-radius: 24px;
-	background:
-		radial-gradient(1200px 500px at 70% -10%, rgba(107, 163, 214, 0.22), transparent 60%),
-		radial-gradient(900px 400px at 0% 110%, rgba(200, 138, 40, 0.14), transparent 60%),
-		var(--dm-fondo);
-	color: var(--dm-tinta);
-	font-size: 16px;
-	line-height: 1.55;
-	overflow: hidden;
+	margin: 0 auto 56px;
+	color: var(--dm-texto);
+	font-size: 17px;
+	line-height: 1.6;
 	/* Se adapta al ancho que le dé el tema, no al de la pantalla. */
 	container-type: inline-size;
-}
-
-.decolores-mundo::before {
-	content: "";
-	position: absolute;
-	inset: 0 0 auto;
-	height: 4px;
-	background: linear-gradient(90deg, #e0533d, #f08a2c, #f4c430, #4caf6a, #3d8bd9, #8e5cc9);
 }
 
 .decolores-mundo *,
 .decolores-mundo *::before,
 .decolores-mundo *::after {
-	box-sizing: inherit;
+	box-sizing: border-box;
 }
 
 .decolores-mundo p,
-.decolores-mundo h3 {
+.decolores-mundo h2,
+.decolores-mundo h3,
+.decolores-mundo h4 {
 	margin: 0;
 }
 
-.decolores-mundo .dm-cabecera {
-	max-width: 760px;
-	margin-bottom: 24px;
+/* Botones y enlaces */
+.decolores-mundo .dm-boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 10px 22px;
+	border: 2px solid var(--dm-dorado);
+	border-radius: 999px;
+	background: var(--dm-dorado);
+	color: #fff !important;
+	font: inherit;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: background 0.2s, border-color 0.2s;
 }
 
-.decolores-mundo .dm-etiqueta {
-	color: var(--dm-dorado);
-	font-size: clamp(28px, 4vw, 44px);
-	font-weight: 800;
+.decolores-mundo .dm-boton:hover,
+.decolores-mundo .dm-boton:focus-visible {
+	border-color: var(--dm-dorado-oscuro);
+	background: var(--dm-dorado-oscuro);
+}
+
+.decolores-mundo .dm-boton--grande {
+	min-height: 56px;
+	padding: 14px 32px;
+	font-size: 18px;
+	box-shadow: 0 8px 22px rgba(200, 138, 40, 0.32);
+}
+
+.decolores-mundo .dm-boton--claro {
+	border-color: var(--dm-azul);
+	background: transparent;
+	color: var(--dm-azul) !important;
+}
+
+.decolores-mundo .dm-boton--claro:hover,
+.decolores-mundo .dm-boton--claro:focus-visible {
+	border-color: var(--dm-azul);
+	background: var(--dm-azul);
+	color: #fff !important;
+}
+
+.decolores-mundo .dm-boton[disabled] {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.decolores-mundo .dm-enlace {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--dm-azul);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+.decolores-mundo .dm-nota {
+	color: var(--dm-suave);
+	font-size: 15px;
+}
+
+.decolores-mundo :focus-visible {
+	outline: 3px solid var(--dm-dorado);
+	outline-offset: 2px;
+}
+
+/* 0. Cabecera */
+.decolores-mundo .dm-cabecera {
+	max-width: 780px;
+	margin: 0 auto 56px;
+	text-align: center;
+}
+
+.decolores-mundo .dm-titulo {
+	margin: 8px 0 14px;
+	color: var(--dm-azul);
+	font-size: clamp(32px, 5cqi, 46px);
 	line-height: 1.1;
-	letter-spacing: -0.01em;
 }
 
 .decolores-mundo .dm-intro {
-	margin-top: 10px;
-	color: var(--dm-suave);
-	font-size: 17px;
+	color: var(--dm-texto);
+	font-size: 19px;
 }
 
-/* Cifras */
+.decolores-mundo .dm-cta {
+	margin: 28px 0 14px;
+}
+
+.decolores-mundo .dm-que-es {
+	max-width: 620px;
+	margin: 0 auto;
+	color: var(--dm-suave);
+	font-size: 15px;
+}
+
 .decolores-mundo .dm-cifras {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 12px;
-	margin-bottom: 20px;
+	justify-content: center;
+	gap: 6px 12px;
+	margin-top: 22px;
+	color: var(--dm-suave);
+	font-size: 16px;
 }
 
-.decolores-mundo .dm-cifra {
-	min-width: 150px;
-	padding: 12px 18px;
+.decolores-mundo .dm-cifra strong {
+	color: var(--dm-azul);
+	font-size: 20px;
+}
+
+.decolores-mundo .dm-cifra.is-ahora strong {
+	color: #c43d28;
+}
+
+.decolores-mundo .dm-cifra.is-palancas strong {
+	color: var(--dm-dorado-oscuro);
+}
+
+.decolores-mundo .dm-cifras__sep {
+	color: var(--dm-borde);
+}
+
+/* Secciones claras */
+.decolores-mundo .dm-seccion {
+	margin: 0 0 56px;
+}
+
+.decolores-mundo .dm-seccion__cabecera {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin-bottom: 18px;
+}
+
+.decolores-mundo .dm-seccion__titulo {
+	margin-bottom: 18px;
+	color: var(--dm-azul);
+	font-size: 28px;
+	line-height: 1.2;
+}
+
+.decolores-mundo .dm-seccion__cabecera .dm-seccion__titulo {
+	margin: 0;
+}
+
+/* 1. De Cursillo ahora */
+.decolores-mundo .dm-tarjetas {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 16px;
+}
+
+.decolores-mundo .dm-tarjetas > .dm-nota {
+	grid-column: 1 / -1;
+}
+
+.decolores-mundo .dm-cursillo {
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
 	border: 1px solid var(--dm-borde);
-	border-top: 3px solid #6ba3d6;
-	border-radius: 14px;
-	background: rgba(255, 255, 255, 0.04);
+	border-top: 5px solid var(--dm-punto);
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 6px 18px rgba(30, 54, 99, 0.07);
 }
 
-.decolores-mundo .dm-cifra.is-ahora { border-top-color: #e0533d; }
-.decolores-mundo .dm-cifra.is-palancas { border-top-color: var(--dm-dorado); }
-
-.decolores-mundo .dm-cifra__valor {
-	display: block;
-	font-size: 30px;
-	font-weight: 800;
-	line-height: 1.1;
-}
-
-.decolores-mundo .dm-cifra__texto {
+.decolores-mundo .dm-cursillo__estado {
 	color: var(--dm-suave);
 	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	letter-spacing: 0.06em;
 }
 
-/* Escena: globo + panel */
+.decolores-mundo .dm-cursillo.is-ahora .dm-cursillo__estado {
+	color: #c43d28;
+}
+
+.decolores-mundo .dm-cursillo.is-propio .dm-cursillo__estado {
+	color: var(--dm-dorado-oscuro);
+}
+
+.decolores-mundo .dm-cursillo__diocesis {
+	margin-top: 4px;
+	color: var(--dm-azul);
+	font-size: 22px;
+	line-height: 1.25;
+}
+
+.decolores-mundo .dm-cursillo__datos {
+	margin-top: 4px;
+	color: var(--dm-suave);
+	font-size: 15px;
+}
+
+.decolores-mundo .dm-cursillo__palancas {
+	margin-top: 8px;
+	color: var(--dm-dorado-oscuro);
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.decolores-mundo .dm-cursillo__accion {
+	margin-top: auto;
+	padding-top: 16px;
+}
+
+.decolores-mundo .dm-cursillo__accion .dm-boton {
+	width: 100%;
+}
+
+.decolores-mundo .dm-nota--diocesis {
+	margin-top: 16px;
+}
+
+/* 2. El globo */
 .decolores-mundo .dm-escena {
+	position: relative;
 	display: grid;
-	grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
-	gap: 20px;
-	align-items: stretch;
+	grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+	gap: 24px;
+	margin: 0 0 56px;
+	padding: 24px;
+	border-radius: 24px;
+	background:
+		radial-gradient(900px 420px at 30% 0%, rgba(107, 163, 214, 0.28), transparent 65%),
+		var(--dm-noche);
+	color: var(--dm-noche-tinta);
 }
 
 .decolores-mundo .dm-marco {
 	position: relative;
-	min-height: 520px;
-	border-radius: 20px;
-	background: radial-gradient(circle at 50% 50%, rgba(107, 163, 214, 0.12), transparent 65%);
+	min-height: 560px;
 }
 
 .decolores-mundo .dm-globo {
@@ -119,144 +291,180 @@
 	cursor: grabbing;
 }
 
+/* La textura nocturna, más clara: se distinguen los continentes. */
+.decolores-mundo .dm-globo canvas {
+	filter: brightness(2.1) saturate(1.2);
+}
+
 .decolores-mundo .dm-leyenda {
 	position: absolute;
-	left: 12px;
-	bottom: 12px;
+	left: 0;
+	bottom: 0;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px 14px;
+	gap: 6px 16px;
 	margin: 0;
-	padding: 8px 12px;
-	border-radius: 12px;
-	background: rgba(10, 20, 48, 0.7);
-	font-size: 13px;
+	padding: 8px 14px;
+	border-radius: 999px;
+	background: rgba(11, 22, 51, 0.78);
+	color: var(--dm-noche-tinta);
+	font-size: 14px;
 	list-style: none;
 }
 
 .decolores-mundo .dm-leyenda li {
 	display: flex;
 	align-items: center;
-	gap: 6px;
+	gap: 7px;
 	margin: 0;
 }
 
 .decolores-mundo .dm-leyenda li::before,
-.decolores-mundo .dm-fila::before {
+.decolores-mundo .dm-item::before {
 	content: "";
 	flex: none;
-	width: 10px;
-	height: 10px;
+	width: 11px;
+	height: 11px;
 	border-radius: 50%;
 	background: var(--dm-punto);
-	box-shadow: 0 0 10px var(--dm-punto);
 }
 
-.decolores-mundo .dm-etiqueta-globo {
-	padding: 6px 10px;
-	border-radius: 8px;
-	background: rgba(10, 20, 48, 0.92);
-	color: #fff;
-	font: 13px/1.4 system-ui, sans-serif;
+.decolores-mundo .dm-herramientas {
+	position: absolute;
+	top: 0;
+	right: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
 }
 
-.decolores-mundo .dm-etiqueta-globo strong,
-.decolores-mundo .dm-etiqueta-globo span {
-	display: block;
+.decolores-mundo .dm-herramienta {
+	width: 42px;
+	height: 42px;
+	border: 1px solid var(--dm-noche-borde);
+	border-radius: 50%;
+	background: rgba(11, 22, 51, 0.8);
+	color: var(--dm-noche-tinta);
+	font-size: 19px;
+	line-height: 1;
+	cursor: pointer;
 }
 
-/* Panel */
-.decolores-mundo .dm-panel {
-	max-height: 560px;
-	padding: 18px;
-	overflow-y: auto;
-	border: 1px solid var(--dm-borde);
-	border-radius: 20px;
-	background: rgba(255, 255, 255, 0.04);
+.decolores-mundo .dm-herramienta:hover,
+.decolores-mundo .dm-herramienta:focus-visible {
+	background: rgba(255, 255, 255, 0.16);
 }
 
-.decolores-mundo .dm-panel__ayuda,
-.decolores-mundo .dm-nota,
-.decolores-mundo .dm-privacidad {
-	color: var(--dm-suave);
-	font-size: 14px;
+.decolores-mundo .dm-herramienta.is-activa {
+	border-color: var(--dm-dorado);
+	color: #f2c879;
 }
 
-.decolores-mundo .dm-panel__titulo {
-	margin: 18px 0 8px;
-	color: var(--dm-suave);
-	font-size: 12px;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+.decolores-mundo .dm-opciones {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 3;
 }
 
-.decolores-mundo .dm-panel__titulo.is-ahora {
-	color: #ff8a73;
-}
-
-.decolores-mundo .dm-fila {
-	display: grid;
-	grid-template-columns: 10px 1fr;
-	column-gap: 10px;
-	align-items: center;
-	width: 100%;
-	margin: 0 0 6px;
-	padding: 10px 12px;
-	border: 1px solid transparent;
-	border-radius: 12px;
-	background: rgba(255, 255, 255, 0.04);
-	color: var(--dm-tinta);
+.decolores-mundo .dm-opciones__boton {
+	padding: 9px 16px;
+	border: 1px solid var(--dm-noche-borde);
+	border-radius: 999px;
+	background: rgba(11, 22, 51, 0.8);
+	color: var(--dm-noche-tinta);
 	font: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.decolores-mundo .dm-opciones__boton::after {
+	content: " ▾";
+}
+
+.decolores-mundo .dm-opciones__menu {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	display: flex;
+	flex-direction: column;
+	min-width: 230px;
+	padding: 6px;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.decolores-mundo .dm-opciones__menu[hidden] {
+	display: none;
+}
+
+.decolores-mundo .dm-opcion {
+	padding: 10px 14px;
+	border: 0;
+	border-radius: 10px;
+	background: none;
+	color: var(--dm-texto);
+	font: inherit;
+	font-size: 15px;
 	text-align: left;
 	cursor: pointer;
 }
 
-.decolores-mundo .dm-fila:hover,
-.decolores-mundo .dm-fila:focus-visible {
-	border-color: var(--dm-borde);
-	background: rgba(255, 255, 255, 0.08);
+.decolores-mundo .dm-opcion:hover,
+.decolores-mundo .dm-opcion:focus-visible {
+	background: var(--dm-claro);
 }
 
-.decolores-mundo .dm-fila__diocesis {
-	font-weight: 700;
+/* Ficha del Cursillo elegido */
+.decolores-mundo .dm-detalle {
+	align-self: center;
 }
 
-.decolores-mundo .dm-fila__detalle {
-	grid-column: 2;
-	color: var(--dm-suave);
-	font-size: 13px;
+.decolores-mundo .dm-detalle__ayuda {
+	color: var(--dm-noche-tinta);
+	font-size: 19px;
+	line-height: 1.5;
+}
+
+.decolores-mundo .dm-detalle__ayuda--suave {
+	margin-top: 14px;
+	color: var(--dm-noche-suave);
+	font-size: 15px;
 }
 
 .decolores-mundo .dm-volver {
-	margin-bottom: 12px;
+	margin-bottom: 10px;
 	padding: 0;
 	border: 0;
 	background: none;
-	color: var(--dm-suave);
+	color: var(--dm-noche-suave);
 	font: inherit;
-	font-size: 14px;
+	font-size: 15px;
 	cursor: pointer;
 }
 
 .decolores-mundo .dm-tarjeta {
-	padding: 18px;
-	border-top: 4px solid var(--dm-punto);
-	border-radius: 16px;
-	background: rgba(255, 255, 255, 0.06);
+	padding: 22px;
+	border-top: 5px solid var(--dm-punto);
+	border-radius: 18px;
+	background: #fff;
+	color: var(--dm-texto);
 }
 
 .decolores-mundo .dm-tarjeta__estado {
-	color: var(--dm-punto);
-	font-size: 12px;
+	color: var(--dm-suave);
+	font-size: 13px;
 	font-weight: 700;
-	letter-spacing: 0.1em;
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
 
 .decolores-mundo .dm-tarjeta__diocesis {
 	margin-top: 4px;
-	color: #fff;
-	font-size: 24px;
+	color: var(--dm-azul);
+	font-size: 26px;
 	line-height: 1.2;
 }
 
@@ -268,23 +476,23 @@
 .decolores-mundo .dm-tipo {
 	display: inline-block;
 	margin-left: 8px;
-	padding: 1px 9px;
+	padding: 1px 10px;
+	border: 1px solid var(--dm-borde);
 	border-radius: 999px;
-	background: var(--dm-dorado);
-	color: #1f2a37;
-	font-size: 12px;
-	font-weight: 700;
-	vertical-align: 2px;
+	color: var(--dm-suave);
+	font-size: 13px;
+	font-weight: 600;
+	vertical-align: 1px;
 }
 
 .decolores-mundo .dm-tarjeta__fechas {
 	color: var(--dm-suave);
-	font-size: 14px;
+	font-size: 15px;
 }
 
 .decolores-mundo .dm-tarjeta__palancas {
 	margin-top: 8px;
-	color: var(--dm-dorado);
+	color: var(--dm-dorado-oscuro);
 	font-weight: 700;
 }
 
@@ -292,26 +500,37 @@
 	margin-top: 16px;
 }
 
+.decolores-mundo .dm-tarjeta__accion .dm-nota {
+	margin-bottom: 10px;
+}
+
+.decolores-mundo .dm-tarjeta .dm-enlace {
+	margin-top: 14px;
+}
+
 .decolores-mundo .dm-campo {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
-	margin-bottom: 12px;
+	margin-bottom: 14px;
 }
 
 .decolores-mundo .dm-campo label {
-	font-size: 14px;
-	font-weight: 600;
+	font-size: 15px;
+	font-weight: 700;
 }
 
-.decolores-mundo select {
+.decolores-mundo select,
+.decolores-mundo input[type="search"] {
 	width: 100%;
-	padding: 9px 10px;
-	border: 1px solid var(--dm-borde);
+	min-height: 46px;
+	padding: 10px 12px;
+	border: 1px solid #c9d1dd;
 	border-radius: 10px;
-	background: #142049;
-	color: var(--dm-tinta);
+	background: #fff;
+	color: var(--dm-texto);
 	font: inherit;
+	font-size: 16px;
 }
 
 .decolores-mundo .dm-trampa {
@@ -322,193 +541,33 @@
 }
 
 .decolores-mundo .dm-privacidad {
-	margin-bottom: 12px;
+	margin-bottom: 14px;
+	color: var(--dm-suave);
+	font-size: 14px;
 }
 
-.decolores-mundo .dm-boton {
-	display: inline-block;
-	margin-top: 8px;
-	padding: 11px 22px;
-	border: 0;
-	border-radius: 999px;
-	background: var(--dm-dorado);
-	color: #1f2a37 !important;
-	font: inherit;
-	font-weight: 700;
-	text-decoration: none !important;
-	cursor: pointer;
-}
-
-.decolores-mundo .dm-boton:hover,
-.decolores-mundo .dm-boton:focus-visible {
-	filter: brightness(1.1);
-}
-
-.decolores-mundo .dm-boton[disabled] {
-	opacity: 0.6;
-	cursor: wait;
+.decolores-mundo .dm-formulario .dm-boton {
+	width: 100%;
 }
 
 .decolores-mundo .dm-estado {
 	margin-top: 8px;
-	color: #ff9c8c;
-	font-size: 14px;
+	color: #b3261e;
+	font-size: 15px;
 }
 
 .decolores-mundo .dm-gracias {
-	padding: 14px;
+	padding: 14px 16px;
 	border-radius: 12px;
-	background: rgba(200, 138, 40, 0.16);
-	color: #ffd78f;
+	background: #fdf3df;
+	color: var(--dm-dorado-oscuro);
 	font-weight: 700;
 }
 
 .decolores-mundo .dm-aviso {
 	padding: 24px;
-	color: var(--dm-suave);
+	color: var(--dm-noche-suave);
 	text-align: center;
-}
-
-/* Mural */
-.decolores-mundo .dm-muro {
-	margin-top: 28px;
-}
-
-.decolores-mundo .dm-muro__titulo {
-	margin-bottom: 12px;
-	color: #fff;
-	font-size: 20px;
-}
-
-.decolores-mundo .dm-muro__lista {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-	gap: 12px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.decolores-mundo .dm-luz {
-	margin: 0;
-	padding: 14px 16px;
-	border-left: 3px solid var(--dm-luz);
-	border-radius: 12px;
-	background: rgba(255, 255, 255, 0.05);
-}
-
-.decolores-mundo .dm-luz__mensaje {
-	font-family: var(--dc-serif, Georgia, serif);
-	font-style: italic;
-}
-
-.decolores-mundo .dm-luz__ruta {
-	margin-top: 6px;
-	color: var(--dm-suave);
-	font-size: 13px;
-}
-
-/* Barra de acciones y filtros */
-.decolores-mundo .dm-barra {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	margin-bottom: 14px;
-}
-
-.decolores-mundo .dm-accion {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	padding: 8px 16px;
-	border: 1px solid var(--dm-borde);
-	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.06);
-	color: var(--dm-tinta) !important;
-	font: inherit;
-	font-size: 14px;
-	font-weight: 600;
-	text-decoration: none !important;
-	cursor: pointer;
-}
-
-.decolores-mundo .dm-accion:hover,
-.decolores-mundo .dm-accion:focus-visible {
-	background: rgba(255, 255, 255, 0.12);
-}
-
-.decolores-mundo .dm-accion.is-principal,
-.decolores-mundo .dm-accion.is-activa {
-	border-color: var(--dm-dorado);
-	background: var(--dm-dorado);
-	color: #1f2a37 !important;
-}
-
-.decolores-mundo .dm-insignia:not(:empty) {
-	min-width: 20px;
-	padding: 0 6px;
-	border-radius: 999px;
-	background: var(--dm-dorado);
-	color: #1f2a37;
-	font-size: 12px;
-	text-align: center;
-}
-
-.decolores-mundo .dm-filtros {
-	display: grid;
-	grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(140px, 1fr)) auto;
-	gap: 8px;
-	margin-bottom: 14px;
-	padding: 14px;
-	border: 1px solid var(--dm-borde);
-	border-radius: 16px;
-	background: rgba(255, 255, 255, 0.04);
-}
-
-.decolores-mundo .dm-filtros[hidden] {
-	display: none;
-}
-
-.decolores-mundo input[type="search"] {
-	width: 100%;
-	padding: 9px 12px;
-	border: 1px solid var(--dm-borde);
-	border-radius: 10px;
-	background: #142049;
-	color: var(--dm-tinta);
-	font: inherit;
-}
-
-/* Herramientas del globo */
-.decolores-mundo .dm-herramientas {
-	position: absolute;
-	top: 12px;
-	right: 12px;
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-}
-
-.decolores-mundo .dm-herramienta {
-	width: 38px;
-	height: 38px;
-	border: 1px solid var(--dm-borde);
-	border-radius: 50%;
-	background: rgba(10, 20, 48, 0.75);
-	color: var(--dm-tinta);
-	font-size: 18px;
-	line-height: 1;
-	cursor: pointer;
-}
-
-.decolores-mundo .dm-herramienta:hover,
-.decolores-mundo .dm-herramienta:focus-visible {
-	background: rgba(255, 255, 255, 0.14);
-}
-
-.decolores-mundo .dm-herramienta.is-activa {
-	border-color: var(--dm-dorado);
-	color: var(--dm-dorado);
 }
 
 /* Modo presentación */
@@ -518,10 +577,9 @@
 	bottom: 56px;
 	width: min(520px, calc(100% - 32px));
 	padding: 18px 22px;
-	border: 1px solid rgba(200, 138, 40, 0.5);
 	border-radius: 18px;
-	background: rgba(10, 20, 48, 0.88);
-	backdrop-filter: blur(6px);
+	background: rgba(255, 255, 255, 0.95);
+	color: var(--dm-texto);
 	text-align: center;
 	opacity: 0;
 	transform: translate(-50%, 16px);
@@ -535,16 +593,16 @@
 }
 
 .decolores-mundo .dm-revelacion__estado {
-	color: #ff8a73;
-	font-size: 12px;
+	color: #c43d28;
+	font-size: 13px;
 	font-weight: 700;
-	letter-spacing: 0.12em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
 
 .decolores-mundo .dm-revelacion__titulo {
 	margin: 4px 0 !important;
-	color: #fff;
+	color: var(--dm-azul);
 	font-size: 28px;
 }
 
@@ -563,17 +621,13 @@
 .decolores-mundo .dm-revelacion__origenes span {
 	padding: 2px 10px;
 	border-radius: 999px;
-	background: rgba(200, 138, 40, 0.2);
-	color: #ffd78f;
-	font-size: 13px;
+	background: #fdf3df;
+	color: var(--dm-dorado-oscuro);
+	font-size: 14px;
 }
 
-.decolores-mundo.is-presentando .dm-panel {
-	opacity: 0.85;
-}
-
-/* Pantalla completa */
-.decolores-mundo.is-pantalla {
+/* Pantalla completa: solo el globo */
+.decolores-mundo .dm-escena.is-pantalla {
 	width: 100vw;
 	height: 100vh;
 	margin: 0;
@@ -581,47 +635,19 @@
 	overflow-y: auto;
 }
 
-.decolores-mundo.is-pantalla .dm-marco {
-	min-height: 72vh;
+.decolores-mundo .dm-escena.is-pantalla .dm-marco {
+	min-height: calc(100vh - 48px);
 }
 
-.decolores-mundo .dm-fila.is-elegido {
-	border-color: var(--dm-punto);
-}
-
-.decolores-mundo .dm-enlace {
-	margin-top: 14px;
-	padding: 0;
-	border: 0;
-	background: none;
-	color: var(--dm-suave);
-	font: inherit;
-	font-size: 14px;
-	text-decoration: underline;
-	cursor: pointer;
-}
-
-/* Mural: cabecera */
-.decolores-mundo .dm-muro__cabecera {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 12px;
-	margin-bottom: 12px;
-}
-
-.decolores-mundo .dm-muro__cabecera .dm-muro__titulo {
-	margin: 0;
-}
-
+/* 3. Mural */
 .decolores-mundo .dm-directo {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	color: #ff8a73;
-	font-size: 12px;
+	color: #c43d28;
+	font-size: 13px;
 	font-weight: 800;
-	letter-spacing: 0.12em;
+	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
 
@@ -642,66 +668,142 @@
 	50% { opacity: 0.3; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.decolores-mundo .dm-directo::before { animation: none; }
-	.decolores-mundo .dm-revelacion { transition: none; }
+.decolores-mundo .dm-muro__lista {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
-/* Listado */
-.decolores-mundo .dm-listado {
-	margin-top: 32px;
+.decolores-mundo .dm-luz {
+	margin: 0;
+	padding: 16px 18px;
+	border: 1px solid var(--dm-borde);
+	border-left: 4px solid var(--dm-luz);
+	border-radius: 14px;
+	background: #fff;
 }
 
-.decolores-mundo .dm-listado__cabecera {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-end;
-	justify-content: space-between;
-	gap: 12px;
-	margin-bottom: 12px;
+.decolores-mundo .dm-luz__mensaje {
+	font-family: var(--dc-serif, Georgia, serif);
+	font-size: 17px;
+	font-style: italic;
 }
 
-.decolores-mundo .dm-listado__titulo {
-	color: #fff;
-	font-size: 20px;
+.decolores-mundo .dm-luz__ruta {
+	margin-top: 6px;
+	color: var(--dm-suave);
+	font-size: 14px;
+}
+
+/* 4. Próximos Cursillos */
+.decolores-mundo .dm-filtros {
+	display: grid;
+	grid-template-columns: minmax(200px, 2fr) repeat(2, minmax(160px, 1fr));
+	gap: 10px;
+	margin-bottom: 10px;
 }
 
 .decolores-mundo .dm-listado__lista {
-	margin: 0;
+	margin: 12px 0 0;
 	padding: 0;
 	list-style: none;
 }
 
 .decolores-mundo .dm-item {
 	display: grid;
-	grid-template-columns: 10px 1fr auto auto;
+	grid-template-columns: 11px 1fr auto auto;
 	align-items: center;
-	gap: 12px;
-	margin: 0 0 8px;
-	padding: 12px 14px;
-	border: 1px solid var(--dm-borde);
-	border-radius: 14px;
-	background: rgba(255, 255, 255, 0.04);
+	gap: 14px;
+	margin: 0;
+	padding: 14px 4px;
+	border-bottom: 1px solid var(--dm-borde);
 }
 
-.decolores-mundo .dm-item::before {
-	content: "";
-	width: 10px;
-	height: 10px;
-	border-radius: 50%;
-	background: var(--dm-punto);
-	box-shadow: 0 0 10px var(--dm-punto);
+.decolores-mundo .dm-item__info strong {
+	display: block;
+	color: var(--dm-azul);
+	font-size: 18px;
 }
 
-.decolores-mundo .dm-item__info strong,
 .decolores-mundo .dm-item__info span {
 	display: block;
+	color: var(--dm-suave);
+	font-size: 15px;
 }
 
-.decolores-mundo .dm-item__info span,
 .decolores-mundo .dm-item__estado {
 	color: var(--dm-suave);
-	font-size: 13px;
+	font-size: 14px;
+}
+
+.decolores-mundo .dm-item.is-propio .dm-item__estado {
+	color: var(--dm-dorado-oscuro);
+	font-weight: 700;
+}
+
+.decolores-mundo .dm-item .dm-boton {
+	min-height: 40px;
+	padding: 8px 16px;
+	font-size: 15px;
+}
+
+.decolores-mundo .dm-listado__pie {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-top: 18px;
+}
+
+/* Sin globo (navegador sin 3D) */
+.decolores-mundo.is-sin-globo .dm-escena {
+	grid-template-columns: 1fr;
+}
+
+.decolores-mundo.is-sin-globo .dm-marco {
+	min-height: 0;
+}
+
+.decolores-mundo.is-sin-globo .dm-globo,
+.decolores-mundo.is-sin-globo .dm-leyenda {
+	position: static;
+}
+
+/* Columna estrecha */
+@container (max-width: 860px) {
+	.decolores-mundo .dm-escena {
+		grid-template-columns: 1fr;
+		padding: 16px;
+	}
+
+	.decolores-mundo .dm-marco {
+		min-height: 400px;
+	}
+
+	.decolores-mundo .dm-filtros {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.decolores-mundo .dm-filtros input[type="search"] {
+		grid-column: 1 / -1;
+	}
+
+	.decolores-mundo .dm-item {
+		grid-template-columns: 11px 1fr auto;
+	}
+
+	.decolores-mundo .dm-item__estado {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.decolores-mundo .dm-directo::before { animation: none; }
+	.decolores-mundo .dm-revelacion { transition: none; }
 }
 
 /* Compartir con QR */
@@ -828,105 +930,33 @@
 	font-weight: 700;
 }
 
+
 /* Guardar recuerdo (imprimir) */
 @media print {
-	.decolores-mundo {
-		background: #fff !important;
-		color: #13243a;
-	}
-
-	.decolores-mundo .dm-barra,
-	.decolores-mundo .dm-filtros,
+	.decolores-mundo .dm-cta,
 	.decolores-mundo .dm-herramientas,
-	.decolores-mundo .dm-panel,
-	.decolores-mundo .dm-accion,
+	.decolores-mundo .dm-opciones,
+	.decolores-mundo .dm-detalle,
+	.decolores-mundo .dm-filtros,
+	.decolores-mundo .dm-boton,
+	.decolores-mundo .dm-enlace,
 	.decolores-mundo .dm-revelacion {
 		display: none !important;
 	}
 
 	.decolores-mundo .dm-escena {
 		display: block;
-	}
-
-	.decolores-mundo .dm-marco {
-		min-height: 420px;
-		background: #0a1430;
 		print-color-adjust: exact;
 		-webkit-print-color-adjust: exact;
 	}
 
-	.decolores-mundo .dm-etiqueta,
-	.decolores-mundo .dm-muro__titulo,
-	.decolores-mundo .dm-listado__titulo,
-	.decolores-mundo .dm-cifra__valor {
-		color: #1e3663;
+	.decolores-mundo .dm-marco {
+		min-height: 420px;
 	}
 
-	.decolores-mundo .dm-intro,
-	.decolores-mundo .dm-luz__ruta,
-	.decolores-mundo .dm-item__info span,
-	.decolores-mundo .dm-cifra__texto,
-	.decolores-mundo .dm-nota {
-		color: #5b687b;
-	}
-
+	.decolores-mundo .dm-cursillo,
 	.decolores-mundo .dm-luz,
-	.decolores-mundo .dm-item,
-	.decolores-mundo .dm-cifra {
-		border-color: #d8dde6;
-		background: #fff;
+	.decolores-mundo .dm-item {
 		break-inside: avoid;
 	}
-}
-
-/* Sin globo (navegador sin 3D): solo la lista */
-.decolores-mundo.is-sin-globo .dm-escena {
-	grid-template-columns: 1fr;
-}
-
-.decolores-mundo.is-sin-globo .dm-marco {
-	min-height: 0;
-}
-
-.decolores-mundo.is-sin-globo .dm-globo {
-	position: static;
-}
-
-.decolores-mundo.is-sin-globo .dm-leyenda {
-	position: static;
-}
-
-@container (max-width: 860px) {
-	.decolores-mundo .dm-filtros {
-		grid-template-columns: 1fr 1fr;
-	}
-
-	.decolores-mundo .dm-filtros input[type="search"] {
-		grid-column: 1 / -1;
-	}
-
-	.decolores-mundo .dm-item {
-		grid-template-columns: 10px 1fr auto;
-	}
-
-	.decolores-mundo .dm-item__estado {
-		display: none;
-	}
-
-	.decolores-mundo .dm-escena {
-		grid-template-columns: 1fr;
-	}
-
-	.decolores-mundo .dm-marco {
-		min-height: 380px;
-	}
-
-	.decolores-mundo .dm-panel {
-		max-height: none;
-	}
-}
-
-.decolores-mundo .dm-listado__mas {
-	display: block;
-	margin: 14px auto 0;
 }

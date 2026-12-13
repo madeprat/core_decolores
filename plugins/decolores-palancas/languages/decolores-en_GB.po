@@ -15,6 +15,7 @@ msgstr "Form to write a palanca letter to a Cursillo participant by their number
 #: includes/Panel.php:39
 #: includes/Panel.php:40
 #: includes/Panel.php:133
+#: templates/cartas-palanca.php:14
 msgid "Cartas de palanca"
 msgstr "Palanca letters"
 
@@ -135,7 +136,7 @@ msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí los que se pub
 msgstr "There are no upcoming Cursillos in the diocese. Those published in Events with the Cursillos category appear here, whether synchronised with the national service or created by hand."
 
 #: includes/Panel.php:158
-#: templates/cartas-palanca.php:32
+#: templates/cartas-palanca.php:34
 msgid "Cursillo"
 msgstr "Cursillo"
 
@@ -210,55 +211,59 @@ msgid "Borrar las cartas de %s"
 msgstr "Delete the letters for %s"
 
 #: templates/cartas-palanca.php:15
+msgid "Escribe una carta a quienes viven un Cursillo de nuestra diócesis: a un participante por su número, nunca por su nombre, o a todos. La recibirán impresa durante el Cursillo."
+msgstr "Write a letter to those living a Cursillo of our diocese: to one participant by their number, never by name, or to everyone. They will receive it printed during the Cursillo."
+
+#: templates/cartas-palanca.php:17
 msgid "Tu carta ha llegado. La Intendencia la imprimirá y la entregará durante el Cursillo. ¡De Colores!"
 msgstr "Your letter has arrived. The Intendencia will print it and deliver it during the Cursillo. De Colores!"
 
-#: templates/cartas-palanca.php:19
-msgid "Ahora mismo no hay ningún Cursillo abierto a cartas de palanca. Se abren unos días antes de cada Cursillo."
-msgstr "No Cursillo is open for palanca letters right now. They open a few days before each Cursillo."
+#: templates/cartas-palanca.php:21
+msgid "Las cartas se abren unos días antes de cada Cursillo de nuestra diócesis. Ahora mismo no hay ninguno abierto: vuelve a esta página cuando se acerque el próximo."
+msgstr "Letters open a few days before each Cursillo of our diocese. None is open right now: come back to this page when the next one is near."
 
-#: templates/cartas-palanca.php:28
+#: templates/cartas-palanca.php:30
 msgid "Deja este campo vacío"
 msgstr "Leave this field empty"
 
-#: templates/cartas-palanca.php:41
+#: templates/cartas-palanca.php:43
 msgid "Código del Cursillo"
 msgstr "Cursillo code"
 
-#: templates/cartas-palanca.php:43
+#: templates/cartas-palanca.php:45
 msgid "Lo da a conocer el Secretariado en la Ultreya, junto con la lista de números."
 msgstr "The Secretariat announces it at the Ultreya, together with the list of numbers."
 
-#: templates/cartas-palanca.php:47
+#: templates/cartas-palanca.php:49
 msgid "Para"
 msgstr "To"
 
-#: templates/cartas-palanca.php:50
+#: templates/cartas-palanca.php:52
 msgid "Todos los participantes"
 msgstr "All participants"
 
-#: templates/cartas-palanca.php:55
+#: templates/cartas-palanca.php:57
 #: templates/imprimir.php:56
 msgid "Participante nº %d"
 msgstr "Participant no. %d"
 
-#: templates/cartas-palanca.php:60
+#: templates/cartas-palanca.php:62
 msgid "Cada participante tiene un número. Aquí nunca aparece su nombre."
 msgstr "Each participant has a number. Their name never appears here."
 
-#: templates/cartas-palanca.php:64
+#: templates/cartas-palanca.php:66
 msgid "Tu carta"
 msgstr "Your letter"
 
-#: templates/cartas-palanca.php:66
+#: templates/cartas-palanca.php:68
 msgid "Fírmala al final como quieras: con tu nombre, tus iniciales o «Un hermano en Cristo»."
 msgstr "Sign it at the end however you like: with your name, your initials or «A brother or sister in Christ»."
 
-#: templates/cartas-palanca.php:72
+#: templates/cartas-palanca.php:74
 msgid "Solo guardamos el texto de la carta y el número al que va. No guardamos tu nombre, tu correo ni tu dirección IP. La leen únicamente quienes la imprimen, y se borra %d días después del Cursillo."
 msgstr "We store only the text of the letter and the number it goes to. We do not store your name, email or IP address. Only those who print it read it, and it is deleted %d days after the Cursillo."
 
-#: templates/cartas-palanca.php:76
+#: templates/cartas-palanca.php:78
 msgid "Enviar la carta"
 msgstr "Send the letter"
 

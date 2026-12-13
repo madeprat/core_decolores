@@ -71,7 +71,7 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
 | **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.14.0 construida (franja de novedades, noticia destacada; el asistente monta también la página «Palancas» y los menús por idioma); 0.10.3 activa en la réplica con la portada en los tres idiomas |
 | **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): instalado en la réplica, portada y páginas principales en los tres idiomas |
-| **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios y mural | E3 (D-21): v0.3.0 construida |
+| **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios y mural | E3 (D-21): v0.5.0 construida, en pruebas en la réplica |
 | **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): v0.1.0 construida |
 | **Redes** | Publicación en Facebook e Instagram y canal de WhatsApp | E4 |
 | **Inscripción** | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | E5 |

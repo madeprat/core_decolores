@@ -115,3 +115,4 @@
 - 13/12/2026 · E2 · `decolores-tema` 0.12.0: «Actualidad» sube en la portada, tras el próximo Cursillo, y en el menú, tras «Inicio» · D-18 · Made
 - 13/12/2026 · E2 · `decolores-tema` 0.13.0: se vuelve al orden anterior (era más coherente) y la sensación de web viva la dan la franja de novedades y la noticia destacada, inspiradas en MagPress (no se adopta ese tema: sin actualizar desde 2022) · D-18 · Made
 - 13/12/2026 · E2 · `decolores-tema` 0.14.0: el asistente crea la página «Palancas», la pone como botón en el menú, quita «Inicio», añade las banderas y pone cada menú en la cabecera de su idioma · D-18 · Made
+- 13/12/2026 · E3 · `decolores-mundo` 0.5.0: rediseño de la página «Palancas» tras la revisión de experiencia de uso de Made: cuatro preguntas en orden, botón principal, oscuro solo en el globo, letra mayor, opciones secundarias en un menú · D-21 · Made

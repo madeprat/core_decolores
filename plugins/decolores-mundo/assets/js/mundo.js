@@ -1,6 +1,7 @@
 /**
- * «El mundo está de Cursillo»: globo que gira con los Cursillos, filtros, modo presentación, pantalla completa,
- * compartir con QR, enlace directo a un Cursillo, palancas, mural, listado con CSV y «Guardar recuerdo».
+ * «El mundo está de Cursillo». La página responde por orden a cuatro preguntas: quién está de Cursillo ahora,
+ * cómo acompañarle (la palanca), qué está llegando (mural) y cuándo son los próximos. El fondo oscuro queda solo
+ * para el globo. Más opciones: modo presentación, pantalla completa, compartir con QR, «Guardar recuerdo», CSV.
  * Datos en el atributo data-mundo del contenedor (los pone el bloque en PHP).
  */
 ( function () {
@@ -84,7 +85,7 @@
 			return c.inicio === c.fin ? fecha( c.inicio ) : fecha( c.inicio ) + ' – ' + fecha( c.fin );
 		}
 		function titulo( c ) {
-			return null === c.numero ? T.cursillo : formato( T.cursillo_n, c.numero );
+			return null === c.numero ? T.cursillo : formato( T.cursillo_n, c.numero ).replace( / (\d)/, '\u00a0$1' );
 		}
 		function lugar( origen ) {
 			if ( 0 === origen.indexOf( 'p:' ) ) {
@@ -149,40 +150,94 @@
 
 		// ── Estructura ─────────────────────────────────────────────
 		raiz.textContent = '';
+		function seccion( clase, titulo, texto ) {
+			var n = el( 'section', 'dm-seccion ' + clase );
+			if ( titulo ) {
+				n.appendChild( el( 'h3', 'dm-seccion__titulo', titulo ) );
+			}
+			if ( texto ) {
+				n.appendChild( el( 'p', 'dm-seccion__texto', texto ) );
+			}
+			return n;
+		}
+
+		// 0. Presentación y acción principal
 		var cabecera = el( 'header', 'dm-cabecera' );
-		cabecera.appendChild( el( 'p', 'dm-etiqueta', T.titulo ) );
+		cabecera.appendChild( el( 'h2', 'dm-titulo', T.titulo ) );
 		cabecera.appendChild( el( 'p', 'dm-intro', T.intro ) );
+		var cta = el( 'div', 'dm-cta' );
+		cabecera.appendChild( cta );
+		cabecera.appendChild( el( 'p', 'dm-que-es', T.que_es ) );
+		var cifras = el( 'p', 'dm-cifras' );
+		cabecera.appendChild( cifras );
 		raiz.appendChild( cabecera );
 
-		var cifras = el( 'div', 'dm-cifras' );
-		function cifra( texto, clase ) {
-			var c = el( 'div', 'dm-cifra ' + ( clase || '' ) );
-			var v = el( 'span', 'dm-cifra__valor', '0' );
-			c.appendChild( v );
-			c.appendChild( el( 'span', 'dm-cifra__texto', texto ) );
-			cifras.appendChild( c );
-			return v;
-		}
-		var vAhora = cifra( T.ahora, 'is-ahora' );
-		var vProximos = cifra( T.proximos );
-		var vPalancas = cifra( T.palancas, 'is-palancas' );
-		raiz.appendChild( cifras );
+		// 1. ¿Quién está de Cursillo ahora?
+		var sAhora = seccion( 'dm-ahora', T.ahora );
+		var tarjetasAhora = el( 'div', 'dm-tarjetas' );
+		sAhora.appendChild( tarjetasAhora );
+		sAhora.appendChild( el( 'p', 'dm-nota dm-nota--diocesis', T.nota_diocesis ) );
+		raiz.appendChild( sAhora );
 
-		// Barra de acciones
-		var barra = el( 'div', 'dm-barra' );
-		var bFiltros = boton( 'dm-accion', T.filtros );
-		var nFiltros = el( 'span', 'dm-insignia', '' );
-		bFiltros.appendChild( nFiltros );
-		bFiltros.setAttribute( 'aria-expanded', 'false' );
-		var bPresentar = boton( 'dm-accion is-principal', '▶ ' + T.presentar );
-		var bPantalla = boton( 'dm-accion', '⛶ ' + T.pantalla );
-		var bCompartir = boton( 'dm-accion', T.compartir );
-		var bRecuerdo = boton( 'dm-accion', T.recuerdo );
-		[ bFiltros, bPresentar, bPantalla, bCompartir, bRecuerdo ].forEach( function ( b ) { barra.appendChild( b ); } );
-		raiz.appendChild( barra );
+		// 2. El globo: ¿cómo acompañarle?
+		var escena = el( 'section', 'dm-escena' );
+		escena.setAttribute( 'aria-label', T.globo );
+		var marco = el( 'div', 'dm-marco' );
+		var lienzo = el( 'div', 'dm-globo' );
+		marco.appendChild( lienzo );
+
+		var herramientas = el( 'nav', 'dm-herramientas' );
+		var hMas = boton( 'dm-herramienta', '+', T.acercar );
+		var hMenos = boton( 'dm-herramienta', '−', T.alejar );
+		var hMundo = boton( 'dm-herramienta', '◎', T.vista_mundo );
+		var hGirar = boton( 'dm-herramienta is-activa', '⟳', T.girar );
+		[ hMas, hMenos, hMundo, hGirar ].forEach( function ( b ) { herramientas.appendChild( b ); } );
+		marco.appendChild( herramientas );
+
+		var opciones = el( 'div', 'dm-opciones' );
+		var bOpciones = boton( 'dm-opciones__boton', T.mas_opciones );
+		bOpciones.setAttribute( 'aria-expanded', 'false' );
+		var menuOpciones = el( 'div', 'dm-opciones__menu' );
+		menuOpciones.hidden = true;
+		var bPresentar = boton( 'dm-opcion', '▶ ' + T.presentar );
+		var bPantalla = boton( 'dm-opcion', '⛶ ' + T.pantalla );
+		var bCompartir = boton( 'dm-opcion', '↗ ' + T.compartir );
+		var bRecuerdo = boton( 'dm-opcion', '⎙ ' + T.recuerdo );
+		[ bPresentar, bPantalla, bCompartir, bRecuerdo ].forEach( function ( b ) { menuOpciones.appendChild( b ); } );
+		opciones.appendChild( bOpciones );
+		opciones.appendChild( menuOpciones );
+		marco.appendChild( opciones );
+
+		var leyenda = el( 'ul', 'dm-leyenda' );
+		[ [ 'propio', T.nuestra ], [ 'ahora', T.en_curso ], [ 'proximo', T.proximo ] ].forEach( function ( l ) {
+			var li = el( 'li', '', l[ 1 ] );
+			li.style.setProperty( '--dm-punto', COLORES[ l[ 0 ] ] );
+			leyenda.appendChild( li );
+		} );
+		marco.appendChild( leyenda );
+
+		var revelacion = el( 'div', 'dm-revelacion' );
+		revelacion.setAttribute( 'aria-live', 'polite' );
+		marco.appendChild( revelacion );
+
+		escena.appendChild( marco );
+		var detalle = el( 'aside', 'dm-detalle' );
+		detalle.setAttribute( 'aria-live', 'polite' );
+		escena.appendChild( detalle );
+		raiz.appendChild( escena );
+
+		// 3. ¿Qué está llegando?
+		var muro = seccion( 'dm-muro' );
+		raiz.appendChild( muro );
+
+		// 4. ¿Cuándo son los próximos?
+		var listado = seccion( 'dm-listado' );
+		var cuerpoListado = el( 'div', 'dm-listado__cuerpo' );
+		var listaEntera = false;
+		var LISTA_CORTA = 6;
+		raiz.appendChild( listado );
 
 		var panelFiltros = el( 'form', 'dm-filtros' );
-		panelFiltros.hidden = true;
 		var fTexto = el( 'input' );
 		fTexto.type = 'search';
 		fTexto.placeholder = T.buscar;
@@ -204,48 +259,7 @@
 			op.value = t;
 			fTipo.appendChild( op );
 		} );
-		var bLimpiar = boton( 'dm-accion', '↻ ' + T.limpiar );
-		[ fTexto, fEstado, fTipo, bLimpiar ].forEach( function ( n ) { panelFiltros.appendChild( n ); } );
-		raiz.appendChild( panelFiltros );
-
-		var escena = el( 'div', 'dm-escena' );
-		var marco = el( 'div', 'dm-marco' );
-		var lienzo = el( 'div', 'dm-globo' );
-		marco.appendChild( lienzo );
-
-		var herramientas = el( 'nav', 'dm-herramientas' );
-		var hMas = boton( 'dm-herramienta', '+', T.acercar );
-		var hMenos = boton( 'dm-herramienta', '−', T.alejar );
-		var hCentrar = boton( 'dm-herramienta', '⌾', T.centrar );
-		var hMundo = boton( 'dm-herramienta', '◎', T.vista_mundo );
-		var hGirar = boton( 'dm-herramienta is-activa', '✥', T.girar );
-		[ hMas, hMenos, hCentrar, hMundo, hGirar ].forEach( function ( b ) { herramientas.appendChild( b ); } );
-		marco.appendChild( herramientas );
-
-		var leyenda = el( 'ul', 'dm-leyenda' );
-		[ [ 'propio', T.nuestra ], [ 'ahora', T.en_curso ], [ 'proximo', T.proximo ] ].forEach( function ( l ) {
-			var li = el( 'li', '', l[ 1 ] );
-			li.style.setProperty( '--dm-punto', COLORES[ l[ 0 ] ] );
-			leyenda.appendChild( li );
-		} );
-		marco.appendChild( leyenda );
-
-		var revelacion = el( 'div', 'dm-revelacion' );
-		revelacion.setAttribute( 'aria-live', 'polite' );
-		marco.appendChild( revelacion );
-
-		escena.appendChild( marco );
-		var panel = el( 'aside', 'dm-panel' );
-		escena.appendChild( panel );
-		raiz.appendChild( escena );
-
-		var muro = el( 'section', 'dm-muro' );
-		raiz.appendChild( muro );
-
-		var listado = el( 'section', 'dm-listado' );
-		var listaEntera = false;
-		var LISTA_CORTA = 6;
-		raiz.appendChild( listado );
+		[ fTexto, fEstado, fTipo ].forEach( function ( n ) { panelFiltros.appendChild( n ); } );
 
 		// ── Globo ───────────────────────────────────────────────────
 		var globo = null;
@@ -310,7 +324,7 @@
 					.globeImageUrl( D.textura )
 					.backgroundColor( 'rgba(0,0,0,0)' )
 					.showAtmosphere( true )
-					.atmosphereColor( '#C88A28' )
+					.atmosphereColor( '#8fc3f2' )
 					.atmosphereAltitude( 0.2 )
 					.pointColor( function ( p ) { return p.color; } )
 					.pointAltitude( function ( p ) { return p.sel ? 0.09 : 0.04; } )
@@ -365,6 +379,9 @@
 			bPresentar.hidden = true;
 			lienzo.appendChild( el( 'p', 'dm-aviso', T.sin_3d ) );
 		}
+		function marcoVisible() {
+			escena.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+		}
 
 		function altitud( delta ) {
 			if ( ! globo ) {
@@ -376,7 +393,6 @@
 		}
 		hMas.addEventListener( 'click', function () { altitud( -0.45 ); } );
 		hMenos.addEventListener( 'click', function () { altitud( 0.45 ); } );
-		hCentrar.addEventListener( 'click', function () { volarA( porClave[ seleccion ], 1.45 ); } );
 		hMundo.addEventListener( 'click', function () {
 			if ( globo ) {
 				globo.pointOfView( VISTA_MUNDO, 850 );
@@ -390,34 +406,86 @@
 			}
 		} );
 
-		// ── Panel lateral ───────────────────────────────────────────
-		function fila( c ) {
-			var b = el( 'button', 'dm-fila' + ( c.propio ? ' is-propio' : '' ) + ( seleccion === c.clave ? ' is-elegido' : '' ) );
-			b.type = 'button';
-			b.style.setProperty( '--dm-punto', color( c ) );
-			b.appendChild( el( 'span', 'dm-fila__diocesis', c.diocesis ) );
-			b.appendChild( el( 'span', 'dm-fila__detalle', titulo( c ) + ' · ' + fechas( c ) ) );
-			b.addEventListener( 'click', function () { elegir( c.clave, true ); } );
-			return b;
+		// ── 0 y 1: acción principal y «De Cursillo ahora» ─────────
+		function abiertoPropio() {
+			return cursillos.filter( function ( c ) { return c.propio && c.abierto; } )[ 0 ] || null;
+		}
+		function pintarCta() {
+			cta.textContent = '';
+			var c = abiertoPropio();
+			var b = boton( 'dm-boton dm-boton--grande', c ? formato( T.cta_enviar, titulo( c ) ) : T.cta_acompanar );
+			b.addEventListener( 'click', function () {
+				if ( c ) {
+					elegir( c.clave, true, true );
+					marcoVisible();
+				} else {
+					sAhora.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+				}
+			} );
+			cta.appendChild( b );
+		}
+		function pintarCifras() {
+			var v = visibles();
+			var nA = v.filter( function ( c ) { return c.ahora; } ).length;
+			cifras.textContent = '';
+			[ [ nA, T.c_ahora, 'is-ahora' ], [ v.length - nA, T.c_proximos, '' ], [ totalPalancas(), T.c_palancas, 'is-palancas' ] ].forEach( function ( x, i ) {
+				if ( i ) {
+					cifras.appendChild( el( 'span', 'dm-cifras__sep', '·' ) );
+				}
+				var s = el( 'span', 'dm-cifra ' + x[ 2 ] );
+				s.appendChild( el( 'strong', '', String( x[ 0 ] ) ) );
+				s.appendChild( document.createTextNode( ' ' + x[ 1 ] ) );
+				cifras.appendChild( s );
+			} );
+		}
+		function botonAccion( c, alElegir ) {
+			if ( c.propio && c.abierto ) {
+				var b = boton( 'dm-boton', T.enviar_corto );
+				b.addEventListener( 'click', function () { elegir( c.clave, true, true ); marcoVisible(); } );
+				return b;
+			}
+			if ( ! c.propio && c.correo ) {
+				var a = el( 'a', 'dm-boton dm-boton--claro', T.correo_corto );
+				a.href = 'mailto:' + c.correo + '?subject=' + encodeURIComponent( formato( T.asunto, titulo( c ) + ' · ' + c.diocesis ) );
+				return a;
+			}
+			var v = boton( 'dm-boton dm-boton--claro', T.ver_globo );
+			v.addEventListener( 'click', function () { elegir( c.clave, true, false ); if ( alElegir ) { marcoVisible(); } } );
+			return v;
+		}
+		function tarjetaCursillo( c ) {
+			var t = el( 'article', 'dm-cursillo' + ( c.propio ? ' is-propio' : '' ) + ( c.ahora ? ' is-ahora' : '' ) );
+			t.style.setProperty( '--dm-punto', color( c ) );
+			t.appendChild( el( 'p', 'dm-cursillo__estado', c.propio ? T.nuestra : ( c.ahora ? T.en_curso : T.proximo ) ) );
+			t.appendChild( el( 'h4', 'dm-cursillo__diocesis', c.diocesis ) );
+			t.appendChild( el( 'p', 'dm-cursillo__datos', titulo( c ) + ( c.tipo ? ' · ' + c.tipo : '' ) + ' · ' + fechas( c ) ) );
+			if ( cuantas( c ) ) {
+				t.appendChild( el( 'p', 'dm-cursillo__palancas', formato( T.n_palancas, cuantas( c ) ) ) );
+			}
+			var acc = el( 'div', 'dm-cursillo__accion' );
+			acc.appendChild( botonAccion( c, true ) );
+			t.appendChild( acc );
+			return t;
+		}
+		function pintarAhora() {
+			tarjetasAhora.textContent = '';
+			var ahora = cursillos.filter( function ( c ) { return c.ahora; } );
+			var lista = ahora;
+			if ( ! ahora.length ) {
+				tarjetasAhora.appendChild( el( 'p', 'dm-nota', T.ahora_vacio ) );
+				lista = cursillos.slice( 0, 3 );
+			}
+			lista.sort( function ( a, b ) { return Number( b.propio ) - Number( a.propio ); } ).forEach( function ( c ) {
+				tarjetasAhora.appendChild( tarjetaCursillo( c ) );
+			} );
 		}
 
-		function lista() {
-			panel.textContent = '';
-			panel.appendChild( el( 'p', 'dm-panel__ayuda', T.elige ) );
-			var v = visibles();
-			var ahora = v.filter( function ( c ) { return c.ahora; } );
-			var proximos = v.filter( function ( c ) { return ! c.ahora; } );
-			if ( ! v.length ) {
-				panel.appendChild( el( 'p', 'dm-nota', cursillos.length ? T.sin_resultados : T.vacio ) );
-			}
-			if ( ahora.length ) {
-				panel.appendChild( el( 'h3', 'dm-panel__titulo is-ahora', T.ahora ) );
-				ahora.forEach( function ( c ) { panel.appendChild( fila( c ) ); } );
-			}
-			if ( proximos.length ) {
-				panel.appendChild( el( 'h3', 'dm-panel__titulo', T.proximos ) );
-				proximos.slice( 0, 12 ).forEach( function ( c ) { panel.appendChild( fila( c ) ); } );
-			}
+		// ── 2: ficha del Cursillo elegido, junto al globo ─────────
+		function pintarAyuda() {
+			detalle.textContent = '';
+			detalle.classList.remove( 'is-elegido' );
+			detalle.appendChild( el( 'p', 'dm-detalle__ayuda', T.elige ) );
+			detalle.appendChild( el( 'p', 'dm-detalle__ayuda dm-detalle__ayuda--suave', T.ayuda_colores ) );
 		}
 
 		function selector( nombre, etiqueta, grupos ) {
@@ -493,6 +561,7 @@
 					f.replaceWith( el( 'p', 'dm-gracias', T.gracias ) );
 					contador( c, tarjeta );
 					cifrasYResto();
+					pintarAhora();
 				} ).catch( function ( e ) {
 					estado.textContent = e && e.message ? e.message : T.error;
 					enviar.disabled = false;
@@ -508,7 +577,7 @@
 				previo.remove();
 			}
 			if ( cuantas( c ) ) {
-				tarjeta.insertBefore( el( 'p', 'dm-tarjeta__palancas', cuantas( c ) + ' · ' + T.palancas ), tarjeta.querySelector( '.dm-tarjeta__accion' ) );
+				tarjeta.insertBefore( el( 'p', 'dm-tarjeta__palancas', formato( T.n_palancas, cuantas( c ) ) ), tarjeta.querySelector( '.dm-tarjeta__accion' ) );
 			}
 		}
 
@@ -537,19 +606,21 @@
 			if ( volar ) {
 				volarA( c );
 			}
-			panel.textContent = '';
-			var volver = boton( 'dm-volver', '← ' + T.cerrar );
+			detalle.textContent = '';
+			detalle.classList.add( 'is-elegido' );
+			var volver = boton( 'dm-volver', '× ' + T.cerrar );
 			volver.addEventListener( 'click', function () {
 				seleccion = null;
+				verTodas = false;
 				pintarGlobo();
-				lista();
+				pintarAyuda();
 				pintarMuro();
 			} );
-			panel.appendChild( volver );
+			detalle.appendChild( volver );
 
 			var tarjeta = el( 'article', 'dm-tarjeta' + ( c.propio ? ' is-propio' : '' ) );
 			tarjeta.style.setProperty( '--dm-punto', color( c ) );
-			tarjeta.appendChild( el( 'p', 'dm-tarjeta__estado', c.ahora ? T.en_curso : T.proximo ) );
+			tarjeta.appendChild( el( 'p', 'dm-tarjeta__estado', c.propio ? T.nuestra : ( c.ahora ? T.en_curso : T.proximo ) ) );
 			tarjeta.appendChild( el( 'h3', 'dm-tarjeta__diocesis', c.diocesis ) );
 			var t = el( 'p', 'dm-tarjeta__titulo', titulo( c ) );
 			if ( c.tipo ) {
@@ -564,12 +635,12 @@
 			var compartirEste = boton( 'dm-enlace', T.compartir_este );
 			compartirEste.addEventListener( 'click', function () { compartir( c ); } );
 			tarjeta.appendChild( compartirEste );
-			panel.appendChild( tarjeta );
+			detalle.appendChild( tarjeta );
 			pintarMuro();
 			if ( abrirFormulario ) {
 				var s = tarjeta.querySelector( 'select' );
 				if ( s ) {
-					s.focus();
+					setTimeout( function () { s.focus( { preventScroll: true } ); }, 600 );
 				}
 			}
 		}
@@ -578,15 +649,15 @@
 		var verTodas = false;
 		function pintarMuro() {
 			muro.textContent = '';
-			var cab = el( 'div', 'dm-muro__cabecera' );
+			var cab = el( 'div', 'dm-seccion__cabecera' );
 			var c = porClave[ seleccion ];
 			var soloEste = c && ! verTodas;
-			cab.appendChild( el( 'h3', 'dm-muro__titulo', soloEste ? T.muro + ' · ' + c.diocesis : T.muro ) );
+			cab.appendChild( el( 'h3', 'dm-seccion__titulo', soloEste ? T.muro + ' · ' + c.diocesis : T.muro ) );
 			var directo = el( 'span', 'dm-directo', T.directo );
 			directo.hidden = ! cursillos.some( function ( x ) { return x.ahora; } );
 			cab.appendChild( directo );
 			if ( c ) {
-				var todas = boton( 'dm-accion', verTodas ? T.ver_este : T.ver_todas );
+				var todas = boton( 'dm-enlace', verTodas ? T.ver_este : T.ver_todas );
 				todas.addEventListener( 'click', function () {
 					verTodas = ! verTodas;
 					pintarMuro();
@@ -611,21 +682,24 @@
 			muro.appendChild( ul );
 		}
 
-		// ── Listado y CSV ───────────────────────────────────────────
+		// ── 4: próximos Cursillos ─────────────────────────────────
 		function pintarListado() {
-			listado.textContent = '';
-			var cab = el( 'div', 'dm-listado__cabecera' );
-			var txt = el( 'div' );
-			txt.appendChild( el( 'h3', 'dm-listado__titulo', T.esperan ) );
-			txt.appendChild( el( 'p', 'dm-nota', formato( T.n_cursillos, visibles().length ) ) );
-			cab.appendChild( txt );
-			var csv = boton( 'dm-accion', '⤓ ' + T.csv );
-			csv.addEventListener( 'click', descargarCsv );
-			csv.hidden = ! visibles().length;
-			cab.appendChild( csv );
-			listado.appendChild( cab );
+			if ( ! panelFiltros.parentNode ) {
+				var cab = el( 'div', 'dm-seccion__cabecera' );
+				cab.appendChild( el( 'h3', 'dm-seccion__titulo', T.proximos ) );
+				listado.appendChild( cab );
+				listado.appendChild( panelFiltros );
+				listado.appendChild( cuerpoListado );
+			}
+			var cuerpo = cuerpoListado;
+			cuerpo.textContent = '';
+			// Los que están en curso ya salen arriba, salvo que se pidan con el filtro.
+			var todos = visibles().filter( function ( c ) { return ! c.ahora || 'ahora' === filtro.estado; } );
+			cuerpo.appendChild( el( 'p', 'dm-nota', formato( T.n_cursillos, todos.length ) ) );
+			if ( ! todos.length ) {
+				cuerpo.appendChild( el( 'p', 'dm-nota', cursillos.length ? T.sin_resultados : T.vacio ) );
+			}
 			var ol = el( 'ol', 'dm-listado__lista' );
-			var todos = visibles();
 			( listaEntera ? todos : todos.slice( 0, LISTA_CORTA ) ).forEach( function ( c ) {
 				var li = el( 'li', 'dm-item' + ( c.propio ? ' is-propio' : '' ) );
 				li.style.setProperty( '--dm-punto', color( c ) );
@@ -633,18 +707,14 @@
 				info.appendChild( el( 'strong', '', c.diocesis ) );
 				info.appendChild( el( 'span', '', titulo( c ) + ( c.tipo ? ' · ' + c.tipo : '' ) + ' · ' + fechas( c ) ) );
 				li.appendChild( info );
-				li.appendChild( el( 'span', 'dm-item__estado', c.ahora ? T.en_curso : T.proximo ) );
-				var ver = boton( 'dm-accion', c.propio && c.abierto ? T.enviar : T.ver );
-				ver.addEventListener( 'click', function () {
-					elegir( c.clave, true, c.propio && c.abierto );
-					marco.scrollIntoView( { behavior: 'smooth', block: 'center' } );
-				} );
-				li.appendChild( ver );
+				li.appendChild( el( 'span', 'dm-item__estado', c.propio ? T.nuestra : ( c.ahora ? T.en_curso : T.proximo ) ) );
+				li.appendChild( botonAccion( c, true ) );
 				ol.appendChild( li );
 			} );
-			listado.appendChild( ol );
+			cuerpo.appendChild( ol );
+			var pie = el( 'div', 'dm-listado__pie' );
 			if ( todos.length > LISTA_CORTA ) {
-				var mas = boton( 'dm-accion dm-listado__mas', listaEntera ? T.ver_menos : formato( T.ver_lista, todos.length ) );
+				var mas = boton( 'dm-boton dm-boton--claro', listaEntera ? T.ver_menos : formato( T.ver_lista, todos.length ) );
 				mas.setAttribute( 'aria-expanded', listaEntera ? 'true' : 'false' );
 				mas.addEventListener( 'click', function () {
 					listaEntera = ! listaEntera;
@@ -653,8 +723,14 @@
 						listado.scrollIntoView( { behavior: 'smooth', block: 'start' } );
 					}
 				} );
-				listado.appendChild( mas );
+				pie.appendChild( mas );
 			}
+			if ( todos.length ) {
+				var csv = boton( 'dm-enlace', T.csv );
+				csv.addEventListener( 'click', descargarCsv );
+				pie.appendChild( csv );
+			}
+			cuerpo.appendChild( pie );
 		}
 
 		function descargarCsv() {
@@ -724,7 +800,7 @@
 			if ( ! capa ) {
 				capa = el( 'div', 'dm-capa' );
 				capa.innerHTML = '<div class="dm-hoja" role="dialog" aria-modal="true" tabindex="-1"><button type="button" class="dm-x" aria-label="' + escapar( T.cerrar ) + '">×</button><p class="dm-hoja__etiqueta"></p><h3 class="dm-hoja__titulo"></h3><div class="dm-qr"></div><p class="dm-nota dm-hoja__ayuda"></p><p class="dm-url"></p><div class="dm-hoja__acciones"><button type="button" class="dm-boton" data-copiar></button><a class="dm-accion" data-whatsapp target="_blank" rel="noopener">WhatsApp</a><button type="button" class="dm-accion" data-png></button></div><p class="dm-aviso-copia" role="status"></p></div>';
-				( raiz.closest( ':fullscreen' ) ? raiz : document.body ).appendChild( capa );
+				( document.fullscreenElement === escena ? escena : document.body ).appendChild( capa );
 				capa.addEventListener( 'click', function ( e ) {
 					if ( e.target === capa || e.target.classList.contains( 'dm-x' ) ) {
 						cerrarCapa();
@@ -736,8 +812,10 @@
 					}
 				} );
 			}
-			if ( document.fullscreenElement === raiz && capa.parentNode !== raiz ) {
-				raiz.appendChild( capa );
+			if ( document.fullscreenElement === escena && capa.parentNode !== escena ) {
+				escena.appendChild( capa );
+			} else if ( document.fullscreenElement !== escena && capa.parentNode !== document.body ) {
+				document.body.appendChild( capa );
 			}
 			capa.querySelector( '.dm-hoja__etiqueta' ).textContent = T.compartir;
 			capa.querySelector( '.dm-hoja__titulo' ).textContent = nombre;
@@ -775,8 +853,6 @@
 			capa.hidden = false;
 			capa.querySelector( '.dm-hoja' ).focus();
 		}
-		bCompartir.addEventListener( 'click', function () { compartir( porClave[ seleccion ] || null ); } );
-
 		// ── Modo presentación y pantalla completa ───────────────────
 		var presentando = false;
 		var temporizador = null;
@@ -832,66 +908,62 @@
 				revelacion.classList.remove( 'is-visible' );
 			}
 		}
-		bPresentar.addEventListener( 'click', function () { presentar( ! presentando ); } );
+		bPresentar.addEventListener( 'click', function () { cerrarOpciones(); presentar( ! presentando ); } );
 		bPantalla.addEventListener( 'click', function () {
+			cerrarOpciones();
 			if ( document.fullscreenElement ) {
 				document.exitFullscreen();
-			} else if ( raiz.requestFullscreen ) {
-				raiz.requestFullscreen().catch( function () {} );
+			} else if ( escena.requestFullscreen ) {
+				escena.requestFullscreen().catch( function () {} );
 			}
 		} );
 		document.addEventListener( 'fullscreenchange', function () {
-			raiz.classList.toggle( 'is-pantalla', document.fullscreenElement === raiz );
+			escena.classList.toggle( 'is-pantalla', document.fullscreenElement === escena );
 		} );
-		bRecuerdo.addEventListener( 'click', function () { window.print(); } );
+		bRecuerdo.addEventListener( 'click', function () { cerrarOpciones(); window.print(); } );
+		bCompartir.addEventListener( 'click', function () { cerrarOpciones(); compartir( porClave[ seleccion ] || null ); } );
+		function cerrarOpciones() {
+			menuOpciones.hidden = true;
+			bOpciones.setAttribute( 'aria-expanded', 'false' );
+		}
+		bOpciones.addEventListener( 'click', function () {
+			menuOpciones.hidden = ! menuOpciones.hidden;
+			bOpciones.setAttribute( 'aria-expanded', menuOpciones.hidden ? 'false' : 'true' );
+		} );
+		document.addEventListener( 'click', function ( e ) {
+			if ( ! opciones.contains( e.target ) ) {
+				cerrarOpciones();
+			}
+		} );
 
 		// ── Filtros: eventos ────────────────────────────────────────
-		bFiltros.addEventListener( 'click', function () {
-			panelFiltros.hidden = ! panelFiltros.hidden;
-			bFiltros.setAttribute( 'aria-expanded', panelFiltros.hidden ? 'false' : 'true' );
-		} );
 		function aplicar() {
 			filtro.texto = fTexto.value;
 			filtro.estado = fEstado.value;
 			filtro.tipo = fTipo.value;
 			if ( seleccion && visibles().every( function ( c ) { return c.clave !== seleccion; } ) ) {
 				seleccion = null;
+				pintarAyuda();
 			}
-			todo();
+			cifrasYResto();
 		}
 		fTexto.addEventListener( 'input', aplicar );
 		fEstado.addEventListener( 'change', aplicar );
 		fTipo.addEventListener( 'change', aplicar );
 		panelFiltros.addEventListener( 'submit', function ( e ) { e.preventDefault(); } );
-		bLimpiar.addEventListener( 'click', function () {
-			fTexto.value = '';
-			fEstado.value = '';
-			fTipo.value = '';
-			aplicar();
-		} );
 
 		// ── Pintar todo ─────────────────────────────────────────────
 		function cifrasYResto() {
-			var v = visibles();
-			var nA = v.filter( function ( c ) { return c.ahora; } ).length;
-			vAhora.textContent = String( nA );
-			vProximos.textContent = String( v.length - nA );
-			vPalancas.textContent = String( totalPalancas() );
-			nFiltros.textContent = activos() ? String( activos() ) : '';
+			pintarCifras();
 			pintarGlobo();
 			pintarMuro();
 			pintarListado();
 		}
-		function todo() {
-			cifrasYResto();
-			if ( seleccion ) {
-				elegir( seleccion, false );
-			} else {
-				lista();
-			}
-		}
 
-		todo();
+		pintarCta();
+		pintarAhora();
+		pintarAyuda();
+		cifrasYResto();
 
 		// Enlace directo: ?cursillo=<clave>[&accion=palanca]
 		var params = new URLSearchParams( window.location.search );
@@ -899,9 +971,7 @@
 		if ( directo && porClave[ directo ] ) {
 			var abrir = 'palanca' === params.get( 'accion' ) && porClave[ directo ].propio && porClave[ directo ].abierto;
 			setTimeout( function () { elegir( directo, true, abrir ); }, 400 );
-			if ( abrir ) {
-				raiz.scrollIntoView( { behavior: 'smooth' } );
-			}
+			setTimeout( marcoVisible, 300 );
 		}
 	}
 

@@ -1,5 +1,17 @@
 # Changelog · De Colores · El mundo está de Cursillo
 
+## 0.5.0 · 13/12/2026
+
+Rediseño a partir de la revisión de experiencia de uso de la página «Palancas».
+
+- La página responde por orden a cuatro preguntas: **quién está de Cursillo ahora** (tarjetas con su botón), **cómo acompañarle** (globo con la ficha del Cursillo y el formulario), **qué palancas han llegado** (mural) y **cuándo son los próximos** (lista con buscador y filtros).
+- **Botón principal** arriba: «Enviar una palanca al Cursillo nº …» cuando hay uno nuestro abierto; si no, «Acompaña a quien está de Cursillo».
+- **Fondo oscuro solo en el globo**; el resto, claro y con los colores de la web. Globo más claro: se distinguen los continentes.
+- **Letra más grande** (17 px de base, títulos de 28 px), contraste suficiente en todos los títulos y botones de 44 px de alto como mínimo.
+- Se explica qué es una palanca y por qué a unos Cursillos se envía desde la web y a otros por correo.
+- **Sin listas repetidas ni desplazamiento dentro de otro**: la lista lateral del globo desaparece; los Cursillos en curso salen arriba y no se repiten en «Próximos Cursillos».
+- **Más opciones** (modo presentación, pantalla completa, compartir y guardar recuerdo) en un menú del globo; la descarga en CSV pasa a un enlace discreto. La pantalla completa muestra solo el globo.
+
 ## 0.4.1 · 13/12/2026
 
 - **Se adapta al ancho que le da el tema**, no al de la pantalla: en una columna estrecha el globo y la lista van uno debajo del otro en lugar de apretarse.
