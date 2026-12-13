@@ -191,8 +191,9 @@ final class Presentacion {
 				'email'           => sanitize_email( $this->ajustes->get( 'contacto_email' ) ?: (string) ( $ficha['email'] ?? '' ) ),
 				'whatsapp'        => $whatsapp ? 'https://wa.me/' . $whatsapp : '',
 				'contacto_nombre' => $this->ajustes->texto( 'contacto_nombre', $idioma ),
-				'facebook'        => (string) ( $ficha['facebook'] ?? '' ),
-				'instagram'       => (string) ( $ficha['instagram'] ?? '' ),
+				'facebook'        => $this->ajustes->get( 'facebook' ) ?: (string) ( $ficha['facebook'] ?? '' ),
+				'instagram'       => $this->ajustes->get( 'instagram' ) ?: (string) ( $ficha['instagram'] ?? '' ),
+				'canal_whatsapp'  => $this->ajustes->get( 'canal_whatsapp' ),
 				'web'             => (string) ( $ficha['web'] ?? '' ),
 				'texto_inscripcion' => $this->ajustes->texto( 'texto_inscripcion', $idioma ),
 			)

@@ -9,15 +9,16 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 - **E1 · Cursillos y actividades:** hecha y comprobada en la réplica.
 - **E2 · Tema:** terminada. Portada de una página en castellano, valenciano e inglés; páginas interiores y noticias con diseño común; textos y traducciones aprobados por el Secretariado (D-20); sin OceanWP ni Elementor.
 - **E3 · Palancas:** instalada en la réplica, en pruebas: cartas de palanca anónimas (`decolores-palancas`) y «El mundo está de Cursillo» (`decolores-mundo`); ambos leen los Cursillos propios de los eventos de la web, sincronizados o no (D-21).
-- **E5 · Inscripción:** instalada en la réplica, en pruebas (`decolores-inscripcion`): formulario «te llamamos» en la página de cada Cursillo, formas de contacto configurables, seguimiento hasta confirmar la plaza y borrado automático (D-22). Se adelanta a la E4 (redes) a petición de Made.
+- **E4 · Redes:** construida, sin instalar: plan de publicación, aviso por correo a quien publica, compartir desde el móvil y canal de WhatsApp en el pie (D-23).
+- **E5 · Inscripción:** comprobada en la réplica de punta a punta, también los correos (`decolores-inscripcion`): formulario «te llamamos» en la página de cada Cursillo, formas de contacto configurables, seguimiento hasta confirmar la plaza y borrado automático (D-22).
 
 ## Componentes
 
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
-| `decolores-actividades` | 0.17.0 | 0.17.0, en pruebas | — |
-| `decolores-tema` | 0.21.0 | 0.21.0, en pruebas | — |
-| `decolores-inscripcion` | 0.3.1 | 0.3.0, en pruebas | — |
+| `decolores-actividades` | 0.18.0 | 0.17.0, en pruebas | — |
+| `decolores-tema` | 0.22.0 | 0.21.0, en pruebas | — |
+| `decolores-inscripcion` | 0.3.1 | 0.3.1, comprobada | — |
 | `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
 | `decolores-mundo` | 0.5.1 | 0.4.1, en pruebas | — |
 
@@ -28,9 +29,10 @@ Los ZIP están en `versiones/`.
 | Quién | Acción |
 |---|---|
 | Made | Dejar de ofrecer en tripodapp la carga de boletines de «El mundo está de Cursillo» cuando la web lo sustituya |
-| Made | Instalar las últimas versiones de `decolores-actividades`, el tema, `decolores-mundo`, `decolores-palancas` y `decolores-inscripcion`, elegir en Eventos → Inscripciones → Ajustes las formas de inscribirse, poner el logotipo de la archidiócesis en Apariencia → Personalizar → De Colores, pasar el asistente (diseño, Inscripción, Palancas, menú e idiomas) y probar la página «Palancas», la inscripción de punta a punta y la noticia destacada |
-| Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto |
-| Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
+| Made | Instalar `decolores-actividades` 0.18.0 y el tema 0.22.0; en Eventos → De Colores → Ajustes, poner Facebook, Instagram, el canal de WhatsApp y el correo de quien publica en redes; probar el kit desde el móvil (compartir y «Ya está publicado») |
+| Made | Instalar las últimas versiones de `decolores-mundo` y `decolores-palancas` y probar la página «Palancas» y la noticia destacada |
+| Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg` |
+| Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback» (el aviso «Action Scheduler: past-due actions» apunta a eso); si falla, pedir al hosting el cron de `wp-cron.php`: sin él no se sincroniza, no se borran los datos a tiempo ni llegan los avisos de redes |
 | Made | Nombrar suplentes de cada rol |
 | Secretariado | Confirmar quién es el responsable de los datos de la inscripción (el Secretariado o el Arzobispado, con su delegado de protección de datos) y el correo para ejercer los derechos, y ponerlos en Eventos → Inscripciones → Ajustes; completar la política de privacidad con el texto que propone la web (Ajustes → Privacidad) |
 | Paco / hosting | Pasar a PHP 8.4, ampliar la subida a 32 MB y convertir la base de datos a utf8mb4 (`docs/historico/DIAGNOSTICO_INICIAL.md`) |

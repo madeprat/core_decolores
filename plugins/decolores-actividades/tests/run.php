@@ -22,13 +22,14 @@ use DeColores\Actividades\ImagenEvento;
 use DeColores\Actividades\SelectorImagen;
 use DeColores\Actividades\Textos;
 use DeColores\Actividades\Parser;
+use DeColores\Actividades\Publicaciones;
 use DeColores\Actividades\ServicioException;
 use DeColores\Actividades\Sincronizador;
 
 require __DIR__ . '/stubs.php';
 
 $base = dirname( __DIR__ ) . '/includes/';
-foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical', 'Actividad', 'LectorHoja', 'Programacion', 'PlanCarga', 'EscritorHoja', 'ImagenEvento' ) as $clase ) {
+foreach ( array( 'Cursillo', 'ServicioException', 'Parser', 'AlmacenEventos', 'Sincronizador', 'Fechas', 'SelectorImagen', 'Textos', 'Agenda', 'Ical', 'Actividad', 'LectorHoja', 'Programacion', 'PlanCarga', 'EscritorHoja', 'ImagenEvento', 'Publicaciones' ) as $clase ) {
 	require $base . $clase . '.php';
 }
 require __DIR__ . '/AlmacenMemoria.php';
@@ -501,6 +502,41 @@ if ( ImagenEvento::disponible() ) {
 } else {
 	echo "  (sin GD con FreeType: se omiten las pruebas de imagen)\n";
 }
+
+echo "\nPublicaciones en redes\n";
+prueba( 'un Cursillo tiene anuncio, semana, víspera y en marcha', function () {
+	$m = Publicaciones::momentos( '2027-02-18', '2027-02-21', true, false );
+	igual( array( 'anuncio', 'semana', 'vispera', 'en_marcha' ), array_keys( $m ) );
+	igual( array( 'desde' => '2026-12-20', 'hasta' => '2027-02-10' ), $m['anuncio'] );
+	igual( array( 'desde' => '2027-02-11', 'hasta' => '2027-02-16' ), $m['semana'] );
+	igual( array( 'desde' => '2027-02-17', 'hasta' => '2027-02-17' ), $m['vispera'] );
+	igual( array( 'desde' => '2027-02-18', 'hasta' => '2027-02-21' ), $m['en_marcha'] );
+} );
+prueba( 'toca el momento de hoy, salvo si ya está publicado', function () {
+	igual( '', Publicaciones::toca( '2027-02-18', '2027-02-21', true, false, '2026-12-13' ) );
+	igual( 'anuncio', Publicaciones::toca( '2027-02-18', '2027-02-21', true, false, '2026-12-20' ) );
+	igual( '', Publicaciones::toca( '2027-02-18', '2027-02-21', true, false, '2027-01-05', array( 'anuncio' ) ) );
+	igual( 'semana', Publicaciones::toca( '2027-02-18', '2027-02-21', true, false, '2027-02-12', array( 'anuncio' ) ) );
+	igual( 'semana', Publicaciones::toca( '2027-02-18', '2027-02-21', true, false, '2027-02-12' ), 'el anuncio sin hacer se salta' );
+	igual( 'vispera', Publicaciones::toca( '2027-02-18', '2027-02-21', true, false, '2027-02-17' ) );
+	igual( 'en_marcha', Publicaciones::toca( '2027-02-18', '2027-02-21', true, false, '2027-02-20' ) );
+	igual( '', Publicaciones::toca( '2027-02-18', '2027-02-21', true, false, '2027-02-22' ) );
+} );
+prueba( 'una actividad tiene anuncio y víspera', function () {
+	igual( array( 'anuncio', 'vispera' ), array_keys( Publicaciones::momentos( '2027-01-23', '2027-01-23', false, false ) ) );
+	igual( 'anuncio', Publicaciones::toca( '2027-01-23', '', false, false, '2027-01-01' ) );
+	igual( '', Publicaciones::toca( '2027-01-23', '', false, false, '2027-01-23' ) );
+} );
+prueba( 'un evento anulado tiene un único aviso hasta su fecha', function () {
+	igual( 'anulado', Publicaciones::toca( '2027-02-18', '2027-02-21', true, true, '2026-12-13' ) );
+	igual( '', Publicaciones::toca( '2027-02-18', '2027-02-21', true, true, '2026-12-13', array( 'anulado' ) ) );
+	igual( '', Publicaciones::toca( '2027-02-18', '2027-02-21', true, true, '2027-02-22' ) );
+} );
+prueba( 'días que faltan', function () {
+	igual( 7, Publicaciones::dias_hasta( '2027-02-18', '2027-02-11' ) );
+	igual( 0, Publicaciones::dias_hasta( '2027-03-28', '2027-03-28' ) );
+	igual( array(), Publicaciones::momentos( '', '', true, false ) );
+} );
 
 echo "\n" . ( $total - $fallos ) . "/{$total} pruebas correctas\n";
 exit( $fallos ? 1 : 0 );

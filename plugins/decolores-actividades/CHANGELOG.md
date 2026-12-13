@@ -1,5 +1,13 @@
 # Changelog · De Colores · Actividades
 
+## 0.18.0 · 13/12/2026
+
+- **E4 · Redes (D-23).** El kit para redes dice qué toca publicar cada día: en los Cursillos, el anuncio (de 60 a 8 días antes), una semana antes, la víspera y durante el Cursillo; en las actividades, el anuncio (de 30 a 2 días antes) y la víspera; en los anulados, el aviso de la anulación. Lo que no se publica a tiempo se salta.
+- «Hoy toca publicar» arriba del kit, con el texto de cada momento («Faltan 7 días…», «Mañana…» y el nuevo «Texto para redes: Cursillo en marcha», con {palancas}), y el botón «Ya está publicado».
+- Aviso diario por correo (a las 8:00) a quien publica, si hay algo que publicar ese día y aún no se le ha avisado. Sin datos personales.
+- En el móvil, los botones de imagen abren el menú «Compartir» con la imagen y copian el texto; en el ordenador, descargan como antes.
+- Ajustes nuevos: página de Facebook, perfil de Instagram (mandan sobre la ficha del servicio nacional), canal de WhatsApp y correo para avisos de redes. El filtro `decolores_datos_sitio` da también `canal_whatsapp`.
+
 ## 0.17.0 · 13/12/2026
 
 - Filtro `decolores_evento_lateral` (HTML, id del evento, datos): otro plugin puede poner una tarjeta arriba de la columna lateral de la página del evento. Lo usa De Colores · Inscripción 0.3.0 para su tarjeta «Inscripción abierta». En eventos anulados no se llama.

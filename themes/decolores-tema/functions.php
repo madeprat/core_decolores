@@ -14,7 +14,7 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.21.0';
+const VERSION = '0.22.0';
 
 require __DIR__ . '/inc/Configurador.php';
 require __DIR__ . '/inc/Noticias.php';
@@ -148,13 +148,13 @@ function imagen( string $archivo ): string {
 
 /**
  * Datos de la diócesis que da el plugin De Colores · Actividades (filtro «decolores_datos_sitio»):
- * nombre de la diócesis, dirección, teléfono, correo, WhatsApp, redes y texto de inscripción.
+ * nombre de la diócesis, dirección, teléfono, correo, WhatsApp, redes, canal de WhatsApp y texto de inscripción.
  * Sin el plugin, todo vacío y el nombre del sitio como diócesis.
  *
  * @return array<string,string>
  */
 function datos_sitio(): array {
-	$base           = array_fill_keys( array( 'diocesis', 'direccion', 'telefono', 'tel_href', 'email', 'whatsapp', 'contacto_nombre', 'facebook', 'instagram', 'web', 'texto_inscripcion' ), '' );
+	$base           = array_fill_keys( array( 'diocesis', 'direccion', 'telefono', 'tel_href', 'email', 'whatsapp', 'contacto_nombre', 'facebook', 'instagram', 'canal_whatsapp', 'web', 'texto_inscripcion' ), '' );
 	$base['idioma'] = Configurador::idioma();
 	$datos          = apply_filters( 'decolores_datos_sitio', $base ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	$datos = array_map( 'strval', array_merge( $base, is_array( $datos ) ? $datos : array() ) );

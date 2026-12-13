@@ -20,7 +20,7 @@ Una web que **se mantiene casi sola** y sirve de **punto de referencia común** 
 | **El cursillista** | Ultreyas, Escuela, retiros, convivencias | Postcursillo: calendario de actividades, suscripción al calendario, páginas para compartir |
 | **Quien acompaña un Cursillo** | Enviar palancas | Palancas: «El mundo está de Cursillo» y envío de palancas (E3) |
 | **El gestor (Paco)** | Mantener la web sin esfuerzo | Nada que hacer para los Cursillos; subir el Excel cuando cambie la programación |
-| **La responsable de redes** | Publicar sin diseñar | Kit para redes: imagen y texto listos para cada Cursillo y actividad |
+| **La responsable de redes** | Publicar sin diseñar y sin acordarse de cuándo | Kit para redes: imagen y texto listos, qué toca publicar cada día con aviso por correo, y compartir desde el móvil |
 | **Dirigentes** | Materiales y formación | Zona privada de dirigentes con la Escuela (más adelante) |
 | **Otro Secretariado** | Una web igual sin empezar de cero | Los mismos ZIP, su número de diócesis y sus textos |
 
@@ -53,7 +53,7 @@ Cada Cursillo y cada actividad tiene **su propia página**:
 |---|---|---|---|
 | Publicar y anular Cursillos | Nadie en la web | — | Se dan de alta y se anulan en el servicio nacional, como hasta ahora; la web se sincroniza cada día |
 | Programación de actividades | Gestor | Al empezar el curso y cuando cambie | Descargar la programación actual, corregir el Excel y subirlo; la web enseña los cambios antes de aplicarlos |
-| Publicar en redes | Responsable de redes | Cuando quiera | Eventos → Kit para redes: descargar la imagen y copiar el texto |
+| Publicar en redes | Responsable de redes | Cuando le llega el aviso | Eventos → Kit para redes, «Hoy toca publicar»: compartir desde el móvil (o descargar la imagen y copiar el texto) y marcarlo como publicado |
 | Textos fijos | Secretariado | Rara vez | Editor de bloques de WordPress, sin Elementor |
 | Actualizaciones | Gestor o Made | Con cada versión | Subir el ZIP en la réplica, comprobar y repetir en la web real |
 
@@ -71,7 +71,7 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): en uso |
 | **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios y mural | E3 (D-21): construido |
 | **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): construido |
-| **Redes** | Publicación en Facebook e Instagram y canal de WhatsApp | E4 |
+| **Redes** | Publicación asistida en Facebook, Instagram y WhatsApp y canal de WhatsApp, dentro de `decolores-actividades` (D-23) | E4 |
 | **`decolores-inscripcion`** (propio) | Inscripción «te llamamos» a los Cursillos, seguimiento hasta confirmar la plaza y borrado automático; pago solo si lo decide el Secretariado | E5 (D-22): construido |
 | **Asistente** | Bot de ayuda que responde con el contenido de la web | E6 |
 | **Zona de dirigentes** | Área privada con la Escuela; LearnPress u otro plugin si hace falta | Más adelante (D-15) |
@@ -91,7 +91,8 @@ En `decolores-actividades`:
 - **Cursillos en otras diócesis:** lista de toda España con filtros y contacto de cada Secretariado.
 - **Calendario de suscripción** de todos los Cursillos para Google Calendar, iPhone y Outlook.
 - **Programación desde Excel:** subir, ver qué cambia, confirmar; descargar la programación actual para corregirla.
-- **Kit para redes:** imagen para publicación y para estados, y texto con el enlace, de cada evento.
+- **Kit para redes:** imagen para publicación y para estados, y texto con el enlace, de cada evento; plan de cuándo publicar cada uno (anuncio, una semana antes, víspera y, en los Cursillos, durante el Cursillo), aviso por correo a quien publica y compartir desde el móvil en Instagram, Facebook y WhatsApp.
+- **Redes y canal de WhatsApp** de la diócesis configurables; el tema los muestra en el pie.
 
 En `decolores-tema`: portada de una página con su asistente (portada, «Leer más», menú con el botón «Palancas» y banderas, idiomas), franja de novedades bajo el menú, noticia destacada en la bienvenida, pie único con contacto y enlaces, y diseño común de páginas interiores y noticias.
 
@@ -110,7 +111,7 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | Core (identidad, asistente de configuración) | Sin plugin aparte por ahora: la configuración vive en los ajustes de cada plugin y del tema |
 | Agenda | Hecha: The Events Calendar y `decolores-actividades` |
 | Cursillos (ficha pública y contacto) | Hecha, con la inscripción de la E5 |
-| Comunicación (plantillas para convocatorias) | Kit para redes, hecho; publicación en redes en la E4 |
+| Comunicación (plantillas para convocatorias) | Kit para redes con plan de publicación y aviso (E4) |
 | Intendencia (oración y palancas) | E3 · Palancas |
 | Escuela | Zona privada de dirigentes, más adelante |
 | Comunidad (directorio de Ultreyas) | Las Ultreyas son actividades del Excel; un directorio con ubicación y horario se valorará en Postcursillo |
@@ -145,8 +146,8 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | E1 · Cursillos y actividades | Lo de `decolores-actividades` del apartado 6 | Hecha en la réplica |
 | E2 · Tema | La web completa con el mapa del sitio, en tres idiomas, sin OceanWP ni Elementor | Hecha en la réplica |
 | E3 · Palancas | «El mundo está de Cursillo» y cartas de palanca anónimas | Construida; validación en la réplica |
-| E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
-| E5 · Inscripción | Inscripción a los Cursillos con seguimiento | Construida, sin instalar |
+| E4 · Redes | Publicación asistida en Facebook, Instagram y WhatsApp (D-23) y canal de WhatsApp en la web | Construida, sin instalar |
+| E5 · Inscripción | Inscripción a los Cursillos con seguimiento | En pruebas en la réplica |
 | E6 · Asistente | Bot de ayuda sobre el contenido de la web | Pendiente |
 | Más adelante | Zona de dirigentes y Escuela | — |
 

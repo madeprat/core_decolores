@@ -45,219 +45,257 @@ msgstr "List of the diocese’s upcoming Cursillos, with their dates and a link 
 msgid "%1$s de %2$d"
 msgstr "%1$s %2$d"
 
-#: includes/Ajustes.php:114
+#: includes/Ajustes.php:119
 msgid "Indica el número de la diócesis en el servicio nacional."
 msgstr "Enter the diocese number in the national service."
 
-#: includes/Ajustes.php:153
-#: includes/Ajustes.php:171
+#: includes/Ajustes.php:163
+#: includes/Ajustes.php:181
 msgid "De Colores · Actividades"
 msgstr "De Colores · Activities"
 
-#: includes/Ajustes.php:154
+#: includes/Ajustes.php:164
 msgid "De Colores"
 msgstr "De Colores"
 
-#: includes/Ajustes.php:176
+#: includes/Ajustes.php:186
 msgid "Sincronización terminada. El resultado está en el registro."
 msgstr "Sync finished. The result is in the log."
 
-#: includes/Ajustes.php:176
+#: includes/Ajustes.php:186
 msgid "La sincronización no se ha podido completar. El motivo está en el registro."
 msgstr "The sync could not be completed. The reason is in the log."
 
-#: includes/Ajustes.php:180
+#: includes/Ajustes.php:190
 msgid "Sincronización con el servicio nacional"
 msgstr "Sync with the national service"
 
-#: includes/Ajustes.php:185
+#: includes/Ajustes.php:195
 #: includes/Plugin.php:79
 msgid "Última sincronización: %s."
 msgstr "Last sync: %s."
 
-#: includes/Ajustes.php:186
+#: includes/Ajustes.php:196
 msgid "Todavía no se ha sincronizado."
 msgstr "Not synced yet."
 
-#: includes/Ajustes.php:190
+#: includes/Ajustes.php:200
 msgid "Próxima automática: %s."
 msgstr "Next automatic sync: %s."
 
-#: includes/Ajustes.php:197
+#: includes/Ajustes.php:207
 msgid "Sincronizar ahora"
 msgstr "Sync now"
 
-#: includes/Ajustes.php:202
+#: includes/Ajustes.php:212
 msgid "Registro"
 msgstr "Log"
 
-#: includes/Ajustes.php:205
+#: includes/Ajustes.php:215
 msgid "Sin entradas."
 msgstr "No entries."
 
-#: includes/Ajustes.php:208
-#: includes/Presentacion.php:411
+#: includes/Ajustes.php:218
+#: includes/Presentacion.php:412
 msgid "Fecha"
 msgstr "Date"
 
-#: includes/Ajustes.php:208
+#: includes/Ajustes.php:218
 msgid "Resultado"
 msgstr "Result"
 
-#: includes/Ajustes.php:208
+#: includes/Ajustes.php:218
 msgid "Detalle"
 msgstr "Details"
 
-#: includes/Ajustes.php:221
+#: includes/Ajustes.php:231
 msgid "Ajustes"
 msgstr "Settings"
 
-#: includes/Ajustes.php:226
+#: includes/Ajustes.php:236
 msgid "Dirección del servicio nacional"
 msgstr "National service address"
 
-#: includes/Ajustes.php:226
+#: includes/Ajustes.php:236
 msgid "Servicio del MCC España del que se leen los Cursillos."
 msgstr "MCC Spain service the Cursillos are read from."
 
-#: includes/Ajustes.php:227
+#: includes/Ajustes.php:237
 msgid "Número de la diócesis"
 msgstr "Diocese number"
 
-#: includes/Ajustes.php:227
+#: includes/Ajustes.php:237
 msgid "Identificador de la diócesis en el servicio nacional (por ejemplo, Valencia es el 46)."
 msgstr "Diocese ID in the national service (for example, Valencia is 46)."
 
-#: includes/Ajustes.php:228
+#: includes/Ajustes.php:238
 msgid "Categoría de los Cursillos"
 msgstr "Cursillo category"
 
-#: includes/Ajustes.php:228
+#: includes/Ajustes.php:238
 msgid "Categoría de The Events Calendar en la que se guardan. Se crea si no existe."
 msgstr "The Events Calendar category they are saved in. It is created if it does not exist."
 
-#: includes/Ajustes.php:231
+#: includes/Ajustes.php:241
 msgid "Sincronización automática"
 msgstr "Automatic sync"
 
-#: includes/Ajustes.php:232
+#: includes/Ajustes.php:242
 msgid "Sincronizar una vez al día"
 msgstr "Sync once a day"
 
-#: includes/Ajustes.php:235
+#: includes/Ajustes.php:245
 msgid "Texto para un Cursillo anulado"
 msgstr "Text for a cancelled Cursillo"
 
-#: includes/Ajustes.php:236
+#: includes/Ajustes.php:246
 msgid "Persona de contacto"
 msgstr "Contact person"
 
-#: includes/Ajustes.php:237
+#: includes/Ajustes.php:247
 msgid "Teléfono de contacto"
 msgstr "Contact phone"
 
-#: includes/Ajustes.php:238
+#: includes/Ajustes.php:248
 msgid "WhatsApp de contacto"
 msgstr "Contact WhatsApp"
 
-#: includes/Ajustes.php:238
+#: includes/Ajustes.php:248
 msgid "Con prefijo de país, por ejemplo +34 600 000 000. Si se deja vacío, no se muestra el botón de WhatsApp."
 msgstr "With country code, for example +34 600 000 000. If left empty, the WhatsApp button is not shown."
 
-#: includes/Ajustes.php:239
+#: includes/Ajustes.php:249
 msgid "Correo de contacto"
 msgstr "Contact email"
 
-#: includes/Ajustes.php:240
+#: includes/Ajustes.php:250
 msgid "Nombre del organizador"
 msgstr "Organiser name"
 
-#: includes/Ajustes.php:240
+#: includes/Ajustes.php:250
 msgid "Cada Cursillo tiene como organizador el Secretariado de su diócesis, con el correo, el teléfono y la web de la ficha de la diócesis en el servicio nacional. Aquí se elige cómo se llama; {diocesis} se sustituye por el nombre de la diócesis. Déjalo vacío para no asignar organizador."
 msgstr "Each Cursillo is organised by the Secretariat of its diocese, with the email, phone and website from the diocese record in the national service. Choose its name here; {diocesis} is replaced with the diocese name. Leave it empty to assign no organiser."
 
-#: includes/Ajustes.php:245
+#: includes/Ajustes.php:255
 msgid "Texto de inscripción"
 msgstr "Registration text"
 
-#: includes/Ajustes.php:249
+#: includes/Ajustes.php:259
 msgid "Extracto de cada Cursillo"
 msgstr "Excerpt of each Cursillo"
 
-#: includes/Ajustes.php:252
+#: includes/Ajustes.php:262
 msgid "Resumen que se pone a cada Cursillo y que aparece en los listados y al compartir el enlace. Puedes usar {tipo}, {diocesis}, {numero} y {fechas}. Si editas el extracto de un Cursillo a mano, ya no se cambia. Déjalo vacío para no generar extractos."
 msgstr "Summary given to each Cursillo, shown in lists and when the link is shared. You can use {tipo}, {diocesis}, {numero} and {fechas}. If you edit a Cursillo excerpt by hand, it is no longer changed. Leave it empty to generate no excerpts."
 
-#: includes/Ajustes.php:256
+#: includes/Ajustes.php:266
 msgid "Texto cuando no hay próximo Cursillo"
 msgstr "Text when there is no upcoming Cursillo"
 
-#: includes/Ajustes.php:259
+#: includes/Ajustes.php:269
 msgid "Texto de «Cursillos en otras diócesis»"
 msgstr "Text for “Cursillos in other dioceses”"
 
-#: includes/Ajustes.php:262
+#: includes/Ajustes.php:272
 msgid "Aparece encima de la lista de Cursillos de toda España (bloque «Cursillos en otras diócesis» o shortcode [decolores_cursillos_espana])."
 msgstr "Shown above the list of Cursillos across Spain (“Cursillos in other dioceses” block or [decolores_cursillos_espana] shortcode)."
 
-#: includes/Ajustes.php:265
+#: includes/Ajustes.php:276
+msgid "Página de Facebook"
+msgstr "Facebook page"
+
+#: includes/Ajustes.php:276
+#: includes/Ajustes.php:277
+msgid "Dirección completa. Vacío: la de la ficha de la diócesis en el servicio nacional, si la tiene."
+msgstr "Full address. Empty: the one in the diocese’s record in the national service, if any."
+
+#: includes/Ajustes.php:277
+msgid "Perfil de Instagram"
+msgstr "Instagram profile"
+
+#: includes/Ajustes.php:278
+#: includes/KitRedes.php:409
+msgid "Canal de WhatsApp"
+msgstr "WhatsApp channel"
+
+#: includes/Ajustes.php:278
+msgid "Enlace de invitación al canal (en WhatsApp: el canal → Compartir → Copiar enlace). Sale en el pie de la web para que la gente lo siga."
+msgstr "Channel invite link (in WhatsApp: the channel → Share → Copy link). It appears in the website footer so people can follow it."
+
+#: includes/Ajustes.php:279
+msgid "Correo para avisos de redes"
+msgstr "Email for social media reminders"
+
+#: includes/Ajustes.php:279
+msgid "Quien publica en las redes. Recibe un correo los días que toca publicar algo, con el enlace al kit. Vacío: sin avisos."
+msgstr "Whoever posts on social media. They get an email on the days something is due, with the link to the kit. Empty: no reminders."
+
+#: includes/Ajustes.php:281
 msgid "Texto para redes: Cursillos"
 msgstr "Social media text: Cursillos"
 
-#: includes/Ajustes.php:265
+#: includes/Ajustes.php:281
 msgid "Texto para redes: actividades"
 msgstr "Social media text: activities"
 
-#: includes/Ajustes.php:270
+#: includes/Ajustes.php:286
 msgid "Se usa en Eventos → Kit para redes. Marcadores: {titulo}, {tipo}, {fechas}, {horario}, {lugar}, {resumen} y {enlace}. Las líneas cuyos marcadores queden vacíos no aparecen. Sin emojis: la base de datos de la web no los guarda."
 msgstr "Used in Events → Social media kit. Placeholders: {titulo}, {tipo}, {fechas}, {horario}, {lugar}, {resumen} and {enlace}. Lines whose placeholders are empty are left out. No emojis: the site database does not store them."
 
-#: includes/Ajustes.php:275
+#: includes/Ajustes.php:291
+msgid "Texto para redes: Cursillo en marcha"
+msgstr "Social media text: Cursillo under way"
+
+#: includes/Ajustes.php:294
+msgid "Para publicar mientras se celebra el Cursillo. Marcadores: {titulo}, {fechas}, {enlace} y {palancas} (la página «Palancas»; si no existe, la del Cursillo)."
+msgstr "To post while the Cursillo is taking place. Placeholders: {titulo}, {fechas}, {enlace} and {palancas} (the “Palancas” page; if there is none, the Cursillo page)."
+
+#: includes/Ajustes.php:298
 msgid "Color principal"
 msgstr "Main colour"
 
-#: includes/Ajustes.php:276
+#: includes/Ajustes.php:299
 msgid "Color de acento"
 msgstr "Accent colour"
 
-#: includes/Ajustes.php:282
+#: includes/Ajustes.php:305
 msgid "Cómo mostrar el próximo Cursillo"
 msgstr "How to show the next Cursillo"
 
-#: includes/Ajustes.php:283
+#: includes/Ajustes.php:306
 msgid "En el editor de bloques, añade el bloque «Próximo Cursillo». En cualquier otro sitio, usa el código"
 msgstr "In the block editor, add the “Next Cursillo” block. Anywhere else, use the code"
 
-#: includes/Ajustes.php:301
+#: includes/Ajustes.php:324
 msgid "Casa habitual"
 msgstr "Usual house"
 
-#: includes/Ajustes.php:304
+#: includes/Ajustes.php:327
 msgid "— Ninguna —"
 msgstr "— None —"
 
-#: includes/Ajustes.php:309
+#: includes/Ajustes.php:332
 msgid "Se asigna a los Cursillos que no tienen lugar. Las casas se crean en Eventos → Recintos."
 msgstr "Assigned to Cursillos with no venue. Houses are created in Events → Venues."
 
-#: includes/Ajustes.php:319
-#: includes/Ajustes.php:349
+#: includes/Ajustes.php:342
+#: includes/Ajustes.php:372
 msgid "Imágenes de los Cursillos"
 msgstr "Cursillo images"
 
-#: includes/Ajustes.php:328
+#: includes/Ajustes.php:351
 msgid "Elegir imágenes"
 msgstr "Choose images"
 
-#: includes/Ajustes.php:329
+#: includes/Ajustes.php:352
 msgid "Quitar todas"
 msgstr "Remove all"
 
-#: includes/Ajustes.php:332
+#: includes/Ajustes.php:355
 msgid "A cada Cursillo sin imagen destacada se le asigna una de estas, siempre la misma para el mismo Cursillo. Si no eliges ninguna, se usan las imágenes de la biblioteca cuyo nombre empieza por «decolores-cursillo»."
 msgstr "Each Cursillo without a featured image gets one of these, always the same one for the same Cursillo. If you choose none, library images whose name starts with “decolores-cursillo” are used."
 
-#: includes/Ajustes.php:350
+#: includes/Ajustes.php:373
 msgid "Usar estas imágenes"
 msgstr "Use these images"
 
@@ -482,7 +520,8 @@ msgid "Del %1$d al %2$d %3$s de %4$d"
 msgstr "%1$d–%2$d %3$s %4$d"
 
 #: includes/Importador.php:36
-#: includes/KitRedes.php:90
+#: includes/KitRedes.php:97
+#: includes/KitRedes.php:205
 #: includes/Plugin.php:132
 msgid "No tienes permiso para hacer esto."
 msgstr "You do not have permission to do this."
@@ -614,32 +653,64 @@ msgstr "The current programme is the Excel file with activities from today onwar
 msgid "Ver qué va a cambiar"
 msgstr "See what will change"
 
-#: includes/KitRedes.php:30
-#: includes/KitRedes.php:31
-#: includes/KitRedes.php:47
-#: includes/KitRedes.php:255
+#: includes/KitRedes.php:81
+msgid "Anuncio"
+msgstr "Announcement"
+
+#: includes/KitRedes.php:82
+msgid "Una semana antes"
+msgstr "One week before"
+
+#: includes/KitRedes.php:83
+msgid "La víspera"
+msgstr "The day before"
+
+#: includes/KitRedes.php:84
+msgid "Durante el Cursillo"
+msgstr "During the Cursillo"
+
+#: includes/KitRedes.php:85
+msgid "Aviso de anulación"
+msgstr "Cancellation notice"
+
+#: includes/KitRedes.php:136
+msgid "[%1$s] Hoy toca publicar en redes (%2$d)"
+msgstr "[%1$s] Social media posts due today (%2$d)"
+
+#: includes/KitRedes.php:137
+msgid "Hoy toca publicar en las redes:"
+msgstr "Due today on social media:"
+
+#: includes/KitRedes.php:138
+msgid "La imagen y el texto están listos en el kit para redes. Desde el móvil, «Compartir» lo abre en Instagram, Facebook o WhatsApp:"
+msgstr "The image and text are ready in the social media kit. From a phone, “Share” opens them in Instagram, Facebook or WhatsApp:"
+
+#: includes/KitRedes.php:145
+#: includes/KitRedes.php:146
+#: includes/KitRedes.php:162
+#: includes/KitRedes.php:414
 msgid "Kit para redes"
 msgstr "Social media kit"
 
-#: includes/KitRedes.php:49
+#: includes/KitRedes.php:164
 msgid "Imagen y texto listos para publicar en Facebook, Instagram y WhatsApp."
 msgstr "Image and text ready to post on Facebook, Instagram and WhatsApp."
 
-#: includes/KitRedes.php:50
+#: includes/KitRedes.php:165
 msgid "Abrir el kit"
 msgstr "Open the kit"
 
-#: includes/KitRedes.php:94
+#: includes/KitRedes.php:209
 msgid "Esta imagen no existe."
 msgstr "This image does not exist."
 
-#: includes/KitRedes.php:99
+#: includes/KitRedes.php:214
 msgid "El servidor no puede generar imágenes (falta la extensión GD con FreeType de PHP). Pídeselo al hosting."
 msgstr "The server cannot generate images (the PHP GD extension with FreeType is missing). Ask your hosting provider."
 
-#: includes/KitRedes.php:149
-#: includes/KitRedes.php:172
-#: includes/KitRedes.php:280
+#: includes/KitRedes.php:264
+#: includes/KitRedes.php:289
+#: includes/KitRedes.php:498
 #: includes/Plugin.php:69
 #: includes/Presentacion.php:81
 #: templates/cursillos-espana.php:77
@@ -647,53 +718,93 @@ msgstr "The server cannot generate images (the PHP GD extension with FreeType is
 msgid "Anulado"
 msgstr "Cancelled"
 
-#: includes/KitRedes.php:188
+#: includes/KitRedes.php:294
+msgid "Faltan %1$d días para el %2$s."
+msgstr "%1$d days to go until %2$s."
+
+#: includes/KitRedes.php:296
+msgid "Mañana: %s."
+msgstr "Tomorrow: %s."
+
+#: includes/KitRedes.php:331
 #: includes/Presentacion.php:58
 #: templates/evento-cursillo.php:36
 #: templates/tarjeta-cursillo.php:16
 msgid "Cursillo de Cristiandad"
 msgstr "Cursillo de Cristiandad"
 
-#: includes/KitRedes.php:256
-msgid "Para cada Cursillo y actividad: una imagen para publicación (Instagram y Facebook), otra para estados de WhatsApp e historias, y un texto con el enlace a su página. Descarga, copia y publica. Si cambia algo del evento, la imagen y el texto se actualizan solos."
-msgstr "For each Cursillo and activity: an image for posts (Instagram and Facebook), another for WhatsApp statuses and stories, and a text with the link to its page. Download, copy and post. If anything about the event changes, the image and text update themselves."
+#: includes/KitRedes.php:415
+msgid "Para cada Cursillo y actividad: una imagen para publicación (Instagram y Facebook), otra para estados de WhatsApp e historias, y un texto con el enlace a su página. Si cambia algo del evento, la imagen y el texto se actualizan solos. Desde el móvil, los botones de imagen abren Instagram, Facebook o WhatsApp con la imagen, y el texto queda copiado para pegarlo."
+msgstr "For each Cursillo and activity: an image for posts (Instagram and Facebook), another for WhatsApp statuses and stories, and a text with the link to its page. If anything about the event changes, the image and text update themselves. From a phone, the image buttons open Instagram, Facebook or WhatsApp with the image, and the text is copied ready to paste."
 
-#: includes/KitRedes.php:258
+#: includes/KitRedes.php:417
+msgid "Hecho: ya no sale en «Hoy toca publicar»."
+msgstr "Done: it no longer appears under “Due today”."
+
+#: includes/KitRedes.php:420
 msgid "El servidor no puede generar imágenes (falta la extensión GD con FreeType de PHP). Pídeselo al hosting. Los textos sí funcionan."
 msgstr "The server cannot generate images (the PHP GD extension with FreeType is missing). Ask your hosting provider. The texts do work."
 
-#: includes/KitRedes.php:261
+#: includes/KitRedes.php:424
+msgid "Vuestras redes:"
+msgstr "Your social media:"
+
+#: includes/KitRedes.php:446
+msgid "Hoy toca publicar"
+msgstr "Due today"
+
+#: includes/KitRedes.php:448
+msgid "Hoy no toca publicar nada. Abajo están todos los próximos, por si quieres adelantarte."
+msgstr "Nothing is due today. All upcoming events are below, in case you want to get ahead."
+
+#: includes/KitRedes.php:454
+msgid "Próximos Cursillos y actividades"
+msgstr "Upcoming Cursillos and activities"
+
+#: includes/KitRedes.php:456
 msgid "No hay Cursillos ni actividades próximos."
 msgstr "There are no upcoming Cursillos or activities."
 
-#: includes/KitRedes.php:284
+#: includes/KitRedes.php:463
+msgid "Los textos, las direcciones de vuestras redes y el correo que recibe los avisos se cambian en Eventos → De Colores → Ajustes. Los colores de las imágenes, en esos mismos ajustes."
+msgstr "The texts, your social media addresses and the reminder email are changed in Events → De Colores → Settings. The image colours, in the same settings."
+
+#: includes/KitRedes.php:502
 msgid "Imagen para publicación"
 msgstr "Image for posts"
 
-#: includes/KitRedes.php:285
+#: includes/KitRedes.php:503
 msgid "Imagen para estado e historia"
 msgstr "Image for status and story"
 
-#: includes/KitRedes.php:287
+#: includes/KitRedes.php:505
 #: templates/evento-cursillo.php:53
 msgid "¡Copiado!"
 msgstr "Copied!"
 
-#: includes/KitRedes.php:287
+#: includes/KitRedes.php:505
 msgid "Copiar texto"
 msgstr "Copy text"
 
-#: includes/KitRedes.php:288
+#: includes/KitRedes.php:512
+msgid "Ya está publicado"
+msgstr "Already posted"
+
+#: includes/KitRedes.php:515
 msgid "Ver la página"
 msgstr "View page"
 
-#: includes/KitRedes.php:290
+#: includes/KitRedes.php:517
 msgid "Texto para redes"
 msgstr "Social media text"
 
-#: includes/KitRedes.php:295
-msgid "Los textos se cambian en Eventos → De Colores → Ajustes («Texto para redes»). Los colores de las imágenes, en esos mismos ajustes."
-msgstr "Texts are changed in Events → De Colores → Settings (“Social media text”). Image colours, in the same settings."
+#: includes/KitRedes.php:521
+msgid "Cuándo publicar:"
+msgstr "When to post:"
+
+#: includes/KitRedes.php:523
+msgid "hecho"
+msgstr "done"
 
 #: includes/Plugin.php:59
 msgid "Datos del servicio nacional"
@@ -741,29 +852,29 @@ msgstr "Cursillo %s no longer appears in the national service. It has not been d
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr "Received: %1$d. Created: %2$d · Updated: %3$d · Unchanged: %4$d · Cancelled: %5$d · In trash, untouched: %6$d · Completed with organiser, house, image or excerpt: %7$d."
 
-#: includes/Presentacion.php:387
+#: includes/Presentacion.php:388
 msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
-#: includes/Presentacion.php:412
+#: includes/Presentacion.php:413
 #: templates/evento-cursillo.php:146
 msgid "Horario"
 msgstr "Time"
 
-#: includes/Presentacion.php:413
+#: includes/Presentacion.php:414
 msgid "Todo el día"
 msgstr "All day"
 
-#: includes/Presentacion.php:421
+#: includes/Presentacion.php:422
 msgid "Hola, me gustaría recibir información sobre «%1$s» (%2$s)."
 msgstr "Hello, I would like information about “%1$s” (%2$s)."
 
-#: includes/Presentacion.php:469
-#: includes/Presentacion.php:523
+#: includes/Presentacion.php:470
+#: includes/Presentacion.php:524
 msgid "Próximo Cursillo"
 msgstr "Next Cursillo"
 
-#: includes/Presentacion.php:519
+#: includes/Presentacion.php:520
 msgid "Hola, me gustaría recibir información sobre el %1$s (%2$s)."
 msgstr "Hello, I would like information about %1$s (%2$s)."
 

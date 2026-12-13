@@ -39,6 +39,11 @@ final class Ajustes {
 			'texto_otras_diocesis' => 'Si te viene mejor otra fecha, estos son los próximos Cursillos de toda España. Antes de inscribirte en otra diócesis, habla con tu padrino o con nuestro Secretariado: te ayudarán con la inscripción.',
 			'texto_redes_cursillo'  => "{titulo} · Cursillo de Cristiandad {tipo}\nFechas: {fechas}\nLugar: {lugar}\n\n¿Te animas a vivir tu Cursillo? Toda la información y la inscripción, aquí:\n{enlace}\n\n#DeColores #CursillosDeCristiandad",
 			'texto_redes_actividad' => "{tipo}: {titulo}\nFecha: {fechas}\nHorario: {horario}\nLugar: {lugar}\n\n{resumen}\n\nMás información: {enlace}\n\n#DeColores",
+			'texto_redes_en_marcha' => "Hoy empieza el {titulo}. Acompaña con tu oración a quienes lo viven y envíales tu palanca:\n{palancas}\n\n#DeColores #CursillosDeCristiandad",
+			'facebook'          => '',
+			'instagram'         => '',
+			'canal_whatsapp'    => '',
+			'aviso_redes'       => '',
 			'color_principal'   => '#1E3663',
 			'color_acento'      => '#C88A28',
 		);
@@ -135,6 +140,11 @@ final class Ajustes {
 		$salida['texto_otras_diocesis'] = sanitize_textarea_field( (string) ( $entrada['texto_otras_diocesis'] ?? '' ) );
 		$salida['texto_redes_cursillo']  = sanitize_textarea_field( (string) ( $entrada['texto_redes_cursillo'] ?? '' ) );
 		$salida['texto_redes_actividad'] = sanitize_textarea_field( (string) ( $entrada['texto_redes_actividad'] ?? '' ) );
+		$salida['texto_redes_en_marcha'] = sanitize_textarea_field( (string) ( $entrada['texto_redes_en_marcha'] ?? '' ) );
+		foreach ( array( 'facebook', 'instagram', 'canal_whatsapp' ) as $clave ) {
+			$salida[ $clave ] = esc_url_raw( trim( (string) ( $entrada[ $clave ] ?? '' ) ), array( 'https' ) );
+		}
+		$salida['aviso_redes'] = sanitize_email( (string) ( $entrada['aviso_redes'] ?? '' ) );
 		$salida['contacto_telefono'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_telefono'] ?? '' ) );
 		$salida['contacto_whatsapp'] = preg_replace( '/[^\d+ ]/', '', (string) ( $entrada['contacto_whatsapp'] ?? '' ) );
 		$salida['sincronizacion']    = empty( $entrada['sincronizacion'] ) ? '0' : '1';
@@ -262,6 +272,12 @@ final class Ajustes {
 							<p class="description"><?php esc_html_e( 'Aparece encima de la lista de Cursillos de toda España (bloque «Cursillos en otras diócesis» o shortcode [decolores_cursillos_espana]).', 'decolores' ); ?></p>
 						</td>
 					</tr>
+					<?php
+					$this->campo( 'facebook', __( 'Página de Facebook', 'decolores' ), 'url', __( 'Dirección completa. Vacío: la de la ficha de la diócesis en el servicio nacional, si la tiene.', 'decolores' ) );
+					$this->campo( 'instagram', __( 'Perfil de Instagram', 'decolores' ), 'url', __( 'Dirección completa. Vacío: la de la ficha de la diócesis en el servicio nacional, si la tiene.', 'decolores' ) );
+					$this->campo( 'canal_whatsapp', __( 'Canal de WhatsApp', 'decolores' ), 'url', __( 'Enlace de invitación al canal (en WhatsApp: el canal → Compartir → Copiar enlace). Sale en el pie de la web para que la gente lo siga.', 'decolores' ) );
+					$this->campo( 'aviso_redes', __( 'Correo para avisos de redes', 'decolores' ), 'email', __( 'Quien publica en las redes. Recibe un correo los días que toca publicar algo, con el enlace al kit. Vacío: sin avisos.', 'decolores' ) );
+					?>
 					<?php foreach ( array( 'texto_redes_cursillo' => __( 'Texto para redes: Cursillos', 'decolores' ), 'texto_redes_actividad' => __( 'Texto para redes: actividades', 'decolores' ) ) as $clave => $etiqueta ) : ?>
 						<tr>
 							<th scope="row"><label for="decolores-<?php echo esc_attr( $clave ); ?>"><?php echo esc_html( $etiqueta ); ?></label></th>
@@ -271,6 +287,13 @@ final class Ajustes {
 							</td>
 						</tr>
 					<?php endforeach; ?>
+					<tr>
+						<th scope="row"><label for="decolores-texto_redes_en_marcha"><?php esc_html_e( 'Texto para redes: Cursillo en marcha', 'decolores' ); ?></label></th>
+						<td>
+							<textarea id="decolores-texto_redes_en_marcha" class="large-text" rows="5" name="<?php echo esc_attr( $o ); ?>[texto_redes_en_marcha]"><?php echo esc_textarea( $this->get( 'texto_redes_en_marcha' ) ); ?></textarea>
+							<p class="description"><?php esc_html_e( 'Para publicar mientras se celebra el Cursillo. Marcadores: {titulo}, {fechas}, {enlace} y {palancas} (la página «Palancas»; si no existe, la del Cursillo).', 'decolores' ); ?></p>
+						</td>
+					</tr>
 					<?php
 					$this->campo( 'color_principal', __( 'Color principal', 'decolores' ), 'color' );
 					$this->campo( 'color_acento', __( 'Color de acento', 'decolores' ), 'color' );

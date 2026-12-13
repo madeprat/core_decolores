@@ -24,6 +24,11 @@ delete_transient( 'decolores_actividades_proximos' );
 global $wpdb;
 $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_decolores\_diocesis\_%' OR option_name LIKE '\_transient\_timeout\_decolores\_diocesis\_%' OR option_name LIKE '\_transient\_decolores\_carga\_%' OR option_name LIKE '\_transient\_timeout\_decolores\_carga\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 wp_clear_scheduled_hook( 'decolores_actividades_sincronizar' );
+wp_clear_scheduled_hook( 'decolores_actividades_redes' );
+
+// Qué se ha publicado en redes y qué se ha avisado, por evento.
+delete_post_meta_by_key( '_decolores_redes_hecho' );
+delete_post_meta_by_key( '_decolores_redes_avisado' );
 
 // Imágenes del kit para redes.
 $kit = trailingslashit( wp_upload_dir()['basedir'] ) . 'decolores-kit';
