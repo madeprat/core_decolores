@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.7.3 · 13/12/2026
+
+- «Últimas noticias»: una entrada sin imagen destacada muestra en su lugar una franja azul con el icono de un periódico, del mismo alto que las fotos, para que las tarjetas queden iguales. Solo estilos: no hace falta volver a montar la portada.
+
 ## 0.7.2 · 13/12/2026
 
 - Al poner el diseño en la página de inicio, si estaba marcada como página de Elementor se le quita esa marca: con ella, la web mostraba lo guardado por Elementor y no el contenido nuevo. Los datos de Elementor no se borran.
