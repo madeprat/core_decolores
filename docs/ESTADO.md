@@ -11,7 +11,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
 | `decolores-actividades` | 0.12.1 (`versiones/decolores-actividades.zip`) | 0.12.0 instalada; pendiente la 0.12.1 | — |
-| `decolores-tema` | 0.7.2 (`versiones/decolores-tema.zip`) | Activo con la 0.7.1; pendiente la 0.7.2 y volver a montar la portada | — |
+| `decolores-tema` | 0.7.3 (`versiones/decolores-tema.zip`) | Activo con la 0.7.2, portada montada y vista bien | — |
 
 ## Entregas
 
@@ -36,7 +36,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
-| Made | En la réplica: actualizar a `decolores-actividades` 0.12.1 y `decolores-tema` 0.7.2; importar la paleta (D-17); **Apariencia → Configurar De Colores** con «Poner el diseño» marcado; pie de página sin el crédito de Kadence |
+| Made | En la réplica: actualizar a `decolores-tema` 0.7.3 (solo estilos); siguiente paso de la E2: Polylang (`RUNBOOK.md`, «Idiomas») |
 | Made | Con las páginas en castellano listas: instalar y configurar Polylang en la réplica (`RUNBOOK.md`, «Idiomas») |
 | Secretariado | Revisar las traducciones al valenciano y al inglés (`languages/*.po` o en la propia web) |
 | Made | Nombrar suplentes de cada rol |
