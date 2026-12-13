@@ -53,7 +53,7 @@ Las imágenes se asignan en la siguiente sincronización. Para verlas ya, pulsa 
 ### Lo que no hay que hacer
 
 - No borres un Cursillo para «quitarlo» de la web: si está anulado, anúlalo en el servicio nacional. Si lo envías a la papelera, la sincronización lo respeta y no lo vuelve a crear.
-- No crees Cursillos a mano en **Eventos**: se duplicarían con los del servicio nacional.
+- Si la diócesis sincroniza con el servicio nacional, no crees Cursillos a mano en **Eventos**: se duplicarían. (Una diócesis que no está en el servicio nacional sí los crea a mano, con la categoría **Cursillo**.)
 
 ## Próximo Cursillo en la portada
 
@@ -76,7 +76,7 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 ## La portada
 
-La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una. La tarjeta del próximo Cursillo lleva **Quiero inscribirme**, que baja al recuadro de inscripción (teléfono, WhatsApp y correo de **Eventos → De Colores**).
+La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una. La tarjeta del próximo Cursillo lleva **Quiero inscribirme**, que abre la página **Inscripción** con ese Cursillo ya elegido (sin el plugin de inscripción, baja al recuadro de inscripción con el teléfono, el WhatsApp y el correo de **Eventos → De Colores**). En el ordenador, los botones de teléfono copian el número; en el móvil, llaman.
 
 **El pie de la web** es igual en todas las páginas: contacto de la diócesis, enlaces («Descubre» y «Vida de comunidad») y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente; el copyright y los enlaces legales de debajo se cambian en **Apariencia → Personalizar → Pie de página**.
 
@@ -86,8 +86,8 @@ La portada es una sola página larga con todas las secciones; el menú de arriba
 
 **Montarla o rehacerla:** **Apariencia → Configurar De Colores**.
 1. En **Página de inicio**, elige la página (o «Crear una página nueva») y deja marcadas «Poner en ella el diseño De Colores» y «Usarla como portada». Si la página tenía contenido, se sustituye; lo anterior se recupera desde sus **Revisiones**.
-2. En **Enlaces «Leer más»**, elige qué página abre cada enlace (por ejemplo, «Qué es un Cursillo» → *El Cursillo*). Sin página, el enlace lleva a la sección.
-3. En **Palancas** (sale si están instalados los plugins de palancas), deja marcada la casilla: crea la página «Palancas» en los tres idiomas.
+2. En **Enlaces «Leer más»**, elige qué página abre cada enlace (por ejemplo, «Qué es un Cursillo» → *El Cursillo*). Sin página, el enlace lleva a la sección; «Cursillos en otras diócesis» usa la página que tenga esa lista y, si no hay ninguna, el asistente la crea.
+3. En **Inscripción** y **Palancas** (salen si están instalados esos plugins), deja marcadas las casillas: crean esas páginas en los tres idiomas.
 4. En **Menú**, elige el menú de la cabecera: queda El Movimiento, Precursillo, Postcursillo, Actualidad, Contacto, el botón dorado **Palancas** y las banderas, sin mover lo demás. «Inicio» se quita porque el logotipo ya lleva a la portada. Con varios idiomas, cada menú se pone solo en la cabecera de su idioma.
 5. Pulsa **Guardar y configurar**.
 
@@ -163,9 +163,7 @@ Para compartir la suscripción por WhatsApp o en redes, abre cualquier Cursillo,
 
 Lista de los próximos Cursillos de toda España, para quien prefiera asistir a otro por fechas. Se actualiza sola cada día.
 
-1. Crea una página (por ejemplo, «Cursillos en otras diócesis») o edita la que quieras.
-2. Pulsa **+**, busca **Cursillos en otras diócesis** y añádelo.
-3. Publica o guarda.
+La página la crea el asistente (**Apariencia → Configurar De Colores**) si no existe, y a ella lleva «¿Otra fecha? Cursillos en otras diócesis» de la portada. Para ponerla en otra página: pulsa **+**, busca **Cursillos en otras diócesis**, añádelo y guarda.
 
 Quien la visite puede filtrar por mes, diócesis y tipo, y ve el correo, el teléfono y la web de cada Secretariado. Los Cursillos de nuestra diócesis aparecen marcados y llevan a su página.
 
@@ -186,7 +184,7 @@ En **Eventos → Palancas del mundo** se ven las palancas de cada Cursillo (para
 
 Las cartas van dirigidas a un **número** de participante, nunca a un nombre. Solo los administradores de la web las ven, para imprimirlas, y se borran solas 7 días después del Cursillo.
 
-**Una vez, para tener la página:** en **Eventos → Cartas de palanca**, abajo, pulsa **Crear la página** (es la misma página «Palancas» del globo; si ya existe, el botón no aparece o pone **Añadir los bloques**).
+**Una vez, para tener la página:** es la misma página «Palancas» del globo (ver el apartado anterior).
 
 **Para cada Cursillo, unos días antes:**
 1. Asigna un número a cada participante (1, 2, 3…) en vuestra lista, fuera de la web.
