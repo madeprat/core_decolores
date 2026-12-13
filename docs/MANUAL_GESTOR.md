@@ -44,6 +44,8 @@ Si acabas de dar de alta o de anular un Cursillo en el servicio nacional y no qu
 1. Entra en **Eventos → De Colores**.
 2. Pulsa **Sincronizar ahora**.
 
+Si arriba sale el aviso **«La sincronización automática no se está ejecutando»**, las tareas programadas de WordPress están paradas: tampoco se borran a tiempo los datos de las inscripciones ni llegan los avisos de redes. Mira en **Herramientas → Salud del sitio** si falla la «petición loopback» y, si falla, pide al hosting que llame a `wp-cron.php` cada 15 minutos.
+
 ### Lo que se completa solo
 
 A cada Cursillo que no los tenga, la sincronización le añade:

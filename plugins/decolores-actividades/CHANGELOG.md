@@ -1,5 +1,10 @@
 # Changelog · De Colores · Actividades
 
+## 0.18.1 · 13/12/2026
+
+- Corregido: «Sincronizar ahora» podía acabar en «Internal Server Error». Tras sincronizar, se descargaban hasta 10 fichas de otras diócesis con 15 segundos de espera cada una; si el servicio tardaba, la petición pasaba del tiempo que permite el hosting y este la cortaba. Ahora esas fichas solo se descargan mientras no hayan pasado 20 segundos (8 segundos de espera cada una; lo que falte, en la siguiente), una ficha que falla no se reintenta en 12 horas y se pide al servidor hasta 120 segundos. Los Cursillos de la diócesis se sincronizan antes, así que no dependen de esas fichas.
+- Aviso en Eventos → De Colores si la sincronización automática no se está ejecutando (tareas programadas de WordPress paradas), con lo que hay que pedir al hosting.
+
 ## 0.18.0 · 13/12/2026
 
 - **E4 · Redes (D-23).** El kit para redes dice qué toca publicar cada día: en los Cursillos, el anuncio (de 60 a 8 días antes), una semana antes, la víspera y durante el Cursillo; en las actividades, el anuncio (de 30 a 2 días antes) y la víspera; en los anulados, el aviso de la anulación. Lo que no se publica a tiempo se salta.

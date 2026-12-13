@@ -83,219 +83,223 @@ msgstr "Encara no s'ha sincronitzat."
 msgid "Próxima automática: %s."
 msgstr "Pròxima automàtica: %s."
 
-#: includes/Ajustes.php:207
+#: includes/Ajustes.php:205
+msgid "La sincronización automática no se está ejecutando: las tareas programadas de WordPress están paradas. Mira en Herramientas → Salud del sitio si falla la «petición loopback» y, si falla, pide al hosting que llame a wp-cron.php cada 15 minutos. Mientras tanto, puedes sincronizar a mano."
+msgstr "La sincronització automàtica no s'està executant: les tasques programades de WordPress estan parades. Mira en Ferramentes → Salut del lloc si falla la «petició loopback» i, si falla, demana a l'allotjament que cride wp-cron.php cada 15 minuts. Mentrestant, pots sincronitzar a mà."
+
+#: includes/Ajustes.php:210
 msgid "Sincronizar ahora"
 msgstr "Sincronitzar ara"
 
-#: includes/Ajustes.php:212
+#: includes/Ajustes.php:215
 msgid "Registro"
 msgstr "Registre"
 
-#: includes/Ajustes.php:215
+#: includes/Ajustes.php:218
 msgid "Sin entradas."
 msgstr "Sense entrades."
 
-#: includes/Ajustes.php:218
+#: includes/Ajustes.php:221
 #: includes/Presentacion.php:412
 msgid "Fecha"
 msgstr "Data"
 
-#: includes/Ajustes.php:218
+#: includes/Ajustes.php:221
 msgid "Resultado"
 msgstr "Resultat"
 
-#: includes/Ajustes.php:218
+#: includes/Ajustes.php:221
 msgid "Detalle"
 msgstr "Detall"
 
-#: includes/Ajustes.php:231
+#: includes/Ajustes.php:234
 msgid "Ajustes"
 msgstr "Ajustos"
 
-#: includes/Ajustes.php:236
+#: includes/Ajustes.php:239
 msgid "Dirección del servicio nacional"
 msgstr "Adreça del servici nacional"
 
-#: includes/Ajustes.php:236
+#: includes/Ajustes.php:239
 msgid "Servicio del MCC España del que se leen los Cursillos."
 msgstr "Servici del MCC Espanya d'on es lligen els Cursillos."
 
-#: includes/Ajustes.php:237
+#: includes/Ajustes.php:240
 msgid "Número de la diócesis"
 msgstr "Número de la diòcesi"
 
-#: includes/Ajustes.php:237
+#: includes/Ajustes.php:240
 msgid "Identificador de la diócesis en el servicio nacional (por ejemplo, Valencia es el 46)."
 msgstr "Identificador de la diòcesi en el servici nacional (per exemple, València és el 46)."
 
-#: includes/Ajustes.php:238
+#: includes/Ajustes.php:241
 msgid "Categoría de los Cursillos"
 msgstr "Categoria dels Cursillos"
 
-#: includes/Ajustes.php:238
+#: includes/Ajustes.php:241
 msgid "Categoría de The Events Calendar en la que se guardan. Se crea si no existe."
 msgstr "Categoria de The Events Calendar on es guarden. Es crea si no existix."
 
-#: includes/Ajustes.php:241
+#: includes/Ajustes.php:244
 msgid "Sincronización automática"
 msgstr "Sincronització automàtica"
 
-#: includes/Ajustes.php:242
+#: includes/Ajustes.php:245
 msgid "Sincronizar una vez al día"
 msgstr "Sincronitzar una vegada al dia"
 
-#: includes/Ajustes.php:245
+#: includes/Ajustes.php:248
 msgid "Texto para un Cursillo anulado"
 msgstr "Text per a un Cursillo anul·lat"
 
-#: includes/Ajustes.php:246
+#: includes/Ajustes.php:249
 msgid "Persona de contacto"
 msgstr "Persona de contacte"
 
-#: includes/Ajustes.php:247
+#: includes/Ajustes.php:250
 msgid "Teléfono de contacto"
 msgstr "Telèfon de contacte"
 
-#: includes/Ajustes.php:248
+#: includes/Ajustes.php:251
 msgid "WhatsApp de contacto"
 msgstr "WhatsApp de contacte"
 
-#: includes/Ajustes.php:248
+#: includes/Ajustes.php:251
 msgid "Con prefijo de país, por ejemplo +34 600 000 000. Si se deja vacío, no se muestra el botón de WhatsApp."
 msgstr "Amb prefix de país, per exemple +34 600 000 000. Si es deixa buit, no es mostra el botó de WhatsApp."
 
-#: includes/Ajustes.php:249
+#: includes/Ajustes.php:252
 msgid "Correo de contacto"
 msgstr "Correu de contacte"
 
-#: includes/Ajustes.php:250
+#: includes/Ajustes.php:253
 msgid "Nombre del organizador"
 msgstr "Nom de l'organitzador"
 
-#: includes/Ajustes.php:250
+#: includes/Ajustes.php:253
 msgid "Cada Cursillo tiene como organizador el Secretariado de su diócesis, con el correo, el teléfono y la web de la ficha de la diócesis en el servicio nacional. Aquí se elige cómo se llama; {diocesis} se sustituye por el nombre de la diócesis. Déjalo vacío para no asignar organizador."
 msgstr "Cada Cursillo té com a organitzador el Secretariat de la seua diòcesi, amb el correu, el telèfon i la web de la fitxa de la diòcesi en el servici nacional. Ací es tria com es diu; {diocesis} se substituïx pel nom de la diòcesi. Deixa-ho buit per a no assignar organitzador."
 
-#: includes/Ajustes.php:255
+#: includes/Ajustes.php:258
 msgid "Texto de inscripción"
 msgstr "Text d'inscripció"
 
-#: includes/Ajustes.php:259
+#: includes/Ajustes.php:262
 msgid "Extracto de cada Cursillo"
 msgstr "Extracte de cada Cursillo"
 
-#: includes/Ajustes.php:262
+#: includes/Ajustes.php:265
 msgid "Resumen que se pone a cada Cursillo y que aparece en los listados y al compartir el enlace. Puedes usar {tipo}, {diocesis}, {numero} y {fechas}. Si editas el extracto de un Cursillo a mano, ya no se cambia. Déjalo vacío para no generar extractos."
 msgstr "Resum que es posa a cada Cursillo i que apareix en els llistats i en compartir l'enllaç. Pots usar {tipo}, {diocesis}, {numero} i {fechas}. Si edites l'extracte d'un Cursillo a mà, ja no es canvia. Deixa-ho buit per a no generar extractes."
 
-#: includes/Ajustes.php:266
+#: includes/Ajustes.php:269
 msgid "Texto cuando no hay próximo Cursillo"
 msgstr "Text quan no hi ha pròxim Cursillo"
 
-#: includes/Ajustes.php:269
+#: includes/Ajustes.php:272
 msgid "Texto de «Cursillos en otras diócesis»"
 msgstr "Text de «Cursillos en altres diòcesis»"
 
-#: includes/Ajustes.php:272
+#: includes/Ajustes.php:275
 msgid "Aparece encima de la lista de Cursillos de toda España (bloque «Cursillos en otras diócesis» o shortcode [decolores_cursillos_espana])."
 msgstr "Apareix damunt de la llista de Cursillos de tota Espanya (bloc «Cursillos en altres diòcesis» o shortcode [decolores_cursillos_espana])."
 
-#: includes/Ajustes.php:276
+#: includes/Ajustes.php:279
 msgid "Página de Facebook"
 msgstr "Pàgina de Facebook"
 
-#: includes/Ajustes.php:276
-#: includes/Ajustes.php:277
+#: includes/Ajustes.php:279
+#: includes/Ajustes.php:280
 msgid "Dirección completa. Vacío: la de la ficha de la diócesis en el servicio nacional, si la tiene."
 msgstr "Adreça completa. Buit: la de la fitxa de la diòcesi en el servei nacional, si en té."
 
-#: includes/Ajustes.php:277
+#: includes/Ajustes.php:280
 msgid "Perfil de Instagram"
 msgstr "Perfil d'Instagram"
 
-#: includes/Ajustes.php:278
+#: includes/Ajustes.php:281
 #: includes/KitRedes.php:409
 msgid "Canal de WhatsApp"
 msgstr "Canal de WhatsApp"
 
-#: includes/Ajustes.php:278
+#: includes/Ajustes.php:281
 msgid "Enlace de invitación al canal (en WhatsApp: el canal → Compartir → Copiar enlace). Sale en el pie de la web para que la gente lo siga."
 msgstr "Enllaç d'invitació al canal (en WhatsApp: el canal → Compartir → Copiar enllaç). Ix al peu de la web perquè la gent el seguisca."
 
-#: includes/Ajustes.php:279
+#: includes/Ajustes.php:282
 msgid "Correo para avisos de redes"
 msgstr "Correu per a avisos de xarxes"
 
-#: includes/Ajustes.php:279
+#: includes/Ajustes.php:282
 msgid "Quien publica en las redes. Recibe un correo los días que toca publicar algo, con el enlace al kit. Vacío: sin avisos."
 msgstr "Qui publica en les xarxes. Rep un correu els dies que toca publicar alguna cosa, amb l'enllaç al kit. Buit: sense avisos."
 
-#: includes/Ajustes.php:281
+#: includes/Ajustes.php:284
 msgid "Texto para redes: Cursillos"
 msgstr "Text per a xarxes: Cursillos"
 
-#: includes/Ajustes.php:281
+#: includes/Ajustes.php:284
 msgid "Texto para redes: actividades"
 msgstr "Text per a xarxes: activitats"
 
-#: includes/Ajustes.php:286
+#: includes/Ajustes.php:289
 msgid "Se usa en Eventos → Kit para redes. Marcadores: {titulo}, {tipo}, {fechas}, {horario}, {lugar}, {resumen} y {enlace}. Las líneas cuyos marcadores queden vacíos no aparecen. Sin emojis: la base de datos de la web no los guarda."
 msgstr "S'usa en Esdeveniments → Kit per a xarxes. Marcadors: {titulo}, {tipo}, {fechas}, {horario}, {lugar}, {resumen} i {enlace}. Les línies amb marcadors buits no apareixen. Sense emojis: la base de dades de la web no els guarda."
 
-#: includes/Ajustes.php:291
+#: includes/Ajustes.php:294
 msgid "Texto para redes: Cursillo en marcha"
 msgstr "Text per a xarxes: Cursillo en marxa"
 
-#: includes/Ajustes.php:294
+#: includes/Ajustes.php:297
 msgid "Para publicar mientras se celebra el Cursillo. Marcadores: {titulo}, {fechas}, {enlace} y {palancas} (la página «Palancas»; si no existe, la del Cursillo)."
 msgstr "Per a publicar mentre se celebra el Cursillo. Marcadors: {titulo}, {fechas}, {enlace} i {palancas} (la pàgina «Palanques»; si no existix, la del Cursillo)."
 
-#: includes/Ajustes.php:298
+#: includes/Ajustes.php:301
 msgid "Color principal"
 msgstr "Color principal"
 
-#: includes/Ajustes.php:299
+#: includes/Ajustes.php:302
 msgid "Color de acento"
 msgstr "Color d'accent"
 
-#: includes/Ajustes.php:305
+#: includes/Ajustes.php:308
 msgid "Cómo mostrar el próximo Cursillo"
 msgstr "Com mostrar el pròxim Cursillo"
 
-#: includes/Ajustes.php:306
+#: includes/Ajustes.php:309
 msgid "En el editor de bloques, añade el bloque «Próximo Cursillo». En cualquier otro sitio, usa el código"
 msgstr "En l'editor de blocs, afig el bloc «Pròxim Cursillo». En qualsevol altre lloc, usa el codi"
 
-#: includes/Ajustes.php:324
+#: includes/Ajustes.php:327
 msgid "Casa habitual"
 msgstr "Casa habitual"
 
-#: includes/Ajustes.php:327
+#: includes/Ajustes.php:330
 msgid "— Ninguna —"
 msgstr "— Cap —"
 
-#: includes/Ajustes.php:332
+#: includes/Ajustes.php:335
 msgid "Se asigna a los Cursillos que no tienen lugar. Las casas se crean en Eventos → Recintos."
 msgstr "Se assigna als Cursillos que no tenen lloc. Les cases es creen en Esdeveniments → Recintes."
 
-#: includes/Ajustes.php:342
-#: includes/Ajustes.php:372
+#: includes/Ajustes.php:345
+#: includes/Ajustes.php:375
 msgid "Imágenes de los Cursillos"
 msgstr "Imatges dels Cursillos"
 
-#: includes/Ajustes.php:351
+#: includes/Ajustes.php:354
 msgid "Elegir imágenes"
 msgstr "Triar imatges"
 
-#: includes/Ajustes.php:352
+#: includes/Ajustes.php:355
 msgid "Quitar todas"
 msgstr "Llevar-les totes"
 
-#: includes/Ajustes.php:355
+#: includes/Ajustes.php:358
 msgid "A cada Cursillo sin imagen destacada se le asigna una de estas, siempre la misma para el mismo Cursillo. Si no eliges ninguna, se usan las imágenes de la biblioteca cuyo nombre empieza por «decolores-cursillo»."
 msgstr "A cada Cursillo sense imatge destacada se li assigna una d'estes, sempre la mateixa per al mateix Cursillo. Si no en tries cap, s'usen les imatges de la biblioteca el nom de les quals comença per «decolores-cursillo»."
 
-#: includes/Ajustes.php:373
+#: includes/Ajustes.php:376
 msgid "Usar estas imágenes"
 msgstr "Usar estes imatges"
 
@@ -844,11 +848,11 @@ msgstr "De Colores · Activitats necessita el plugin The Events Calendar instal�
 msgid "Ya había una sincronización en curso. Inténtalo de nuevo en unos minutos."
 msgstr "Ja hi havia una sincronització en curs. Torna-ho a intentar d'ací a uns minuts."
 
-#: includes/Plugin.php:191
+#: includes/Plugin.php:197
 msgid "El Cursillo %s ya no aparece en el servicio nacional. No se ha borrado: revísalo."
 msgstr "El Cursillo %s ja no apareix en el servici nacional. No s'ha esborrat: revisa'l."
 
-#: includes/Plugin.php:196
+#: includes/Plugin.php:202
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr "Rebuts: %1$d. Creats: %2$d · Actualitzats: %3$d · Sense canvis: %4$d · Anul·lats: %5$d · En la paperera, sense tocar: %6$d · Completats amb organitzador, casa, imatge o extracte: %7$d."
 

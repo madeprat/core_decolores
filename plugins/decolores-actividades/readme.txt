@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.18.0
+Stable tag: 0.18.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.t
 De Colores · Actividades, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 
 == Changelog ==
+
+= 0.18.1 · 13/12/2026 =
+* «Sincronizar ahora» ya no se corta en hostings lentos: las fichas de otras diócesis se descargan solo con el tiempo que queda. Aviso si la sincronización automática no se está ejecutando.
 
 = 0.18.0 · 13/12/2026 =
 * Kit para redes con plan de publicación («Hoy toca publicar»), aviso diario por correo a quien publica, «Ya está publicado» y compartir desde el móvil. Redes y canal de WhatsApp configurables.

@@ -161,6 +161,10 @@ final class Plugin {
 			return false;
 		}
 		set_transient( self::BLOQUEO, 1, 5 * MINUTE_IN_SECONDS );
+		$inicio = microtime( true );
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 120 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors -- algunos hostings no lo permiten.
+		}
 
 		try {
 			$ajustes   = new Ajustes();
@@ -183,7 +187,9 @@ final class Plugin {
 			// La misma respuesta trae los Cursillos de toda España: se guarda para la página de otras diócesis.
 			Nacional::guardar( $cliente->ultimo_json );
 			$todos = ( new Parser() )->parse( $cliente->ultimo_json, '' );
-			$completador->precargar_fichas( array_map( fn( Cursillo $c ) => $c->diocesis_id, Agenda::proximos( $todos, $hoy->format( 'Y-m-d' ) ) ) );
+			// Las fichas de otras diócesis, solo con el tiempo que quede (como mucho 20 segundos desde el
+			// principio): el hosting corta las peticiones largas y la sincronización ya está hecha.
+			$completador->precargar_fichas( array_map( fn( Cursillo $c ) => $c->diocesis_id, Agenda::proximos( $todos, $hoy->format( 'Y-m-d' ) ) ), 10, $inicio + 20 );
 
 			$avisos = $cliente->avisos();
 			foreach ( $resultado['desaparecidos'] as $clave ) {

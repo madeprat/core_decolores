@@ -83,219 +83,223 @@ msgstr ""
 msgid "Próxima automática: %s."
 msgstr ""
 
-#: includes/Ajustes.php:207
+#: includes/Ajustes.php:205
+msgid "La sincronización automática no se está ejecutando: las tareas programadas de WordPress están paradas. Mira en Herramientas → Salud del sitio si falla la «petición loopback» y, si falla, pide al hosting que llame a wp-cron.php cada 15 minutos. Mientras tanto, puedes sincronizar a mano."
+msgstr ""
+
+#: includes/Ajustes.php:210
 msgid "Sincronizar ahora"
 msgstr ""
 
-#: includes/Ajustes.php:212
+#: includes/Ajustes.php:215
 msgid "Registro"
 msgstr ""
 
-#: includes/Ajustes.php:215
+#: includes/Ajustes.php:218
 msgid "Sin entradas."
 msgstr ""
 
-#: includes/Ajustes.php:218
+#: includes/Ajustes.php:221
 #: includes/Presentacion.php:412
 msgid "Fecha"
 msgstr ""
 
-#: includes/Ajustes.php:218
+#: includes/Ajustes.php:221
 msgid "Resultado"
 msgstr ""
 
-#: includes/Ajustes.php:218
+#: includes/Ajustes.php:221
 msgid "Detalle"
 msgstr ""
 
-#: includes/Ajustes.php:231
+#: includes/Ajustes.php:234
 msgid "Ajustes"
 msgstr ""
 
-#: includes/Ajustes.php:236
+#: includes/Ajustes.php:239
 msgid "Dirección del servicio nacional"
 msgstr ""
 
-#: includes/Ajustes.php:236
+#: includes/Ajustes.php:239
 msgid "Servicio del MCC España del que se leen los Cursillos."
 msgstr ""
 
-#: includes/Ajustes.php:237
+#: includes/Ajustes.php:240
 msgid "Número de la diócesis"
 msgstr ""
 
-#: includes/Ajustes.php:237
+#: includes/Ajustes.php:240
 msgid "Identificador de la diócesis en el servicio nacional (por ejemplo, Valencia es el 46)."
 msgstr ""
 
-#: includes/Ajustes.php:238
+#: includes/Ajustes.php:241
 msgid "Categoría de los Cursillos"
 msgstr ""
 
-#: includes/Ajustes.php:238
+#: includes/Ajustes.php:241
 msgid "Categoría de The Events Calendar en la que se guardan. Se crea si no existe."
 msgstr ""
 
-#: includes/Ajustes.php:241
+#: includes/Ajustes.php:244
 msgid "Sincronización automática"
 msgstr ""
 
-#: includes/Ajustes.php:242
+#: includes/Ajustes.php:245
 msgid "Sincronizar una vez al día"
 msgstr ""
 
-#: includes/Ajustes.php:245
+#: includes/Ajustes.php:248
 msgid "Texto para un Cursillo anulado"
 msgstr ""
 
-#: includes/Ajustes.php:246
+#: includes/Ajustes.php:249
 msgid "Persona de contacto"
 msgstr ""
 
-#: includes/Ajustes.php:247
+#: includes/Ajustes.php:250
 msgid "Teléfono de contacto"
 msgstr ""
 
-#: includes/Ajustes.php:248
+#: includes/Ajustes.php:251
 msgid "WhatsApp de contacto"
 msgstr ""
 
-#: includes/Ajustes.php:248
+#: includes/Ajustes.php:251
 msgid "Con prefijo de país, por ejemplo +34 600 000 000. Si se deja vacío, no se muestra el botón de WhatsApp."
 msgstr ""
 
-#: includes/Ajustes.php:249
+#: includes/Ajustes.php:252
 msgid "Correo de contacto"
 msgstr ""
 
-#: includes/Ajustes.php:250
+#: includes/Ajustes.php:253
 msgid "Nombre del organizador"
 msgstr ""
 
-#: includes/Ajustes.php:250
+#: includes/Ajustes.php:253
 msgid "Cada Cursillo tiene como organizador el Secretariado de su diócesis, con el correo, el teléfono y la web de la ficha de la diócesis en el servicio nacional. Aquí se elige cómo se llama; {diocesis} se sustituye por el nombre de la diócesis. Déjalo vacío para no asignar organizador."
 msgstr ""
 
-#: includes/Ajustes.php:255
+#: includes/Ajustes.php:258
 msgid "Texto de inscripción"
 msgstr ""
 
-#: includes/Ajustes.php:259
+#: includes/Ajustes.php:262
 msgid "Extracto de cada Cursillo"
 msgstr ""
 
-#: includes/Ajustes.php:262
+#: includes/Ajustes.php:265
 msgid "Resumen que se pone a cada Cursillo y que aparece en los listados y al compartir el enlace. Puedes usar {tipo}, {diocesis}, {numero} y {fechas}. Si editas el extracto de un Cursillo a mano, ya no se cambia. Déjalo vacío para no generar extractos."
 msgstr ""
 
-#: includes/Ajustes.php:266
+#: includes/Ajustes.php:269
 msgid "Texto cuando no hay próximo Cursillo"
 msgstr ""
 
-#: includes/Ajustes.php:269
+#: includes/Ajustes.php:272
 msgid "Texto de «Cursillos en otras diócesis»"
 msgstr ""
 
-#: includes/Ajustes.php:272
+#: includes/Ajustes.php:275
 msgid "Aparece encima de la lista de Cursillos de toda España (bloque «Cursillos en otras diócesis» o shortcode [decolores_cursillos_espana])."
 msgstr ""
 
-#: includes/Ajustes.php:276
+#: includes/Ajustes.php:279
 msgid "Página de Facebook"
 msgstr ""
 
-#: includes/Ajustes.php:276
-#: includes/Ajustes.php:277
+#: includes/Ajustes.php:279
+#: includes/Ajustes.php:280
 msgid "Dirección completa. Vacío: la de la ficha de la diócesis en el servicio nacional, si la tiene."
 msgstr ""
 
-#: includes/Ajustes.php:277
+#: includes/Ajustes.php:280
 msgid "Perfil de Instagram"
 msgstr ""
 
-#: includes/Ajustes.php:278
+#: includes/Ajustes.php:281
 #: includes/KitRedes.php:409
 msgid "Canal de WhatsApp"
 msgstr ""
 
-#: includes/Ajustes.php:278
+#: includes/Ajustes.php:281
 msgid "Enlace de invitación al canal (en WhatsApp: el canal → Compartir → Copiar enlace). Sale en el pie de la web para que la gente lo siga."
 msgstr ""
 
-#: includes/Ajustes.php:279
+#: includes/Ajustes.php:282
 msgid "Correo para avisos de redes"
 msgstr ""
 
-#: includes/Ajustes.php:279
+#: includes/Ajustes.php:282
 msgid "Quien publica en las redes. Recibe un correo los días que toca publicar algo, con el enlace al kit. Vacío: sin avisos."
 msgstr ""
 
-#: includes/Ajustes.php:281
+#: includes/Ajustes.php:284
 msgid "Texto para redes: Cursillos"
 msgstr ""
 
-#: includes/Ajustes.php:281
+#: includes/Ajustes.php:284
 msgid "Texto para redes: actividades"
 msgstr ""
 
-#: includes/Ajustes.php:286
+#: includes/Ajustes.php:289
 msgid "Se usa en Eventos → Kit para redes. Marcadores: {titulo}, {tipo}, {fechas}, {horario}, {lugar}, {resumen} y {enlace}. Las líneas cuyos marcadores queden vacíos no aparecen. Sin emojis: la base de datos de la web no los guarda."
 msgstr ""
 
-#: includes/Ajustes.php:291
+#: includes/Ajustes.php:294
 msgid "Texto para redes: Cursillo en marcha"
 msgstr ""
 
-#: includes/Ajustes.php:294
+#: includes/Ajustes.php:297
 msgid "Para publicar mientras se celebra el Cursillo. Marcadores: {titulo}, {fechas}, {enlace} y {palancas} (la página «Palancas»; si no existe, la del Cursillo)."
 msgstr ""
 
-#: includes/Ajustes.php:298
+#: includes/Ajustes.php:301
 msgid "Color principal"
 msgstr ""
 
-#: includes/Ajustes.php:299
+#: includes/Ajustes.php:302
 msgid "Color de acento"
 msgstr ""
 
-#: includes/Ajustes.php:305
+#: includes/Ajustes.php:308
 msgid "Cómo mostrar el próximo Cursillo"
 msgstr ""
 
-#: includes/Ajustes.php:306
+#: includes/Ajustes.php:309
 msgid "En el editor de bloques, añade el bloque «Próximo Cursillo». En cualquier otro sitio, usa el código"
 msgstr ""
 
-#: includes/Ajustes.php:324
+#: includes/Ajustes.php:327
 msgid "Casa habitual"
 msgstr ""
 
-#: includes/Ajustes.php:327
+#: includes/Ajustes.php:330
 msgid "— Ninguna —"
 msgstr ""
 
-#: includes/Ajustes.php:332
+#: includes/Ajustes.php:335
 msgid "Se asigna a los Cursillos que no tienen lugar. Las casas se crean en Eventos → Recintos."
 msgstr ""
 
-#: includes/Ajustes.php:342
-#: includes/Ajustes.php:372
+#: includes/Ajustes.php:345
+#: includes/Ajustes.php:375
 msgid "Imágenes de los Cursillos"
 msgstr ""
 
-#: includes/Ajustes.php:351
+#: includes/Ajustes.php:354
 msgid "Elegir imágenes"
 msgstr ""
 
-#: includes/Ajustes.php:352
+#: includes/Ajustes.php:355
 msgid "Quitar todas"
 msgstr ""
 
-#: includes/Ajustes.php:355
+#: includes/Ajustes.php:358
 msgid "A cada Cursillo sin imagen destacada se le asigna una de estas, siempre la misma para el mismo Cursillo. Si no eliges ninguna, se usan las imágenes de la biblioteca cuyo nombre empieza por «decolores-cursillo»."
 msgstr ""
 
-#: includes/Ajustes.php:373
+#: includes/Ajustes.php:376
 msgid "Usar estas imágenes"
 msgstr ""
 
@@ -844,11 +848,11 @@ msgstr ""
 msgid "Ya había una sincronización en curso. Inténtalo de nuevo en unos minutos."
 msgstr ""
 
-#: includes/Plugin.php:191
+#: includes/Plugin.php:197
 msgid "El Cursillo %s ya no aparece en el servicio nacional. No se ha borrado: revísalo."
 msgstr ""
 
-#: includes/Plugin.php:196
+#: includes/Plugin.php:202
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr ""
 

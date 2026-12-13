@@ -187,7 +187,7 @@ final class Completador {
 		$url  = add_query_arg( 'd', rawurlencode( $diocesis_id ), preg_replace( '/get-cursillos\.php$/', 'get-diocesis.php', $base ) );
 
 		try {
-			$respuesta = wp_safe_remote_get( $url, array( 'timeout' => 15, 'redirection' => 3 ) );
+			$respuesta = wp_safe_remote_get( $url, array( 'timeout' => 8, 'redirection' => 3 ) );
 			if ( is_wp_error( $respuesta ) || 200 !== (int) wp_remote_retrieve_response_code( $respuesta ) ) {
 				throw new ServicioException( 'sin respuesta' );
 			}
@@ -195,22 +195,24 @@ final class Completador {
 			set_transient( $cache, $ficha, WEEK_IN_SECONDS );
 			return $ficha;
 		} catch ( ServicioException $e ) {
-			set_transient( $cache, array(), HOUR_IN_SECONDS );
+			// Si falla, no se vuelve a intentar en medio día: cada intento puede tardar segundos.
+			set_transient( $cache, array(), 12 * HOUR_IN_SECONDS );
 			return null;
 		}
 	}
 
 	/**
-	 * Descarga las fichas de diócesis que aún no están guardadas, como mucho $maximo por vez,
-	 * para que la página de otras diócesis tenga el contacto de cada Secretariado.
+	 * Descarga las fichas de diócesis que aún no están guardadas, como mucho $maximo por vez y sin pasar
+	 * del momento $limite (marca de tiempo; 0, sin límite), para que la página de otras diócesis tenga el
+	 * contacto de cada Secretariado. Lo que no da tiempo se descarga en la siguiente sincronización.
 	 *
 	 * @param string[] $ids Identificadores de diócesis.
 	 * @return int Fichas descargadas.
 	 */
-	public function precargar_fichas( array $ids, int $maximo = 10 ): int {
+	public function precargar_fichas( array $ids, int $maximo = 10, float $limite = 0 ): int {
 		$descargadas = 0;
 		foreach ( array_unique( $ids ) as $id ) {
-			if ( $descargadas >= $maximo ) {
+			if ( $descargadas >= $maximo || ( $limite && microtime( true ) >= $limite ) ) {
 				break;
 			}
 			if ( false === get_transient( 'decolores_diocesis_' . $id ) ) {

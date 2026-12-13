@@ -201,6 +201,9 @@ final class Ajustes {
 				}
 				?>
 			</p>
+			<?php if ( $proxima && $proxima < time() - HOUR_IN_SECONDS ) : ?>
+				<div class="notice notice-warning inline"><p><?php esc_html_e( 'La sincronización automática no se está ejecutando: las tareas programadas de WordPress están paradas. Mira en Herramientas → Salud del sitio si falla la «petición loopback» y, si falla, pide al hosting que llame a wp-cron.php cada 15 minutos. Mientras tanto, puedes sincronizar a mano.', 'decolores' ); ?></p></div>
+			<?php endif; ?>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="<?php echo esc_attr( Plugin::ACCION_SYNC ); ?>">
 				<?php wp_nonce_field( Plugin::ACCION_SYNC ); ?>
