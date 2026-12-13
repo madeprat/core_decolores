@@ -78,6 +78,8 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una.
 
+**Contacto en todas las páginas:** al pie de cada página interior sale la misma sección «Contacto» de la portada. Para quitarla: **Apariencia → Personalizar → De Colores**.
+
 **Lo que se mueve solo:** bajo el menú pasa una franja con el Cursillo en marcha, la próxima actividad y las últimas noticias; se actualiza sola al publicar. Para quitarla: **Apariencia → Personalizar → De Colores**.
 
 **Destacar una noticia:** al editar la entrada, en el panel de la derecha (**Entrada → Estado**), marca **Fijar en la parte superior del blog**. Sale en un recuadro en la bienvenida, en el idioma de la entrada. Para quitarla, desmarca la casilla. Si hay varias fijadas, sale la última.

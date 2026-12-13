@@ -5,7 +5,7 @@ Description:       Tema hijo de Kadence para las webs de los Secretariados de Cu
 Author:            Madelaine Rosalía Castro Taks
 Author URI:        https://prat-cas.com
 Template:          kadence
-Version:           0.14.2
+Version:           0.15.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -92,7 +92,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .dc-seccion {
-	padding: 88px 24px !important;
+	padding: 72px 24px !important;
 	margin-top: 0 !important;
 	margin-bottom: 0 !important;
 	color: var(--dc-texto);
@@ -346,12 +346,46 @@ h1, h2, h3, h4, h5, h6,
 
 .dc-tarjeta p {
 	margin: 0 0 16px;
-	font-size: 15px;
+	font-size: 16px;
+}
+
+/* Toda la tarjeta es pulsable: el enlace del título la cubre entera. */
+.dc-tarjeta {
+	position: relative;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dc-tarjeta h3 a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.dc-tarjeta:hover,
+.dc-tarjeta:focus-within {
+	transform: translateY(-3px);
+	box-shadow: 0 12px 28px rgba(30, 54, 99, 0.14);
+}
+
+.dc-tarjeta:focus-within {
+	outline: 3px solid var(--dc-dorado);
+	outline-offset: 2px;
+}
+
+.dc-tarjeta h3 a:focus {
+	outline: none;
 }
 
 .dc-tripode .dc-tarjeta {
-	padding: 30px 22px;
+	padding: 24px 22px;
 	text-align: center;
+}
+
+.dc-tripode .dc-tarjetas {
+	max-width: 860px;
+	margin-left: auto !important;
+	margin-right: auto !important;
 }
 
 .dc-icono svg {
@@ -440,7 +474,12 @@ h1, h2, h3, h4, h5, h6,
 	display: block;
 	aspect-ratio: 16 / 9;
 	margin-bottom: 4px;
-	background: var(--dc-azul) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcf8d3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h13v14H6a2 2 0 0 1-2-2z'/%3E%3Cpath d='M17 9h3v8a2 2 0 0 1-2 2'/%3E%3Cpath d='M7 9h7M7 12h7M7 15h4'/%3E%3C/svg%3E") center / 56px no-repeat;
+	border-bottom: 6px solid transparent;
+	border-image: linear-gradient(90deg, #b83c3c 0 20%, #c88a28 20% 40%, #327a4e 40% 60%, #6ba3d6 60% 80%, #fcf8d3 80%) 1;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcf8d3' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h13v14H6a2 2 0 0 1-2-2z'/%3E%3Cpath d='M17 9h3v8a2 2 0 0 1-2 2'/%3E%3Cpath d='M7 9h7M7 12h7M7 15h4'/%3E%3C/svg%3E"), radial-gradient(circle at 70% 20%, rgba(107, 163, 214, 0.45), transparent 60%), linear-gradient(135deg, var(--dc-azul), var(--dc-azul-oscuro));
+	background-position: center, center, center;
+	background-size: 56px, cover, cover;
+	background-repeat: no-repeat;
 }
 
 .dc-noticias .wp-block-latest-posts__post-title {
@@ -454,7 +493,7 @@ h1, h2, h3, h4, h5, h6,
 
 .dc-noticias .wp-block-latest-posts__post-date {
 	padding: 4px 20px 0;
-	font-size: 13px;
+	font-size: 14px;
 	color: var(--dc-suave);
 }
 
@@ -774,7 +813,7 @@ body:not(.home) .single-entry .post-navigation {
 }
 
 /* Franja de novedades bajo el menú */
-.dc-franja {
+.dc-novedades {
 	position: relative;
 	z-index: 30; /* Por encima de la foto de la bienvenida, que Kadence sube bajo la cabecera. */
 	clear: both;
@@ -788,25 +827,25 @@ body:not(.home) .single-entry .post-navigation {
 	line-height: 1.4;
 }
 
-.dc-franja__pista {
+.dc-novedades__pista {
 	display: flex;
 	width: max-content;
-	animation: dc-franja var(--dc-franja-duracion, 30s) linear infinite;
+	animation: dc-novedades var(--dc-novedades-duracion, 30s) linear infinite;
 }
 
-.dc-franja:hover .dc-franja__pista,
-.dc-franja:focus-within .dc-franja__pista {
+.dc-novedades:hover .dc-novedades__pista,
+.dc-novedades:focus-within .dc-novedades__pista {
 	animation-play-state: paused;
 }
 
-.dc-franja__lista {
+.dc-novedades__lista {
 	display: flex;
 	margin: 0 !important;
 	padding: 0 !important;
 	list-style: none !important;
 }
 
-.dc-franja__item {
+.dc-novedades__item {
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -816,7 +855,7 @@ body:not(.home) .single-entry .post-navigation {
 	border-right: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.dc-franja__etiqueta {
+.dc-novedades__etiqueta {
 	color: #f2c879;
 	font-size: 11px;
 	font-weight: 700;
@@ -824,11 +863,11 @@ body:not(.home) .single-entry .post-navigation {
 	text-transform: uppercase;
 }
 
-.dc-franja__item--ahora .dc-franja__etiqueta {
+.dc-novedades__item--ahora .dc-novedades__etiqueta {
 	color: #ff8a75;
 }
 
-.dc-franja__item--ahora .dc-franja__etiqueta::before {
+.dc-novedades__item--ahora .dc-novedades__etiqueta::before {
 	content: "";
 	display: inline-block;
 	width: 7px;
@@ -839,26 +878,26 @@ body:not(.home) .single-entry .post-navigation {
 	vertical-align: 1px;
 }
 
-.dc-franja a,
-.dc-franja a:visited {
+.dc-novedades a,
+.dc-novedades a:visited {
 	color: var(--dc-blanco) !important;
 	text-decoration: none;
 }
 
-.dc-franja a:hover,
-.dc-franja a:focus {
+.dc-novedades a:hover,
+.dc-novedades a:focus {
 	text-decoration: underline;
 }
 
-@keyframes dc-franja {
+@keyframes dc-novedades {
 	from { transform: translateX(0); }
 	to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.dc-franja { overflow-x: auto; }
-	.dc-franja__pista { animation: none; }
-	.dc-franja__lista[aria-hidden="true"] { display: none; }
+	.dc-novedades { overflow-x: auto; }
+	.dc-novedades__pista { animation: none; }
+	.dc-novedades__lista[aria-hidden="true"] { display: none; }
 }
 
 /* Noticia destacada en la bienvenida */
@@ -936,5 +975,28 @@ body:not(.home) .single-content > .decolores-mundo {
 	max-width: none;
 	margin-left: calc(50% - min(590px, 50vw - 16px));
 	margin-right: 0;
+}
+
+/* Bienvenida: la foto con más luz; el degradado oscurece solo el lado del texto. */
+.dc-portada .wp-block-cover__background {
+	opacity: 1 !important;
+	background: linear-gradient(90deg, rgba(22, 40, 73, 0.86) 0%, rgba(22, 40, 73, 0.62) 50%, rgba(22, 40, 73, 0.28) 100%) !important;
+}
+
+@media (max-width: 760px) {
+	.dc-portada .wp-block-cover__background {
+		background: rgba(22, 40, 73, 0.7) !important;
+	}
+}
+
+/* Botones bajo la cuenta atrás del próximo Cursillo */
+.dc-botones-centro {
+	justify-content: center;
+	margin-top: 24px !important;
+}
+
+/* Contacto al pie de las páginas interiores */
+.dc-pie-contacto {
+	margin-top: 56px;
 }
 

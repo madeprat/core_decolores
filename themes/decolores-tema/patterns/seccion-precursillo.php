@@ -83,8 +83,8 @@ $dc_tarjeta = static function ( string $foto, string $titulo, string $texto, str
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"className":"dc-caja-azul"} -->
-<div class="wp-block-column dc-caja-azul"><!-- wp:heading {"level":3} -->
+<!-- wp:column {"anchor":"inscripcion","className":"dc-caja-azul"} -->
+<div id="inscripcion" class="wp-block-column dc-caja-azul"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php esc_html_e( 'Inscripción', 'decolores' ); ?></h3>
 <!-- /wp:heading -->
 

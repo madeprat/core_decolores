@@ -81,7 +81,7 @@ final class Novedades {
 			return;
 		}
 		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput -- escapado en franja().
-		echo '<script>(function(){var f=document.querySelectorAll(".dc-franja"),c=document.querySelector("#masthead,header.site-header,body>header");if(f.length&&c){c.after(f[f.length-1]);}})();</script>';
+		echo '<script>(function(){var f=document.querySelectorAll(".dc-novedades"),c=document.querySelector("#masthead,header.site-header,body>header");if(f.length&&c){c.after(f[f.length-1]);}})();</script>';
 	}
 
 	public static function franja(): void {
@@ -95,14 +95,14 @@ final class Novedades {
 		}
 		$lista = '';
 		foreach ( $elementos as $e ) {
-			$lista .= '<li class="dc-franja__item' . ( 'ahora' === $e['clase'] ? ' dc-franja__item--ahora' : '' ) . '"><span class="dc-franja__etiqueta">' . esc_html( $e['etiqueta'] ) . '</span> <a href="' . esc_url( $e['enlace'] ) . '">' . esc_html( $e['texto'] ) . '</a></li>';
+			$lista .= '<li class="dc-novedades__item' . ( 'ahora' === $e['clase'] ? ' dc-novedades__item--ahora' : '' ) . '"><span class="dc-novedades__etiqueta">' . esc_html( $e['etiqueta'] ) . '</span> <a href="' . esc_url( $e['enlace'] ) . '">' . esc_html( $e['texto'] ) . '</a></li>';
 		}
 		$segundos = max( 20, 9 * count( $elementos ) );
 		?>
-		<div class="dc-franja" role="region" aria-label="<?php esc_attr_e( 'Novedades', 'decolores' ); ?>" style="--dc-franja-duracion:<?php echo (int) $segundos; ?>s">
-			<div class="dc-franja__pista">
-				<ul class="dc-franja__lista"><?php echo $lista; // phpcs:ignore WordPress.Security.EscapeOutput -- escapado arriba. ?></ul>
-				<ul class="dc-franja__lista" aria-hidden="true"><?php echo str_replace( '<a href=', '<a tabindex="-1" href=', $lista ); // phpcs:ignore WordPress.Security.EscapeOutput -- copia para el desplazamiento continuo. ?></ul>
+		<div class="dc-novedades" role="region" aria-label="<?php esc_attr_e( 'Novedades', 'decolores' ); ?>" style="--dc-novedades-duracion:<?php echo (int) $segundos; ?>s">
+			<div class="dc-novedades__pista">
+				<ul class="dc-novedades__lista"><?php echo $lista; // phpcs:ignore WordPress.Security.EscapeOutput -- escapado arriba. ?></ul>
+				<ul class="dc-novedades__lista" aria-hidden="true"><?php echo str_replace( '<a href=', '<a tabindex="-1" href=', $lista ); // phpcs:ignore WordPress.Security.EscapeOutput -- copia para el desplazamiento continuo. ?></ul>
 			</div>
 		</div>
 		<?php
