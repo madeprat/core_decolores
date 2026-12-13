@@ -2,6 +2,31 @@
 
 Qué hay que hacer en la web, paso a paso. Todo se hace desde el panel de WordPress.
 
+## Cómo está pensada la web
+
+### Una historia en una sola página
+
+La portada acompaña a quien llega, de la curiosidad a la comunidad. Cada sección responde a una pregunta, en el orden en que suele hacérsela:
+
+1. **Bienvenida:** ¿dónde estoy? Saludo del Movimiento en la diócesis, y la noticia destacada si la hay.
+2. **Próximo Cursillo:** ¿cuándo es el siguiente? Cuenta atrás, fechas y el botón para inscribirse.
+3. **El Movimiento:** ¿qué es esto? Un Movimiento de Iglesia, integrado en la diócesis.
+4. **Precursillo:** ¿es para mí? Qué es un Cursillo, qué se vive en él y cómo inscribirse o contactar.
+5. **Postcursillo:** ¿y después qué? La Ultreya y la Escuela, para no quedarse solo.
+6. **Trípode:** ¿cómo se mantiene la fe? Oración, formación y acción.
+7. **Actualidad:** ¿qué está pasando? Próximas actividades y últimas noticias.
+8. **Pie:** ¿cómo os encuentro? Contacto, logotipo de la diócesis, enlaces y redes, igual en todas las páginas.
+
+Las páginas que salen de la portada siguen la misma idea. La de cada Cursillo lo cuenta todo: cuándo, dónde y quién organiza, y lleva la inscripción. La de Palancas responde a sus propias cuatro preguntas (en «El mundo está de Cursillo»). Cada cosa se hace en un solo sitio: uno se inscribe en la página de su Cursillo y escribe una palanca en la de Palancas. Así nunca hay dos caminos que digan cosas distintas.
+
+### El enfoque
+
+- **Poco mantenimiento.** Los Cursillos no se escriben a mano: se leen cada día del servicio nacional, o de **Eventos** en una diócesis que no esté en él. La foto, el resumen y el organizador se completan solos. El menú, el pie, la franja de novedades y las páginas de Inscripción y Palancas los monta el asistente. Lo que cada diócesis tiene de propio (nombre, teléfono, correo, WhatsApp, logotipo, formas de inscribirse) se escribe una vez en los ajustes y sale en todas partes.
+- **Nada viejo ni incoherente.** Lo que caduca se retira solo: la cuenta atrás pasa al siguiente Cursillo, los pasados y los anulados dejan de ofrecer inscripción, la franja de novedades se renueva al publicar y en el globo solo salen los Cursillos vigentes. Un dato vive en un solo sitio, así que cambiarlo allí lo cambia en toda la web. Lo único que queda escrito en la portada al montarla son sus textos, que se cambian como cualquier página.
+- **Protección de datos desde el principio.** Se pide lo mínimo para ayudar a la persona: nombre y teléfono para inscribirse, nada en las palancas, que van a un número de participante y nunca a un nombre. Quien se inscribe da su consentimiento expreso, con la información a la vista. Todo se borra solo en un plazo fijado. El aviso al Secretariado no lleva datos personales salvo que se pida, y los componentes De Colores no envían nada fuera de la web: sin analítica con datos personales y sin fuentes, iconos ni librerías de otros servidores.
+- **Ninguna puerta sin cerrar.** Los formularios públicos tienen límite de envíos y protección contra spam, y las inscripciones y las cartas de palanca solo las ven los administradores (o quien ellos decidan).
+- **Para cualquier diócesis.** Nada está escrito para Valencia: otra diócesis instala los mismos componentes, pasa el asistente, rellena sus ajustes y tiene la misma web, en los idiomas que use.
+
 ## Cursillos
 
 Los Cursillos **no se dan de alta en la web**. Se leen solos, una vez al día, del servicio nacional del MCC España, donde el Secretariado ya los registra. Si un Cursillo se anula allí, en la web aparece como **Anulado**.
@@ -76,7 +101,7 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 ## La portada
 
-La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una. La tarjeta del próximo Cursillo lleva **Quiero inscribirme**, que abre la página **Inscripción** con ese Cursillo ya elegido (sin el plugin de inscripción, baja al recuadro de inscripción con el teléfono, el WhatsApp y el correo de **Eventos → De Colores**). En el ordenador, los botones de teléfono copian el número; en el móvil, llaman.
+La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una. La tarjeta del próximo Cursillo lleva **Quiero inscribirme**, que abre el formulario en la página de ese Cursillo (sin el plugin de inscripción, baja al recuadro de inscripción con el teléfono, el WhatsApp y el correo de **Eventos → De Colores**). En el ordenador, los botones de teléfono copian el número; en el móvil, llaman.
 
 **El pie de la web** es igual en todas las páginas: contacto y logotipo de la diócesis, enlaces («Descubre» y «Vida de comunidad») y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente. El logotipo de la diócesis (o archidiócesis) y la web a la que lleva se eligen en **Apariencia → Personalizar → De Colores**; el copyright y los enlaces legales de debajo se cambian en **Apariencia → Personalizar → Pie de página**.
 
