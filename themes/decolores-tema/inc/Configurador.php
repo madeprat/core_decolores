@@ -17,6 +17,7 @@ final class Configurador {
 	private const ACCION = 'decolores_configurar';
 	private const MOD    = 'decolores_secciones';
 	private const MENU   = 'Principal';
+	private const MOD_V  = 'decolores_portada_version';
 
 	public function registrar(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
@@ -104,16 +105,28 @@ final class Configurador {
 	}
 
 	/**
+	 * La portada se montó con una versión anterior del tema: su diseño se puede actualizar.
+	 */
+	private function portada_antigua(): bool {
+		return $this->portada_hecha() && VERSION !== (string) get_theme_mod( self::MOD_V, '' );
+	}
+
+	/**
 	 * Aviso en el escritorio y en Temas mientras la portada no tenga el diseño De Colores.
 	 */
 	public function aviso(): void {
 		$pantalla = get_current_screen();
-		if ( ! $pantalla || ! in_array( $pantalla->id, array( 'dashboard', 'themes' ), true ) || ! $this->puede() || $this->portada_hecha() ) {
+		if ( ! $pantalla || ! in_array( $pantalla->id, array( 'dashboard', 'themes' ), true ) || ! $this->puede() ) {
+			return;
+		}
+		if ( $this->portada_hecha() && ! $this->portada_antigua() ) {
 			return;
 		}
 		printf(
 			'<div class="notice notice-info"><p>%s <a class="button button-primary" href="%s">%s</a></p></div>',
-			esc_html__( 'El tema De Colores puede montar la portada con todas sus secciones y el menú.', 'decolores' ),
+			$this->portada_antigua()
+				? esc_html__( 'Hay una versión nueva del diseño de la portada De Colores. Actualízala para ver las mejoras.', 'decolores' )
+				: esc_html__( 'El tema De Colores puede montar la portada con todas sus secciones y el menú.', 'decolores' ),
 			esc_url( admin_url( 'themes.php?page=' . self::PAGINA ) ),
 			esc_html__( 'Configurar', 'decolores' )
 		);
@@ -182,7 +195,7 @@ final class Configurador {
 								<option value="0"><?php esc_html_e( 'Crear una página nueva «Inicio»', 'decolores' ); ?></option>
 								<?php $this->opciones( $paginas, $inicio ); ?>
 							</select>
-							<p><label><input type="checkbox" name="diseno" value="1" <?php checked( ! $this->portada_hecha() ); ?>> <?php esc_html_e( 'Poner en ella el diseño De Colores con todas las secciones. Si la página ya tenía contenido, se sustituye; la versión anterior queda en sus revisiones.', 'decolores' ); ?></label></p>
+							<p><label><input type="checkbox" name="diseno" value="1" <?php checked( ! $this->portada_hecha() || $this->portada_antigua() ); ?>> <?php esc_html_e( 'Poner en ella el diseño De Colores con todas las secciones. Si la página ya tenía contenido, se sustituye; la versión anterior queda en sus revisiones.', 'decolores' ); ?></label></p>
 							<p><label><input type="checkbox" name="portada" value="1" checked> <?php esc_html_e( 'Usarla como portada de la web', 'decolores' ); ?></label></p>
 						</td>
 					</tr>
@@ -285,6 +298,7 @@ final class Configurador {
 				update_post_meta( $inicio, '_kad_post_title', 'hide' );
 				update_post_meta( $inicio, '_kad_post_content_style', 'unboxed' );
 				update_post_meta( $inicio, '_kad_post_vertical_padding', 'hide' );
+				set_theme_mod( self::MOD_V, VERSION );
 				$resultado[] = __( 'Diseño De Colores puesto en la página de inicio.', 'decolores' );
 			}
 		}

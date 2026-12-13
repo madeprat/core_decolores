@@ -439,6 +439,27 @@ body.decolores-pagina-cursillo .tribe-events-back {
 	border-radius: 10px !important;
 }
 
+.decolores-evento .de-otro__fecha {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 16 / 9;
+	border-radius: 10px;
+	background: var(--decolores-principal);
+	color: #fff;
+	font-size: 15px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	line-height: 1.1;
+}
+
+.decolores-evento .de-otro__fecha b {
+	font-size: 40px;
+	font-weight: 800;
+	letter-spacing: 0;
+}
+
 .decolores-evento .de-otro__titulo {
 	font-weight: 700;
 	font-size: 16.8px;

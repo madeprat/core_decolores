@@ -201,6 +201,8 @@ $ico = static function ( string $nombre ): string {
 					<a class="de-otro" href="<?php echo esc_url( $otro['enlace'] ); ?>">
 						<?php if ( $otro['imagen'] ) : ?>
 							<span class="de-otro__imagen"><?php echo wp_kses_post( $otro['imagen'] ); ?></span>
+						<?php else : ?>
+							<span class="de-otro__imagen de-otro__fecha" aria-hidden="true"><b><?php echo esc_html( $otro['fecha']['dia'] ?? '' ); ?></b> <?php echo esc_html( $otro['fecha']['mes'] ?? '' ); ?></span>
 						<?php endif; ?>
 						<span class="de-otro__titulo"><?php echo esc_html( $otro['titulo'] ); ?></span>
 						<span class="de-otro__fechas"><?php echo $ico( 'calendario' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $otro['fechas'] ); ?></span>

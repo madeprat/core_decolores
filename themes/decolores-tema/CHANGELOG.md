@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.7.1 · 13/12/2026
+
+- El asistente recuerda con qué versión del tema se montó la portada. Si hay una más nueva, la casilla «Poner en ella el diseño De Colores» viene marcada y el Escritorio avisa de que se puede actualizar. Antes, con la portada ya montada, la casilla venía sin marcar y las mejoras no llegaban a la página.
+
 ## 0.7.0 · 13/12/2026
 
 - Contenido centrado a 1.100 px: Kadence, como tema clásico, mete cada grupo en `.wp-block-group__inner-container` y el ancho no se aplicaba.

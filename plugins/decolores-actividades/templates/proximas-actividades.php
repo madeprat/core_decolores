@@ -16,6 +16,8 @@ defined( 'ABSPATH' ) || exit;
 					<a class="de-otro" href="<?php echo esc_url( $otro['enlace'] ); ?>">
 						<?php if ( $otro['imagen'] ) : ?>
 							<span class="de-otro__imagen"><?php echo wp_kses_post( $otro['imagen'] ); ?></span>
+						<?php else : ?>
+							<span class="de-otro__imagen de-otro__fecha" aria-hidden="true"><b><?php echo esc_html( $otro['fecha']['dia'] ?? '' ); ?></b> <?php echo esc_html( $otro['fecha']['mes'] ?? '' ); ?></span>
 						<?php endif; ?>
 						<?php if ( $otro['tipo'] ) : ?>
 							<span class="de-otro__tipo"><?php echo esc_html( $otro['tipo'] ); ?></span>

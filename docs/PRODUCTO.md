@@ -67,9 +67,9 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 |---|---|---|
 | **WordPress** | Gestor de contenidos, en el hosting del Secretariado | En uso |
 | **The Events Calendar** (gratuito) | Base de los eventos: calendario, lugares, organizadores, suscripción | Instalado en la réplica (D-10) |
-| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.12.0 construida; 0.11.0 instalada en la réplica |
+| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.12.1 construida; 0.12.0 instalada en la réplica |
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
-| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.7.0 construida (portada de una sola página, D-18); activo en la réplica con la 0.6.0 |
+| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.7.1 construida (portada de una sola página, D-18); activo en la réplica con la 0.7.0 |
 | **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): traducciones de los componentes hechas; pendiente de instalar |
 | **Palancas** (propio) | «El mundo está de Cursillo» y envío de palancas; estudio de las cartas de palanca | E3 |
 | **Redes** | Publicación en Facebook e Instagram y canal de WhatsApp | E4 |
@@ -81,7 +81,7 @@ Reglas de las piezas propias: los datos viven en los plugins y el tema solo pres
 
 ## 6. Qué ya funciona
 
-En `decolores-actividades` (0.11.0 instalada en la réplica; 0.12.0 construida):
+En `decolores-actividades` (0.12.0 instalada en la réplica; 0.12.1 construida):
 
 - **Cursillos automáticos:** sincronización diaria con el servicio nacional, con altas, cambios y anulaciones; organizador por diócesis; casa habitual, imagen y resumen automáticos.
 - **Página de evento** para Cursillos y actividades, con compartir, cuenta atrás, «Cómo llegar», contacto, «Añadir a mi calendario» y siguientes eventos.
