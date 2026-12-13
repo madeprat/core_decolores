@@ -2,7 +2,7 @@ msgid ""
 msgstr "Project-Id-Version: decolores\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: functions.php:83
-#: inc/Novedades.php:37
+#: inc/Novedades.php:40
 msgid "De Colores"
 msgstr ""
 
@@ -67,12 +67,6 @@ msgstr ""
 msgid "Noticias"
 msgstr ""
 
-#: inc/Configurador.php:72
-#: inc/Configurador.php:321
-#: inc/Configurador.php:451
-msgid "Inicio"
-msgstr ""
-
 #: inc/Configurador.php:73
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
@@ -117,7 +111,7 @@ msgid "Configurar"
 msgstr ""
 
 #: inc/Configurador.php:197
-#: inc/Configurador.php:297
+#: inc/Configurador.php:302
 msgid "No tienes permiso para hacer esto."
 msgstr ""
 
@@ -161,145 +155,163 @@ msgstr ""
 msgid "— Ninguna: lleva a la sección —"
 msgstr ""
 
-#: inc/Configurador.php:259
+#: inc/Configurador.php:260
+msgid "Palancas"
+msgstr ""
+
+#: inc/Configurador.php:261
+msgid "Crear la página «Palancas» con «El mundo está de Cursillo» y «Cartas de palanca» (o añadirle los bloques que le falten) en todos los idiomas, y ponerla en el menú como botón."
+msgstr ""
+
+#: inc/Configurador.php:264
 msgid "Menú"
 msgstr ""
 
-#: inc/Configurador.php:262
+#: inc/Configurador.php:267
 msgid "Menú de la cabecera"
 msgstr ""
 
-#: inc/Configurador.php:265
+#: inc/Configurador.php:270
 msgid "No tocar los menús"
 msgstr ""
 
-#: inc/Configurador.php:266
+#: inc/Configurador.php:271
 msgid "Crear un menú nuevo «Principal»"
 msgstr ""
 
-#: inc/Configurador.php:271
-msgid "Se añaden los enlaces a las secciones de la portada (Inicio, El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) que el menú no tenga; lo demás no se toca. Después se ordena arrastrando en Apariencia → Menús."
-msgstr ""
-
-#: inc/Configurador.php:272
-msgid "Poner este menú en la cabecera (escritorio y móvil)"
+#: inc/Configurador.php:276
+msgid "Se ponen los enlaces a las secciones de la portada (El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) y, si existe la página «Palancas», su botón. El enlace «Inicio» se quita: lo hace el logotipo. Lo demás no se toca."
 msgstr ""
 
 #: inc/Configurador.php:277
-msgid "Idiomas"
-msgstr ""
-
-#: inc/Configurador.php:280
-msgid "Otros idiomas"
+msgid "Poner este menú en la cabecera (escritorio y móvil)"
 msgstr ""
 
 #: inc/Configurador.php:282
+#: inc/Configurador.php:791
+msgid "Idiomas"
+msgstr ""
+
+#: inc/Configurador.php:285
+msgid "Otros idiomas"
+msgstr ""
+
+#: inc/Configurador.php:287
 msgid "Crear o actualizar la portada traducida y su menú en: %s"
 msgstr ""
 
-#: inc/Configurador.php:283
+#: inc/Configurador.php:288
 msgid "Sustituir también las portadas traducidas que tengan cambios hechos a mano"
 msgstr ""
 
-#: inc/Configurador.php:284
-msgid "Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Después, en Apariencia → Menús → Gestionar ubicaciones, asigna a cada idioma su menú «Principal»."
+#: inc/Configurador.php:289
+msgid "Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Cada menú se pone en la cabecera de su idioma."
 msgstr ""
 
-#: inc/Configurador.php:289
+#: inc/Configurador.php:294
 msgid "Guardar y configurar"
 msgstr ""
 
-#: inc/Configurador.php:313
+#: inc/Configurador.php:318
 msgid "Enlaces «Leer más» guardados."
 msgstr ""
 
-#: inc/Configurador.php:328
+#: inc/Configurador.php:326
+#: inc/Configurador.php:461
+msgid "Inicio"
+msgstr ""
+
+#: inc/Configurador.php:333
 msgid "No se ha podido crear la página de inicio: %s"
 msgstr ""
 
-#: inc/Configurador.php:331
+#: inc/Configurador.php:336
 msgid "Página «Inicio» creada."
 msgstr ""
 
-#: inc/Configurador.php:341
+#: inc/Configurador.php:346
 msgid "La página de inicio estaba hecha con Elementor: ahora muestra el diseño De Colores (lo de Elementor no se ha borrado)."
 msgstr ""
 
-#: inc/Configurador.php:352
+#: inc/Configurador.php:357
 msgid "No se ha podido poner el diseño en la página de inicio: %s"
 msgstr ""
 
-#: inc/Configurador.php:362
+#: inc/Configurador.php:367
 msgid "Diseño De Colores %2$s puesto en la página «%1$s»."
 msgstr ""
 
-#: inc/Configurador.php:372
+#: inc/Configurador.php:377
 msgid "La página de inicio es ahora la portada."
 msgstr ""
 
-#: inc/Configurador.php:462
+#: inc/Configurador.php:472
 msgid "Portada en %s sin tocar: tiene cambios hechos a mano."
 msgstr ""
 
-#: inc/Configurador.php:482
+#: inc/Configurador.php:492
 msgid "No se ha podido hacer la portada en %1$s: %2$s"
 msgstr ""
 
-#: inc/Configurador.php:494
+#: inc/Configurador.php:504
 msgid "Portada en %s hecha."
 msgstr ""
 
-#: inc/Configurador.php:539
-msgid "Menú «%s» listo: asígnalo a la cabecera de su idioma en Apariencia → Menús → Gestionar ubicaciones."
+#: inc/Configurador.php:556
+msgid "Menú «%s» listo y puesto en la cabecera de su idioma."
 msgstr ""
 
-#: inc/Configurador.php:579
+#: inc/Configurador.php:596
 msgid "No se ha podido crear el menú «Principal»."
 msgstr ""
 
-#: inc/Configurador.php:582
+#: inc/Configurador.php:599
 msgid "Menú «Principal» creado."
 msgstr ""
 
-#: inc/Configurador.php:617
+#: inc/Configurador.php:638
+msgid "Botón «Palancas» puesto en el menú."
+msgstr ""
+
+#: inc/Configurador.php:642
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/Configurador.php:626
+#: inc/Configurador.php:654
 msgid "Menú «%s» puesto en la cabecera."
 msgstr ""
 
-#: inc/Novedades.php:53
+#: inc/Novedades.php:56
 msgid "Mostrar la franja de novedades bajo el menú"
 msgstr ""
 
-#: inc/Novedades.php:54
+#: inc/Novedades.php:57
 msgid "Pasan el Cursillo en marcha, la próxima actividad y las últimas noticias."
 msgstr ""
 
-#: inc/Novedades.php:80
+#: inc/Novedades.php:102
 msgid "Novedades"
 msgstr ""
 
-#: inc/Novedades.php:117
+#: inc/Novedades.php:139
 msgid "Destacado"
 msgstr ""
 
-#: inc/Novedades.php:145
+#: inc/Novedades.php:167
 msgid "Ahora"
 msgstr ""
 
-#: inc/Novedades.php:146
+#: inc/Novedades.php:168
 msgid "Está en marcha. ¡Reza por quienes lo viven!"
 msgstr ""
 
-#: inc/Novedades.php:160
+#: inc/Novedades.php:182
 msgid "Próximamente"
 msgstr ""
 
-#: inc/Novedades.php:187
+#: inc/Novedades.php:209
 msgid "Noticia"
 msgstr ""
 

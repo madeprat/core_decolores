@@ -3,7 +3,7 @@ Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.13.0
+Stable tag: 0.14.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,9 @@ De Colores, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 Montserrat (c) The Montserrat Project Authors y Libre Baskerville (c) Impallari Type, con licencia SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt). Imágenes de assets/imagenes: del Secretariado de Cursillos de Cristiandad de Valencia, GPL-2.0-or-later como el resto del tema.
 
 == Changelog ==
+
+= 0.14.0 · 13/12/2026 =
+* El asistente crea la página «Palancas» (si está De Colores · El mundo está de Cursillo o Cartas de palanca), la pone en el menú como botón, añade el selector de idioma con banderas y pone cada menú en la cabecera de su idioma. El menú pierde «Inicio» (lo hace el logotipo) para caber en una línea.
 
 = 0.13.0 · 13/12/2026 =
 * Franja de novedades bajo el menú (Cursillo en marcha, próxima actividad y últimas noticias) y noticia destacada en la bienvenida (la entrada fijada en la parte superior del blog). «Actualidad» vuelve a su sitio, antes del contacto.

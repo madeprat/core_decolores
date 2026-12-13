@@ -1,5 +1,14 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.14.0 · 13/12/2026
+
+- **Página «Palancas» desde el asistente.** Si está instalado `decolores-mundo` o `decolores-palancas`, «Configurar De Colores» tiene la casilla «Crear la página «Palancas»…» (marcada): la crea con sus bloques en todos los idiomas, o le añade los que falten, con el mismo código de los plugins.
+- **Botón «Palancas» en el menú**, al final y en dorado, en el menú de cada idioma enlazado a la página de su idioma.
+- **Menú en una línea:** se quita el enlace «Inicio» (el logotipo ya lleva a la portada) y los enlaces no se parten.
+- **Selector de idioma** (solo banderas) al final de cada menú, si no estaba; si estaba, se pone el último.
+- **Cada menú se pone en la cabecera de su idioma** (lo que antes se hacía a mano en Apariencia → Menús → Gestionar ubicaciones).
+- La franja de novedades se coloca detrás de la cabecera aunque la cabecera de Kadence no avise.
+
 ## 0.13.0 · 13/12/2026
 
 - **Franja de novedades** bajo el menú, en todas las páginas: va pasando el Cursillo que esté en marcha («Ahora», con «¡Reza por quienes lo viven!»), la próxima actividad y las tres últimas noticias, en el idioma de la página. Se para al pasar el ratón; con «reducir movimiento» activado en el dispositivo no se mueve. Se renueva sola al publicar o cambiar entradas y eventos. Se puede quitar en Apariencia → Personalizar → De Colores.

@@ -85,8 +85,9 @@ La portada es una sola página larga con todas las secciones; el menú de arriba
 **Montarla o rehacerla:** **Apariencia → Configurar De Colores**.
 1. En **Página de inicio**, elige la página (o «Crear una página nueva») y deja marcadas «Poner en ella el diseño De Colores» y «Usarla como portada». Si la página tenía contenido, se sustituye; lo anterior se recupera desde sus **Revisiones**.
 2. En **Enlaces «Leer más»**, elige qué página abre cada enlace (por ejemplo, «Qué es un Cursillo» → *El Cursillo*). Sin página, el enlace lleva a la sección.
-3. En **Menú**, elige el menú de la cabecera: se le añaden los enlaces a las secciones que falten y se ponen en el orden de la portada (Inicio, El Movimiento, Precursillo, Postcursillo, Actualidad, Contacto), sin mover lo demás. Puedes cambiarlo arrastrando en **Apariencia → Menús**.
-4. Pulsa **Guardar y configurar**.
+3. En **Palancas** (sale si están instalados los plugins de palancas), deja marcada la casilla: crea la página «Palancas» en los tres idiomas.
+4. En **Menú**, elige el menú de la cabecera: queda El Movimiento, Precursillo, Postcursillo, Actualidad, Contacto, el botón dorado **Palancas** y las banderas, sin mover lo demás. «Inicio» se quita porque el logotipo ya lleva a la portada. Con varios idiomas, cada menú se pone solo en la cabecera de su idioma.
+5. Pulsa **Guardar y configurar**.
 
 **Cambiar textos y fotos:** una vez montada, la portada es una página más y se cambia a mano, sin ayuda técnica.
 1. En **Páginas**, abre la portada del idioma que quieras cambiar: «Inicio» en castellano, y sus traducciones («Inici», «Home») en valenciano e inglés.
@@ -172,7 +173,7 @@ El texto que aparece encima de la lista se cambia en **Eventos → De Colores �
 
 Globo que gira con los Cursillos de toda España: los nuestros en dorado, los que se celebran ahora en rojo y los próximos en azul. Se actualiza solo con la sincronización diaria. Nuestros Cursillos salen de **Eventos** (categoría **Cursillo**), tal como estén en la web: si uno se anula o se despublica, desaparece del globo.
 
-1. En **Eventos → Palancas del mundo** (o en **Eventos → Cartas de palanca**), abajo, pulsa **Crear la página**. Se crea la página «Palancas» con el globo y las cartas de palanca, en los tres idiomas. Después, añádela al menú en **Apariencia → Menús**. Si más adelante se instala el otro plugin de palancas, el mismo botón aparece como **Añadir los bloques** y los pone al final sin tocar lo demás. En el editor el globo se ve como un recuadro; aparece al ver la página.
+1. En **Eventos → Palancas del mundo** (o en **Eventos → Cartas de palanca**), abajo, pulsa **Crear la página**. Se crea la página «Palancas» con el globo y las cartas de palanca, en los tres idiomas. Con el tema De Colores no hace falta: lo hace **Apariencia → Configurar De Colores**, que además la pone en el menú. Si más adelante se instala el otro plugin de palancas, el mismo botón aparece como **Añadir los bloques** y los pone al final sin tocar lo demás. En el editor el globo se ve como un recuadro; aparece al ver la página.
 2. Quien visita toca un Cursillo. Si es nuestro y faltan 30 días o menos, puede enviar una palanca: elige desde dónde reza y un mensaje de la lista. La palanca viaja al globo y sale en el mural. Si es de otra diócesis, el botón abre su correo hacia el correo de palancas de esa diócesis.
 
 Encima del globo están **Filtros**, **Modo presentación** (recorre los Cursillos solo, para proyectarlo en una Ultreya; mejor con **Pantalla completa**), **Compartir** (enlace, WhatsApp y QR para imprimir o proyectar) y **Guardar recuerdo**. Debajo, el listado de Cursillos con su descarga en CSV. El enlace de «Compartir este Cursillo» abre directamente su ficha y, si es nuestro, el formulario de la palanca.
