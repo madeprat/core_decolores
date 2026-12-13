@@ -187,10 +187,22 @@
 		marco.appendChild( lienzo );
 
 		var herramientas = el( 'nav', 'dm-herramientas' );
-		var hMas = boton( 'dm-herramienta', '+', T.acercar );
-		var hMenos = boton( 'dm-herramienta', '−', T.alejar );
-		var hMundo = boton( 'dm-herramienta', '◎', T.vista_mundo );
-		var hGirar = boton( 'dm-herramienta is-activa', '⟳', T.girar );
+		// Iconos dibujados (no caracteres): así quedan centrados con cualquier fuente.
+		var ICONOS = {
+			mas: '<path d="M12 5v14M5 12h14"/>',
+			menos: '<path d="M5 12h14"/>',
+			mundo: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/>',
+			girar: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4v4.5H15"/>',
+		};
+		function herramienta( clase, icono, titulo ) {
+			var b = boton( clase, '', titulo );
+			b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONOS[ icono ] + '</svg>';
+			return b;
+		}
+		var hMas = herramienta( 'dm-herramienta', 'mas', T.acercar );
+		var hMenos = herramienta( 'dm-herramienta', 'menos', T.alejar );
+		var hMundo = herramienta( 'dm-herramienta', 'mundo', T.vista_mundo );
+		var hGirar = herramienta( 'dm-herramienta is-activa', 'girar', T.girar );
 		[ hMas, hMenos, hMundo, hGirar ].forEach( function ( b ) { herramientas.appendChild( b ); } );
 		marco.appendChild( herramientas );
 

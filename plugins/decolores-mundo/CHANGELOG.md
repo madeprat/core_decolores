@@ -1,5 +1,9 @@
 # Changelog · De Colores · El mundo está de Cursillo
 
+## 0.5.1 · 13/12/2026
+
+- Los botones del globo (acercar, alejar, vista mundial y giro) salían descentrados en su círculo: el tema les ponía relleno y los caracteres dependen de la fuente. Ahora llevan iconos dibujados y sin relleno.
+
 ## 0.5.0 · 13/12/2026
 
 Rediseño a partir de la revisión de experiencia de uso de la página «Palancas».
