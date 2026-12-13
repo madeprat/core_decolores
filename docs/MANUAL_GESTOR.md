@@ -84,7 +84,14 @@ La portada es una sola página larga con todas las secciones; el menú de arriba
 3. En **Menú**, elige el menú de la cabecera: se le añaden los enlaces a las secciones que falten. Ordénalo después arrastrando en **Apariencia → Menús**.
 4. Pulsa **Guardar y configurar**.
 
-**Cambiar textos y fotos:** edita la página de inicio como cualquier otra. Para cambiar una foto, selecciónala y pulsa **Reemplazar**. El nombre de la diócesis, el teléfono y el correo se toman al montar la portada de los ajustes de **Eventos → De Colores** y del servicio nacional; si cambian, vuelve a montarla o cámbialos en la página.
+**Cambiar textos y fotos:** una vez montada, la portada es una página más y se cambia a mano, sin ayuda técnica.
+1. En **Páginas**, abre la portada del idioma que quieras cambiar: «Inicio» en castellano, y sus traducciones («Inici», «Home») en valenciano e inglés.
+2. Pulsa sobre el texto y escribe. Para cambiar una foto, selecciónala y pulsa **Reemplazar**.
+3. Pulsa **Actualizar**. Si te equivocas, en **Revisiones** (panel derecho) se recupera cualquier versión anterior.
+
+Lo que cambies a mano se conserva aunque se actualice el tema: el asistente reconoce la portada cambiada y deja sin marcar «Poner en ella el diseño De Colores», con un aviso. Si se marca, la portada vuelve al diseño original y los cambios quedan solo en sus revisiones. Lo mismo con las portadas traducidas: el asistente no las toca si tienen cambios hechos a mano, salvo que se marque «Sustituir también las portadas traducidas que tengan cambios hechos a mano».
+
+El nombre de la diócesis, el teléfono y el correo se toman de los ajustes de **Eventos → De Colores** y del servicio nacional al montar la portada; si cambian, cámbialos también en la página.
 
 **Una sección suelta en otra página:** botón **+** → **Patrones** → categoría **De Colores**.
 
@@ -95,7 +102,7 @@ Con los idiomas activados (Polylang):
 - **Páginas:** en **Páginas**, cada página tiene una columna por idioma. Pulsa el **+** del idioma para crear su traducción y escríbela.
 - **Cursillos y actividades:** no se traducen. Se ven en todos los idiomas, y sus botones y rótulos salen solos en el idioma de quien visita.
 - **Noticias y páginas sin traducir:** no es obligatorio traducirlas. Mientras no haya ninguna noticia en valenciano o en inglés, la portada de ese idioma muestra las noticias en castellano; en cuanto publiques una en ese idioma (desde la noticia, en la caja **Idiomas**, pulsa **+** junto al idioma), se mostrarán solo las de ese idioma. Los «Leer más» llevan a la página traducida si existe y, si no, a la original.
-- **Textos de los ajustes** (inscripción, «no hay próximo Cursillo», otras diócesis, persona de contacto): **Idiomas → Traducciones**, grupo **De Colores** (deja vacía la casilla «Español»). Escribe la traducción en cada idioma y pulsa **Guardar cambios**. Si cambias el texto en castellano en los ajustes, vuelve aquí a traducirlo. La inscripción y la persona de contacto también forman parte de la portada de cada idioma: después de traducirlas, pasa otra vez **Apariencia → Configurar De Colores → Idiomas**.
+- **Textos de los ajustes** (inscripción, «no hay próximo Cursillo», otras diócesis, persona de contacto): **Idiomas → Traducciones**, grupo **De Colores** (deja vacía la casilla «Español»). Escribe la traducción en cada idioma y pulsa **Guardar cambios**. Si cambias el texto en castellano en los ajustes, vuelve aquí a traducirlo. La inscripción y la persona de contacto también están escritas en la portada de cada idioma: cámbialas allí a mano, o pasa otra vez **Apariencia → Configurar De Colores → Idiomas** si esa portada no tiene otros cambios hechos a mano.
 
 ## Cargar la programación de actividades
 
