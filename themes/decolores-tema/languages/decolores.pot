@@ -86,7 +86,7 @@ msgid "Noticias"
 msgstr ""
 
 #: inc/Configurador.php:73
-#: inc/Pie.php:122
+#: inc/Pie.php:123
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
 msgstr ""
@@ -175,7 +175,7 @@ msgid "— Ninguna: lleva a la sección —"
 msgstr ""
 
 #: inc/Configurador.php:305
-#: inc/Pie.php:127
+#: inc/Pie.php:128
 #: patterns/seccion-precursillo.php:88
 msgid "Inscripción"
 msgstr ""
@@ -185,7 +185,7 @@ msgid "Crear la página «Inscripción» con el formulario en todos los idiomas 
 msgstr ""
 
 #: inc/Configurador.php:310
-#: inc/Pie.php:131
+#: inc/Pie.php:132
 msgid "Palancas"
 msgstr ""
 
@@ -366,43 +366,47 @@ msgid "La web de la diócesis. Vacío: el logotipo no lleva enlace."
 msgstr ""
 
 #: inc/Pie.php:76
-#: inc/Pie.php:145
+#: inc/Pie.php:146
 #: patterns/seccion-bienvenida.php:19
 msgid "Diócesis de %s"
 msgstr ""
 
-#: inc/Pie.php:123
+#: inc/Pie.php:124
 msgid "Próximos Cursillos"
 msgstr ""
 
-#: inc/Pie.php:134
+#: inc/Pie.php:135
 msgid "Ultreyas"
 msgstr ""
 
-#: inc/Pie.php:135
+#: inc/Pie.php:136
 msgid "Escuela"
 msgstr ""
 
-#: inc/Pie.php:136
+#: inc/Pie.php:137
 msgid "Calendario"
 msgstr ""
 
-#: inc/Pie.php:143
+#: inc/Pie.php:144
 #: patterns/seccion-bienvenida.php:27
 msgid "Cursillos de Cristiandad"
 msgstr ""
 
-#: inc/Pie.php:157
+#: inc/Pie.php:158
 msgid "Descubre"
 msgstr ""
 
-#: inc/Pie.php:158
+#: inc/Pie.php:159
 msgid "Vida de comunidad"
 msgstr ""
 
-#: inc/Pie.php:161
+#: inc/Pie.php:162
 #: patterns/seccion-contacto.php:56
 msgid "Síguenos"
+msgstr ""
+
+#: inc/Pie.php:171
+msgid "Sigue nuestro canal de WhatsApp"
 msgstr ""
 
 #: patterns/seccion-actualidad.php:23

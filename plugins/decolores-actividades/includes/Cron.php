@@ -22,5 +22,6 @@ final class Cron {
 
 	public static function deactivate(): void {
 		wp_clear_scheduled_hook( self::HOOK );
+		KitRedes::desprogramar();
 	}
 }

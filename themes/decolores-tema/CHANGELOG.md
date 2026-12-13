@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.22.0 · 13/12/2026
+
+- El pie enlaza el canal de WhatsApp de la diócesis (De Colores · Actividades 0.18.0): en el icono de WhatsApp de «Síguenos» y con «Sigue nuestro canal de WhatsApp». Sin canal, el icono lleva al WhatsApp de contacto, como antes.
+- Captura del tema (`screenshot.jpg`), para que no salga en blanco en Apariencia → Temas.
+
 ## 0.21.0 · 13/12/2026
 
 - La página de cada Cursillo o actividad usa el ancho normal del sitio, no la columna estrecha de Kadence: el contenido y la columna lateral ya no quedan apretados en el centro con mucho blanco a los lados.

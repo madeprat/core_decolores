@@ -112,7 +112,8 @@ final class Pie {
 		$d     = datos_sitio();
 		$redes = array_filter(
 			array(
-				'whatsapp'  => $d['whatsapp'],
+				// El canal de WhatsApp, si lo hay; si no, el WhatsApp de contacto.
+				'whatsapp'  => '' !== $d['canal_whatsapp'] ? $d['canal_whatsapp'] : $d['whatsapp'],
 				'facebook'  => $d['facebook'],
 				'instagram' => $d['instagram'],
 			)
@@ -166,6 +167,9 @@ final class Pie {
 						}
 						echo do_blocks( '<!-- wp:social-links {"className":"is-style-logos-only"} --><ul class="wp-block-social-links is-style-logos-only">' . $enlaces . '</ul><!-- /wp:social-links -->' ); // phpcs:ignore WordPress.Security.EscapeOutput -- bloque de WordPress con direcciones escapadas.
 						?>
+						<?php if ( '' !== $d['canal_whatsapp'] ) : ?>
+							<p class="dc-pie__canal"><a href="<?php echo esc_url( $d['canal_whatsapp'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Sigue nuestro canal de WhatsApp', 'decolores' ); ?></a></p>
+						<?php endif; ?>
 					</div>
 				<?php endif; ?>
 			</div>

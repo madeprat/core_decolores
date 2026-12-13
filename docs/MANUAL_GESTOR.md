@@ -166,15 +166,27 @@ Pulsa **Descargar la programación actual**. Bajará un Excel con las actividade
 
 ## Publicar en las redes (kit para redes)
 
-En **Eventos → Kit para redes** están los próximos Cursillos y actividades. Para cada uno:
+La web dice **qué toca publicar cada día** y lo deja preparado. No publica sola: quien lleva las redes lo comparte desde el móvil en un par de toques.
 
-1. **Imagen para publicación**: para el muro de Instagram y Facebook.
-2. **Imagen para estado e historia**: para los estados de WhatsApp y las historias de Instagram y Facebook.
-3. **Copiar texto**: copia el texto con el enlace a su página; pégalo al publicar.
+**Una vez**, en **Eventos → De Colores → Ajustes**:
+1. **Página de Facebook**, **Perfil de Instagram** y **Canal de WhatsApp** (en WhatsApp: el canal → **Compartir** → **Copiar enlace**). Salen en el pie de la web; el canal, también con el enlace «Sigue nuestro canal de WhatsApp». Si Facebook o Instagram están vacíos, se usan los de la ficha de la diócesis en el servicio nacional.
+2. **Correo para avisos de redes:** el de quien publica. Los días que toca publicar algo le llega un correo con la lista y el enlace al kit.
 
-No hay que diseñar nada: la imagen se hace sola con los colores de la web y, si el evento tiene imagen destacada, la usa. Si cambia algo del evento (fecha, lugar, anulación), la imagen y el texto se actualizan solos.
+**Cuándo toca publicar** cada evento:
+- **Cursillo:** el anuncio (entre dos meses y una semana antes), una semana antes, la víspera y durante el Cursillo, para pedir oración y palancas.
+- **Actividad:** el anuncio (en el mes anterior) y la víspera.
+- **Anulado:** un aviso de la anulación.
 
-El texto se puede cambiar en **Eventos → De Colores → Ajustes**, en «Texto para redes». Las palabras entre llaves, como {fechas} o {lugar}, se sustituyen por los datos de cada evento. No uses emojis: la web no los guarda.
+Si un momento pasa sin publicarse, se salta: no se acumulan avisos atrasados.
+
+**Cada vez que toca**, en **Eventos → Kit para redes** (mejor desde el móvil, con la sesión de la web abierta):
+1. En **Hoy toca publicar** está cada evento con el texto de ese momento («Faltan 7 días…», «Mañana…»).
+2. Pulsa **Imagen para publicación** (muro de Instagram y Facebook) o **Imagen para estado e historia** (estados de WhatsApp, canal e historias). En el móvil se abre el menú **Compartir**: elige Instagram, Facebook o WhatsApp. El texto ya está copiado: pégalo al publicar. En el ordenador, la imagen se descarga y el texto se copia con **Copiar texto**.
+3. Pulsa **Ya está publicado**. Deja de salir en «Hoy toca publicar» y no se vuelve a avisar.
+
+Debajo están **todos los próximos**, con su plan («Cuándo publicar»), por si quieres adelantarte. No hay que diseñar nada: la imagen se hace sola con los colores de la web y, si el evento tiene imagen destacada, la usa. Si cambia algo del evento (fecha, lugar, anulación), la imagen y el texto se actualizan solos.
+
+Los textos se cambian en **Eventos → De Colores → Ajustes**: «Texto para redes» de Cursillos, de actividades y «Cursillo en marcha». Las palabras entre llaves, como {fechas} o {palancas}, se sustituyen por los datos de cada evento. No uses emojis: la web no los guarda.
 
 También se llega al kit desde la pantalla de edición de cada evento, con el botón **Abrir el kit**.
 

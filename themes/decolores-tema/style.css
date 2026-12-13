@@ -5,7 +5,7 @@ Description:       Tema hijo de Kadence para las webs de los Secretariados de Cu
 Author:            Madelaine Rosalía Castro Taks
 Author URI:        https://prat-cas.com
 Template:          kadence
-Version:           0.21.0
+Version:           0.22.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -1238,5 +1238,16 @@ body .decolores-proximo.decolores-proximo .dc-boton-info:focus-visible {
 /* Página de cada Cursillo o actividad: ancho normal, aunque Kadence la tenga como columna estrecha */
 body.single-tribe_events.content-width-narrow .content-container.site-container {
 	max-width: var(--global-content-width, 1290px);
+}
+
+/* Enlace al canal de WhatsApp, bajo los iconos de redes del pie */
+.dc-pie .dc-pie__canal {
+	margin-top: 12px;
+	font-size: 15px;
+}
+
+.dc-pie .dc-pie__canal a {
+	text-decoration: underline;
+	text-underline-offset: 3px;
 }
 
