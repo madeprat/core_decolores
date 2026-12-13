@@ -9,8 +9,8 @@
 .decolores-evento,
 .decolores-cursillo,
 .decolores-proximo {
-	--decolores-principal: #23364d;
-	--decolores-acento: #e8a33d;
+	--decolores-principal: #1e3663;
+	--decolores-acento: #c88a28;
 	--de-texto: #1f2a37;
 	--de-suave: #5b6675;
 	--de-borde: #e6e8ec;
@@ -469,7 +469,7 @@ body.decolores-pagina-cursillo .tribe-events-back {
 	font-weight: 700;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
-	color: var(--decolores-acento);
+	color: var(--decolores-principal);
 }
 
 .decolores-proximas__vacio {
@@ -697,8 +697,8 @@ body.decolores-pagina-cursillo .tribe-events-back {
 /* ───────── Cursillos en otras diócesis ───────── */
 
 .decolores-espana {
-	--decolores-principal: #23364d;
-	--decolores-acento: #e8a33d;
+	--decolores-principal: #1e3663;
+	--decolores-acento: #c88a28;
 	--de-texto: #1f2a37;
 	--de-suave: #5b6675;
 	--de-borde: #e6e8ec;

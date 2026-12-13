@@ -24,6 +24,14 @@ Instalación, actualización y recuperación de los componentes de este reposito
 
 Con el tema activo, **Apariencia → Configurar De Colores** crea las páginas de las secciones que falten (con su patrón), puede poner Inicio como portada y crea el menú «Principal» en la cabecera. No borra ni cambia nada que ya exista. Los patrones también se pueden insertar a mano al editar una página: botón **+** → **Patrones** → categoría **De Colores**.
 
+Colores (D-17): en **Apariencia → Personalizar → Colores y fuentes → Colores**, pestaña **Export/Import**, se pega este texto en **Import**, se pulsa **Import** y después **Publicar**:
+
+```
+{"palette1":{"color":"#1E3663"},"palette2":{"color":"#162849"},"palette3":{"color":"#20303B"},"palette4":{"color":"#394B55"},"palette5":{"color":"#596B73"},"palette6":{"color":"#74848C"},"palette7":{"color":"#E9F1F9"},"palette8":{"color":"#FCF8D3"},"palette9":{"color":"#FFFFFF"},"palette10":{"color":"#FFFFFF"},"palette11":{"color":"#327A4E"},"palette12":{"color":"#2563A6"},"palette13":{"color":"#B83C3C"},"palette14":{"color":"#B86A20"},"palette15":{"color":"#D4A72C"}}
+```
+
+En **Eventos → De Colores → Ajustes**, color principal `#1E3663` y color de acento `#C88A28`.
+
 ### Idiomas (Polylang)
 
 Primero en la réplica. Antes, una copia de seguridad.

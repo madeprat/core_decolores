@@ -39,8 +39,8 @@ final class Ajustes {
 			'texto_otras_diocesis' => 'Si te viene mejor otra fecha, estos son los próximos Cursillos de toda España. Antes de inscribirte en otra diócesis, habla con tu padrino o con nuestro Secretariado: te ayudarán con la inscripción.',
 			'texto_redes_cursillo'  => "{titulo} · Cursillo de Cristiandad {tipo}\nFechas: {fechas}\nLugar: {lugar}\n\n¿Te animas a vivir tu Cursillo? Toda la información y la inscripción, aquí:\n{enlace}\n\n#DeColores #CursillosDeCristiandad",
 			'texto_redes_actividad' => "{tipo}: {titulo}\nFecha: {fechas}\nHorario: {horario}\nLugar: {lugar}\n\n{resumen}\n\nMás información: {enlace}\n\n#DeColores",
-			'color_principal'   => '#23364D',
-			'color_acento'      => '#E8A33D',
+			'color_principal'   => '#1E3663',
+			'color_acento'      => '#C88A28',
 		);
 	}
 
