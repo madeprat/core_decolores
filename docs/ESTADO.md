@@ -22,7 +22,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | **E1.2 · Programación anual** | Carga desde Excel con vista previa, descarga de la programación actual y página propia para las actividades | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
 | **E1.3 · Compartir** | Botones para compartir, «Añadir a mi calendario», suscripción al calendario de Cursillos y kit para redes | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
 | **E1.4 · Otras diócesis** | Próximos Cursillos de toda España con filtros y contacto de cada Secretariado | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
-| E2 · Tema | Tema hijo de Kadence (D-16) con el mapa del sitio de D-15, en castellano, valenciano e inglés con Polylang, sin OceanWP ni Elementor | En curso: tema activo en la réplica; faltan colores en el Personalizador, páginas nuevas con los patrones, menú del mapa del sitio y Polylang |
+| E2 · Tema | Tema hijo de Kadence (D-16) con el mapa del sitio de D-15, en castellano, valenciano e inglés con Polylang, sin OceanWP ni Elementor | En curso: portada de una página en los tres idiomas comprobada en la réplica; OceanWP, Elementor y sus complementos ya retirados. Faltan las páginas interiores (diseño común y revisión de textos) y su traducción |
 | E3 · Palancas | «El mundo está de Cursillo», envío de palancas y estudio de las cartas de palanca (D-12) | Pendiente |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
 | E5 · Inscripción | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | Pendiente |
@@ -64,4 +64,4 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 
 ## Plugins de terceros (réplica)
 
-Activos: The Events Calendar, Complianz, Elementor, Essential Addons for Elementor, Limit Login Attempts Reloaded, List category posts, Ocean Extra, Ocean Stick Anything, Site Kit by Google, Smart Slider 3. Desactivados por Made: Yoast SEO y WP Super Cache. Event Tickets se instaló y se quitó. La continuidad de cada uno se decide en la E2, al sustituir Elementor; OceanWP, Ocean Extra y Ocean Stick Anything se retiran al terminarla (D-16).
+Activos (13/12/2026): The Events Calendar, De Colores · Actividades, Polylang, Complianz, Limit Login Attempts Reloaded, List category posts, Smart Slider 3. Desactivados por Made: Yoast SEO y WP Super Cache. Retirados el 13/12/2026 tras comprobar que ninguna página publicada dependía de ellos: Elementor, Essential Addons for Elementor, Ocean Extra, Ocean Stick Anything, Site Kit by Google y los temas OceanWP y su hijo. Event Tickets se instaló y se quitó. Temas que quedan: De Colores, Kadence y uno «Twenty» de emergencia.

@@ -99,3 +99,4 @@
 - 13/12/2026 · E2 · Portada montada en la réplica con el tema 0.7.2: la página de inicio estaba en modo Elementor. `decolores-tema` 0.7.3: noticias sin foto con franja e icono · D-18 · Claude
 - 13/12/2026 · E2 · `decolores-tema` 0.8.0 y `decolores-actividades` 0.13.0: el asistente crea con Polylang la portada y el menú en cada idioma, enlazados como traducciones · D-13 · Made
 - 13/12/2026 · E2 · `decolores-tema` 0.9.0 y `decolores-actividades` 0.14.0: noticias y enlaces en el idioma original cuando no hay traducción; tipos de Cursillo traducidos · D-19 · Made
+- 13/12/2026 · E2 · Retirados de la réplica OceanWP (y su hijo), Ocean Extra, Ocean Stick Anything, Elementor y Essential Addons, tras comprobar en Páginas que ninguna publicada estaba hecha con Elementor · D-04, D-16 · Made
