@@ -21,7 +21,7 @@ Una web que **se mantiene casi sola** y sirve de **punto de referencia común** 
 | **Quien acompaña un Cursillo** | Enviar palancas | Palancas: «El mundo está de Cursillo» y envío de palancas (E3) |
 | **El gestor (Paco)** | Mantener la web sin esfuerzo | Nada que hacer para los Cursillos; subir el Excel cuando cambie la programación |
 | **La responsable de redes** | Publicar sin diseñar y sin acordarse de cuándo | Kit para redes: imagen y texto listos, qué toca publicar cada día con aviso por correo, y compartir desde el móvil |
-| **Responsables** | Materiales y formación de la Escuela de responsables | Zona privada de la Escuela, más adelante si se ve necesaria |
+| **Responsables** | Saber qué es la Escuela de responsables | «Después del Cursillo»: qué es la Escuela. Sus materiales y reuniones se comparten fuera de la web (D-24) |
 | **Otro Secretariado** | Una web igual sin empezar de cero | Los mismos ZIP, su número de diócesis y sus textos |
 
 ## 3. Cómo será la web (mapa del sitio)
@@ -74,7 +74,6 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | **Redes** | Publicación asistida en Facebook, Instagram y WhatsApp y canal de WhatsApp, dentro de `decolores-actividades` (D-23) | E4: construido |
 | **`decolores-inscripcion`** (propio) | Inscripción «te llamamos» en la página de cada Cursillo, formas de contacto que elige cada diócesis, seguimiento hasta confirmar la plaza y borrado automático; sin pago | E5 (D-22): comprobado en la réplica |
 | **Asistente** | Bot de ayuda que responde con el contenido de la web | E6 |
-| **Zona de la Escuela** | Área privada de la Escuela de responsables; LearnPress u otro plugin si hace falta | Más adelante, si se ve necesaria (D-15) |
 
 Reglas de las piezas propias: los datos viven en los plugins y el tema solo presenta; nada fijo en el código (diócesis, textos, teléfonos, colores); sin librerías ni fuentes desde fuera; datos personales los mínimos.
 
@@ -113,7 +112,7 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | Cursillos (ficha pública y contacto) | Hecha, con la inscripción de la E5 |
 | Comunicación (plantillas para convocatorias) | Kit para redes con plan de publicación y aviso (E4) |
 | Intendencia (oración y palancas) | E3 · Palancas |
-| Escuela | Zona privada de la Escuela de responsables, más adelante si se ve necesaria |
+| Escuela | En la web, qué es la Escuela; sin zona privada (D-24) |
 | Comunidad (directorio de Ultreyas) | Las Ultreyas son actividades del Excel; un directorio con ubicación y horario se valorará en «Después del Cursillo» |
 | Biblioteca, Memoria histórica, Dashboard | No previstos; se valorarán si aparece la necesidad |
 | IA | E6 · Asistente sobre el contenido de la web |
@@ -127,7 +126,7 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | Mapa del sitio: Inicio / El Movimiento / Precursillo / Postcursillo / Palancas / Actualidad | Adoptado como navegación de la E2, con «El Cursillo» y «Después del Cursillo» como nombres (D-15) |
 | Castellano y valenciano | Adoptado, más inglés (D-13) |
 | Kadence | Elegido como tema base, con un tema hijo propio (D-16) |
-| Zona privada para dirigentes | Más adelante, si se ve necesaria, para la Escuela de responsables (D-15) |
+| Zona privada para dirigentes | Descartada (D-24) |
 | Réplica por copia (All-in-One WP Migration) y Multisite | Descartados (D-15) |
 
 ## 8. Fuera de alcance
@@ -137,6 +136,9 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 - Elementor u otros constructores de páginas (D-04).
 - Event Espresso (D-11).
 - Subir una imagen por actividad: el diseño corporativo se genera solo (D-05).
+- Zona privada con contraseña para la Escuela u otros grupos (D-24).
+
+Toda petición nueva pasa antes el filtro de D-24: riesgo y mantenimiento, propósito, si se resuelve sin código y si sirve a cualquier diócesis.
 
 ## 9. Hoja de ruta
 
@@ -149,6 +151,5 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | E4 · Redes | Publicación asistida en Facebook, Instagram y WhatsApp (D-23) y canal de WhatsApp en la web | Construida, sin instalar |
 | E5 · Inscripción | Inscripción a los Cursillos con seguimiento | Comprobada en la réplica |
 | E6 · Asistente | Bot de ayuda sobre el contenido de la web | Pendiente |
-| Más adelante | Zona privada de la Escuela de responsables, si se ve necesaria | — |
 
 **Criterio de éxito:** el Secretariado mantiene la web sin depender de quien escribió el código, y otra diócesis puede instalarla y usarla por su cuenta.
