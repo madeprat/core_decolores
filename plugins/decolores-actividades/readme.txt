@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.14.1
+Stable tag: 0.15.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.t
 De Colores · Actividades, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 
 == Changelog ==
+
+= 0.15.0 · 13/12/2026 =
+* Bloque «El mundo está de Cursillo»: los Cursillos que se celebran ahora en toda España, para acompañarlos con una palanca.
 
 = 0.14.1 · 13/12/2026 =
 * Autoría: Madelaine Rosalía Castro Taks.

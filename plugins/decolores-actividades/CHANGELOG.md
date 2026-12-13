@@ -1,5 +1,11 @@
 # Changelog · De Colores · Actividades
 
+## 0.15.0 · 13/12/2026
+
+- Bloque «El mundo está de Cursillo» y shortcode `[decolores_mundo_de_cursillo]` (E3, D-21): los Cursillos que se celebran hoy en toda España, con el día en que van («Día 2 de 4»), y los que empiezan en los próximos 7 días, sin los anulados; los de la diócesis, marcados. Cada uno tiene «Enviar una palanca», que abre el correo de quien visita dirigido a la intendencia de esa diócesis (o a su correo de contacto), con el asunto puesto. La web no guarda ni envía nada.
+- Ajuste nuevo «Texto de “El mundo está de Cursillo”», traducible en Idiomas → Traducciones.
+- Si la plantilla se sustituye desde el tema: `decolores/mundo-de-cursillo.php`.
+
 ## 0.14.1 · 13/12/2026
 
 - Autoría con el nombre completo, Madelaine Rosalía Castro Taks, y su web (cabecera y readme).

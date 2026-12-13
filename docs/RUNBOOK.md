@@ -103,4 +103,22 @@ Se programa al activar el plugin y se ejecuta una vez al día con el cron de Wor
 
 ### Personalizar las plantillas desde un tema
 
-Un tema puede sustituir las plantillas copiándolas a `decolores/` dentro del tema: `pagina-cursillo.php` y `evento-cursillo.php` (página de cualquier evento: Cursillo o actividad; la variable `$datos['es_cursillo']` distingue), `tarjeta-cursillo.php`, `proximo-cursillo.php`, `parte-cuenta-atras.php` y `cursillos-espana.php` (lista de otras diócesis).
+Un tema puede sustituir las plantillas copiándolas a `decolores/` dentro del tema: `pagina-cursillo.php` y `evento-cursillo.php` (página de cualquier evento: Cursillo o actividad; la variable `$datos['es_cursillo']` distingue), `tarjeta-cursillo.php`, `proximo-cursillo.php`, `parte-cuenta-atras.php`, `cursillos-espana.php` (lista de otras diócesis) y `mundo-de-cursillo.php` («El mundo está de Cursillo»).
+
+## decolores-palancas
+
+Se instala como cualquier plugin (`versiones/decolores-palancas.zip`). Necesita The Events Calendar y los Cursillos que sincroniza `decolores-actividades` (eventos con `_decolores_origen = mcc-es`).
+
+### Datos que guarda
+
+- Cada carta es una entrada privada de tipo `decolores_carta`, hija del evento del Cursillo (`post_parent`), con el texto en el contenido y el destinatario en `_decolores_destino` (0 = para todos). No se guarda autor, correo ni IP. No tiene pantalla propia en el panel ni se ve en la web.
+- En cada Cursillo: `_decolores_palancas_participantes`, `_decolores_palancas_codigo` y `_decolores_palancas_abiertas`.
+- Opción `decolores_palancas` (`dias`: plazo de borrado, 7 por defecto).
+- Límite de envíos: transitorio `decolores_palancas_<huella>` de una hora, con una huella HMAC de la IP (la IP no se guarda).
+- Tarea diaria `decolores_palancas_borrar`: borra las cartas de los Cursillos terminados hace más de `dias` y las de Cursillos que ya no existen. Al borrar un Cursillo se borran sus cartas.
+- El formulario no usa nonce de WordPress, a propósito: una página en caché lo invalidaría y la persona perdería la carta. Lo sustituyen el código del Cursillo, el campo trampa, una ficha firmada (HMAC con la sal de WordPress) con un mínimo de 4 segundos y un máximo de 24 horas, y el límite de 10 envíos por hora. Las acciones del panel sí llevan nonce y exigen `manage_options`.
+- Si se usa caché de páginas, hay que excluir la página que tenga el bloque «Cartas de palanca».
+- Al desinstalar se borran todas las cartas, los metadatos de los Cursillos, la opción y la tarea.
+
+Plantillas sustituibles desde el tema: `decolores/cartas-palanca.php`.
+

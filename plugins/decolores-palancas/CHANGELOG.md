@@ -1,0 +1,9 @@
+# Changelog · De Colores · Palancas
+
+## 0.1.0 · 13/12/2026
+
+- Primera versión (E3, D-21). Cartas de palanca anónimas: cada participante es un número y quien escribe necesita el código del Cursillo, que el Secretariado anuncia en la Ultreya con la lista de números.
+- Bloque «Cartas de palanca» y shortcode `[decolores_cartas_palanca]`: Cursillo, código, destinatario (un número o todos) y carta, con el aviso de privacidad.
+- Eventos → Cartas de palanca (solo administradores): participantes, abrir o cerrar, código (se crea al abrir; se puede cambiar), número de cartas, hoja para imprimir con una página por participante (las cartas para todos se repiten en cada hoja o van aparte) y borrado inmediato.
+- No se guarda el nombre, el correo ni la IP de quien escribe; el límite de envíos usa una huella cifrada de la conexión que caduca en una hora.
+- Borrado automático diario de las cartas 7 días después de terminar el Cursillo (configurable de 1 a 90), y de las cartas de un Cursillo que se borra. Texto sugerido para la política de privacidad.
