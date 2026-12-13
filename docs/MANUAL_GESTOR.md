@@ -11,8 +11,8 @@ La portada acompaña a quien llega, de la curiosidad a la comunidad. Cada secci�
 1. **Bienvenida:** ¿dónde estoy? Saludo del Movimiento en la diócesis, y la noticia destacada si la hay.
 2. **Próximo Cursillo:** ¿cuándo es el siguiente? Cuenta atrás, fechas y el botón para inscribirse.
 3. **El Movimiento:** ¿qué es esto? Un Movimiento de Iglesia, integrado en la diócesis.
-4. **Precursillo:** ¿es para mí? Qué es un Cursillo, qué se vive en él y cómo inscribirse o contactar.
-5. **Postcursillo:** ¿y después qué? La Ultreya y la Escuela, para no quedarse solo.
+4. **El Cursillo:** ¿es para mí? Qué es un Cursillo, qué se vive en él y cómo inscribirse o contactar.
+5. **Después del Cursillo:** ¿y después qué? La Ultreya y la Escuela de responsables, para no quedarse solo.
 6. **Trípode:** ¿cómo se mantiene la fe? Oración, formación y acción.
 7. **Actualidad:** ¿qué está pasando? Próximas actividades y últimas noticias.
 8. **Pie:** ¿cómo os encuentro? Contacto, logotipo de la diócesis, enlaces y redes, igual en todas las páginas.
@@ -105,7 +105,7 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una. La tarjeta del próximo Cursillo lleva **Quiero inscribirme**, que abre el formulario en la página de ese Cursillo (sin el plugin de inscripción, baja al recuadro de inscripción con el teléfono, el WhatsApp y el correo de **Eventos → De Colores**). En el ordenador, los botones de teléfono copian el número; en el móvil, llaman.
 
-**El pie de la web** es igual en todas las páginas: contacto y logotipo de la diócesis, enlaces («Descubre» y «Vida de comunidad») y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente. El logotipo de la diócesis (o archidiócesis) y la web a la que lleva se eligen en **Apariencia → Personalizar → De Colores**; con logotipo, no se repite el nombre de la diócesis. Abajo, en una sola línea, el año y los enlaces legales: los documentos de **Complianz** (política de cookies, privacidad) o, sin Complianz, la política de privacidad de **Ajustes → Privacidad**. El pie de Kadence (**Apariencia → Personalizar → Pie de página**) ya no se usa: repetía el nombre del Secretariado.
+**El pie de la web** es igual en todas las páginas: contacto y logotipo de la diócesis, enlaces («Descubre» y «Vida de comunidad», con **Colabora** si existe la página `…/colabora/` o se elige otra en el asistente) y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente. El logotipo de la diócesis (o archidiócesis) y la web a la que lleva se eligen en **Apariencia → Personalizar → De Colores**; con logotipo, no se repite el nombre de la diócesis. Abajo, en una sola línea, el año y los enlaces legales: los documentos de **Complianz** (política de cookies, privacidad) o, sin Complianz, la política de privacidad de **Ajustes → Privacidad**. El pie de Kadence (**Apariencia → Personalizar → Pie de página**) ya no se usa: repetía el nombre del Secretariado.
 
 **Lo que se mueve solo:** bajo el menú pasa una franja con el Cursillo en marcha, la próxima actividad y las últimas noticias; se actualiza sola al publicar. Para quitarla: **Apariencia → Personalizar → De Colores**.
 
@@ -115,7 +115,7 @@ La portada es una sola página larga con todas las secciones; el menú de arriba
 1. En **Página de inicio**, elige la página (o «Crear una página nueva») y deja marcadas «Poner en ella el diseño De Colores» y «Usarla como portada». Si la página tenía contenido, se sustituye; lo anterior se recupera desde sus **Revisiones**.
 2. En **Enlaces «Leer más»**, elige qué página abre cada enlace (por ejemplo, «Qué es un Cursillo» → *El Cursillo*). Sin página, el enlace lleva a la sección; «Cursillos en otras diócesis» usa la página que tenga esa lista y, si no hay ninguna, el asistente la crea.
 3. En **Inscripción** y **Palancas** (salen si están instalados esos plugins), deja marcadas las casillas: crean esas páginas en los tres idiomas.
-4. En **Menú**, elige el menú de la cabecera: queda El Movimiento, Precursillo, Postcursillo, Actualidad, Contacto, el botón dorado **Palancas** y las banderas, sin mover lo demás. «Inicio» se quita porque el logotipo ya lleva a la portada. Con varios idiomas, cada menú se pone solo en la cabecera de su idioma.
+4. En **Menú**, elige el menú de la cabecera: queda El Movimiento, El Cursillo, Después del Cursillo, Actualidad, Contacto, el botón dorado **Palancas** y las banderas, sin mover lo demás. «Inicio» se quita porque el logotipo ya lleva a la portada. Con varios idiomas, cada menú se pone solo en la cabecera de su idioma.
 5. Pulsa **Guardar y configurar**.
 
 **Cambiar textos y fotos:** una vez montada, la portada es una página más y se cambia a mano, sin ayuda técnica.

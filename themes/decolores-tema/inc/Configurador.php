@@ -59,6 +59,7 @@ final class Configurador {
 			'formacion'      => array( __( 'Formación', 'decolores' ), '#tripode' ),
 			'accion'         => array( __( 'Acción', 'decolores' ), '#tripode' ),
 			'actualidad'     => array( __( 'Noticias', 'decolores' ), '#actualidad' ),
+			'colabora'       => array( __( 'Colabora (en el pie)', 'decolores' ), '' ),
 		);
 	}
 
@@ -71,10 +72,23 @@ final class Configurador {
 	public static function menu_secciones(): array {
 		return array(
 			'#movimiento'   => __( 'El Movimiento', 'decolores' ),
-			'#precursillo'  => __( 'Precursillo', 'decolores' ),
-			'#postcursillo' => __( 'Postcursillo', 'decolores' ),
+			'#precursillo'  => __( 'El Cursillo', 'decolores' ),
+			'#postcursillo' => __( 'Después del Cursillo', 'decolores' ),
 			'#actualidad'   => __( 'Actualidad', 'decolores' ),
 			'#contacto'     => __( 'Contacto', 'decolores' ),
+		);
+	}
+
+	/**
+	 * Nombres de antes de las secciones del menú (en cualquier idioma): si el menú los conserva, el asistente
+	 * los cambia por los de ahora; si alguien los cambió a mano, no los toca.
+	 *
+	 * @return array<string,string[]>
+	 */
+	private static function nombres_antiguos(): array {
+		return array(
+			'#precursillo'  => array( 'Precursillo', 'Before the Cursillo' ),
+			'#postcursillo' => array( 'Postcursillo', 'After the Cursillo' ),
 		);
 	}
 
@@ -87,7 +101,12 @@ final class Configurador {
 		if ( $id && 'page' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) {
 			return $id;
 		}
-		// Sin página elegida, «Cursillos en otras diócesis» lleva a la página que tenga esa lista, si hay una.
+		// Sin página elegida, «Cursillos en otras diócesis» lleva a la página que tenga esa lista, si hay una, y
+		// «Colabora», a la página con esa dirección (…/colabora/), si existe.
+		if ( 'colabora' === $clave ) {
+			$pagina = get_page_by_path( 'colabora' );
+			return $pagina instanceof \WP_Post && 'publish' === $pagina->post_status ? (int) $pagina->ID : 0;
+		}
 		return 'otras-diocesis' === $clave ? self::pagina_otras_diocesis() : 0;
 	}
 
@@ -293,7 +312,7 @@ final class Configurador {
 							<th scope="row"><label for="decolores-<?php echo esc_attr( $clave_enlace ); ?>"><?php echo esc_html( $enlace[0] ); ?></label></th>
 							<td>
 								<select id="decolores-<?php echo esc_attr( $clave_enlace ); ?>" name="enlaces[<?php echo esc_attr( $clave_enlace ); ?>]">
-									<option value="0"><?php esc_html_e( '— Ninguna: lleva a la sección —', 'decolores' ); ?></option>
+									<option value="0"><?php echo esc_html( 'colabora' === $clave_enlace ? __( '— Ninguna: no sale en el pie —', 'decolores' ) : __( '— Ninguna: lleva a la sección —', 'decolores' ) ); ?></option>
 									<?php $this->opciones( $paginas, self::pagina_de( $clave_enlace ) ); ?>
 								</select>
 							</td>
@@ -323,7 +342,7 @@ final class Configurador {
 									<option value="<?php echo esc_attr( (string) $m->term_id ); ?>" <?php selected( $en_cab, $m->term_id ); ?>><?php echo esc_html( $m->name ); ?></option>
 								<?php endforeach; ?>
 							</select>
-							<p class="description"><?php esc_html_e( 'Se ponen los enlaces a las secciones de la portada (El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) y, si existe la página «Palancas», su botón. El enlace «Inicio» se quita: lo hace el logotipo. Lo demás no se toca.', 'decolores' ); ?></p>
+							<p class="description"><?php esc_html_e( 'Se ponen los enlaces a las secciones de la portada (El Movimiento, El Cursillo, Después del Cursillo, Actualidad y Contacto) y, si existe la página «Palancas», su botón. El enlace «Inicio» se quita: lo hace el logotipo. Lo demás no se toca.', 'decolores' ); ?></p>
 							<p><label><input type="checkbox" name="cabecera" value="1" checked> <?php esc_html_e( 'Poner este menú en la cabecera (escritorio y móvil)', 'decolores' ); ?></label></p>
 						</td>
 					</tr>
@@ -674,6 +693,12 @@ final class Configurador {
 			}
 			if ( isset( $item->url ) ) {
 				$ya[] = untrailingslashit( (string) $item->url );
+				$fragmento = '#' . (string) wp_parse_url( (string) $item->url, PHP_URL_FRAGMENT );
+				$antiguos  = self::nombres_antiguos();
+				$nuevos    = self::menu_secciones();
+				if ( isset( $antiguos[ $fragmento ], $nuevos[ $fragmento ] ) && in_array( trim( (string) $item->title ), $antiguos[ $fragmento ], true ) ) {
+					wp_update_post( array( 'ID' => (int) $item->ID, 'post_title' => $nuevos[ $fragmento ] ) );
+				}
 			}
 		}
 		$anadidas = 0;

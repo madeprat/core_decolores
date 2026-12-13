@@ -15,13 +15,13 @@ Una web que **se mantiene casi sola** y sirve de **punto de referencia común** 
 
 | Quién | Qué necesita | Qué le da la web |
 |---|---|---|
-| **Quien no conoce el Cursillo** | Saber qué es y cuándo hay uno | Precursillo: qué es un Cursillo, el próximo con su cuenta atrás, cómo inscribirse y contacto |
+| **Quien no conoce el Cursillo** | Saber qué es y cuándo hay uno | El Cursillo: qué es un Cursillo, el próximo con su cuenta atrás, cómo inscribirse y contacto |
 | **Quien prefiere otra fecha** | Un Cursillo en otra diócesis | Lista de los próximos Cursillos de toda España, con filtros y el contacto de cada Secretariado |
-| **El cursillista** | Ultreyas, Escuela, retiros, convivencias | Postcursillo: calendario de actividades, suscripción al calendario, páginas para compartir |
+| **El cursillista** | Ultreyas, Escuela, retiros, convivencias | Después del Cursillo: calendario de actividades, suscripción al calendario, páginas para compartir |
 | **Quien acompaña un Cursillo** | Enviar palancas | Palancas: «El mundo está de Cursillo» y envío de palancas (E3) |
 | **El gestor (Paco)** | Mantener la web sin esfuerzo | Nada que hacer para los Cursillos; subir el Excel cuando cambie la programación |
 | **La responsable de redes** | Publicar sin diseñar y sin acordarse de cuándo | Kit para redes: imagen y texto listos, qué toca publicar cada día con aviso por correo, y compartir desde el móvil |
-| **Dirigentes** | Materiales y formación | Zona privada de dirigentes con la Escuela (más adelante) |
+| **Responsables** | Materiales y formación de la Escuela de responsables | Zona privada de la Escuela, más adelante si se ve necesaria |
 | **Otro Secretariado** | Una web igual sin empezar de cero | Los mismos ZIP, su número de diócesis y sus textos |
 
 ## 3. Cómo será la web (mapa del sitio)
@@ -32,11 +32,11 @@ Navegación decidida en D-15, en **castellano, valenciano e inglés** (D-13). La
 |---|---|---|---|
 | **Inicio** | Próximo Cursillo con cuenta atrás, próximas actividades, qué es un Cursillo en una frase, redes y canal de WhatsApp | Automático | Cursillos de Cristiandad de la Diócesis de Valencia (inicio), Presentación |
 | **El Movimiento** | Qué es el Movimiento de Cursillos de Cristiandad y su carisma | Texto fijo | Conoce a Cristo, Conoce a la Iglesia |
-| **Precursillo** | Qué es un Cursillo, cómo inscribirse, próximos Cursillos de Valencia y de otras diócesis | Texto fijo y listas automáticas | El Cursillo, Haz un Stop en tu vida, Lánzate hacia una vida mejor |
-| **Postcursillo** | Ultreya, Escuela, formación, oración y acción; calendario de actividades | Texto fijo y Excel | La Ultreya, Ultreya de San Pablo, Oración de la Ultreya, La Escuela, Formación, Oración, Acción |
+| **El Cursillo** | Qué es un Cursillo, cómo inscribirse, próximos Cursillos de Valencia y de otras diócesis | Texto fijo y listas automáticas | El Cursillo, Haz un Stop en tu vida, Lánzate hacia una vida mejor |
+| **Después del Cursillo** | Ultreya, Escuela de responsables (solo qué es), formación, oración y acción; calendario de actividades | Texto fijo y Excel | La Ultreya, Ultreya de San Pablo, Oración de la Ultreya, La Escuela, Formación, Oración, Acción |
 | **Palancas** | «El mundo está de Cursillo» y envío de palancas | Automático (E3) | — |
 | **Actualidad** | Calendario completo y noticias | Automático; noticias solo cuando las haya | Calendario, Noticias, Entradas |
-| Pie | Contacto y logotipo de la diócesis, enlaces, redes y canal de WhatsApp; debajo, páginas legales (Colabora, cookies, privacidad) | Automático, con los datos de los ajustes; páginas legales, texto fijo | Colabora, Contacto, Política de cookies (UE), Política de privacidad, Protección de datos en formularios |
+| Pie | Contacto y logotipo de la diócesis, enlaces (con Colabora), redes y canal de WhatsApp; debajo, páginas legales (cookies, privacidad) | Automático, con los datos de los ajustes; páginas legales, texto fijo | Colabora, Contacto, Política de cookies (UE), Política de privacidad, Protección de datos en formularios |
 
 Tema: hijo de Kadence (D-16). **La portada es una sola página larga con todas las secciones** y menú fijo con enlaces a cada una (D-18); los textos largos siguen en sus páginas, enlazados con «Leer más». Traducción: Polylang gratuito (D-13).
 
@@ -74,7 +74,7 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | **Redes** | Publicación asistida en Facebook, Instagram y WhatsApp y canal de WhatsApp, dentro de `decolores-actividades` (D-23) | E4: construido |
 | **`decolores-inscripcion`** (propio) | Inscripción «te llamamos» en la página de cada Cursillo, formas de contacto que elige cada diócesis, seguimiento hasta confirmar la plaza y borrado automático; sin pago | E5 (D-22): comprobado en la réplica |
 | **Asistente** | Bot de ayuda que responde con el contenido de la web | E6 |
-| **Zona de dirigentes** | Área privada con la Escuela; LearnPress u otro plugin si hace falta | Más adelante (D-15) |
+| **Zona de la Escuela** | Área privada de la Escuela de responsables; LearnPress u otro plugin si hace falta | Más adelante, si se ve necesaria (D-15) |
 
 Reglas de las piezas propias: los datos viven en los plugins y el tema solo presenta; nada fijo en el código (diócesis, textos, teléfonos, colores); sin librerías ni fuentes desde fuera; datos personales los mínimos.
 
@@ -85,7 +85,7 @@ En `decolores-actividades`:
 - **Cursillos automáticos:** sincronización diaria con el servicio nacional, con altas, cambios y anulaciones; organizador por diócesis; casa habitual, imagen y resumen automáticos.
 - **Página de evento** para Cursillos y actividades, con compartir, cuenta atrás, «Cómo llegar», contacto, «Añadir a mi calendario» y siguientes eventos.
 - **Bloque «Próximo Cursillo»** con cuenta atrás, para la portada.
-- **Bloque «Próximas actividades»**, para la portada y Postcursillo.
+- **Bloque «Próximas actividades»**, para la portada y «Después del Cursillo».
 - **Bloque «Próximos Cursillos»** y datos de la diócesis para el tema.
 - **Traducciones** al valenciano y al inglés de todo el plugin y del tema, y textos de los ajustes traducibles con Polylang.
 - **Cursillos en otras diócesis:** lista de toda España con filtros y contacto de cada Secretariado.
@@ -113,8 +113,8 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | Cursillos (ficha pública y contacto) | Hecha, con la inscripción de la E5 |
 | Comunicación (plantillas para convocatorias) | Kit para redes con plan de publicación y aviso (E4) |
 | Intendencia (oración y palancas) | E3 · Palancas |
-| Escuela | Zona privada de dirigentes, más adelante |
-| Comunidad (directorio de Ultreyas) | Las Ultreyas son actividades del Excel; un directorio con ubicación y horario se valorará en Postcursillo |
+| Escuela | Zona privada de la Escuela de responsables, más adelante si se ve necesaria |
+| Comunidad (directorio de Ultreyas) | Las Ultreyas son actividades del Excel; un directorio con ubicación y horario se valorará en «Después del Cursillo» |
 | Biblioteca, Memoria histórica, Dashboard | No previstos; se valorarán si aparece la necesidad |
 | IA | E6 · Asistente sobre el contenido de la web |
 | Organización `decolores-digital` con un repositorio por componente | Un único repositorio, `madeprat/core_decolores` (D-02) |
@@ -124,10 +124,10 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 
 | Propuesta | En este proyecto |
 |---|---|
-| Mapa del sitio: Inicio / El Movimiento / Precursillo / Postcursillo / Palancas / Actualidad | Adoptado como navegación de la E2 (D-15) |
+| Mapa del sitio: Inicio / El Movimiento / Precursillo / Postcursillo / Palancas / Actualidad | Adoptado como navegación de la E2, con «El Cursillo» y «Después del Cursillo» como nombres (D-15) |
 | Castellano y valenciano | Adoptado, más inglés (D-13) |
 | Kadence | Elegido como tema base, con un tema hijo propio (D-16) |
-| Zona privada para dirigentes | Más adelante, con la Escuela (D-15) |
+| Zona privada para dirigentes | Más adelante, si se ve necesaria, para la Escuela de responsables (D-15) |
 | Réplica por copia (All-in-One WP Migration) y Multisite | Descartados (D-15) |
 
 ## 8. Fuera de alcance
@@ -149,6 +149,6 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | E4 · Redes | Publicación asistida en Facebook, Instagram y WhatsApp (D-23) y canal de WhatsApp en la web | Construida, sin instalar |
 | E5 · Inscripción | Inscripción a los Cursillos con seguimiento | Comprobada en la réplica |
 | E6 · Asistente | Bot de ayuda sobre el contenido de la web | Pendiente |
-| Más adelante | Zona de dirigentes y Escuela | — |
+| Más adelante | Zona privada de la Escuela de responsables, si se ve necesaria | — |
 
 **Criterio de éxito:** el Secretariado mantiene la web sin depender de quien escribió el código, y otra diócesis puede instalarla y usarla por su cuenta.

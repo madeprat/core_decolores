@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.24.0 · 13/12/2026
+
+- Las secciones «Precursillo» y «Postcursillo» se llaman «El Cursillo» y «Después del Cursillo», en la portada y en el menú, porque la web se dirige sobre todo a quien no conoce el método. Al volver a pasar el asistente, los enlaces del menú que conserven el nombre antiguo se cambian; los renombrados a mano no se tocan. Las anclas (`#precursillo`, `#postcursillo`) no cambian, así que los enlaces que ya circulan siguen funcionando.
+- «Colabora» en el pie (columna «Vida de comunidad»): la página con la dirección `…/colabora/` o la que se elija en el asistente, en el idioma de la página.
+
 ## 0.23.0 · 13/12/2026
 
 - Pie sin repeticiones: el copyright de Kadence repetía «Secretariado de los Cursillos de Cristiandad · Diócesis de Valencia», que ya está arriba. Ahora el pie lleva su propia línea con el año y los enlaces legales (los documentos de Complianz o, sin Complianz, la política de privacidad de WordPress) y el pie de Kadence se oculta.
