@@ -22,7 +22,7 @@ Instalación, actualización y recuperación de los componentes de este reposito
 3. Antes de activarlo, en **Apariencia → Temas** pasa el ratón por «De Colores» y pulsa **Vista previa en vivo**: se ve la web con el tema nuevo sin cambiarla para nadie.
 4. Para activarlo, **Activar**. Para volver atrás, activa de nuevo el tema anterior; páginas, eventos y ajustes de los plugins no cambian.
 
-Los patrones aparecen al editar una página: botón **+** → **Patrones** → categoría **De Colores**.
+Con el tema activo, **Apariencia → Configurar De Colores** crea las páginas de las secciones que falten (con su patrón), puede poner Inicio como portada y crea el menú «Principal» en la cabecera. No borra ni cambia nada que ya exista. Los patrones también se pueden insertar a mano al editar una página: botón **+** → **Patrones** → categoría **De Colores**.
 
 ### Idiomas (Polylang)
 

@@ -76,7 +76,9 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 ## Páginas con los patrones del tema
 
-Con el tema De Colores activo, cada sección tiene un diseño de partida:
+**Apariencia → Configurar De Colores** crea de una vez las páginas de las secciones que falten (Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad), ya con su diseño, y el menú «Principal» de la cabecera. Marca «Usar Inicio como portada» si quieres que sea la página de entrada. Lo que ya existe no se toca.
+
+Para poner el diseño de una sección en otra página, a mano:
 
 1. Crea o edita la página (por ejemplo, «Precursillo»).
 2. Pulsa **+** → **Patrones** → categoría **De Colores** y elige el de la sección.

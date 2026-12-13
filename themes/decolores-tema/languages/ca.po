@@ -1,9 +1,120 @@
 msgid ""
 msgstr "Project-Id-Version: decolores\nLanguage: ca\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: functions.php:39
+#: functions.php:45
 msgid "De Colores"
 msgstr "De Colores"
+
+#: inc/Configurador.php:33
+msgid "Inicio"
+msgstr "Inici"
+
+#: inc/Configurador.php:34
+#: patterns/inicio.php:57
+msgid "El Movimiento"
+msgstr "El Moviment"
+
+#: inc/Configurador.php:35
+msgid "Precursillo"
+msgstr "Precursillo"
+
+#: inc/Configurador.php:36
+msgid "Postcursillo"
+msgstr "Postcursillo"
+
+#: inc/Configurador.php:37
+msgid "Actualidad"
+msgstr "Actualitat"
+
+#: inc/Configurador.php:47
+#: inc/Configurador.php:48
+#: inc/Configurador.php:95
+msgid "Configurar De Colores"
+msgstr "Configurar De Colores"
+
+#: inc/Configurador.php:79
+msgid "El tema De Colores puede crear las páginas de las secciones y el menú principal."
+msgstr "El tema De Colores pot crear les pàgines de les seccions i el menú principal."
+
+#: inc/Configurador.php:81
+#: inc/Configurador.php:135
+msgid "Configurar"
+msgstr "Configurar"
+
+#: inc/Configurador.php:87
+#: inc/Configurador.php:143
+msgid "No tienes permiso para hacer esto."
+msgstr "No tens permís per a fer açò."
+
+#: inc/Configurador.php:103
+msgid "Crea lo que falte de la estructura de la web. Lo que ya existe no se toca: ni las páginas, ni sus textos, ni los menús. Se puede usar tantas veces como se quiera."
+msgstr "Crea el que falte de l'estructura de la web. El que ja existix no es toca: ni les pàgines, ni els seus textos, ni els menús. Es pot usar tantes vegades com es vulga."
+
+#: inc/Configurador.php:106
+msgid "Página"
+msgstr "Pàgina"
+
+#: inc/Configurador.php:106
+msgid "Estado"
+msgstr "Estat"
+
+#: inc/Configurador.php:114
+#: inc/Configurador.php:124
+msgid "Ya existe"
+msgstr "Ja existix"
+
+#: inc/Configurador.php:115
+msgid "Portada"
+msgstr "Portada"
+
+#: inc/Configurador.php:117
+#: inc/Configurador.php:124
+msgid "Falta"
+msgstr "Falta"
+
+#: inc/Configurador.php:123
+msgid "Menú «Principal»"
+msgstr "Menú «Principal»"
+
+#: inc/Configurador.php:132
+msgid "Crear las páginas que faltan, con el patrón de su sección"
+msgstr "Crear les pàgines que falten, amb el patró de la seua secció"
+
+#: inc/Configurador.php:133
+msgid "Usar «Inicio» como portada de la web"
+msgstr "Usar «Inici» com a portada de la web"
+
+#: inc/Configurador.php:134
+msgid "Crear el menú «Principal» con las secciones y ponerlo en la cabecera (el menú actual se conserva en Apariencia → Menús)"
+msgstr "Crear el menú «Principal» amb les seccions i posar-lo en la capçalera (el menú actual es conserva en Aparença → Menús)"
+
+#: inc/Configurador.php:171
+msgid "No se ha podido crear «%1$s»: %2$s"
+msgstr "No s'ha pogut crear «%1$s»: %2$s"
+
+#: inc/Configurador.php:176
+msgid "Página «%s» creada."
+msgstr "Pàgina «%s» creada."
+
+#: inc/Configurador.php:182
+msgid "«Inicio» es ahora la portada."
+msgstr "«Inici» és ara la portada."
+
+#: inc/Configurador.php:190
+msgid "No había nada que hacer."
+msgstr "No hi havia res a fer."
+
+#: inc/Configurador.php:213
+msgid "No se ha podido crear el menú «Principal»."
+msgstr "No s'ha pogut crear el menú «Principal»."
+
+#: inc/Configurador.php:217
+msgid "Menú «Principal» creado."
+msgstr "Menú «Principal» creat."
+
+#: inc/Configurador.php:260
+msgid "Menú «Principal» puesto en la cabecera."
+msgstr "Menú «Principal» posat en la capçalera."
 
 #: patterns/actualidad.php:18
 #: patterns/inicio.php:32
@@ -67,10 +178,6 @@ msgstr "Pròxim Cursillo"
 #: patterns/inicio.php:47
 msgid "Próximas actividades"
 msgstr "Pròximes activitats"
-
-#: patterns/inicio.php:57
-msgid "El Movimiento"
-msgstr "El Moviment"
 
 #: patterns/inicio.php:60
 msgid "Una frase sobre el Movimiento"
