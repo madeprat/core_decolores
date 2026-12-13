@@ -1,5 +1,12 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.16.0 · 13/12/2026
+
+- **Un solo pie de página, en todas las páginas:** franja de colores, contacto de la diócesis (nombre, dirección, teléfono y correo), «Descubre» (El Movimiento, Próximos Cursillos, Palancas), «Vida de comunidad» (Ultreyas, Escuela, Calendario) y «Síguenos». Lleva el ancla `#contacto`, así que el enlace «Contacto» del menú sigue funcionando. La fila de Kadence con el copyright y los enlaces legales toma el mismo fondo: ya no parece que haya dos pies.
+- La sección «Contacto» sale de la portada; en las portadas hechas antes ya no se pinta, sin necesidad de pasar el asistente. Sustituye al contacto al pie de las páginas interiores de la 0.15.0 (y a su casilla del Personalizador).
+- **Postcursillo:** una línea que explica la Ultreya y otra la Escuela antes de sus botones.
+- **Trípode:** cada tarjeta lleva su frase: «Cultiva tu relación personal con Dios», «Profundiza en tu fe», «Lleva el Evangelio a tus ambientes».
+
 ## 0.15.0 · 13/12/2026
 
 Tras revisar el análisis de experiencia de uso de la portada (13/12/2026).

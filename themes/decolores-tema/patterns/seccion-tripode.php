@@ -18,7 +18,7 @@ $dc_iconos = array(
 	'formacion' => '<path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3z"/><path d="M21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>',
 	'accion'    => '<path d="M7 11V6a2 2 0 0 1 4 0v4"/><path d="M11 10V5a2 2 0 0 1 4 0v5"/><path d="M15 10V7a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4a2 2 0 0 1 3.4-2L7 13"/>',
 );
-$dc_tarjeta = static function ( string $clave, string $titulo ) use ( $dc_iconos ): void {
+$dc_tarjeta = static function ( string $clave, string $titulo, string $texto ) use ( $dc_iconos ): void {
 	?>
 <!-- wp:group {"className":"dc-tarjeta","layout":{"type":"default"}} -->
 <div class="wp-block-group dc-tarjeta"><!-- wp:html -->
@@ -27,7 +27,11 @@ $dc_tarjeta = static function ( string $clave, string $titulo ) use ( $dc_iconos
 
 <!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><a href="<?php echo esc_url( enlace_pagina( $clave ) ); ?>"><?php echo esc_html( $titulo ); ?></a></h3>
-<!-- /wp:heading --></div>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><?php echo esc_html( $texto ); ?></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 	<?php
 };
@@ -44,15 +48,15 @@ $dc_tarjeta = static function ( string $clave, string $titulo ) use ( $dc_iconos
 
 <!-- wp:columns {"className":"dc-tarjetas"} -->
 <div class="wp-block-columns dc-tarjetas"><!-- wp:column -->
-<div class="wp-block-column"><?php $dc_tarjeta( 'oracion', __( 'Oración', 'decolores' ) ); ?></div>
+<div class="wp-block-column"><?php $dc_tarjeta( 'oracion', __( 'Oración', 'decolores' ), __( 'Cultiva tu relación personal con Dios.', 'decolores' ) ); ?></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><?php $dc_tarjeta( 'formacion', __( 'Formación', 'decolores' ) ); ?></div>
+<div class="wp-block-column"><?php $dc_tarjeta( 'formacion', __( 'Formación', 'decolores' ), __( 'Profundiza en tu fe.', 'decolores' ) ); ?></div>
 <!-- /wp:column -->
 
 <!-- wp:column -->
-<div class="wp-block-column"><?php $dc_tarjeta( 'accion', __( 'Acción', 'decolores' ) ); ?></div>
+<div class="wp-block-column"><?php $dc_tarjeta( 'accion', __( 'Acción', 'decolores' ), __( 'Lleva el Evangelio a tus ambientes.', 'decolores' ) ); ?></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></div>
 <!-- /wp:group --></div>

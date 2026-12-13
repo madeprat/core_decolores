@@ -3,7 +3,7 @@ Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.15.0
+Stable tag: 0.16.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,9 @@ De Colores, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 Montserrat (c) The Montserrat Project Authors y Libre Baskerville (c) Impallari Type, con licencia SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt). Imágenes de assets/imagenes: del Secretariado de Cursillos de Cristiandad de Valencia, GPL-2.0-or-later como el resto del tema.
 
 == Changelog ==
+
+= 0.16.0 · 13/12/2026 =
+* Un solo pie en todas las páginas (contacto, «Descubre», «Vida de comunidad» y redes) en lugar de la sección «Contacto» más el pie de Kadence. Explicaciones breves de Ultreya, Escuela y el Trípode.
 
 = 0.15.0 · 13/12/2026 =
 * Inscripción más visible, tarjetas pulsables enteras, bienvenida con más luz, contacto al pie de las páginas interiores y retoques de tamaños y espacios. Corrige la franja de colores del contacto, que tomaba el estilo de la franja de novedades.

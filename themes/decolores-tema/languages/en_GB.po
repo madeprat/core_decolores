@@ -45,22 +45,22 @@ msgid "La Ultreya"
 msgstr "The Ultreya"
 
 #: inc/Configurador.php:57
-#: patterns/seccion-postcursillo.php:44
+#: patterns/seccion-postcursillo.php:54
 msgid "La Escuela"
 msgstr "The School"
 
 #: inc/Configurador.php:58
-#: patterns/seccion-tripode.php:47
+#: patterns/seccion-tripode.php:51
 msgid "Oración"
 msgstr "Prayer"
 
 #: inc/Configurador.php:59
-#: patterns/seccion-tripode.php:51
+#: patterns/seccion-tripode.php:55
 msgid "Formación"
 msgstr "Formation"
 
 #: inc/Configurador.php:60
-#: patterns/seccion-tripode.php:55
+#: patterns/seccion-tripode.php:59
 msgid "Acción"
 msgstr "Action"
 
@@ -69,6 +69,7 @@ msgid "Noticias"
 msgstr "News"
 
 #: inc/Configurador.php:73
+#: inc/Pie.php:57
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
 msgstr "The Movement"
@@ -157,6 +158,7 @@ msgid "— Ninguna: lleva a la sección —"
 msgstr "— None: goes to the section —"
 
 #: inc/Configurador.php:260
+#: inc/Pie.php:62
 msgid "Palancas"
 msgstr "Palancas"
 
@@ -316,9 +318,44 @@ msgstr "Coming up"
 msgid "Noticia"
 msgstr "News"
 
-#: inc/Pie.php:41
-msgid "Mostrar el contacto al pie de las páginas interiores"
-msgstr "Show contact details at the foot of inner pages"
+#: inc/Pie.php:58
+msgid "Próximos Cursillos"
+msgstr "Upcoming Cursillos"
+
+#: inc/Pie.php:65
+msgid "Ultreyas"
+msgstr "Ultreyas"
+
+#: inc/Pie.php:66
+msgid "Escuela"
+msgstr "School"
+
+#: inc/Pie.php:67
+msgid "Calendario"
+msgstr "Calendar"
+
+#: inc/Pie.php:74
+#: patterns/seccion-bienvenida.php:27
+msgid "Cursillos de Cristiandad"
+msgstr "Cursillos de Cristiandad"
+
+#: inc/Pie.php:76
+#: patterns/seccion-bienvenida.php:19
+msgid "Diócesis de %s"
+msgstr "Diocese of %s"
+
+#: inc/Pie.php:87
+msgid "Descubre"
+msgstr "Discover"
+
+#: inc/Pie.php:88
+msgid "Vida de comunidad"
+msgstr "Community life"
+
+#: inc/Pie.php:91
+#: patterns/seccion-contacto.php:56
+msgid "Síguenos"
+msgstr "Follow us"
 
 #: patterns/seccion-actualidad.php:23
 msgid "Próximas actividades"
@@ -332,17 +369,9 @@ msgstr "Latest news"
 msgid "Todas las noticias →"
 msgstr "All news →"
 
-#: patterns/seccion-bienvenida.php:19
-msgid "Diócesis de %s"
-msgstr "Diocese of %s"
-
 #: patterns/seccion-bienvenida.php:23
 msgid "Bienvenido al Movimiento de"
 msgstr "Welcome to the Movement of"
-
-#: patterns/seccion-bienvenida.php:27
-msgid "Cursillos de Cristiandad"
-msgstr "Cursillos de Cristiandad"
 
 #: patterns/seccion-bienvenida.php:35
 msgid "Haz un stop en tu vida."
@@ -360,10 +389,6 @@ msgstr "Next Cursillo"
 #: patterns/seccion-contacto.php:37
 msgid "Cursillos de Cristiandad · Diócesis de %s"
 msgstr "Cursillos de Cristiandad · Diocese of %s"
-
-#: patterns/seccion-contacto.php:56
-msgid "Síguenos"
-msgstr "Follow us"
 
 #: patterns/seccion-movimiento.php:24
 msgid "El Cursillo de Cristiandad es un instrumento suscitado por Dios para el anuncio del Evangelio en nuestro tiempo."
@@ -402,6 +427,22 @@ msgid "La fe no se puede vivir en soledad. Necesitamos una comunidad cristiana e
 msgstr "Faith cannot be lived alone. We need a Christian community where we can share life and grow together. If you are not part of one yet, the Ultreya is waiting for you."
 
 #: patterns/seccion-postcursillo.php:40
+msgid "Ultreya:"
+msgstr "Ultreya:"
+
+#: patterns/seccion-postcursillo.php:40
+msgid "un espacio de encuentro y comunidad para compartir la fe."
+msgstr "a place of encounter and community to share the faith."
+
+#: patterns/seccion-postcursillo.php:44
+msgid "Escuela:"
+msgstr "School:"
+
+#: patterns/seccion-postcursillo.php:44
+msgid "un espacio para crecer, formarse y profundizar en el carisma cursillista."
+msgstr "a place to grow, learn and go deeper into the Cursillo charism."
+
+#: patterns/seccion-postcursillo.php:50
 msgid "Conoce la Ultreya"
 msgstr "Get to know the Ultreya"
 
@@ -461,10 +502,22 @@ msgstr "Send an email"
 msgid "Quiero inscribirme"
 msgstr "I want to sign up"
 
-#: patterns/seccion-tripode.php:38
+#: patterns/seccion-tripode.php:42
 msgid "El trípode que sustenta la fe"
 msgstr "The tripod that sustains faith"
 
-#: patterns/seccion-tripode.php:42
+#: patterns/seccion-tripode.php:46
 msgid "Si la fe no se alimenta se va apagando poco a poco."
 msgstr "If faith is not nourished, it slowly fades away."
+
+#: patterns/seccion-tripode.php:51
+msgid "Cultiva tu relación personal con Dios."
+msgstr "Nurture your personal relationship with God."
+
+#: patterns/seccion-tripode.php:55
+msgid "Profundiza en tu fe."
+msgstr "Deepen your faith."
+
+#: patterns/seccion-tripode.php:59
+msgid "Lleva el Evangelio a tus ambientes."
+msgstr "Bring the Gospel to your surroundings."

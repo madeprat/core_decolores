@@ -78,7 +78,7 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una.
 
-**Contacto en todas las páginas:** al pie de cada página interior sale la misma sección «Contacto» de la portada. Para quitarla: **Apariencia → Personalizar → De Colores**.
+**El pie de la web** es igual en todas las páginas: contacto de la diócesis, enlaces («Descubre» y «Vida de comunidad») y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente; el copyright y los enlaces legales de debajo se cambian en **Apariencia → Personalizar → Pie de página**.
 
 **Lo que se mueve solo:** bajo el menú pasa una franja con el Cursillo en marcha, la próxima actividad y las últimas noticias; se actualiza sola al publicar. Para quitarla: **Apariencia → Personalizar → De Colores**.
 
