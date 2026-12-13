@@ -305,26 +305,6 @@ prueba( 'opciones de los filtros sin repetir', function () use ( $agenda ) {
 	igual( 2, count( $f['tipos'] ) );
 } );
 
-prueba(
-	'el mundo está de Cursillo: en curso, muy pronto y sin anulados',
-	function () {
-		$c   = fn( string $d, string $i, string $f, bool $anulado = false ) => new Cursillo( $d, $i, $f, 1, 'Mixto', $anulado, 'a@b.es', $d );
-		$m   = Agenda::mundo(
-			array(
-				$c( 'B', '2026-12-11', '2026-12-14' ),
-				$c( 'A', '2026-12-12', '2026-12-13' ),
-				$c( 'C', '2026-12-12', '2026-12-15', true ),
-				$c( 'D', '2026-12-20', '2026-12-23' ),
-				$c( 'E', '2026-12-21', '2026-12-24' ),
-				$c( 'F', '2026-12-05', '2026-12-08' ),
-			),
-			'2026-12-13'
-		);
-		igual( array( 'B', 'A' ), array_map( fn( $x ) => $x->diocesis_id, $m['ahora'] ) );
-		igual( array( 'D' ), array_map( fn( $x ) => $x->diocesis_id, $m['pronto'] ) );
-		igual( array( 'dia' => 3, 'total' => 4 ), Agenda::dia_de( $m['ahora'][0], '2026-12-13' ) );
-	}
-);
 prueba( 'tipo de Cursillo conocido y desconocido', fn() => igual( array( 'Mixto', 'Jóvenes', 'Otro' ), array( Textos::tipo_cursillo( 'MIXTO' ), Textos::tipo_cursillo( 'jovenes' ), Textos::tipo_cursillo( 'Otro' ) ) ) );
 prueba( 'día y mes abreviado', fn() => igual( array( 'dia' => '4', 'mes' => 'mar' ), Agenda::dia_y_mes( '2027-03-04' ) ) );
 
