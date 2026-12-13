@@ -92,7 +92,7 @@ msgid "Sin entradas."
 msgstr "Sense entrades."
 
 #: includes/Ajustes.php:201
-#: includes/Presentacion.php:408
+#: includes/Presentacion.php:409
 msgid "Fecha"
 msgstr "Data"
 
@@ -521,29 +521,29 @@ msgstr "El Cursillo %s ja no apareix en el servici nacional. No s'ha esborrat: r
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr "Rebuts: %1$d. Creats: %2$d · Actualitzats: %3$d · Sense canvis: %4$d · Anul·lats: %5$d · En la paperera, sense tocar: %6$d · Completats amb organitzador, casa, imatge o extracte: %7$d."
 
-#: includes/Presentacion.php:384
+#: includes/Presentacion.php:385
 msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
-#: includes/Presentacion.php:409
+#: includes/Presentacion.php:410
 #: templates/evento-cursillo.php:136
 msgid "Horario"
 msgstr "Horari"
 
-#: includes/Presentacion.php:410
+#: includes/Presentacion.php:411
 msgid "Todo el día"
 msgstr "Tot el dia"
 
-#: includes/Presentacion.php:418
+#: includes/Presentacion.php:419
 msgid "Hola, me gustaría recibir información sobre «%1$s» (%2$s)."
 msgstr "Hola, m'agradaria rebre informació sobre «%1$s» (%2$s)."
 
-#: includes/Presentacion.php:465
-#: includes/Presentacion.php:519
+#: includes/Presentacion.php:467
+#: includes/Presentacion.php:521
 msgid "Próximo Cursillo"
 msgstr "Pròxim Cursillo"
 
-#: includes/Presentacion.php:515
+#: includes/Presentacion.php:517
 msgid "Hola, me gustaría recibir información sobre el %1$s (%2$s)."
 msgstr "Hola, m'agradaria rebre informació sobre el %1$s (%2$s)."
 
@@ -782,11 +782,11 @@ msgstr "min"
 msgid "s"
 msgstr "s"
 
-#: templates/proximas-actividades.php:30
+#: templates/proximas-actividades.php:32
 msgid "No hay actividades programadas en las próximas semanas."
 msgstr "No hi ha activitats programades en les pròximes setmanes."
 
-#: templates/proximas-actividades.php:33
+#: templates/proximas-actividades.php:35
 msgid "Ver el calendario"
 msgstr "Vore el calendari"
 

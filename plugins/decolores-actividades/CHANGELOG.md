@@ -1,5 +1,9 @@
 # Changelog · De Colores · Actividades
 
+## 0.12.1 · 13/12/2026
+
+- «Próximas actividades» (bloque y pie de la página de evento): una actividad sin imagen destacada muestra en su lugar un recuadro azul con el día y el mes, del mismo tamaño que la foto. Así las tarjetas quedan iguales aunque unas tengan foto y otras no.
+
 ## 0.12.0 · 13/12/2026
 
 - Bloque «Próximo Cursillo»: si tiene foto, la foto va de fondo con un velo azul y encima el título, las fechas, la cuenta atrás y el botón (dorado). Pasa de ocupar una foto 16:9 a todo el ancho a unos 400 px de alto. Sin foto, igual que antes.

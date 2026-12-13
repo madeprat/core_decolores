@@ -228,6 +228,7 @@ final class Presentacion {
 				'fechas' => $d['fechas'],
 				'tipo'   => is_array( $tipos ) && $tipos ? (string) $tipos[0] : '',
 				'imagen' => has_post_thumbnail( $id ) ? (string) get_the_post_thumbnail( $id, 'medium_large', array( 'loading' => 'lazy' ) ) : '',
+				'fecha'  => Agenda::dia_y_mes( substr( (string) get_post_meta( $id, '_EventStartDate', true ), 0, 10 ) ),
 			);
 		}
 
@@ -431,6 +432,7 @@ final class Presentacion {
 				'titulo' => $d['titulo'],
 				'fechas' => $d['fechas'],
 				'imagen' => has_post_thumbnail( $otro ) ? (string) get_the_post_thumbnail( $otro, 'medium_large', array( 'loading' => 'lazy' ) ) : '',
+				'fecha'  => Agenda::dia_y_mes( substr( (string) get_post_meta( $otro, '_EventStartDate', true ), 0, 10 ) ),
 			);
 		}
 
