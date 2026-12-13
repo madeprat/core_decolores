@@ -21,7 +21,7 @@ Una web que **se mantiene casi sola** y sirve de **punto de referencia común** 
 | **Quien acompaña un Cursillo** | Enviar palancas | Palancas: «El mundo está de Cursillo» y envío de palancas (E3) |
 | **El gestor (Paco)** | Mantener la web sin esfuerzo | Nada que hacer para los Cursillos; subir el Excel cuando cambie la programación |
 | **La responsable de redes** | Publicar sin diseñar y sin acordarse de cuándo | Kit para redes: imagen y texto listos, qué toca publicar cada día con aviso por correo, y compartir desde el móvil |
-| **Responsables** | Saber qué es la Escuela de responsables | «Después del Cursillo»: qué es la Escuela. Sus materiales y reuniones se comparten fuera de la web (D-24) |
+| **Responsables** | Saber qué es la Escuela de responsables | «Después del Cursillo»: qué es la Escuela. Una zona privada, sin decidir (D-24) |
 | **Otro Secretariado** | Una web igual sin empezar de cero | Los mismos ZIP, su número de diócesis y sus textos |
 
 ## 3. Cómo será la web (mapa del sitio)
@@ -112,7 +112,7 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | Cursillos (ficha pública y contacto) | Hecha, con la inscripción de la E5 |
 | Comunicación (plantillas para convocatorias) | Kit para redes con plan de publicación y aviso (E4) |
 | Intendencia (oración y palancas) | E3 · Palancas |
-| Escuela | En la web, qué es la Escuela; sin zona privada (D-24) |
+| Escuela | En la web, qué es la Escuela; una zona privada, sin decidir (D-24) |
 | Comunidad (directorio de Ultreyas) | Las Ultreyas son actividades del Excel; un directorio con ubicación y horario se valorará en «Después del Cursillo» |
 | Biblioteca, Memoria histórica, Dashboard | No previstos; se valorarán si aparece la necesidad |
 | IA | E6 · Asistente sobre el contenido de la web |
@@ -126,7 +126,7 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | Mapa del sitio: Inicio / El Movimiento / Precursillo / Postcursillo / Palancas / Actualidad | Adoptado como navegación de la E2, con «El Cursillo» y «Después del Cursillo» como nombres (D-15) |
 | Castellano y valenciano | Adoptado, más inglés (D-13) |
 | Kadence | Elegido como tema base, con un tema hijo propio (D-16) |
-| Zona privada para dirigentes | Descartada (D-24) |
+| Zona privada para dirigentes | Sin decidir: falta saber qué se quiere publicar o proteger (D-24) |
 | Réplica por copia (All-in-One WP Migration) y Multisite | Descartados (D-15) |
 
 ## 8. Fuera de alcance
@@ -136,7 +136,6 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 - Elementor u otros constructores de páginas (D-04).
 - Event Espresso (D-11).
 - Subir una imagen por actividad: el diseño corporativo se genera solo (D-05).
-- Zona privada con contraseña para la Escuela u otros grupos (D-24).
 
 Toda petición nueva pasa antes el filtro de D-24: riesgo y mantenimiento, propósito, si se resuelve sin código y si sirve a cualquier diócesis.
 

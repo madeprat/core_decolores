@@ -37,6 +37,7 @@ Los ZIP están en `versiones/`.
 | Secretariado | Confirmar quién es el responsable de los datos de la inscripción (el Secretariado o el Arzobispado, con su delegado de protección de datos) y el correo para ejercer los derechos, y ponerlos en Eventos → Inscripciones → Ajustes; completar la política de privacidad con el texto que propone la web (Ajustes → Privacidad) |
 | Paco / hosting | Antes del 31/12: pasar a PHP 8.4; activar el cron (llamar a `wp-cron.php` cada 15 minutos); ampliar la subida a 32 MB y el tiempo máximo de 30 a 120 segundos; convertir la base de datos a utf8mb4; revisar los ~900 MB de la carpeta `wp3` que no son medios, plugins ni temas (pedido por WhatsApp el 13/12/2026) |
 | Paco | Valorar pedir al servicio nacional los parámetros `desde`, `hasta` y diócesis |
+| Paco | Contar qué quiere publicar o proteger en una zona privada de la Escuela, para quién y qué pasaría si se filtrara (D-24) |
 
 ## Riesgos
 
