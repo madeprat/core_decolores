@@ -13,7 +13,7 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 
 require __DIR__ . '/inc/Configurador.php';
 
@@ -48,12 +48,35 @@ add_action(
 );
 
 /**
- * Dirección de la página de una sección: la elegida en «Configurar De Colores», la que tiene
- * esa ruta o, si aún no existe, la ruta tal cual.
+ * Enlace de «Leer más» de una sección: la página elegida en «Configurar De Colores» o, si no hay,
+ * el ancla de la sección en la portada.
  */
-function enlace_pagina( string $ruta ): string {
-	$id = Configurador::pagina_de( $ruta );
-	return $id ? (string) get_permalink( $id ) : home_url( '/' . $ruta . '/' );
+function enlace_pagina( string $clave ): string {
+	return Configurador::enlace( $clave );
+}
+
+/**
+ * Dirección de una imagen incluida en el tema (assets/imagenes/).
+ */
+function imagen( string $archivo ): string {
+	return get_theme_file_uri( 'assets/imagenes/' . $archivo );
+}
+
+/**
+ * Datos de la diócesis que da el plugin De Colores · Actividades (filtro «decolores_datos_sitio»):
+ * nombre de la diócesis, dirección, teléfono, correo, WhatsApp, redes y texto de inscripción.
+ * Sin el plugin, todo vacío y el nombre del sitio como diócesis.
+ *
+ * @return array<string,string>
+ */
+function datos_sitio(): array {
+	$base  = array_fill_keys( array( 'diocesis', 'direccion', 'telefono', 'tel_href', 'email', 'whatsapp', 'contacto_nombre', 'facebook', 'instagram', 'web', 'texto_inscripcion' ), '' );
+	$datos = apply_filters( 'decolores_datos_sitio', $base ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+	$datos = array_map( 'strval', array_merge( $base, is_array( $datos ) ? $datos : array() ) );
+	if ( '' === $datos['diocesis'] ) {
+		$datos['diocesis'] = (string) get_bloginfo( 'name' );
+	}
+	return $datos;
 }
 
 /**

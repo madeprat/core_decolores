@@ -1,5 +1,10 @@
 # Changelog · De Colores · Actividades
 
+## 0.11.0 · 13/12/2026
+
+- Nuevo bloque «Próximos Cursillos» y shortcode `[decolores_proximos_cursillos cantidad="6"]`: lista de los próximos Cursillos de la diócesis con sus fechas, número y tipo, enlazados a su página. Sin Cursillos, muestra el texto de los ajustes para cuando no hay próximo.
+- Filtro `decolores_datos_sitio` para el tema: nombre de la diócesis, dirección, teléfono, correo, WhatsApp, persona de contacto, redes y texto de inscripción. Manda lo escrito en los ajustes y lo que falte sale de la ficha de la diócesis del servicio nacional (solo de la caché: nunca hace una petición al pintar la página).
+
 ## 0.10.2 · 13/12/2026
 
 - Traducido al valenciano y al inglés el recuento «%d Cursillos» de «Cursillos en otras diócesis», que la herramienta de traducciones no detectaba por ser un plural.

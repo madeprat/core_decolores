@@ -31,6 +31,16 @@ msgctxt "block description"
 msgid "Muestra el próximo Cursillo con su cuenta atrás."
 msgstr ""
 
+#: blocks/proximos-cursillos/block.json
+msgctxt "block title"
+msgid "Próximos Cursillos"
+msgstr ""
+
+#: blocks/proximos-cursillos/block.json
+msgctxt "block description"
+msgid "Lista de los próximos Cursillos de la diócesis, con sus fechas y enlace a cada uno."
+msgstr ""
+
 #: includes/Ajustes.php:107
 msgid "Indica el número de la diócesis en el servicio nacional."
 msgstr ""
@@ -82,7 +92,7 @@ msgid "Sin entradas."
 msgstr ""
 
 #: includes/Ajustes.php:201
-#: includes/Presentacion.php:324
+#: includes/Presentacion.php:390
 msgid "Fecha"
 msgstr ""
 
@@ -411,14 +421,14 @@ msgstr ""
 #: includes/KitRedes.php:172
 #: includes/KitRedes.php:280
 #: includes/Plugin.php:64
-#: includes/Presentacion.php:79
+#: includes/Presentacion.php:81
 #: templates/cursillos-espana.php:77
 #: templates/evento-cursillo.php:147
 msgid "Anulado"
 msgstr ""
 
 #: includes/KitRedes.php:188
-#: includes/Presentacion.php:56
+#: includes/Presentacion.php:58
 #: templates/evento-cursillo.php:36
 #: templates/tarjeta-cursillo.php:16
 msgid "Cursillo de Cristiandad"
@@ -511,29 +521,29 @@ msgstr ""
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr ""
 
-#: includes/Presentacion.php:300
+#: includes/Presentacion.php:366
 msgid "%1$s · %2$s"
 msgstr ""
 
-#: includes/Presentacion.php:325
+#: includes/Presentacion.php:391
 #: templates/evento-cursillo.php:136
 msgid "Horario"
 msgstr ""
 
-#: includes/Presentacion.php:326
+#: includes/Presentacion.php:392
 msgid "Todo el día"
 msgstr ""
 
-#: includes/Presentacion.php:334
+#: includes/Presentacion.php:400
 msgid "Hola, me gustaría recibir información sobre «%1$s» (%2$s)."
 msgstr ""
 
-#: includes/Presentacion.php:381
-#: includes/Presentacion.php:435
+#: includes/Presentacion.php:447
+#: includes/Presentacion.php:501
 msgid "Próximo Cursillo"
 msgstr ""
 
-#: includes/Presentacion.php:431
+#: includes/Presentacion.php:497
 msgid "Hola, me gustaría recibir información sobre el %1$s (%2$s)."
 msgstr ""
 

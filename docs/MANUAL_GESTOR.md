@@ -74,16 +74,19 @@ Para la cuenta atrás de un Cursillo concreto, escribe en la página `[decolores
 
 Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye los Cursillos (para eso está «Próximo Cursillo») ni las actividades anuladas. Debajo aparece el botón «Ver el calendario».
 
-## Páginas con los patrones del tema
+## La portada
 
-**Apariencia → Configurar De Colores**: para cada sección (Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad) elige una página que ya exista o «Crear página nueva», que sale ya con su diseño. En «Menú de la cabecera» elige tu menú actual o uno nuevo: se le añaden al final las secciones que falten, y luego las colocas arrastrando en **Apariencia → Menús**. Marca «Usar Inicio como portada» si quieres que sea la página de entrada. Pulsa **Guardar y configurar**. El contenido de lo que ya existe no se toca.
+La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una.
 
-Para poner el diseño de una sección en otra página, a mano:
+**Montarla o rehacerla:** **Apariencia → Configurar De Colores**.
+1. En **Página de inicio**, elige la página (o «Crear una página nueva») y deja marcadas «Poner en ella el diseño De Colores» y «Usarla como portada». Si la página tenía contenido, se sustituye; lo anterior se recupera desde sus **Revisiones**.
+2. En **Enlaces «Leer más»**, elige qué página abre cada enlace (por ejemplo, «Qué es un Cursillo» → *El Cursillo*). Sin página, el enlace lleva a la sección.
+3. En **Menú**, elige el menú de la cabecera: se le añaden los enlaces a las secciones que falten. Ordénalo después arrastrando en **Apariencia → Menús**.
+4. Pulsa **Guardar y configurar**.
 
-1. Crea o edita la página (por ejemplo, «Precursillo»).
-2. Pulsa **+** → **Patrones** → categoría **De Colores** y elige el de la sección.
-3. Escribe el texto en cada hueco. Los huecos vacíos no se ven en la web.
-4. Guarda.
+**Cambiar textos y fotos:** edita la página de inicio como cualquier otra. Para cambiar una foto, selecciónala y pulsa **Reemplazar**. El nombre de la diócesis, el teléfono y el correo se toman al montar la portada de los ajustes de **Eventos → De Colores** y del servicio nacional; si cambian, vuelve a montarla o cámbialos en la página.
+
+**Una sección suelta en otra página:** botón **+** → **Patrones** → categoría **De Colores**.
 
 ## Textos en valenciano e inglés
 

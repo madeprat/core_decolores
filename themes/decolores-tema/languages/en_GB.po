@@ -6,258 +6,350 @@ msgid "De Colores"
 msgstr "De Colores"
 
 #: inc/Configurador.php:34
+msgid "El Movimiento («Conoce el Movimiento»)"
+msgstr "The Movement (“Get to know the Movement”)"
+
+#: inc/Configurador.php:35
+#: patterns/seccion-bienvenida.php:40
+msgid "Qué es un Cursillo"
+msgstr "What a Cursillo is"
+
+#: inc/Configurador.php:36
+msgid "Cursillos en otras diócesis"
+msgstr "Cursillos in other dioceses"
+
+#: inc/Configurador.php:37
+msgid "La Ultreya"
+msgstr "The Ultreya"
+
+#: inc/Configurador.php:38
+#: patterns/seccion-postcursillo.php:44
+msgid "La Escuela"
+msgstr "The School"
+
+#: inc/Configurador.php:39
+#: patterns/seccion-tripode.php:47
+msgid "Oración"
+msgstr "Prayer"
+
+#: inc/Configurador.php:40
+#: patterns/seccion-tripode.php:51
+msgid "Formación"
+msgstr "Formation"
+
+#: inc/Configurador.php:41
+#: patterns/seccion-tripode.php:55
+msgid "Acción"
+msgstr "Action"
+
+#: inc/Configurador.php:42
+msgid "Noticias"
+msgstr "News"
+
+#: inc/Configurador.php:53
+#: inc/Configurador.php:252
 msgid "Inicio"
 msgstr "Home"
 
-#: inc/Configurador.php:35
-#: patterns/inicio.php:57
+#: inc/Configurador.php:54
+#: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
 msgstr "The Movement"
 
-#: inc/Configurador.php:36
+#: inc/Configurador.php:55
+#: patterns/seccion-precursillo.php:40
 msgid "Precursillo"
 msgstr "Before the Cursillo"
 
-#: inc/Configurador.php:37
+#: inc/Configurador.php:56
+#: patterns/seccion-postcursillo.php:27
 msgid "Postcursillo"
 msgstr "After the Cursillo"
 
-#: inc/Configurador.php:38
+#: inc/Configurador.php:57
+#: patterns/seccion-actualidad.php:19
 msgid "Actualidad"
 msgstr "News and events"
 
-#: inc/Configurador.php:61
-#: inc/Configurador.php:62
-#: inc/Configurador.php:122
+#: inc/Configurador.php:58
+#: patterns/seccion-contacto.php:33
+msgid "Contacto"
+msgstr "Contact"
+
+#: inc/Configurador.php:89
+#: inc/Configurador.php:90
+#: inc/Configurador.php:159
 msgid "Configurar De Colores"
 msgstr "Set up De Colores"
 
-#: inc/Configurador.php:88
-msgid "El tema De Colores puede crear las páginas de las secciones y el menú principal."
-msgstr "The De Colores theme can create the section pages and the main menu."
+#: inc/Configurador.php:112
+msgid "El tema De Colores puede montar la portada con todas sus secciones y el menú."
+msgstr "The De Colores theme can build the home page with all its sections and the menu."
 
-#: inc/Configurador.php:90
+#: inc/Configurador.php:114
 msgid "Configurar"
 msgstr "Set up"
 
-#: inc/Configurador.php:110
-#: inc/Configurador.php:182
+#: inc/Configurador.php:145
+#: inc/Configurador.php:228
 msgid "No tienes permiso para hacer esto."
 msgstr "You do not have permission to do this."
 
-#: inc/Configurador.php:130
-msgid "Elige qué página corresponde a cada sección: una que ya exista o una nueva, que se crea con el diseño de la sección. El contenido de las páginas existentes no se toca. Se puede usar tantas veces como se quiera."
-msgstr "Choose which page belongs to each section: an existing one or a new one, created with the section design. The content of existing pages is not touched. It can be used as many times as you like."
+#: inc/Configurador.php:167
+msgid "La portada se monta con los datos de la diócesis de %s (nombre, contacto y redes del servicio nacional y de los ajustes de De Colores · Actividades). Después, cualquier texto o foto se cambia editando la página."
+msgstr "The home page is built with the data of the diocese of %s (name, contact details and social media from the national service and the De Colores · Activities settings). Afterwards, any text or photo can be changed by editing the page."
 
-#: inc/Configurador.php:143
-msgid "Crear página nueva «%s»"
-msgstr "Create new page “%s”"
-
-#: inc/Configurador.php:149
-msgid "Ver"
-msgstr "View"
-
-#: inc/Configurador.php:150
-#: inc/Configurador.php:170
+#: inc/Configurador.php:172
 msgid "Portada"
 msgstr "Home page"
 
-#: inc/Configurador.php:156
+#: inc/Configurador.php:175
+msgid "Página de inicio"
+msgstr "Home page"
+
+#: inc/Configurador.php:178
+msgid "Crear una página nueva «Inicio»"
+msgstr "Create a new “Home” page"
+
+#: inc/Configurador.php:181
+msgid "Poner en ella el diseño De Colores con todas las secciones. Si la página ya tenía contenido, se sustituye; la versión anterior queda en sus revisiones."
+msgstr "Put the De Colores design with all its sections on it. If the page already had content, it is replaced; the previous version stays in its revisions."
+
+#: inc/Configurador.php:182
+msgid "Usarla como portada de la web"
+msgstr "Use it as the site home page"
+
+#: inc/Configurador.php:187
+msgid "Enlaces «Leer más»"
+msgstr "“Read more” links"
+
+#: inc/Configurador.php:188
+msgid "Cada sección de la portada enlaza a la página que ya tenga ese contenido. Sin página, el enlace lleva a la propia sección."
+msgstr "Each home page section links to the page that already has that content. With no page, the link goes to the section itself."
+
+#: inc/Configurador.php:195
+msgid "— Ninguna: lleva a la sección —"
+msgstr "— None: goes to the section —"
+
+#: inc/Configurador.php:203
+msgid "Menú"
+msgstr "Menu"
+
+#: inc/Configurador.php:206
 msgid "Menú de la cabecera"
 msgstr "Header menu"
 
-#: inc/Configurador.php:159
+#: inc/Configurador.php:209
 msgid "No tocar los menús"
 msgstr "Leave menus as they are"
 
-#: inc/Configurador.php:160
+#: inc/Configurador.php:210
 msgid "Crear un menú nuevo «Principal»"
 msgstr "Create a new “Principal” menu"
 
-#: inc/Configurador.php:165
-msgid "Se añaden al final del menú las secciones que no tenga; lo que ya tiene no se toca. Después se ordena arrastrando en Apariencia → Menús."
-msgstr "Sections the menu does not have are added at the end; what it already has is not touched. Then reorder by dragging in Appearance → Menus."
+#: inc/Configurador.php:215
+msgid "Se añaden los enlaces a las secciones de la portada (Inicio, El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) que el menú no tenga; lo demás no se toca. Después se ordena arrastrando en Apariencia → Menús."
+msgstr "Links to the home page sections (Home, The Movement, Before the Cursillo, After the Cursillo, News and events, Contact) that the menu lacks are added; nothing else is touched. Then reorder by dragging in Appearance → Menus."
 
-#: inc/Configurador.php:166
+#: inc/Configurador.php:216
 msgid "Poner este menú en la cabecera (escritorio y móvil)"
 msgstr "Place this menu in the header (desktop and mobile)"
 
-#: inc/Configurador.php:171
-msgid "Usar la página de «Inicio» como portada de la web"
-msgstr "Use the “Home” page as the site home page"
-
-#: inc/Configurador.php:174
+#: inc/Configurador.php:220
 msgid "Guardar y configurar"
 msgstr "Save and set up"
 
-#: inc/Configurador.php:213
-msgid "No se ha podido crear «%1$s»: %2$s"
-msgstr "Could not create “%1$s”: %2$s"
+#: inc/Configurador.php:244
+msgid "Enlaces «Leer más» guardados."
+msgstr "“Read more” links saved."
 
-#: inc/Configurador.php:218
-msgid "Página «%s» creada."
-msgstr "Page “%s” created."
+#: inc/Configurador.php:259
+msgid "No se ha podido crear la página de inicio: %s"
+msgstr "Could not create the home page: %s"
 
-#: inc/Configurador.php:221
-msgid "Páginas de las secciones guardadas."
-msgstr "Section pages saved."
+#: inc/Configurador.php:262
+msgid "Página «Inicio» creada."
+msgstr "“Home” page created."
 
-#: inc/Configurador.php:229
-msgid "«Inicio» es ahora la portada."
-msgstr "“Home” is now the home page."
+#: inc/Configurador.php:277
+msgid "No se ha podido poner el diseño en la página de inicio: %s"
+msgstr "Could not put the design on the home page: %s"
 
-#: inc/Configurador.php:274
+#: inc/Configurador.php:284
+msgid "Diseño De Colores puesto en la página de inicio."
+msgstr "De Colores design placed on the home page."
+
+#: inc/Configurador.php:294
+msgid "La página de inicio es ahora la portada."
+msgstr "The home page is now the site’s front page."
+
+#: inc/Configurador.php:341
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "Could not create the “Principal” menu."
 
-#: inc/Configurador.php:277
+#: inc/Configurador.php:344
 msgid "Menú «Principal» creado."
 msgstr "“Principal” menu created."
 
-#: inc/Configurador.php:310
+#: inc/Configurador.php:378
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d section added to the “%2$s” menu."
 msgstr[1] "%1$d sections added to the “%2$s” menu."
 
-#: inc/Configurador.php:319
+#: inc/Configurador.php:387
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menu “%s” placed in the header."
 
-#: patterns/actualidad.php:18
-#: patterns/inicio.php:32
-msgid "Calendario"
-msgstr "Calendar"
-
-#: patterns/actualidad.php:23
-msgid "Ver el calendario completo"
-msgstr "View the full calendar"
-
-#: patterns/actualidad.php:30
-msgid "Noticias"
-msgstr "News"
-
-#: patterns/el-movimiento.php:16
-msgid "Qué es el Movimiento"
-msgstr "What the Movement is"
-
-#: patterns/el-movimiento.php:19
-msgid "Qué es el Movimiento de Cursillos de Cristiandad"
-msgstr "What the Cursillos de Cristiandad Movement is"
-
-#: patterns/el-movimiento.php:26
-msgid "Nuestro carisma"
-msgstr "Our charism"
-
-#: patterns/el-movimiento.php:29
-msgid "El carisma del Movimiento"
-msgstr "The Movement's charism"
-
-#: patterns/el-movimiento.php:38
-msgid "Conoce a Cristo"
-msgstr "Get to know Christ"
-
-#: patterns/el-movimiento.php:41
-msgid "Texto de «Conoce a Cristo»"
-msgstr "“Get to know Christ” text"
-
-#: patterns/el-movimiento.php:48
-msgid "Conoce a la Iglesia"
-msgstr "Get to know the Church"
-
-#: patterns/el-movimiento.php:51
-msgid "Texto de «Conoce a la Iglesia»"
-msgstr "“Get to know the Church” text"
-
-#: patterns/inicio.php:22
-msgid "Qué es un Cursillo, en una frase"
-msgstr "What a Cursillo is, in one sentence"
-
-#: patterns/inicio.php:28
-#: patterns/precursillo.php:16
-msgid "Qué es un Cursillo"
-msgstr "What a Cursillo is"
-
-#: patterns/inicio.php:39
-#: patterns/precursillo.php:36
-msgid "Próximo Cursillo"
-msgstr "Next Cursillo"
-
-#: patterns/inicio.php:47
+#: patterns/seccion-actualidad.php:23
 msgid "Próximas actividades"
 msgstr "Upcoming activities"
 
-#: patterns/inicio.php:60
-msgid "Una frase sobre el Movimiento"
-msgstr "One sentence about the Movement"
+#: patterns/seccion-actualidad.php:29
+msgid "Últimas noticias"
+msgstr "Latest news"
 
-#: patterns/inicio.php:65
-msgid "Conoce el Movimiento"
-msgstr "Get to know the Movement"
+#: patterns/seccion-actualidad.php:35
+msgid "Todas las noticias →"
+msgstr "All news →"
 
-#: patterns/inicio.php:71
-msgid "Después del Cursillo"
-msgstr "After the Cursillo"
+#: patterns/seccion-bienvenida.php:19
+msgid "Diócesis de %s"
+msgstr "Diocese of %s"
 
-#: patterns/inicio.php:74
-msgid "Una frase sobre la Ultreya y la Escuela"
-msgstr "One sentence about the Ultreya and the School"
+#: patterns/seccion-bienvenida.php:23
+msgid "Bienvenido al Movimiento de"
+msgstr "Welcome to the Movement of"
 
-#: patterns/inicio.php:79
-msgid "Ultreya, Escuela y actividades"
-msgstr "Ultreya, School and activities"
+#: patterns/seccion-bienvenida.php:27
+msgid "Cursillos de Cristiandad"
+msgstr "Cursillos de Cristiandad"
 
-#: patterns/inicio.php:85
+#: patterns/seccion-bienvenida.php:35
+msgid "Haz un stop en tu vida."
+msgstr "Take a break in your life."
+
+#: patterns/seccion-bienvenida.php:35
+#: patterns/seccion-precursillo.php:53
+msgid "Es una oportunidad para hacer una parada y resituarnos en nuestra realidad."
+msgstr "It is a chance to stop and find our place again in our own reality."
+
+#: patterns/seccion-bienvenida.php:44
+msgid "Próximo Cursillo"
+msgstr "Next Cursillo"
+
+#: patterns/seccion-contacto.php:37
+msgid "Cursillos de Cristiandad · Diócesis de %s"
+msgstr "Cursillos de Cristiandad · Diocese of %s"
+
+#: patterns/seccion-contacto.php:56
 msgid "Síguenos"
 msgstr "Follow us"
 
-#: patterns/postcursillo.php:18
-msgid "La Ultreya"
-msgstr "The Ultreya"
+#: patterns/seccion-movimiento.php:24
+msgid "El Cursillo de Cristiandad es un instrumento suscitado por Dios para el anuncio del Evangelio en nuestro tiempo."
+msgstr "The Cursillo de Cristiandad is an instrument raised up by God to proclaim the Gospel in our time."
 
-#: patterns/postcursillo.php:21
-msgid "Qué es la Ultreya, dónde y cuándo"
-msgstr "What the Ultreya is, where and when"
+#: patterns/seccion-movimiento.php:25
+msgid "— San Juan Pablo II"
+msgstr "— Saint John Paul II"
 
-#: patterns/postcursillo.php:28
-msgid "La Escuela"
-msgstr "The School"
+#: patterns/seccion-movimiento.php:35
+msgid "Un Movimiento de Iglesia"
+msgstr "A Church Movement"
 
-#: patterns/postcursillo.php:31
-msgid "Qué es la Escuela de Dirigentes"
-msgstr "What the School of Leaders is"
+#: patterns/seccion-movimiento.php:39
+msgid "El Movimiento de Cursillos de Cristiandad es un Movimiento de Iglesia de origen español extendido por todo el mundo con una larga experiencia de evangelización en el campo del primer anuncio."
+msgstr "The Cursillos de Cristiandad Movement is a Church Movement of Spanish origin, present all over the world, with long experience of evangelisation in the field of first proclamation."
 
-#: patterns/postcursillo.php:42
-#: patterns/postcursillo.php:45
-msgid "Formación"
-msgstr "Formation"
+#: patterns/seccion-movimiento.php:43
+msgid "En nuestra diócesis de %s está plenamente integrado en las estructuras diocesanas formando parte del Foro de Laicos y del Plan Pastoral."
+msgstr "In our diocese of %s it is fully integrated into the diocesan structures, as part of the Lay Forum and the Pastoral Plan."
 
-#: patterns/postcursillo.php:52
-#: patterns/postcursillo.php:55
-msgid "Oración"
-msgstr "Prayer"
+#: patterns/seccion-movimiento.php:47
+msgid "Conoce el Movimiento →"
+msgstr "Get to know the Movement →"
 
-#: patterns/postcursillo.php:62
-#: patterns/postcursillo.php:65
-msgid "Acción"
-msgstr "Action"
+#: patterns/seccion-postcursillo.php:21
+msgid "Un grupo de cursillistas conversa en torno a una mesa"
+msgstr "A group of cursillistas talking around a table"
 
-#: patterns/postcursillo.php:74
-msgid "Calendario de actividades"
-msgstr "Activity calendar"
+#: patterns/seccion-postcursillo.php:31
+msgid "No te quedes solo"
+msgstr "Don’t stay alone"
 
-#: patterns/precursillo.php:19
-msgid "Qué es un Cursillo y qué se vive en él"
-msgstr "What a Cursillo is and what you experience in it"
+#: patterns/seccion-postcursillo.php:35
+msgid "La fe no se puede vivir en soledad. Necesitamos una comunidad cristiana en la que compartir la vida y crecer juntos. Si todavía no formas parte de una, la Ultreya te está esperando."
+msgstr "Faith cannot be lived alone. We need a Christian community where we can share life and grow together. If you are not part of one yet, the Ultreya is waiting for you."
 
-#: patterns/precursillo.php:26
-msgid "Cómo inscribirse"
-msgstr "How to register"
+#: patterns/seccion-postcursillo.php:40
+msgid "Conoce la Ultreya"
+msgstr "Get to know the Ultreya"
 
-#: patterns/precursillo.php:29
-msgid "Pasos para inscribirse: padrino, Secretariado, contacto"
-msgstr "Steps to register: sponsor, Secretariat, contact"
+#: patterns/seccion-precursillo.php:44
+msgid "Tres días para encontrarte con Cristo"
+msgstr "Three days to meet Christ"
 
-#: patterns/precursillo.php:44
-msgid "Cursillos en otras diócesis"
-msgstr "Cursillos in other dioceses"
+#: patterns/seccion-precursillo.php:48
+msgid "Qué es un Cursillo →"
+msgstr "What a Cursillo is →"
+
+#: patterns/seccion-precursillo.php:53
+msgid "Haz un Stop en tu vida"
+msgstr "Take a break in your life"
+
+#: patterns/seccion-precursillo.php:57
+msgid "Conoce a Cristo"
+msgstr "Get to know Christ"
+
+#: patterns/seccion-precursillo.php:57
+msgid "Todos hemos oído hablar de Cristo, pero quizás no lo conocemos tan bien."
+msgstr "We have all heard about Christ, but perhaps we do not know him that well."
+
+#: patterns/seccion-precursillo.php:61
+msgid "Conoce a la Iglesia"
+msgstr "Get to know the Church"
+
+#: patterns/seccion-precursillo.php:61
+msgid "Se habla mucho de la Iglesia, pero se desconoce cuál es su misión y la labor que realiza."
+msgstr "People talk a lot about the Church, but few know its mission and the work it does."
+
+#: patterns/seccion-precursillo.php:65
+msgid "Lánzate hacia una vida mejor"
+msgstr "Launch out towards a better life"
+
+#: patterns/seccion-precursillo.php:65
+msgid "Hacia una vida nueva que se descubre cuando se mira con los ojos de Cristo bajo la perspectiva del amor."
+msgstr "Towards a new life, discovered when we look with the eyes of Christ, through the lens of love."
+
+#: patterns/seccion-precursillo.php:72
+msgid "Próximos Cursillos en %s"
+msgstr "Upcoming Cursillos in %s"
+
+#: patterns/seccion-precursillo.php:78
+msgid "¿Otra fecha? Cursillos en otras diócesis →"
+msgstr "Another date? Cursillos in other dioceses →"
+
+#: patterns/seccion-precursillo.php:84
+msgid "Inscripción"
+msgstr "Registration"
+
+#: patterns/seccion-precursillo.php:88
+msgid "Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado."
+msgstr "To register or ask any question, contact the Secretariat."
+
+#: patterns/seccion-precursillo.php:94
+msgid "Llamar a %s"
+msgstr "Call %s"
+
+#: patterns/seccion-precursillo.php:101
+msgid "Escribir por WhatsApp"
+msgstr "Message on WhatsApp"
+
+#: patterns/seccion-tripode.php:38
+msgid "El trípode que sustenta la fe"
+msgstr "The tripod that sustains faith"
+
+#: patterns/seccion-tripode.php:42
+msgid "Si la fe no se alimenta se va apagando poco a poco."
+msgstr "If faith is not nourished, it slowly fades away."

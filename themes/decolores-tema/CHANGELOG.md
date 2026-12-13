@@ -1,5 +1,15 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.6.0 · 13/12/2026
+
+- Portada de una sola página, a partir de la maqueta aprobada: bienvenida a todo el ancho con foto («Bienvenido al Movimiento de Cursillos de Cristiandad · Diócesis de …»), próximo Cursillo con cuenta atrás, El Movimiento con la cita de san Juan Pablo II, Precursillo (cuatro tarjetas, próximos Cursillos e inscripción), Postcursillo («No te quedes solo»), el Trípode, actualidad (próximas actividades y noticias) y contacto. Textos tomados de la web actual.
+- El nombre de la diócesis, el contacto y las redes salen del plugin De Colores · Actividades (ajustes y ficha del servicio nacional): nada de Valencia queda escrito en el código.
+- Cada sección es también un patrón suelto; se retiran los patrones de 0.1.0 con huecos vacíos.
+- Tipografías incluidas en el tema, sin servicios externos: Montserrat (por Gotham) y Libre Baskerville (por Hoefler Text), las del manual del OMCC, reducidas a los caracteres del castellano, el valenciano y el inglés (120 KB).
+- Estilos con la paleta de Kadence: si cambian los colores en el Personalizador, cambia la portada.
+- Asistente renovado: pone el diseño en la página de inicio (la versión anterior queda en sus revisiones) con ancho completo y sin título; los «Leer más» de cada sección se eligen entre las páginas existentes (sin página, llevan a la sección) y ya no se crean páginas vacías; el menú recibe enlaces a las secciones de la portada.
+- Imágenes propias en `assets/imagenes`, que se cambian editando la página.
+
 ## 0.5.0 · 13/12/2026
 
 - El asistente deja elegir, para cada sección, una página que ya exista (por ejemplo, «Presentación» para El Movimiento) o crear una nueva con su patrón. La elección se guarda en el tema y los enlaces de los patrones apuntan a la página elegida.

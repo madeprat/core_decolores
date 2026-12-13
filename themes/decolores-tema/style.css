@@ -1,10 +1,10 @@
 /*
 Theme Name:        De Colores
 Theme URI:         https://github.com/madeprat/core_decolores
-Description:       Tema hijo de Kadence para las webs de los Secretariados de Cursillos de Cristiandad. Añade los patrones de página de las secciones (Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad) y un asistente que crea esas páginas y el menú principal. Los datos y sus plantillas viven en el plugin De Colores · Actividades.
+Description:       Tema hijo de Kadence para las webs de los Secretariados de Cursillos de Cristiandad. Portada de una sola página con sus secciones (bienvenida, próximo Cursillo, El Movimiento, Precursillo, Postcursillo, el Trípode, actualidad y contacto), colores del manual del OMCC y un asistente que la crea con los datos de la diócesis.
 Author:            Secretariado de Cursillos de Cristiandad de Valencia
 Template:          kadence
-Version:           0.5.0
+Version:           0.6.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -13,23 +13,372 @@ Text Domain:       decolores
 */
 
 /*
- * Solo ajustes de presentación propios de los patrones. Colores, tipografía, cabecera y pie
- * se configuran en Apariencia → Personalizar (Kadence), sin tocar este archivo.
+ * Tipografías incluidas en el tema (OFL): Montserrat, equivalente libre de Gotham, y Libre Baskerville,
+ * de Hoefler Text, las del manual del OMCC. Colores: la paleta de Kadence (D-17), con valores de reserva.
  */
 
-.decolores-seccion {
-	padding-top: 2.5rem;
-	padding-bottom: 2.5rem;
+@font-face {
+	font-family: "Montserrat";
+	src: url("assets/fuentes/montserrat.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
 }
 
-.decolores-seccion + .decolores-seccion {
-	border-top: 1px solid rgba(0, 0, 0, 0.08);
+@font-face {
+	font-family: "Libre Baskerville";
+	src: url("assets/fuentes/libre-baskerville.woff2") format("woff2");
+	font-weight: 400 700;
+	font-style: normal;
+	font-display: swap;
 }
 
-.decolores-destacado {
+@font-face {
+	font-family: "Libre Baskerville";
+	src: url("assets/fuentes/libre-baskerville-italic.woff2") format("woff2");
+	font-weight: 400 700;
+	font-style: italic;
+	font-display: swap;
+}
+
+:root {
+	--dc-azul: var(--global-palette1, #1e3663);
+	--dc-azul-oscuro: var(--global-palette2, #162849);
+	--dc-titulos: var(--global-palette3, #20303b);
+	--dc-texto: var(--global-palette4, #394b55);
+	--dc-suave: var(--global-palette5, #596b73);
+	--dc-borde: var(--global-palette6, #74848c);
+	--dc-celeste-fondo: var(--global-palette7, #e9f1f9);
+	--dc-crema: var(--global-palette8, #fcf8d3);
+	--dc-blanco: var(--global-palette9, #ffffff);
+	--dc-dorado: #c88a28;
+	--dc-celeste: #6ba3d6;
+	--dc-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--dc-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+	--global-body-font-family: var(--dc-sans);
+	--global-heading-font-family: var(--dc-sans);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+	font-family: var(--dc-sans);
+}
+
+h1, h2, h3, h4, h5, h6,
+.entry-title,
+.site-title {
+	font-family: var(--dc-sans);
+}
+
+/* Las anclas no quedan tapadas por la cabecera fija. */
+[id] {
+	scroll-margin-top: 96px;
+}
+
+/* ───────── Secciones de la portada ───────── */
+
+.dc-seccion,
+.dc-portada,
+.dc-seccion * {
+	box-sizing: border-box;
+}
+
+.dc-seccion {
+	padding: 88px 24px !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	color: var(--dc-texto);
+}
+
+.dc-seccion > .dc-contenedor,
+.dc-portada .wp-block-cover__inner-container {
+	width: 100%;
+	max-width: 1100px;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.dc-crema {
+	background: var(--dc-crema);
+}
+
+.dc-celeste {
+	background: var(--dc-celeste-fondo);
+}
+
+.dc-oscuro {
+	background: var(--dc-azul-oscuro);
+	color: var(--dc-celeste-fondo);
+}
+
+.dc-seccion.dc-oscuro h2,
+.dc-seccion.dc-oscuro h3,
+.dc-seccion .dc-caja-azul h3 {
+	color: var(--dc-blanco);
+}
+
+.dc-oscuro a {
+	color: var(--dc-crema);
+}
+
+.dc-seccion h2 {
+	margin: 0 0 16px;
+	font-size: clamp(28px, 4vw, 40px);
+	line-height: 1.15;
+	font-weight: 800;
+	color: var(--dc-titulos);
+}
+
+.dc-seccion h3 {
+	font-weight: 700;
+	color: var(--dc-azul);
+}
+
+.dc-etiqueta {
+	margin: 0 0 8px !important;
+	font-size: 13px !important;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--dc-suave);
+}
+
+.dc-oscuro .dc-etiqueta {
+	color: var(--dc-crema);
+}
+
+.dc-centrado {
 	text-align: center;
 }
 
-.decolores-destacado .wp-block-buttons {
+.dc-centrado .wp-block-buttons {
 	justify-content: center;
+}
+
+/* Bienvenida (bloque Portada de WordPress) */
+.dc-portada {
+	min-height: 600px !important;
+	padding: 120px 24px !important;
+	margin: 0 !important;
+	color: var(--dc-blanco);
+}
+
+.dc-portada .wp-block-cover__image-background {
+	object-position: 75% 30%;
+}
+
+.dc-portada .dc-bienvenida {
+	margin: 0 0 10px !important;
+	font-family: var(--dc-serif);
+	font-style: italic;
+	font-size: 22px;
+	color: var(--dc-crema);
+}
+
+.dc-portada h1 {
+	margin: 0 !important;
+	max-width: 640px;
+	font-size: clamp(40px, 6vw, 60px);
+	line-height: 1.05;
+	font-weight: 800;
+	color: var(--dc-blanco);
+}
+
+.dc-portada .dc-diocesis {
+	margin: 12px 0 24px !important;
+	font-size: clamp(18px, 2.4vw, 26px);
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--dc-dorado);
+}
+
+.dc-portada .dc-entradilla {
+	max-width: 600px;
+	margin: 0 0 32px !important;
+	font-size: 20px;
+	line-height: 1.55;
+	color: var(--dc-celeste-fondo);
+}
+
+/* Botones */
+.dc-seccion .wp-block-button__link,
+.dc-portada .wp-block-button__link {
+	padding: 14px 28px;
+	border-radius: 999px;
+	font-weight: 700;
+}
+
+.dc-boton-dorado .wp-block-button__link,
+.dc-boton-dorado .wp-block-button__link:visited {
+	background: var(--dc-dorado) !important;
+	color: var(--dc-titulos) !important;
+}
+
+.dc-boton-dorado .wp-block-button__link:hover {
+	background: var(--dc-crema) !important;
+}
+
+.dc-portada .is-style-outline .wp-block-button__link {
+	border: 1.5px solid rgba(255, 255, 255, 0.75);
+	color: var(--dc-blanco);
+	background: transparent;
+}
+
+/* Cita */
+.dc-cita {
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	font-family: var(--dc-serif);
+	font-style: italic;
+	font-size: clamp(22px, 3vw, 30px);
+	line-height: 1.45;
+	color: var(--dc-azul);
+}
+
+.dc-cita p {
+	margin: 0 0 16px;
+}
+
+.dc-cita cite {
+	font-family: var(--dc-sans);
+	font-style: normal;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--dc-suave);
+}
+
+.dc-serif {
+	font-family: var(--dc-serif);
+	font-style: italic;
+	font-size: 19px;
+	color: var(--dc-azul);
+}
+
+/* Tarjetas */
+.dc-tarjetas {
+	gap: 22px !important;
+	margin-top: 32px !important;
+}
+
+.dc-tarjetas > .wp-block-column {
+	display: flex;
+}
+
+.dc-tarjeta {
+	flex: 1;
+	overflow: hidden;
+	border-radius: 18px;
+	background: var(--dc-blanco);
+}
+
+.dc-tarjeta .wp-block-image {
+	margin: 0;
+}
+
+.dc-tarjeta .wp-block-image img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+}
+
+.dc-tarjeta > :not(.wp-block-image) {
+	padding-left: 22px;
+	padding-right: 22px;
+}
+
+.dc-tarjeta h3 {
+	margin: 18px 0 6px;
+	font-size: 20px;
+}
+
+.dc-tarjeta p {
+	margin: 0 0 22px;
+	font-size: 15px;
+}
+
+.dc-tripode .dc-tarjeta {
+	padding: 30px 22px;
+	text-align: center;
+}
+
+.dc-icono svg {
+	width: 44px;
+	height: 44px;
+	stroke: var(--dc-azul);
+}
+
+/* Cajas de Precursillo */
+.dc-cajas {
+	gap: 28px !important;
+	margin-top: 28px !important;
+}
+
+.dc-caja {
+	padding: 28px 32px;
+	border-radius: 18px;
+	background: var(--dc-blanco);
+}
+
+.dc-caja-azul {
+	padding: 28px 32px;
+	border-radius: 18px;
+	background: var(--dc-azul);
+	color: var(--dc-celeste-fondo);
+}
+
+.dc-caja-azul h3 {
+	margin-top: 0;
+	color: var(--dc-blanco);
+}
+
+.dc-caja-azul a {
+	color: var(--dc-crema);
+}
+
+.dc-caja-azul .wp-block-button__link {
+	padding: 12px 22px;
+	font-size: 15px;
+}
+
+/* Foto con esquinas redondeadas */
+.dc-foto img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 22px;
+}
+
+/* Contacto */
+.dc-contacto p {
+	margin: 0 0 8px;
+}
+
+.dc-franja {
+	display: flex;
+	height: 5px;
+	margin: 0 !important;
+}
+
+.dc-franja span {
+	flex: 1;
+}
+
+@media (max-width: 781px) {
+	.dc-seccion {
+		padding: 64px 20px !important;
+	}
+
+	.dc-portada {
+		padding: 88px 20px !important;
+	}
 }
