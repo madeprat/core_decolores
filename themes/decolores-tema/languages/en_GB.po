@@ -53,7 +53,7 @@ msgid "Lánzate hacia una vida mejor"
 msgstr "Launch out towards a better life"
 
 #: inc/Configurador.php:55
-#: inc/Configurador.php:127
+#: inc/Configurador.php:146
 msgid "Cursillos en otras diócesis"
 msgstr "Cursillos in other dioceses"
 
@@ -85,235 +85,243 @@ msgstr "Action"
 msgid "Noticias"
 msgstr "News"
 
-#: inc/Configurador.php:73
+#: inc/Configurador.php:62
+msgid "Colabora (en el pie)"
+msgstr "Get involved (in the footer)"
+
+#: inc/Configurador.php:74
 #: inc/Pie.php:126
 #: patterns/seccion-movimiento.php:31
 msgid "El Movimiento"
 msgstr "The Movement"
 
-#: inc/Configurador.php:74
-#: patterns/seccion-precursillo.php:44
-msgid "Precursillo"
-msgstr "Before the Cursillo"
-
 #: inc/Configurador.php:75
-#: patterns/seccion-postcursillo.php:27
-msgid "Postcursillo"
-msgstr "After the Cursillo"
+#: patterns/seccion-precursillo.php:44
+msgid "El Cursillo"
+msgstr "The Cursillo"
 
 #: inc/Configurador.php:76
+#: patterns/seccion-postcursillo.php:27
+msgid "Después del Cursillo"
+msgstr "After the Cursillo"
+
+#: inc/Configurador.php:77
 #: patterns/seccion-actualidad.php:19
 msgid "Actualidad"
 msgstr "News and events"
 
-#: inc/Configurador.php:77
+#: inc/Configurador.php:78
 #: patterns/seccion-contacto.php:33
 msgid "Contacto"
 msgstr "Contact"
 
-#: inc/Configurador.php:158
-#: inc/Configurador.php:159
-#: inc/Configurador.php:256
+#: inc/Configurador.php:177
+#: inc/Configurador.php:178
+#: inc/Configurador.php:275
 msgid "Configurar De Colores"
 msgstr "Set up De Colores"
 
-#: inc/Configurador.php:208
+#: inc/Configurador.php:227
 msgid "Hay una versión nueva del diseño de la portada De Colores. Actualízala para ver las mejoras."
 msgstr "There is a new version of the De Colores home page design. Update it to see the improvements."
 
-#: inc/Configurador.php:209
+#: inc/Configurador.php:228
 msgid "El tema De Colores puede montar la portada con todas sus secciones y el menú."
 msgstr "The De Colores theme can build the home page with all its sections and the menu."
 
-#: inc/Configurador.php:211
+#: inc/Configurador.php:230
 msgid "Configurar"
 msgstr "Set up"
 
-#: inc/Configurador.php:242
-#: inc/Configurador.php:352
+#: inc/Configurador.php:261
+#: inc/Configurador.php:371
 msgid "No tienes permiso para hacer esto."
 msgstr "You do not have permission to do this."
 
-#: inc/Configurador.php:264
+#: inc/Configurador.php:283
 msgid "La portada se monta con los datos de la diócesis de %s (nombre, contacto y redes del servicio nacional y de los ajustes de De Colores · Actividades). Después, cualquier texto o foto se cambia editando la página."
 msgstr "The home page is built with the data of the diocese of %s (name, contact details and social media from the national service and the De Colores · Activities settings). Afterwards, any text or photo can be changed by editing the page."
 
-#: inc/Configurador.php:269
+#: inc/Configurador.php:288
 msgid "Portada"
 msgstr "Home page"
 
-#: inc/Configurador.php:272
+#: inc/Configurador.php:291
 msgid "Página de inicio"
 msgstr "Home page"
 
-#: inc/Configurador.php:275
+#: inc/Configurador.php:294
 msgid "Crear una página nueva «Inicio»"
 msgstr "Create a new “Home” page"
 
-#: inc/Configurador.php:279
+#: inc/Configurador.php:298
 msgid "Poner en ella el diseño De Colores con todas las secciones. Si la página ya tenía contenido, se sustituye; la versión anterior queda en sus revisiones."
 msgstr "Put the De Colores design with all its sections on it. If the page already had content, it is replaced; the previous version stays in its revisions."
 
-#: inc/Configurador.php:281
+#: inc/Configurador.php:300
 msgid "La portada tiene cambios hechos a mano. Deja esta casilla sin marcar para conservarlos: si la marcas, se sustituyen por el diseño original."
 msgstr "The home page has changes made by hand. Leave this box unticked to keep them: if you tick it, they are replaced by the original design."
 
-#: inc/Configurador.php:283
+#: inc/Configurador.php:302
 msgid "Usarla como portada de la web"
 msgstr "Use it as the site home page"
 
-#: inc/Configurador.php:288
+#: inc/Configurador.php:307
 msgid "Enlaces «Leer más»"
 msgstr "“Read more” links"
 
-#: inc/Configurador.php:289
+#: inc/Configurador.php:308
 msgid "Cada sección de la portada enlaza a la página que ya tenga ese contenido. Sin página, el enlace lleva a la propia sección."
 msgstr "Each home page section links to the page that already has that content. With no page, the link goes to the section itself."
 
-#: inc/Configurador.php:296
+#: inc/Configurador.php:315
+msgid "— Ninguna: no sale en el pie —"
+msgstr "— None: not shown in the footer —"
+
+#: inc/Configurador.php:315
 msgid "— Ninguna: lleva a la sección —"
 msgstr "— None: goes to the section —"
 
-#: inc/Configurador.php:305
+#: inc/Configurador.php:324
 #: inc/Pie.php:131
 #: patterns/seccion-precursillo.php:88
 msgid "Inscripción"
 msgstr "Registration"
 
-#: inc/Configurador.php:306
+#: inc/Configurador.php:325
 msgid "Crear la página «Inscripción» con el formulario en todos los idiomas (o añadírselo si le falta). Los botones «Quiero inscribirme» llevan a ella."
 msgstr "Create the “Sign up” page with the form in every language (or add it if missing). The “I want to sign up” buttons lead to it."
 
-#: inc/Configurador.php:310
+#: inc/Configurador.php:329
 #: inc/Pie.php:135
 msgid "Palancas"
 msgstr "Palancas"
 
-#: inc/Configurador.php:311
+#: inc/Configurador.php:330
 msgid "Crear la página «Palancas» con «El mundo está de Cursillo» y «Cartas de palanca» (o añadirle los bloques que le falten) en todos los idiomas, y ponerla en el menú como botón."
 msgstr "Create the “Palancas” page with “The world is on Cursillo” and “Palanca letters” (or add the blocks it is missing) in every language, and put it in the menu as a button."
 
-#: inc/Configurador.php:314
+#: inc/Configurador.php:333
 msgid "Menú"
 msgstr "Menu"
 
-#: inc/Configurador.php:317
+#: inc/Configurador.php:336
 msgid "Menú de la cabecera"
 msgstr "Header menu"
 
-#: inc/Configurador.php:320
+#: inc/Configurador.php:339
 msgid "No tocar los menús"
 msgstr "Leave menus as they are"
 
-#: inc/Configurador.php:321
+#: inc/Configurador.php:340
 msgid "Crear un menú nuevo «Principal»"
 msgstr "Create a new “Principal” menu"
 
-#: inc/Configurador.php:326
-msgid "Se ponen los enlaces a las secciones de la portada (El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) y, si existe la página «Palancas», su botón. El enlace «Inicio» se quita: lo hace el logotipo. Lo demás no se toca."
-msgstr "Links to the home page sections (The Movement, Before the Cursillo, After the Cursillo, News and events, Contact) are added and, if the “Palancas” page exists, its button. The “Home” link is removed: the logo does that. Nothing else is touched."
+#: inc/Configurador.php:345
+msgid "Se ponen los enlaces a las secciones de la portada (El Movimiento, El Cursillo, Después del Cursillo, Actualidad y Contacto) y, si existe la página «Palancas», su botón. El enlace «Inicio» se quita: lo hace el logotipo. Lo demás no se toca."
+msgstr "Links to the home page sections are added (The Movement, The Cursillo, After the Cursillo, News and Contact) and, if the “Palancas” page exists, its button. The “Home” link is removed: the logo does that. Nothing else is changed."
 
-#: inc/Configurador.php:327
+#: inc/Configurador.php:346
 msgid "Poner este menú en la cabecera (escritorio y móvil)"
 msgstr "Place this menu in the header (desktop and mobile)"
 
-#: inc/Configurador.php:332
-#: inc/Configurador.php:852
+#: inc/Configurador.php:351
+#: inc/Configurador.php:877
 msgid "Idiomas"
 msgstr "Languages"
 
-#: inc/Configurador.php:335
+#: inc/Configurador.php:354
 msgid "Otros idiomas"
 msgstr "Other languages"
 
-#: inc/Configurador.php:337
+#: inc/Configurador.php:356
 msgid "Crear o actualizar la portada traducida y su menú en: %s"
 msgstr "Create or update the translated home page and its menu in: %s"
 
-#: inc/Configurador.php:338
+#: inc/Configurador.php:357
 msgid "Sustituir también las portadas traducidas que tengan cambios hechos a mano"
 msgstr "Also replace translated home pages that have changes made by hand"
 
-#: inc/Configurador.php:339
+#: inc/Configurador.php:358
 msgid "Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Cada menú se pone en la cabecera de su idioma."
 msgstr "Uses the theme translations and those in Languages → String translations. “Read more” links go to each page’s translation if there is one. Each menu is placed in the header for its language."
 
-#: inc/Configurador.php:344
+#: inc/Configurador.php:363
 msgid "Guardar y configurar"
 msgstr "Save and set up"
 
-#: inc/Configurador.php:371
+#: inc/Configurador.php:390
 msgid "Página «Cursillos en otras diócesis» creada."
 msgstr "“Cursillos in other dioceses” page created."
 
-#: inc/Configurador.php:375
+#: inc/Configurador.php:394
 msgid "Enlaces «Leer más» guardados."
 msgstr "“Read more” links saved."
 
-#: inc/Configurador.php:383
-#: inc/Configurador.php:522
+#: inc/Configurador.php:402
+#: inc/Configurador.php:541
 msgid "Inicio"
 msgstr "Home"
 
-#: inc/Configurador.php:390
+#: inc/Configurador.php:409
 msgid "No se ha podido crear la página de inicio: %s"
 msgstr "Could not create the home page: %s"
 
-#: inc/Configurador.php:393
+#: inc/Configurador.php:412
 msgid "Página «Inicio» creada."
 msgstr "“Home” page created."
 
-#: inc/Configurador.php:403
+#: inc/Configurador.php:422
 msgid "La página de inicio estaba hecha con Elementor: ahora muestra el diseño De Colores (lo de Elementor no se ha borrado)."
 msgstr "The home page was built with Elementor: it now shows the De Colores design (the Elementor content has not been deleted)."
 
-#: inc/Configurador.php:414
+#: inc/Configurador.php:433
 msgid "No se ha podido poner el diseño en la página de inicio: %s"
 msgstr "Could not put the design on the home page: %s"
 
-#: inc/Configurador.php:424
+#: inc/Configurador.php:443
 msgid "Diseño De Colores %2$s puesto en la página «%1$s»."
 msgstr "De Colores design %2$s placed on the page “%1$s”."
 
-#: inc/Configurador.php:434
+#: inc/Configurador.php:453
 msgid "La página de inicio es ahora la portada."
 msgstr "The home page is now the site’s front page."
 
-#: inc/Configurador.php:533
+#: inc/Configurador.php:552
 msgid "Portada en %s sin tocar: tiene cambios hechos a mano."
 msgstr "Home page in %s left as it is: it has changes made by hand."
 
-#: inc/Configurador.php:553
+#: inc/Configurador.php:572
 msgid "No se ha podido hacer la portada en %1$s: %2$s"
 msgstr "Could not make the home page in %1$s: %2$s"
 
-#: inc/Configurador.php:565
+#: inc/Configurador.php:584
 msgid "Portada en %s hecha."
 msgstr "Home page in %s done."
 
-#: inc/Configurador.php:617
+#: inc/Configurador.php:636
 msgid "Menú «%s» listo y puesto en la cabecera de su idioma."
 msgstr "Menu “%s” ready and placed in the header for its language."
 
-#: inc/Configurador.php:657
+#: inc/Configurador.php:676
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "Could not create the “Principal” menu."
 
-#: inc/Configurador.php:660
+#: inc/Configurador.php:679
 msgid "Menú «Principal» creado."
 msgstr "“Principal” menu created."
 
-#: inc/Configurador.php:699
+#: inc/Configurador.php:724
 msgid "Botón «Palancas» puesto en el menú."
 msgstr "“Palancas” button added to the menu."
 
-#: inc/Configurador.php:703
+#: inc/Configurador.php:728
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d section added to the “%2$s” menu."
 msgstr[1] "%1$d sections added to the “%2$s” menu."
 
-#: inc/Configurador.php:715
+#: inc/Configurador.php:740
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menu “%s” placed in the header."
 
@@ -366,7 +374,7 @@ msgid "La web de la diócesis. Vacío: el logotipo no lleva enlace."
 msgstr "The diocese’s website. Empty: the logo has no link."
 
 #: inc/Pie.php:79
-#: inc/Pie.php:153
+#: inc/Pie.php:157
 #: patterns/seccion-bienvenida.php:19
 msgid "Diócesis de %s"
 msgstr "Diocese of %s"
@@ -387,25 +395,29 @@ msgstr "School"
 msgid "Calendario"
 msgstr "Calendar"
 
-#: inc/Pie.php:147
+#: inc/Pie.php:144
+msgid "Colabora"
+msgstr "Get involved"
+
+#: inc/Pie.php:151
 #: patterns/seccion-bienvenida.php:27
 msgid "Cursillos de Cristiandad"
 msgstr "Cursillos de Cristiandad"
 
-#: inc/Pie.php:165
+#: inc/Pie.php:169
 msgid "Descubre"
 msgstr "Discover"
 
-#: inc/Pie.php:166
+#: inc/Pie.php:170
 msgid "Vida de comunidad"
 msgstr "Community life"
 
-#: inc/Pie.php:169
+#: inc/Pie.php:173
 #: patterns/seccion-contacto.php:56
 msgid "Síguenos"
 msgstr "Follow us"
 
-#: inc/Pie.php:178
+#: inc/Pie.php:182
 msgid "Sigue nuestro canal de WhatsApp"
 msgstr "Follow our WhatsApp channel"
 

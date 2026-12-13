@@ -139,6 +139,10 @@ final class Pie {
 			array( __( 'Escuela', 'decolores' ), self::enlace( 'escuela', '#postcursillo' ) ),
 			array( __( 'Calendario', 'decolores' ), enlace_calendario() ),
 		);
+		$colabora = Configurador::pagina_de( 'colabora' );
+		if ( $colabora ) {
+			$comunidad[] = array( __( 'Colabora', 'decolores' ), (string) get_permalink( self::traducida( $colabora ) ) );
+		}
 		?>
 		<footer id="contacto" class="dc-pie">
 			<div class="dc-franja" aria-hidden="true"><span style="background:#b83c3c"></span><span style="background:#c88a28"></span><span style="background:#327a4e"></span><span style="background:#6ba3d6"></span><span style="background:#fcf8d3"></span></div>

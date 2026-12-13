@@ -4,7 +4,7 @@
  * Slug: decolores/inicio
  * Categories: decolores
  * Post Types: page
- * Description: Portada de una sola página con todas las secciones: bienvenida, próximo Cursillo, El Movimiento, Precursillo, Postcursillo, el Trípode y actualidad. El contacto va en el pie de la web.
+ * Description: Portada de una sola página con todas las secciones: bienvenida, próximo Cursillo, El Movimiento, El Cursillo, Después del Cursillo, el Trípode y actualidad. El contacto va en el pie de la web.
  *
  * @package DeColores\Tema
  */

@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Postcursillo
+ * Title: Después del Cursillo
  * Slug: decolores/seccion-postcursillo
  * Categories: decolores
  * Post Types: page
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:column {"verticalAlignment":"center"} -->
 <div class="wp-block-column is-vertically-aligned-center"><!-- wp:paragraph {"className":"dc-etiqueta"} -->
-<p class="dc-etiqueta"><?php esc_html_e( 'Postcursillo', 'decolores' ); ?></p>
+<p class="dc-etiqueta"><?php esc_html_e( 'Después del Cursillo', 'decolores' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->

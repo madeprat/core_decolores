@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Precursillo
+ * Title: El Cursillo
  * Slug: decolores/seccion-precursillo
  * Categories: decolores
  * Post Types: page
@@ -41,7 +41,7 @@ $dc_tarjeta = static function ( string $foto, string $titulo, string $texto, str
 <!-- wp:group {"anchor":"precursillo","align":"full","className":"dc-seccion dc-crema","layout":{"type":"default"}} -->
 <div id="precursillo" class="wp-block-group alignfull dc-seccion dc-crema"><!-- wp:group {"className":"dc-contenedor","layout":{"type":"default"}} -->
 <div class="wp-block-group dc-contenedor"><!-- wp:paragraph {"className":"dc-etiqueta"} -->
-<p class="dc-etiqueta"><?php esc_html_e( 'Precursillo', 'decolores' ); ?></p>
+<p class="dc-etiqueta"><?php esc_html_e( 'El Cursillo', 'decolores' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
