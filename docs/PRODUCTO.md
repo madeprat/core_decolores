@@ -67,7 +67,7 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 |---|---|---|
 | **WordPress** | Gestor de contenidos, en el hosting del Secretariado | En uso |
 | **The Events Calendar** (gratuito) | Base de los eventos: calendario, lugares, organizadores, suscripción | Instalado en la réplica (D-10) |
-| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.13.2 construida; 0.13.0 instalada en la réplica |
+| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.13.2 construida e instalada en la réplica |
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
 | **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.8.0 construida (portada en cada idioma con Polylang); 0.7.2 activa en la réplica con la portada montada |
 | **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): traducciones de los componentes hechas; pendiente de instalar |
