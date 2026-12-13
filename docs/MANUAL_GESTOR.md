@@ -98,7 +98,7 @@ La portada es una sola página larga con todas las secciones; el menú de arriba
 
 Lo que cambies a mano se conserva aunque se actualice el tema: el asistente reconoce la portada cambiada y deja sin marcar «Poner en ella el diseño De Colores», con un aviso. Si se marca, la portada vuelve al diseño original y los cambios quedan solo en sus revisiones. Lo mismo con las portadas traducidas: el asistente no las toca si tienen cambios hechos a mano, salvo que se marque «Sustituir también las portadas traducidas que tengan cambios hechos a mano».
 
-El nombre de la diócesis, el teléfono y el correo se toman de los ajustes de **Eventos → De Colores** y del servicio nacional al montar la portada; si cambian, cámbialos también en la página.
+El nombre de la diócesis, el teléfono y el correo se toman de los ajustes de **Eventos → De Colores** y del servicio nacional. En el pie y en la franja se actualizan solos; en la portada (bienvenida e inscripción) quedan escritos al montarla: si cambian, cámbialos también en la página o vuelve a poner el diseño.
 
 **Una sección suelta en otra página:** botón **+** → **Patrones** → categoría **De Colores**.
 
