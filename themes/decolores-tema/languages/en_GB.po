@@ -5,116 +5,124 @@ msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nConte
 msgid "De Colores"
 msgstr "De Colores"
 
-#: inc/Configurador.php:33
+#: inc/Configurador.php:34
 msgid "Inicio"
 msgstr "Home"
 
-#: inc/Configurador.php:34
+#: inc/Configurador.php:35
 #: patterns/inicio.php:57
 msgid "El Movimiento"
 msgstr "The Movement"
 
-#: inc/Configurador.php:35
+#: inc/Configurador.php:36
 msgid "Precursillo"
 msgstr "Before the Cursillo"
 
-#: inc/Configurador.php:36
+#: inc/Configurador.php:37
 msgid "Postcursillo"
 msgstr "After the Cursillo"
 
-#: inc/Configurador.php:37
+#: inc/Configurador.php:38
 msgid "Actualidad"
 msgstr "News and events"
 
-#: inc/Configurador.php:47
-#: inc/Configurador.php:48
-#: inc/Configurador.php:95
+#: inc/Configurador.php:61
+#: inc/Configurador.php:62
+#: inc/Configurador.php:122
 msgid "Configurar De Colores"
 msgstr "Set up De Colores"
 
-#: inc/Configurador.php:79
+#: inc/Configurador.php:88
 msgid "El tema De Colores puede crear las páginas de las secciones y el menú principal."
 msgstr "The De Colores theme can create the section pages and the main menu."
 
-#: inc/Configurador.php:81
-#: inc/Configurador.php:135
+#: inc/Configurador.php:90
 msgid "Configurar"
 msgstr "Set up"
 
-#: inc/Configurador.php:87
-#: inc/Configurador.php:143
+#: inc/Configurador.php:110
+#: inc/Configurador.php:182
 msgid "No tienes permiso para hacer esto."
 msgstr "You do not have permission to do this."
 
-#: inc/Configurador.php:103
-msgid "Crea lo que falte de la estructura de la web. Lo que ya existe no se toca: ni las páginas, ni sus textos, ni los menús. Se puede usar tantas veces como se quiera."
-msgstr "Creates whatever is missing from the site structure. Nothing that already exists is touched: not pages, their texts or menus. It can be used as many times as you like."
+#: inc/Configurador.php:130
+msgid "Elige qué página corresponde a cada sección: una que ya exista o una nueva, que se crea con el diseño de la sección. El contenido de las páginas existentes no se toca. Se puede usar tantas veces como se quiera."
+msgstr "Choose which page belongs to each section: an existing one or a new one, created with the section design. The content of existing pages is not touched. It can be used as many times as you like."
 
-#: inc/Configurador.php:106
-msgid "Página"
-msgstr "Page"
+#: inc/Configurador.php:143
+msgid "Crear página nueva «%s»"
+msgstr "Create new page “%s”"
 
-#: inc/Configurador.php:106
-msgid "Estado"
-msgstr "Status"
+#: inc/Configurador.php:149
+msgid "Ver"
+msgstr "View"
 
-#: inc/Configurador.php:114
-#: inc/Configurador.php:124
-msgid "Ya existe"
-msgstr "Already exists"
-
-#: inc/Configurador.php:115
+#: inc/Configurador.php:150
+#: inc/Configurador.php:170
 msgid "Portada"
 msgstr "Home page"
 
-#: inc/Configurador.php:117
-#: inc/Configurador.php:124
-msgid "Falta"
-msgstr "Missing"
+#: inc/Configurador.php:156
+msgid "Menú de la cabecera"
+msgstr "Header menu"
 
-#: inc/Configurador.php:123
-msgid "Menú «Principal»"
-msgstr "“Principal” menu"
+#: inc/Configurador.php:159
+msgid "No tocar los menús"
+msgstr "Leave menus as they are"
 
-#: inc/Configurador.php:132
-msgid "Crear las páginas que faltan, con el patrón de su sección"
-msgstr "Create the missing pages, with their section pattern"
+#: inc/Configurador.php:160
+msgid "Crear un menú nuevo «Principal»"
+msgstr "Create a new “Principal” menu"
 
-#: inc/Configurador.php:133
-msgid "Usar «Inicio» como portada de la web"
-msgstr "Use “Home” as the site home page"
+#: inc/Configurador.php:165
+msgid "Se añaden al final del menú las secciones que no tenga; lo que ya tiene no se toca. Después se ordena arrastrando en Apariencia → Menús."
+msgstr "Sections the menu does not have are added at the end; what it already has is not touched. Then reorder by dragging in Appearance → Menus."
 
-#: inc/Configurador.php:134
-msgid "Crear el menú «Principal» con las secciones y ponerlo en la cabecera (el menú actual se conserva en Apariencia → Menús)"
-msgstr "Create the “Principal” menu with the sections and place it in the header (the current menu is kept in Appearance → Menus)"
+#: inc/Configurador.php:166
+msgid "Poner este menú en la cabecera (escritorio y móvil)"
+msgstr "Place this menu in the header (desktop and mobile)"
 
 #: inc/Configurador.php:171
+msgid "Usar la página de «Inicio» como portada de la web"
+msgstr "Use the “Home” page as the site home page"
+
+#: inc/Configurador.php:174
+msgid "Guardar y configurar"
+msgstr "Save and set up"
+
+#: inc/Configurador.php:213
 msgid "No se ha podido crear «%1$s»: %2$s"
 msgstr "Could not create “%1$s”: %2$s"
 
-#: inc/Configurador.php:176
+#: inc/Configurador.php:218
 msgid "Página «%s» creada."
 msgstr "Page “%s” created."
 
-#: inc/Configurador.php:182
+#: inc/Configurador.php:221
+msgid "Páginas de las secciones guardadas."
+msgstr "Section pages saved."
+
+#: inc/Configurador.php:229
 msgid "«Inicio» es ahora la portada."
 msgstr "“Home” is now the home page."
 
-#: inc/Configurador.php:190
-msgid "No había nada que hacer."
-msgstr "There was nothing to do."
-
-#: inc/Configurador.php:213
+#: inc/Configurador.php:274
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "Could not create the “Principal” menu."
 
-#: inc/Configurador.php:217
+#: inc/Configurador.php:277
 msgid "Menú «Principal» creado."
 msgstr "“Principal” menu created."
 
-#: inc/Configurador.php:260
-msgid "Menú «Principal» puesto en la cabecera."
-msgstr "“Principal” menu placed in the header."
+#: inc/Configurador.php:310
+msgid "%1$d sección añadida al menú «%2$s»."
+msgid_plural "%1$d secciones añadidas al menú «%2$s»."
+msgstr[0] "%1$d section added to the “%2$s” menu."
+msgstr[1] "%1$d sections added to the “%2$s” menu."
+
+#: inc/Configurador.php:319
+msgid "Menú «%s» puesto en la cabecera."
+msgstr "Menu “%s” placed in the header."
 
 #: patterns/actualidad.php:18
 #: patterns/inicio.php:32

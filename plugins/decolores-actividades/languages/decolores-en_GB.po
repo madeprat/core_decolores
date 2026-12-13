@@ -579,6 +579,12 @@ msgstr "%d Cursillos"
 msgid "1 Cursillo"
 msgstr "1 Cursillo"
 
+#: templates/cursillos-espana.php:55
+msgid "%d Cursillo"
+msgid_plural "%d Cursillos"
+msgstr[0] "%d Cursillo"
+msgstr[1] "%d Cursillos"
+
 #: templates/cursillos-espana.php:74
 msgid "Nuestra diócesis"
 msgstr "Our diocese"

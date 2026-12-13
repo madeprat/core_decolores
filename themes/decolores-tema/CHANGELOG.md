@@ -1,5 +1,11 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.5.0 · 13/12/2026
+
+- El asistente deja elegir, para cada sección, una página que ya exista (por ejemplo, «Presentación» para El Movimiento) o crear una nueva con su patrón. La elección se guarda en el tema y los enlaces de los patrones apuntan a la página elegida.
+- Menú de la cabecera a elegir: no tocar los menús, crear uno nuevo «Principal» o completar uno existente. Solo se añaden al final las secciones que falten; lo demás no se toca.
+- Si la página elegida como Inicio era la página de entradas, deja de serlo al ponerla como portada.
+
 ## 0.4.0 · 13/12/2026
 
 - Nuevo asistente en **Apariencia → Configurar De Colores**. Muestra qué páginas de las secciones existen y, con un botón, crea las que faltan (Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad) con el patrón de su sección, pone Inicio como portada si se marca, y crea el menú «Principal» con esas páginas y lo coloca en la cabecera de escritorio y de móvil.
