@@ -2,9 +2,10 @@
 Theme Name:        De Colores
 Theme URI:         https://github.com/madeprat/core_decolores
 Description:       Tema hijo de Kadence para las webs de los Secretariados de Cursillos de Cristiandad. Portada de una sola página con sus secciones (bienvenida, próximo Cursillo, El Movimiento, Precursillo, Postcursillo, el Trípode, actualidad y contacto), colores del manual del OMCC y un asistente que la crea con los datos de la diócesis.
-Author:            Secretariado de Cursillos de Cristiandad de Valencia
+Author:            Madelaine Rosalía Castro Taks
+Author URI:        https://prat-cas.com
 Template:          kadence
-Version:           0.10.1
+Version:           0.10.2
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -676,30 +677,45 @@ body:not(.home) .single-content figure.aligncenter {
 
 /* Noticias: la foto destacada va encima, entera, y el título debajo, en la columna de lectura
    (Kadence la pone por detrás del título, sobre una caja blanca que este diseño no usa). */
-body:not(.home) .single-entry .post-thumbnail {
+body.single .post-thumbnail,
+body.single .article-post-thumbnail,
+body.single .kadence-thumbnail-position-behind {
+	position: relative;
 	max-width: 960px;
 	margin: 0 auto 40px !important;
 	border-radius: 22px;
 	overflow: hidden;
 }
 
-body:not(.home) .single-entry .post-thumbnail img {
+body.single .post-thumbnail img {
 	border-radius: 22px;
 }
 
-body:not(.home) .single-entry .kadence-thumbnail-position-behind + .entry-content-wrap {
-	margin-top: 0;
-	padding-top: 0;
+body.single .kadence-thumbnail-position-behind + *,
+body.single .post-thumbnail + * {
+	position: relative;
+	margin-top: 0 !important;
+	padding-top: 0 !important;
 }
 
-body:not(.home) .single-entry .entry-content-wrap > .entry-header {
+body.single .single-content,
+body.single .entry-content-wrap .entry-header {
+	position: relative;
+	z-index: 1;
+}
+
+body.single .entry-content-wrap .entry-header {
 	max-width: 720px;
-	margin: 0 auto 32px;
-	padding: 0;
+	margin: 0 auto 32px !important;
+	padding: 0 !important;
 	background: transparent;
 }
 
-body:not(.home) .single-entry .entry-content-wrap > .entry-header .entry-title {
+body.single .entry-content-wrap .entry-header .entry-taxonomies a {
+	color: var(--dc-dorado);
+}
+
+body.single .entry-content-wrap .entry-header .entry-title {
 	color: var(--dc-titulos);
 	font-size: clamp(1.8rem, 3.6vw, 2.5rem);
 	line-height: 1.2;

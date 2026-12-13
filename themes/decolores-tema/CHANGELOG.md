@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.10.2 · 13/12/2026
+
+- Noticias: la corrección de la 0.10.1 no alcanzaba a la foto destacada de Kadence en posición «por detrás»; ahora la foto queda arriba, redondeada y hasta 960 px, y la categoría, el título y la fecha debajo, en la columna de lectura.
+- Autoría del tema: Madelaine Rosalía Castro Taks (cabecera y readme).
+
 ## 0.10.1 · 13/12/2026
 
 - Las imágenes centradas en el editor (clásico o de bloques) vuelven a salir centradas.

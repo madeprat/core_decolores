@@ -1,5 +1,9 @@
 # Changelog · De Colores · Actividades
 
+## 0.14.1 · 13/12/2026
+
+- Autoría con el nombre completo, Madelaine Rosalía Castro Taks, y su web (cabecera y readme).
+
 ## 0.14.0 · 13/12/2026
 
 - Los tipos de Cursillo del servicio nacional (Mixto, Hombres, Mujeres, Jóvenes, Matrimonios) se muestran en el idioma de la página: en «Próximo Cursillo», la lista de próximos Cursillos, la página del Cursillo y el filtro de otras diócesis. Un tipo desconocido sale como viene (D-19).

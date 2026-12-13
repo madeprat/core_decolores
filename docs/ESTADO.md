@@ -10,8 +10,8 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.14.0 (`versiones/decolores-actividades.zip`) | 0.13.2 instalada; bloques y fechas comprobados en castellano e inglés; pendiente la 0.14.0 | — |
-| `decolores-tema` | 0.10.1 (`versiones/decolores-tema.zip`) | 0.10.0 activa: portada y menú comprobados en castellano e inglés, con banderas; páginas interiores comprobadas; pendiente la 0.10.1 (imágenes centradas y título de las noticias) | — |
+| `decolores-actividades` | 0.14.1 (`versiones/decolores-actividades.zip`) | 0.14.0 instalada; bloques, fechas y tipos comprobados en castellano e inglés; pendiente la 0.14.1 (solo autoría) | — |
+| `decolores-tema` | 0.10.2 (`versiones/decolores-tema.zip`) | 0.10.0 activa: portada y menú comprobados en castellano e inglés, con banderas; páginas interiores comprobadas; 0.10.1 instalada (imágenes centradas); pendiente la 0.10.2 (título de las noticias) | — |
 
 ## Entregas
 
@@ -36,7 +36,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
-| Made | En la réplica: actualizar a `decolores-tema` 0.10.1 y comprobar La Escuela y una noticia |
+| Made | En la réplica: actualizar a `decolores-tema` 0.10.2 y `decolores-actividades` 0.14.1 y comprobar una noticia |
 | Secretariado | Revisar las traducciones al valenciano y al inglés (`languages/*.po` o en la propia web) |
 | Made | Nombrar suplentes de cada rol |
 | Paco | Leer el diagnóstico inicial (`docs/historico/DIAGNOSTICO_INICIAL.md`) y enviar al hosting el mensaje que incluye |
