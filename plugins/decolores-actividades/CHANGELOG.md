@@ -1,5 +1,10 @@
 # Changelog · De Colores · Actividades
 
+## 0.10.1 · 13/12/2026
+
+- Colores por defecto según el manual de marca del OMCC: principal `#1E3663` (azul del OMCC) y acento dorado `#C88A28`. Solo cambian en instalaciones que no hayan guardado sus propios colores; en las demás se cambian en Eventos → De Colores → Ajustes.
+- El rótulo del tipo de actividad (bloque «Próximas actividades» y pie de la página de evento) pasa del color de acento al principal: el dorado sobre blanco no llegaba al contraste mínimo (2,95:1). El acento queda para fondos con texto oscuro, bordes y adornos.
+
 ## 0.10.0 · 13/12/2026
 
 - Traducciones al valenciano (código de idioma `ca`) y al inglés (`en_GB`) de todos los textos del plugin, en `languages/`. Con Polylang, cada página muestra el plugin en su idioma.
