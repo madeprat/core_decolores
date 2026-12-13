@@ -26,6 +26,7 @@ final class Formulario {
 		// En la página de cada Cursillo abierto a inscripción, el formulario sustituye al apartado «Inscripción»
 		// de De Colores · Actividades.
 		add_filter( 'decolores_inscripcion_evento', array( $this, 'en_evento' ), 10, 2 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+		add_filter( 'decolores_evento_lateral', array( $this, 'tarjeta_evento' ), 10, 2 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 		add_action( 'template_redirect', array( $this, 'recibir' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'recursos' ) );
 	}
@@ -44,6 +45,30 @@ final class Formulario {
 			return $html;
 		}
 		return '<div id="inscripcion" class="di-en-evento">' . $this->pintar( array( 'fijo' => $cursillo ) ) . '</div>';
+	}
+
+	/**
+	 * Tarjeta de inscripción arriba de la columna lateral del Cursillo: «Quiero inscribirme», que abre el
+	 * formulario de la columna principal, y las demás formas de contactar. Solo si hay formulario; sin él, las
+	 * formas de contactar ya están en la columna principal.
+	 */
+	public function tarjeta_evento( string $html, int $evento ): string {
+		$cursillo = Inscripciones::original( $evento );
+		if ( ! Inscripciones::es_cursillo_abierto( $cursillo ) || ! Inscripciones::ajustes()['canal_formulario'] ) {
+			return $html;
+		}
+		wp_enqueue_style( 'decolores-inscripcion' );
+		wp_enqueue_script( 'decolores-inscripcion' );
+		$canales = Canales::lista( Inscripciones::nombre_cursillo( $cursillo ) );
+		$t       = '<section class="de-tarjeta di-tarjeta">';
+		$t      .= '<h2 class="de-tarjeta__titulo">' . esc_html__( 'Inscripción abierta', 'decolores' ) . '</h2>';
+		$t      .= '<p class="di-tarjeta__texto">' . esc_html__( 'Déjanos tu nombre y tu teléfono: te llamamos, te contamos cómo es y reservamos tu plaza. Sin compromiso.', 'decolores' ) . '</p>';
+		$t      .= '<a class="di-canal is-principal di-ir" href="#inscripcion">' . esc_html__( 'Quiero inscribirme', 'decolores' ) . '</a>';
+		if ( $canales ) {
+			$t .= '<p class="di-tarjeta__o">' . esc_html__( '¿Prefieres hablar ya?', 'decolores' ) . '</p>';
+			$t .= '<div class="di-tarjeta__canales">' . Canales::html( $canales ) . '</div>';
+		}
+		return $html . $t . '</section>';
 	}
 
 	/**
@@ -68,6 +93,7 @@ final class Formulario {
 
 	public function recursos(): void {
 		wp_register_style( 'decolores-inscripcion', DECOLORES_INSCRIPCION_URL . 'assets/css/inscripcion.css', array(), DECOLORES_INSCRIPCION_VERSION );
+		wp_register_script( 'decolores-inscripcion', DECOLORES_INSCRIPCION_URL . 'assets/js/inscripcion.js', array(), DECOLORES_INSCRIPCION_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_register_script( 'decolores-telefono', DECOLORES_INSCRIPCION_URL . 'assets/js/telefono.js', array(), DECOLORES_INSCRIPCION_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 
@@ -219,6 +245,7 @@ final class Formulario {
 	public function pintar( $opciones = array() ): string {
 		wp_enqueue_style( 'decolores-inscripcion' );
 		wp_enqueue_script( 'decolores-telefono' );
+		wp_enqueue_script( 'decolores-inscripcion' );
 		$fijo    = is_array( $opciones ) ? (int) ( $opciones['fijo'] ?? 0 ) : 0;
 		$elegido = $fijo ? $fijo : ( isset( $_GET['cursillo'] ) ? Inscripciones::original( absint( $_GET['cursillo'] ) ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$ajustes = Inscripciones::ajustes();
@@ -244,6 +271,7 @@ final class Formulario {
 			'fijo'          => $fijo ? array( 'id' => $fijo, 'nombre' => Inscripciones::nombre_cursillo( $fijo ) ) : null,
 			'formulario'    => $ajustes['canal_formulario'],
 			'canales'       => Canales::html( Canales::lista( $fijo ? Inscripciones::nombre_cursillo( $fijo ) : '' ) ),
+			'abierto'       => ! empty( $this->resultado['error'] ),
 			'otra_fecha'    => $fijo && $pagina && 'publish' === get_post_status( $pagina ) ? (string) get_permalink( $pagina ) : '',
 		);
 		if ( $fijo && '' !== ( $this->resultado['valores']['cursillo'] ?? '' ) && (int) $this->resultado['valores']['cursillo'] !== $fijo ) {

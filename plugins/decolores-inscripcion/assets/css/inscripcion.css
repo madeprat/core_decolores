@@ -1,11 +1,16 @@
 /* Inscripción */
-.decolores-inscripcion {
+.decolores-inscripcion,
+.di-tarjeta,
+.di-contacto {
 	--di-azul: var(--global-palette1, #1e3663);
 	--di-dorado: #c88a28;
 	--di-texto: #1f2a37;
 	--di-suave: #4f5b6b;
 	--di-borde: #d9dee6;
 	--di-claro: var(--global-palette7, #e9f1f9);
+}
+
+.decolores-inscripcion {
 	box-sizing: border-box;
 	max-width: 1040px;
 	margin: 0 auto 48px;
@@ -425,3 +430,121 @@
 	margin: 0 0 16px !important;
 }
 
+
+/* Página del Cursillo: el formulario, plegado tras «Quiero inscribirme» */
+.di-desplegable > .di-abrir {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	max-width: 360px;
+	min-height: 0;
+	margin: 4px 0 0;
+	padding: 14px 28px;
+	line-height: 1.3;
+	border-radius: 999px;
+	background: var(--di-dorado);
+	color: #1d2733;
+	font-size: 17px;
+	font-weight: 700;
+	list-style: none;
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+
+.di-desplegable > .di-abrir::-webkit-details-marker {
+	display: none;
+}
+
+.di-desplegable > .di-abrir::after {
+	content: "";
+	width: 9px;
+	height: 9px;
+	margin-top: -4px;
+	border-right: 2.5px solid currentColor;
+	border-bottom: 2.5px solid currentColor;
+	transform: rotate(45deg);
+}
+
+.di-desplegable > .di-abrir:hover,
+.di-desplegable > .di-abrir:focus-visible {
+	background: #e0a640;
+}
+
+.di-desplegable[open] > .di-abrir {
+	display: none;
+}
+
+.di-desplegable .di-cuerpo {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+/* Formas de contactar junto al botón: solo cuando no se ve la tarjeta lateral (pantalla estrecha) */
+.di-canales-cerca {
+	display: none;
+	margin-top: 22px;
+}
+
+.di-canales-cerca__titulo {
+	margin: 0 0 10px;
+	color: var(--di-azul);
+	font-weight: 700;
+}
+
+.di-canales-cerca .di-canal {
+	color: var(--di-azul);
+}
+
+/* Tarjeta de inscripción arriba de la columna lateral del Cursillo */
+.di-tarjeta {
+	border-top: 5px solid var(--di-dorado) !important;
+}
+
+.di-tarjeta .di-tarjeta__texto {
+	margin: 0 0 16px;
+	color: var(--di-suave);
+	font-size: 15px;
+	line-height: 1.5;
+}
+
+.di-tarjeta .di-tarjeta__o {
+	margin: 18px 0 10px;
+	color: var(--di-azul);
+	font-size: 15px;
+	font-weight: 700;
+}
+
+.di-tarjeta .di-canal {
+	min-height: 44px;
+	margin-bottom: 8px;
+	font-size: 15px;
+}
+
+.di-tarjeta .di-canal:not(.is-principal) {
+	border-width: 1.5px;
+	color: var(--di-azul);
+}
+
+.di-tarjeta .di-canal:not(.is-principal):hover {
+	background: var(--di-claro);
+}
+
+.di-tarjeta .di-canal--presencial {
+	padding: 6px 0 0;
+	color: var(--di-texto);
+	font-size: 14px;
+}
+
+@media (max-width: 900px) {
+	.di-tarjeta {
+		display: none !important;
+	}
+
+	.di-canales-cerca {
+		display: block;
+	}
+
+	.di-desplegable > .di-abrir {
+		max-width: none;
+	}
+}

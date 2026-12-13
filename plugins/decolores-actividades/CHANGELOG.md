@@ -1,5 +1,9 @@
 # Changelog · De Colores · Actividades
 
+## 0.17.0 · 13/12/2026
+
+- Filtro `decolores_evento_lateral` (HTML, id del evento, datos): otro plugin puede poner una tarjeta arriba de la columna lateral de la página del evento. Lo usa De Colores · Inscripción 0.3.0 para su tarjeta «Inscripción abierta». En eventos anulados no se llama.
+
 ## 0.16.0 · 13/12/2026
 
 - La página de cada evento deja que otro plugin ponga su propia inscripción en lugar del apartado «Inscripción» (filtro `decolores_inscripcion_evento`, con el id del evento y sus datos). Lo usa De Colores · Inscripción para poner el formulario en la página de cada Cursillo. Sin ese plugin, nada cambia. El apartado lleva el ancla `#inscripcion`.

@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.21.0 · 13/12/2026
+
+- La página de cada Cursillo o actividad usa el ancho normal del sitio, no la columna estrecha de Kadence: el contenido y la columna lateral ya no quedan apretados en el centro con mucho blanco a los lados.
+
 ## 0.20.0 · 13/12/2026
 
 - Logotipo de la diócesis (o archidiócesis) en el pie de todas las páginas, sobre fondo blanco para que se lea en el azul, con enlace opcional a la web de la diócesis. Se elige en Apariencia → Personalizar → De Colores. Sin logotipo, el pie queda como antes.

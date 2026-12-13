@@ -64,6 +64,20 @@ final class Reglas {
 	}
 
 	/**
+	 * Enlace de WhatsApp (wa.me) a partir del teléfono de contacto, tal como está escrito en los ajustes
+	 * (con espacios, puntos o «+»); '' si no parece un número.
+	 */
+	public static function whatsapp_de_telefono( string $telefono, string $prefijo = '34' ): string {
+		$limpio = preg_replace( '/[^\d+]/', '', $telefono );
+		$limpio = str_starts_with( $limpio, '+' ) ? '+' . str_replace( '+', '', substr( $limpio, 1 ) ) : str_replace( '+', '', $limpio );
+		if ( strlen( preg_replace( '/\D/', '', $limpio ) ) < 6 ) {
+			return '';
+		}
+		$numero = self::telefono_internacional( $limpio, $prefijo );
+		return 1 === preg_match( '/^\d{8,15}$/', $numero ) ? 'https://wa.me/' . $numero : '';
+	}
+
+	/**
 	 * Correo opcional: '' si no se escribe, null si no es válido.
 	 */
 	public static function correo( string $texto ): ?string {

@@ -29,31 +29,31 @@ msgstr "Call %1$s · %2$s"
 msgid "Llamar al %s"
 msgstr "Call %s"
 
-#: includes/Canales.php:43
+#: includes/Canales.php:44
 msgid "Hola, quiero información para inscribirme en el %s."
 msgstr "Hello, I would like information to sign up for %s."
 
-#: includes/Canales.php:45
+#: includes/Canales.php:46
 msgid "Escribir por WhatsApp"
 msgstr "Message on WhatsApp"
 
-#: includes/Canales.php:49
+#: includes/Canales.php:50
 msgid "Inscripción: %s"
 msgstr "Sign-up: %s"
 
-#: includes/Canales.php:49
+#: includes/Canales.php:50
 msgid "Inscripción en un Cursillo"
 msgstr "Sign-up for a Cursillo"
 
-#: includes/Canales.php:50
+#: includes/Canales.php:51
 msgid "Escribir un correo"
 msgstr "Send an email"
 
-#: includes/Canales.php:68
+#: includes/Canales.php:69
 msgid "En persona:"
 msgstr "In person:"
 
-#: includes/Canales.php:73
+#: includes/Canales.php:74
 msgid "En el ordenador, copia el número"
 msgstr "On a computer, it copies the number"
 
@@ -121,117 +121,136 @@ msgstr "De Colores"
 msgid "Tu inscripción en los Cursillos de %s"
 msgstr "Your sign-up for the Cursillos of %s"
 
-#: includes/Formulario.php:58
-#: templates/inscripcion.php:31
+#: includes/Formulario.php:64
+msgid "Inscripción abierta"
+msgstr "Sign-up open"
+
+#: includes/Formulario.php:65
+msgid "Déjanos tu nombre y tu teléfono: te llamamos, te contamos cómo es y reservamos tu plaza. Sin compromiso."
+msgstr "Leave us your name and phone number: we will call you, tell you what it is like and reserve your place. No commitment."
+
+#: includes/Formulario.php:66
+#: templates/inscripcion.php:46
+msgid "Quiero inscribirme"
+msgstr "I want to sign up"
+
+#: includes/Formulario.php:68
+#: templates/inscripcion.php:163
+#: templates/inscripcion.php:177
+msgid "¿Prefieres hablar ya?"
+msgstr "Would you rather talk now?"
+
+#: includes/Formulario.php:83
+#: templates/inscripcion.php:33
 msgid "Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado."
 msgstr "To sign up or ask any question, get in touch with the Secretariat."
 
-#: includes/Formulario.php:63
+#: includes/Formulario.php:88
 msgid "Inscríbete en línea"
 msgstr "Sign up online"
 
-#: includes/Formulario.php:110
+#: includes/Formulario.php:136
 msgid "No se ha podido guardar la inscripción. Vuelve a intentarlo dentro de un rato o llámanos."
 msgstr "The sign-up could not be saved. Try again in a while or call us."
 
-#: includes/Formulario.php:123
+#: includes/Formulario.php:149
 msgid "No se ha podido enviar. Recarga la página y vuelve a intentarlo."
 msgstr "It could not be sent. Reload the page and try again."
 
-#: includes/Formulario.php:127
+#: includes/Formulario.php:153
 msgid "Ese Cursillo ya no admite inscripciones. Elige otra fecha o «Todavía no sé la fecha»."
 msgstr "That Cursillo no longer accepts sign-ups. Choose another date or “I don’t know the date yet”."
 
-#: includes/Formulario.php:131
+#: includes/Formulario.php:157
 msgid "Escribe tu nombre."
 msgstr "Write your name."
 
-#: includes/Formulario.php:135
+#: includes/Formulario.php:161
 msgid "Escribe un teléfono válido, con al menos 9 cifras."
 msgstr "Write a valid phone number, with at least 9 digits."
 
-#: includes/Formulario.php:139
+#: includes/Formulario.php:165
 msgid "El correo no parece correcto. Puedes dejarlo vacío."
 msgstr "The email does not look right. You can leave it empty."
 
-#: includes/Formulario.php:143
+#: includes/Formulario.php:169
 msgid "Si prefieres que te escribamos por correo, déjanos tu correo."
 msgstr "If you would like us to email you, leave us your email."
 
-#: includes/Formulario.php:148
+#: includes/Formulario.php:174
 msgid "El comentario es demasiado largo (como mucho %d caracteres)."
 msgstr "The comment is too long (at most %d characters)."
 
-#: includes/Formulario.php:151
+#: includes/Formulario.php:177
 msgid "Para poder llamarte necesitamos tu consentimiento: marca la casilla de protección de datos."
 msgstr "To be able to call you we need your consent: tick the data protection box."
 
-#: includes/Formulario.php:154
+#: includes/Formulario.php:180
 msgid "Se han enviado muchas inscripciones desde esta conexión. Espera una hora o llámanos."
 msgstr "Too many sign-ups have been sent from this connection. Wait an hour or call us."
 
-#: includes/Formulario.php:191
+#: includes/Formulario.php:217
 msgid "Llamada"
 msgstr "Call"
 
-#: includes/Formulario.php:192
+#: includes/Formulario.php:218
 #: includes/Panel.php:283
 #: includes/Panel.php:346
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: includes/Formulario.php:193
+#: includes/Formulario.php:219
 #: includes/Panel.php:138
 #: includes/Panel.php:347
 #: includes/Privacidad.php:135
 msgid "Correo"
 msgstr "Email"
 
-#: includes/Formulario.php:196
+#: includes/Formulario.php:222
 msgid "Por la mañana"
 msgstr "In the morning"
 
-#: includes/Formulario.php:197
+#: includes/Formulario.php:223
 msgid "Por la tarde"
 msgstr "In the afternoon"
 
-#: includes/Formulario.php:198
+#: includes/Formulario.php:224
 msgid "Me da igual"
 msgstr "Any time"
 
-#: includes/Formulario.php:201
+#: includes/Formulario.php:227
 msgid "Me ha invitado alguien que ya hizo el Cursillo"
 msgstr "Someone who has done the Cursillo invited me"
 
-#: includes/Formulario.php:202
+#: includes/Formulario.php:228
 msgid "En mi parroquia"
 msgstr "At my parish"
 
-#: includes/Formulario.php:203
+#: includes/Formulario.php:229
 msgid "En redes sociales o WhatsApp"
 msgstr "On social media or WhatsApp"
 
-#: includes/Formulario.php:204
+#: includes/Formulario.php:230
 msgid "Buscando en internet"
 msgstr "Searching online"
 
-#: includes/Formulario.php:205
+#: includes/Formulario.php:231
 msgid "De otra forma"
 msgstr "Another way"
 
-#: includes/Formulario.php:208
+#: includes/Formulario.php:234
 msgid "Nueva"
 msgstr "New"
 
-#: includes/Formulario.php:209
+#: includes/Formulario.php:235
 msgid "Contactada"
 msgstr "Contacted"
 
-#: includes/Formulario.php:210
+#: includes/Formulario.php:236
 msgid "Plaza confirmada"
 msgstr "Place confirmed"
 
-#: includes/Formulario.php:211
+#: includes/Formulario.php:237
 msgid "No sigue"
 msgstr "Not going ahead"
 
@@ -334,13 +353,13 @@ msgstr "Cursillo"
 
 #: includes/Panel.php:138
 #: includes/Privacidad.php:133
-#: templates/inscripcion.php:80
+#: templates/inscripcion.php:86
 msgid "Nombre"
 msgstr "Name"
 
 #: includes/Panel.php:138
 #: includes/Privacidad.php:134
-#: templates/inscripcion.php:84
+#: templates/inscripcion.php:90
 msgid "Teléfono"
 msgstr "Phone"
 
@@ -598,89 +617,89 @@ msgid "Inscríbete en un Cursillo"
 msgstr "Sign up for a Cursillo"
 
 #: templates/inscripcion.php:29
+msgid "Son dos minutos: déjanos tu nombre y tu teléfono y te llamamos para contarte cómo es y reservar tu plaza. Sin compromiso."
+msgstr "It takes two minutes: leave us your name and phone number and we will call you to tell you what it is like and reserve your place. No commitment."
+
+#: templates/inscripcion.php:31
 msgid "Déjanos tu nombre y tu teléfono y te llamamos: te contamos cómo es, resolvemos tus dudas y reservamos tu plaza. Sin compromiso."
 msgstr "Leave us your name and phone number and we will call you: we tell you what it is like, answer your questions and book your place. No commitment."
 
-#: templates/inscripcion.php:47
+#: templates/inscripcion.php:53
 msgid "Deja este campo vacío"
 msgstr "Leave this field empty"
 
-#: templates/inscripcion.php:53
+#: templates/inscripcion.php:59
 msgid "Te inscribes en:"
 msgstr "You are signing up for:"
 
-#: templates/inscripcion.php:56
+#: templates/inscripcion.php:62
 msgid "¿Prefieres otra fecha?"
 msgstr "Would you prefer another date?"
 
-#: templates/inscripcion.php:61
+#: templates/inscripcion.php:67
 msgid "¿A qué Cursillo quieres ir?"
 msgstr "Which Cursillo would you like to attend?"
 
-#: templates/inscripcion.php:71
+#: templates/inscripcion.php:77
 msgid "Todavía no sé la fecha: quiero que me informéis"
 msgstr "I don't know the date yet: please tell me more"
 
-#: templates/inscripcion.php:78
+#: templates/inscripcion.php:84
 msgid "Tus datos"
 msgstr "Your details"
 
-#: templates/inscripcion.php:88
+#: templates/inscripcion.php:94
 msgid "Correo (si quieres recibir un acuse)"
 msgstr "Email (if you would like an acknowledgement)"
 
-#: templates/inscripcion.php:94
+#: templates/inscripcion.php:100
 msgid "¿Cómo prefieres que te contactemos?"
 msgstr "How would you like us to contact you?"
 
-#: templates/inscripcion.php:103
+#: templates/inscripcion.php:109
 msgid "¿Cuándo te viene mejor?"
 msgstr "When suits you best?"
 
-#: templates/inscripcion.php:115
+#: templates/inscripcion.php:121
 msgid "Si quieres, cuéntanos algo más"
 msgstr "If you like, tell us a bit more"
 
-#: templates/inscripcion.php:117
+#: templates/inscripcion.php:123
 msgid "¿Cómo nos has conocido?"
 msgstr "How did you hear about us?"
 
-#: templates/inscripcion.php:119
+#: templates/inscripcion.php:125
 msgid "Prefiero no decirlo"
 msgstr "I'd rather not say"
 
-#: templates/inscripcion.php:126
+#: templates/inscripcion.php:132
 msgid "Tu pregunta o comentario"
 msgstr "Your question or comment"
 
-#: templates/inscripcion.php:128
+#: templates/inscripcion.php:134
 msgid "No hace falta que nos cuentes nada personal: lo hablamos por teléfono."
 msgstr "There is no need to tell us anything personal: we will talk on the phone."
 
-#: templates/inscripcion.php:133
+#: templates/inscripcion.php:139
 msgid "Protección de datos"
 msgstr "Data protection"
 
-#: templates/inscripcion.php:141
+#: templates/inscripcion.php:147
 msgid "Política de privacidad completa"
 msgstr "Full privacy policy"
 
-#: templates/inscripcion.php:152
+#: templates/inscripcion.php:158
 msgid "Enviar mi inscripción"
 msgstr "Send my sign-up"
 
-#: templates/inscripcion.php:156
-msgid "¿Prefieres hablar ya?"
-msgstr "Would you rather talk now?"
-
-#: templates/inscripcion.php:159
+#: templates/inscripcion.php:166
 msgid "Te llamamos y te contamos cómo es."
 msgstr "We call you and tell you what it is like."
 
-#: templates/inscripcion.php:160
+#: templates/inscripcion.php:167
 msgid "Resolvemos tus dudas, sin compromiso."
 msgstr "We answer your questions, with no commitment."
 
-#: templates/inscripcion.php:161
+#: templates/inscripcion.php:168
 msgid "Si quieres, confirmamos tu plaza."
 msgstr "If you wish, we confirm your place."

@@ -555,13 +555,13 @@ msgstr "When"
 #: includes/Importador.php:250
 #: includes/Plugin.php:67
 #: templates/cursillos-espana.php:42
-#: templates/evento-cursillo.php:145
+#: templates/evento-cursillo.php:149
 msgid "Tipo"
 msgstr "Type"
 
 #: includes/Importador.php:250
 #: templates/evento-cursillo.php:75
-#: templates/evento-cursillo.php:126
+#: templates/evento-cursillo.php:130
 #: templates/tarjeta-cursillo.php:36
 msgid "Lugar"
 msgstr "Venue"
@@ -643,7 +643,7 @@ msgstr "The server cannot generate images (the PHP GD extension with FreeType is
 #: includes/Plugin.php:69
 #: includes/Presentacion.php:81
 #: templates/cursillos-espana.php:77
-#: templates/evento-cursillo.php:153
+#: templates/evento-cursillo.php:157
 msgid "Anulado"
 msgstr "Cancelled"
 
@@ -700,12 +700,12 @@ msgid "Datos del servicio nacional"
 msgstr "National service data"
 
 #: includes/Plugin.php:66
-#: templates/evento-cursillo.php:148
+#: templates/evento-cursillo.php:152
 msgid "Número"
 msgstr "Number"
 
 #: includes/Plugin.php:68
-#: templates/evento-cursillo.php:140
+#: templates/evento-cursillo.php:144
 msgid "Fechas"
 msgstr "Dates"
 
@@ -746,7 +746,7 @@ msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
 #: includes/Presentacion.php:412
-#: templates/evento-cursillo.php:142
+#: templates/evento-cursillo.php:146
 msgid "Horario"
 msgstr "Time"
 
@@ -813,7 +813,7 @@ msgid "Todos"
 msgstr "All"
 
 #: templates/cursillos-espana.php:32
-#: templates/evento-cursillo.php:151
+#: templates/evento-cursillo.php:155
 msgid "Diócesis"
 msgstr "Diocese"
 
@@ -942,55 +942,55 @@ msgstr "Call"
 msgid "Escribir por WhatsApp"
 msgstr "Message on WhatsApp"
 
-#: templates/evento-cursillo.php:132
+#: templates/evento-cursillo.php:136
 msgid "Cómo llegar"
 msgstr "Directions"
 
-#: templates/evento-cursillo.php:138
+#: templates/evento-cursillo.php:142
 msgid "Detalles"
 msgstr "Details"
 
-#: templates/evento-cursillo.php:153
+#: templates/evento-cursillo.php:157
 msgid "Estado"
 msgstr "Status"
 
-#: templates/evento-cursillo.php:153
+#: templates/evento-cursillo.php:157
 msgid "Programado"
 msgstr "Scheduled"
 
-#: templates/evento-cursillo.php:159
+#: templates/evento-cursillo.php:163
 msgid "Organiza"
 msgstr "Organised by"
 
-#: templates/evento-cursillo.php:177
+#: templates/evento-cursillo.php:181
 msgid "Añadir a mi calendario"
 msgstr "Add to my calendar"
 
-#: templates/evento-cursillo.php:183
+#: templates/evento-cursillo.php:187
 msgid "iPhone, Outlook (iCal)"
 msgstr "iPhone, Outlook (iCal)"
 
-#: templates/evento-cursillo.php:191
+#: templates/evento-cursillo.php:195
 msgid "Todos los Cursillos en tu calendario"
 msgstr "All Cursillos in your calendar"
 
-#: templates/evento-cursillo.php:192
+#: templates/evento-cursillo.php:196
 msgid "Suscríbete y los próximos Cursillos aparecerán solos en tu agenda, con sus cambios y anulaciones."
 msgstr "Subscribe and upcoming Cursillos will appear in your calendar automatically, with any changes and cancellations."
 
-#: templates/evento-cursillo.php:194
+#: templates/evento-cursillo.php:198
 msgid "Suscribirme en Google Calendar"
 msgstr "Subscribe in Google Calendar"
 
-#: templates/evento-cursillo.php:195
+#: templates/evento-cursillo.php:199
 msgid "Suscribirme en iPhone u Outlook"
 msgstr "Subscribe on iPhone or Outlook"
 
-#: templates/evento-cursillo.php:204
+#: templates/evento-cursillo.php:208
 msgid "Próximos Cursillos"
 msgstr "Upcoming Cursillos"
 
-#: templates/evento-cursillo.php:204
+#: templates/evento-cursillo.php:208
 msgid "Próximas actividades"
 msgstr "Upcoming activities"
 

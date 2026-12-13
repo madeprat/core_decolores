@@ -9,15 +9,15 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 - **E1 · Cursillos y actividades:** hecha y comprobada en la réplica.
 - **E2 · Tema:** terminada. Portada de una página en castellano, valenciano e inglés; páginas interiores y noticias con diseño común; textos y traducciones aprobados por el Secretariado (D-20); sin OceanWP ni Elementor.
 - **E3 · Palancas:** instalada en la réplica, en pruebas: cartas de palanca anónimas (`decolores-palancas`) y «El mundo está de Cursillo» (`decolores-mundo`); ambos leen los Cursillos propios de los eventos de la web, sincronizados o no (D-21).
-- **E5 · Inscripción:** construida, sin instalar (`decolores-inscripcion`): formulario «te llamamos» en la página de cada Cursillo, formas de contacto configurables, seguimiento hasta confirmar la plaza y borrado automático (D-22). Se adelanta a la E4 (redes) a petición de Made.
+- **E5 · Inscripción:** instalada en la réplica, en pruebas (`decolores-inscripcion`): formulario «te llamamos» en la página de cada Cursillo, formas de contacto configurables, seguimiento hasta confirmar la plaza y borrado automático (D-22). Se adelanta a la E4 (redes) a petición de Made.
 
 ## Componentes
 
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
-| `decolores-actividades` | 0.16.0 | 0.14.1 instalada | — |
-| `decolores-tema` | 0.20.0 | 0.14.2 instalada | — |
-| `decolores-inscripcion` | 0.2.0 | Sin instalar | — |
+| `decolores-actividades` | 0.17.0 | 0.16.0, en pruebas | — |
+| `decolores-tema` | 0.21.0 | 0.20.0, en pruebas | — |
+| `decolores-inscripcion` | 0.3.0 | 0.2.0, en pruebas | — |
 | `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
 | `decolores-mundo` | 0.5.1 | 0.4.1, en pruebas | — |
 

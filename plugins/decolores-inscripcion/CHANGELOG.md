@@ -1,5 +1,11 @@
 # Changelog · De Colores · Inscripción
 
+## 0.3.0 · 13/12/2026
+
+- **Página del Cursillo más ligera:** el formulario queda plegado tras el botón «Quiero inscribirme» y se abre al pulsarlo (o al llegar desde «Quiero inscribirme» de la portada), con el cursor ya en «Nombre». Si al enviar falta algo, vuelve abierto.
+- **Tarjeta «Inscripción abierta» arriba de la columna lateral** (filtro `decolores_evento_lateral` de De Colores · Actividades 0.17.0): «Quiero inscribirme» y las demás formas de contactar, a la vista nada más entrar. En el móvil, donde la columna lateral queda al final, las formas de contactar van bajo el botón.
+- **WhatsApp con el teléfono de contacto** si en Eventos → De Colores no hay enlace de WhatsApp (con el prefijo del país de los ajustes).
+
 ## 0.2.0 · 13/12/2026
 
 - **La inscripción va en la página de cada Cursillo:** en los Cursillos de la diócesis que aún no han empezado, sustituye al apartado «Inscripción» de De Colores · Actividades (filtro de la 0.16.0), con el Cursillo ya elegido y el enlace «¿Prefieres otra fecha?» a la página «Inscripción». Así no hay dos formas distintas de inscribirse según la página.

@@ -2,7 +2,7 @@
 /**
  * Formas de inscribirse o de contactar que ofrece cada diócesis: formulario de la web, teléfono, WhatsApp,
  * correo y una indicación en persona (dirección y horario). Se eligen en Eventos → Inscripciones → Ajustes; el
- * teléfono, el WhatsApp y el correo son los de Eventos → De Colores.
+ * teléfono, el WhatsApp y el correo son los de Eventos → De Colores. Sin enlace de WhatsApp, se usa el teléfono.
  *
  * @package DeColores\Inscripcion
  */
@@ -36,8 +36,9 @@ final class Canales {
 				'enlace' => $s['tel_href'],
 			);
 		}
-		if ( $a['canal_whatsapp'] && '' !== $s['whatsapp'] ) {
-			$enlace = $s['whatsapp'];
+		$whatsapp = '' !== $s['whatsapp'] ? $s['whatsapp'] : Reglas::whatsapp_de_telefono( $s['telefono'], $a['prefijo'] );
+		if ( $a['canal_whatsapp'] && '' !== $whatsapp ) {
+			$enlace = $whatsapp;
 			if ( '' !== $asunto && ! str_contains( $enlace, 'text=' ) ) {
 				/* translators: %s: Cursillo */
 				$enlace = add_query_arg( 'text', rawurlencode( sprintf( __( 'Hola, quiero información para inscribirme en el %s.', 'decolores' ), $asunto ) ), $enlace );

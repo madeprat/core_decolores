@@ -123,3 +123,4 @@
 - 13/12/2026 · E2 · Cuando el tema necesita presentar distinto un bloque de un plugin (acciones del próximo Cursillo, fechas de las actividades), lo hace con su propia copia de la plantilla en `decolores/`, el mecanismo que ya ofrecen los plugins; los plugins no cambian · D-16 · Made
 - 13/12/2026 · E5 · La inscripción se adelanta a las redes y se hace con un plugin propio, no con Event Tickets (D-22). Made delega en Claude las decisiones de negocio y de protección de datos · D-22 · Made
 - 13/12/2026 · E5 · La inscripción pasa a la página de cada Cursillo y las formas de inscribirse son configurables por diócesis (Izabal puede necesitar otras) · D-22 · Made
+- 13/12/2026 · E5 · En la página del Cursillo el formulario va plegado tras «Quiero inscribirme» y la tarjeta de inscripción va arriba de la columna lateral; la página del evento usa el ancho normal · D-22 · Made
