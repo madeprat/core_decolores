@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.10.0 · 13/12/2026
+
+- Páginas interiores y noticias con diseño común, sin tocar su contenido: fondo blanco en toda la web (el crema queda para resaltar), cabecera azul con el título en blanco y raya dorada, texto en una columna de lectura de 720 px, citas en recuadro crema con borde dorado y letra con serifa, viñetas y subrayados dorados e imágenes con esquinas redondeadas.
+
 ## 0.9.0 · 13/12/2026
 
 - Con Polylang, «Últimas noticias» muestra las noticias del idioma principal mientras no haya ninguna en el idioma de la página, con su idioma marcado (`lang`). En cuanto se publica una noticia en ese idioma, se muestran solo las de ese idioma (D-19).

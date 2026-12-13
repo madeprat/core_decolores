@@ -11,7 +11,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
 | `decolores-actividades` | 0.14.0 (`versiones/decolores-actividades.zip`) | 0.13.2 instalada; bloques y fechas comprobados en castellano e inglés; pendiente la 0.14.0 | — |
-| `decolores-tema` | 0.9.0 (`versiones/decolores-tema.zip`) | 0.8.2 activa; portada y menú comprobados en castellano e inglés, con banderas en el selector de idioma; pendiente la 0.9.0 | — |
+| `decolores-tema` | 0.10.0 (`versiones/decolores-tema.zip`) | 0.8.2 activa; portada y menú comprobados en castellano e inglés, con banderas en el selector de idioma; pendiente la 0.10.0 (páginas interiores) | — |
 
 ## Entregas
 
@@ -22,7 +22,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | **E1.2 · Programación anual** | Carga desde Excel con vista previa, descarga de la programación actual y página propia para las actividades | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
 | **E1.3 · Compartir** | Botones para compartir, «Añadir a mi calendario», suscripción al calendario de Cursillos y kit para redes | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
 | **E1.4 · Otras diócesis** | Próximos Cursillos de toda España con filtros y contacto de cada Secretariado | Construida; 0.8.0 instalada en la réplica, falta la comprobación completa |
-| E2 · Tema | Tema hijo de Kadence (D-16) con el mapa del sitio de D-15, en castellano, valenciano e inglés con Polylang, sin OceanWP ni Elementor | En curso: portada de una página en los tres idiomas comprobada en la réplica; OceanWP, Elementor y sus complementos ya retirados. Faltan las páginas interiores (diseño común y revisión de textos) y su traducción |
+| E2 · Tema | Tema hijo de Kadence (D-16) con el mapa del sitio de D-15, en castellano, valenciano e inglés con Polylang, sin OceanWP ni Elementor | En curso: portada de una página en los tres idiomas comprobada en la réplica; OceanWP, Elementor y sus complementos ya retirados. Diseño común de las páginas interiores aprobado en maqueta (tema 0.10.0). Faltan la revisión de sus textos por el Secretariado y su traducción |
 | E3 · Palancas | «El mundo está de Cursillo», envío de palancas y estudio de las cartas de palanca (D-12) | Pendiente |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
 | E5 · Inscripción | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | Pendiente |
@@ -36,7 +36,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
-| Made | En la réplica: actualizar a `decolores-actividades` 0.14.0 y `decolores-tema` 0.9.0 y volver a pasar el apartado «Idiomas» del asistente |
+| Made | En la réplica: actualizar a `decolores-actividades` 0.14.0 y `decolores-tema` 0.10.0 y volver a pasar el apartado «Idiomas» del asistente |
 | Secretariado | Revisar las traducciones al valenciano y al inglés (`languages/*.po` o en la propia web) |
 | Made | Nombrar suplentes de cada rol |
 | Paco | Leer el diagnóstico inicial (`docs/historico/DIAGNOSTICO_INICIAL.md`) y enviar al hosting el mensaje que incluye |

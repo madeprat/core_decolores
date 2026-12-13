@@ -100,3 +100,4 @@
 - 13/12/2026 · E2 · `decolores-tema` 0.8.0 y `decolores-actividades` 0.13.0: el asistente crea con Polylang la portada y el menú en cada idioma, enlazados como traducciones · D-13 · Made
 - 13/12/2026 · E2 · `decolores-tema` 0.9.0 y `decolores-actividades` 0.14.0: noticias y enlaces en el idioma original cuando no hay traducción; tipos de Cursillo traducidos · D-19 · Made
 - 13/12/2026 · E2 · Retirados de la réplica OceanWP (y su hijo), Ocean Extra, Ocean Stick Anything, Elementor y Essential Addons, tras comprobar en Páginas que ninguna publicada estaba hecha con Elementor · D-04, D-16 · Made
+- 13/12/2026 · E2 · `decolores-tema` 0.10.0: diseño común de páginas interiores y noticias desde el tema, aprobado en maqueta; las páginas antiguas no se rehacen una a una · D-16, D-18 · Made

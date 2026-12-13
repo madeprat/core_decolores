@@ -4,7 +4,7 @@ Theme URI:         https://github.com/madeprat/core_decolores
 Description:       Tema hijo de Kadence para las webs de los Secretariados de Cursillos de Cristiandad. Portada de una sola página con sus secciones (bienvenida, próximo Cursillo, El Movimiento, Precursillo, Postcursillo, el Trípode, actualidad y contacto), colores del manual del OMCC y un asistente que la crea con los datos de la diócesis.
 Author:            Secretariado de Cursillos de Cristiandad de Valencia
 Template:          kadence
-Version:           0.9.0
+Version:           0.10.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -493,5 +493,185 @@ h1, h2, h3, h4, h5, h6,
 
 	.dc-portada {
 		padding: 88px 20px !important;
+	}
+}
+
+/* ==========================================================================
+   Páginas interiores y noticias: cabecera azul, columna de lectura y fondo blanco.
+   Se aplica a cualquier página o entrada, sin tocar su contenido.
+   ========================================================================== */
+
+body {
+	background: var(--dc-blanco);
+}
+
+body:not(.home) .entry-hero .entry-hero-container-inner {
+	position: relative;
+	background: linear-gradient(135deg, var(--dc-azul) 0%, var(--dc-azul-oscuro) 100%) !important;
+	overflow: hidden;
+}
+
+body:not(.home) .entry-hero .entry-hero-container-inner::before {
+	content: "";
+	position: absolute;
+	right: -120px;
+	top: -160px;
+	width: 420px;
+	height: 420px;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(107, 163, 214, 0.28) 0%, rgba(107, 163, 214, 0) 70%);
+	pointer-events: none;
+}
+
+body:not(.home) .entry-hero .hero-section-overlay {
+	display: none;
+}
+
+body:not(.home) .entry-hero .entry-header {
+	position: relative;
+	min-height: 0 !important;
+	padding: 72px 0 64px;
+	text-align: center;
+}
+
+body:not(.home) .entry-hero .entry-title {
+	margin: 0;
+	color: var(--dc-blanco);
+	font-size: clamp(2rem, 4.2vw, 3rem);
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+}
+
+body:not(.home) .entry-hero .entry-title::after {
+	content: "";
+	display: block;
+	width: 56px;
+	height: 4px;
+	margin: 22px auto 0;
+	border-radius: 2px;
+	background: var(--dc-dorado);
+}
+
+body:not(.home) .entry-hero .entry-meta,
+body:not(.home) .entry-hero .entry-meta a,
+body:not(.home) .entry-hero .kadence-breadcrumbs,
+body:not(.home) .entry-hero .kadence-breadcrumbs a {
+	color: rgba(255, 255, 255, 0.82);
+}
+
+body:not(.home) .content-area {
+	margin-top: 56px;
+	margin-bottom: 72px;
+}
+
+body:not(.home) .content-bg.single-entry,
+body:not(.home) .content-style-boxed .content-bg {
+	background: transparent;
+	box-shadow: none;
+}
+
+body:not(.home) .single-entry .entry-content-wrap {
+	padding: 0;
+}
+
+body:not(.home) .single-content {
+	max-width: 720px;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 1.0625rem;
+	line-height: 1.8;
+	color: var(--dc-texto);
+}
+
+body:not(.home) .single-content > *:first-child {
+	margin-top: 0;
+}
+
+body:not(.home) .single-content h2,
+body:not(.home) .single-content h3,
+body:not(.home) .single-content h4 {
+	color: var(--dc-titulos);
+	line-height: 1.3;
+	margin: 2.2em 0 0.7em;
+}
+
+body:not(.home) .single-content h2 {
+	font-size: 1.6rem;
+}
+
+body:not(.home) .single-content h3 {
+	font-size: 1.3rem;
+}
+
+body:not(.home) .single-content h4 {
+	font-size: 1.1rem;
+}
+
+body:not(.home) .single-content a {
+	color: var(--dc-azul);
+	text-decoration-color: var(--dc-dorado);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+
+body:not(.home) .single-content ul li::marker {
+	color: var(--dc-dorado);
+}
+
+body:not(.home) .single-content li {
+	margin-bottom: 0.5em;
+}
+
+body:not(.home) .single-content blockquote,
+body:not(.home) .single-content .wp-block-quote {
+	margin: 2em 0;
+	padding: 26px 30px;
+	border: 0;
+	border-left: 4px solid var(--dc-dorado);
+	border-radius: 0 18px 18px 0;
+	background: var(--dc-crema);
+	color: var(--dc-titulos);
+	font-family: var(--dc-serif);
+	font-style: italic;
+	font-size: 1.15rem;
+	line-height: 1.7;
+}
+
+body:not(.home) .single-content blockquote p {
+	margin: 0 0 0.6em;
+}
+
+body:not(.home) .single-content blockquote cite,
+body:not(.home) .single-content blockquote footer {
+	display: block;
+	margin-top: 0.8em;
+	font-family: var(--dc-sans);
+	font-style: normal;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--dc-suave);
+}
+
+body:not(.home) .single-content img {
+	border-radius: 18px;
+}
+
+body:not(.home) .single-content figure,
+body:not(.home) .single-content .wp-block-image {
+	margin: 2.2em 0;
+}
+
+@media (max-width: 781px) {
+	body:not(.home) .entry-hero .entry-header {
+		padding: 52px 0 44px;
+	}
+
+	body:not(.home) .content-area {
+		margin-top: 40px;
+	}
+
+	body:not(.home) .single-content blockquote,
+	body:not(.home) .single-content .wp-block-quote {
+		padding: 20px 22px;
 	}
 }
