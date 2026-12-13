@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.14.1 · 13/12/2026
+
+- La franja de novedades se veía cortada: la foto de la bienvenida la tapaba. Ahora va por encima, con su altura completa y una sombra suave.
+
 ## 0.14.0 · 13/12/2026
 
 - **Página «Palancas» desde el asistente.** Si está instalado `decolores-mundo` o `decolores-palancas`, «Configurar De Colores» tiene la casilla «Crear la página «Palancas»…» (marcada): la crea con sus bloques en todos los idiomas, o le añade los que falten, con el mismo código de los plugins.
