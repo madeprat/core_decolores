@@ -3,7 +3,7 @@ Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,9 @@ De Colores · El mundo está de Cursillo, (c) 2026 Madelaine Rosalía Castro Tak
 Incluye qrcode-generator 2.0.4 (c) Kazuhiko Arase, licencia MIT, y globe.gl 2.46.2 (c) Vasco Asturiano, licencia MIT (assets/vendor/LICENSE-globe.gl.txt), con three.js (MIT), y la imagen nocturna de la Tierra de three-globe, de la NASA (dominio público).
 
 == Changelog ==
+
+= 0.5.1 · 13/12/2026 =
+* Los botones del globo (acercar, alejar, vista mundial, giro) llevan iconos dibujados, centrados en su círculo.
 
 = 0.5.0 · 13/12/2026 =
 * Rediseño: página clara con el fondo oscuro solo en el globo, botón principal para enviar la palanca, tarjetas de los Cursillos en curso, ficha junto al globo, mural y próximos Cursillos; letra más grande y opciones secundarias en «Más opciones».

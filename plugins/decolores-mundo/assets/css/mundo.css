@@ -339,8 +339,13 @@
 }
 
 .decolores-mundo .dm-herramienta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	width: 42px;
 	height: 42px;
+	min-height: 0;
+	padding: 0 !important;
 	border: 1px solid var(--dm-noche-borde);
 	border-radius: 50%;
 	background: rgba(11, 22, 51, 0.8);
