@@ -84,7 +84,52 @@ final class Configurador {
 	public static function pagina_de( string $clave ): int {
 		$asignadas = (array) get_theme_mod( self::MOD, array() );
 		$id        = absint( $asignadas[ $clave ] ?? 0 );
-		return $id && 'page' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ? $id : 0;
+		if ( $id && 'page' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) {
+			return $id;
+		}
+		// Sin página elegida, «Cursillos en otras diócesis» lleva a la página que tenga esa lista, si hay una.
+		return 'otras-diocesis' === $clave ? self::pagina_otras_diocesis() : 0;
+	}
+
+	/**
+	 * Primera página publicada con el bloque o el shortcode de los Cursillos de otras diócesis, o 0.
+	 */
+	public static function pagina_otras_diocesis(): int {
+		static $id = null;
+		if ( null === $id ) {
+			global $wpdb;
+			$id = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->prepare(
+					"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND ( post_content LIKE %s OR post_content LIKE %s ) ORDER BY ID ASC LIMIT 1",
+					'%' . $wpdb->esc_like( '<!-- wp:decolores/cursillos-espana' ) . '%',
+					'%' . $wpdb->esc_like( '[decolores_cursillos_espana' ) . '%'
+				)
+			);
+			if ( $id && function_exists( 'pll_get_post' ) && function_exists( 'pll_default_language' ) ) {
+				$original = (int) pll_get_post( $id, (string) pll_default_language() );
+				$id       = $original ? $original : $id;
+			}
+		}
+		return $id;
+	}
+
+	/**
+	 * Crea la página «Cursillos en otras diócesis» con su bloque si no hay ninguna. Devuelve su id o 0.
+	 */
+	private static function crear_otras_diocesis(): int {
+		if ( ! \WP_Block_Type_Registry::get_instance()->is_registered( 'decolores/cursillos-espana' ) || self::pagina_otras_diocesis() ) {
+			return 0;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_title'   => __( 'Cursillos en otras diócesis', 'decolores' ),
+				'post_content' => '<!-- wp:decolores/cursillos-espana /-->',
+			),
+			true
+		);
+		return is_wp_error( $id ) ? 0 : (int) $id;
 	}
 
 	/**
@@ -256,6 +301,11 @@ final class Configurador {
 					<?php endforeach; ?>
 				</table>
 
+				<?php if ( class_exists( '\\DeColores\\Inscripcion\\Pagina' ) ) : ?>
+					<h2><?php esc_html_e( 'Inscripción', 'decolores' ); ?></h2>
+					<p><label><input type="checkbox" name="inscripcion" value="1" checked> <?php esc_html_e( 'Crear la página «Inscripción» con el formulario en todos los idiomas (o añadírselo si le falta). Los botones «Quiero inscribirme» llevan a ella.', 'decolores' ); ?></label></p>
+				<?php endif; ?>
+
 				<?php if ( '' !== self::clase_palancas() ) : ?>
 					<h2><?php esc_html_e( 'Palancas', 'decolores' ); ?></h2>
 					<p><label><input type="checkbox" name="palancas" value="1" checked> <?php esc_html_e( 'Crear la página «Palancas» con «El mundo está de Cursillo» y «Cartas de palanca» (o añadirle los bloques que le falten) en todos los idiomas, y ponerla en el menú como botón.', 'decolores' ); ?></label></p>
@@ -312,6 +362,13 @@ final class Configurador {
 			$id = absint( $elegidos[ $clave ] ?? 0 );
 			if ( $id && 'page' === get_post_type( $id ) ) {
 				$asignados[ $clave ] = $id;
+			}
+		}
+		if ( empty( $asignados['otras-diocesis'] ) ) {
+			$otras = self::crear_otras_diocesis();
+			if ( $otras ) {
+				$asignados['otras-diocesis'] = $otras;
+				$resultado[]                 = __( 'Página «Cursillos en otras diócesis» creada.', 'decolores' );
 			}
 		}
 		set_theme_mod( self::MOD, $asignados );
@@ -375,6 +432,10 @@ final class Configurador {
 				update_option( 'page_for_posts', 0 );
 			}
 			$resultado[] = __( 'La página de inicio es ahora la portada.', 'decolores' );
+		}
+
+		if ( class_exists( '\\DeColores\\Inscripcion\\Pagina' ) && ! empty( $_POST['inscripcion'] ) ) {
+			$resultado = array_merge( $resultado, (array) \DeColores\Inscripcion\Pagina::hacer() );
 		}
 
 		$pagina_palancas = self::clase_palancas();

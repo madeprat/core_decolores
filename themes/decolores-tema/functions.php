@@ -14,7 +14,7 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.17.1';
+const VERSION = '0.18.0';
 
 require __DIR__ . '/inc/Configurador.php';
 require __DIR__ . '/inc/Noticias.php';
@@ -73,6 +73,8 @@ add_action(
 	'wp_enqueue_scripts',
 	static function (): void {
 		wp_enqueue_style( 'decolores-tema', get_stylesheet_uri(), array(), VERSION );
+		// En el ordenador, los botones de teléfono copian el número; en el móvil, llaman.
+		wp_enqueue_script( 'decolores-tema-telefono', get_theme_file_uri( 'assets/js/telefono.js' ), array(), VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	},
 	20
 );
@@ -93,6 +95,34 @@ add_action(
  */
 function enlace_pagina( string $clave ): string {
 	return Configurador::enlace( $clave );
+}
+
+/**
+ * Dirección, en el idioma de la página, de la página que crea un plugin De Colores (su clase Pagina, con id()):
+ * «Inscripción», «Palancas»… '' si el plugin no está o la página no existe.
+ *
+ * @param string[] $clases Clases candidatas, por orden.
+ */
+function pagina_de_plugin( array $clases ): string {
+	foreach ( $clases as $clase ) {
+		if ( ! class_exists( $clase ) || ! method_exists( $clase, 'id' ) ) {
+			continue;
+		}
+		$id = (int) call_user_func( array( $clase, 'id' ) );
+		if ( $id && function_exists( 'pll_get_post' ) && function_exists( 'pll_current_language' ) ) {
+			$traducida = (int) pll_get_post( $id, (string) pll_current_language() );
+			$id        = $traducida ? $traducida : $id;
+		}
+		return $id && 'publish' === get_post_status( $id ) ? (string) get_permalink( $id ) : '';
+	}
+	return '';
+}
+
+/**
+ * Página «Inscripción» (plugin De Colores · Inscripción) o ''.
+ */
+function pagina_inscripcion(): string {
+	return pagina_de_plugin( array( '\\DeColores\\Inscripcion\\Pagina' ) );
 }
 
 /**

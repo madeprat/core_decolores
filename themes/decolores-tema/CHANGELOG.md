@@ -1,5 +1,11 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.18.0 · 13/12/2026
+
+- **Inscripción** (con el plugin De Colores · Inscripción): el asistente tiene la casilla «Crear la página «Inscripción»…» y la crea en todos los idiomas. «Quiero inscribirme», en la tarjeta del próximo Cursillo, lleva a esa página con el Cursillo ya elegido; el recuadro «Inscripción» de Precursillo lleva el botón «Inscríbete aquí» (y el de llamar pasa a contorno); el pie la enlaza en «Descubre». Sin el plugin, todo sigue como antes.
+- **«¿Otra fecha? Cursillos en otras diócesis»** llevaba a la sección de la portada si no se había elegido página en el asistente. Ahora usa la página que tenga la lista de otras diócesis y, si no hay ninguna, el asistente la crea.
+- **Botones de teléfono en el ordenador:** copian el número y avisan «Número copiado» (en el ordenador «llamar» no hace nada); en el móvil siguen llamando.
+
 ## 0.17.1 · 13/12/2026
 
 - «Toda la información», en la tarjeta del próximo Cursillo, se quedaba en blanco al pasar el ratón: la hoja del plugin se carga después que la del tema y le ponía fondo blanco. Los estilos del tema para esos botones pesan ahora más.

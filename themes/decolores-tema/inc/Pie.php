@@ -61,7 +61,11 @@ final class Pie {
 			array( __( 'El Movimiento', 'decolores' ), self::enlace( 'el-movimiento', '#movimiento' ) ),
 			array( __( 'Próximos Cursillos', 'decolores' ), self::enlace( '', '#proximo' ) ),
 		);
-		$palancas = self::palancas();
+		$inscripcion = pagina_inscripcion();
+		if ( $inscripcion ) {
+			$descubre[] = array( __( 'Inscripción', 'decolores' ), $inscripcion );
+		}
+		$palancas = pagina_de_plugin( array( '\\DeColores\\Mundo\\Pagina', '\\DeColores\\Palancas\\Pagina' ) );
 		if ( $palancas ) {
 			$descubre[] = array( __( 'Palancas', 'decolores' ), $palancas );
 		}
@@ -133,19 +137,6 @@ final class Pie {
 		}
 		$portada = function_exists( 'pll_home_url' ) ? (string) pll_home_url() : home_url( '/' );
 		return untrailingslashit( $portada ) . '/' . $ancla;
-	}
-
-	/**
-	 * Página «Palancas» (de decolores-mundo o decolores-palancas), o ''.
-	 */
-	private static function palancas(): string {
-		foreach ( array( '\\DeColores\\Mundo\\Pagina', '\\DeColores\\Palancas\\Pagina' ) as $clase ) {
-			if ( class_exists( $clase ) && method_exists( $clase, 'id' ) ) {
-				$id = (int) call_user_func( array( $clase, 'id' ) );
-				return $id && 'publish' === get_post_status( $id ) ? (string) get_permalink( self::traducida( $id ) ) : '';
-			}
-		}
-		return '';
 	}
 
 	private static function traducida( int $id ): int {

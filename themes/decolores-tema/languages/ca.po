@@ -1,7 +1,7 @@
 msgid ""
 msgstr "Project-Id-Version: decolores\nLanguage: ca\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: functions.php:85
+#: functions.php:87
 #: inc/Novedades.php:40
 msgid "De Colores"
 msgstr "De Colores"
@@ -14,11 +14,11 @@ msgstr "No hi ha activitats programades en les pròximes setmanes."
 msgid "Ver el calendario"
 msgstr "Vore el calendari"
 
-#: decolores/proximo-cursillo.php:36
+#: decolores/proximo-cursillo.php:41
 msgid "Quiero inscribirme"
 msgstr "Vull inscriure'm"
 
-#: decolores/proximo-cursillo.php:37
+#: decolores/proximo-cursillo.php:42
 msgid "Toda la información"
 msgstr "Tota la informació"
 
@@ -52,6 +52,7 @@ msgid "Lánzate hacia una vida mejor"
 msgstr "Llança't cap a una vida millor"
 
 #: inc/Configurador.php:55
+#: inc/Configurador.php:127
 msgid "Cursillos en otras diócesis"
 msgstr "Cursillos en altres diòcesis"
 
@@ -109,195 +110,209 @@ msgstr "Actualitat"
 msgid "Contacto"
 msgstr "Contacte"
 
-#: inc/Configurador.php:113
-#: inc/Configurador.php:114
-#: inc/Configurador.php:211
+#: inc/Configurador.php:158
+#: inc/Configurador.php:159
+#: inc/Configurador.php:256
 msgid "Configurar De Colores"
 msgstr "Configurar De Colores"
 
-#: inc/Configurador.php:163
+#: inc/Configurador.php:208
 msgid "Hay una versión nueva del diseño de la portada De Colores. Actualízala para ver las mejoras."
 msgstr "Hi ha una versió nova del disseny de la portada De Colores. Actualitza-la per a vore les millores."
 
-#: inc/Configurador.php:164
+#: inc/Configurador.php:209
 msgid "El tema De Colores puede montar la portada con todas sus secciones y el menú."
 msgstr "El tema De Colores pot muntar la portada amb totes les seues seccions i el menú."
 
-#: inc/Configurador.php:166
+#: inc/Configurador.php:211
 msgid "Configurar"
 msgstr "Configurar"
 
-#: inc/Configurador.php:197
-#: inc/Configurador.php:302
+#: inc/Configurador.php:242
+#: inc/Configurador.php:352
 msgid "No tienes permiso para hacer esto."
 msgstr "No tens permís per a fer açò."
 
-#: inc/Configurador.php:219
+#: inc/Configurador.php:264
 msgid "La portada se monta con los datos de la diócesis de %s (nombre, contacto y redes del servicio nacional y de los ajustes de De Colores · Actividades). Después, cualquier texto o foto se cambia editando la página."
 msgstr "La portada es munta amb les dades de la diòcesi de %s (nom, contacte i xarxes del servici nacional i dels ajustos de De Colores · Activitats). Després, qualsevol text o foto es canvia editant la pàgina."
 
-#: inc/Configurador.php:224
+#: inc/Configurador.php:269
 msgid "Portada"
 msgstr "Portada"
 
-#: inc/Configurador.php:227
+#: inc/Configurador.php:272
 msgid "Página de inicio"
 msgstr "Pàgina d'inici"
 
-#: inc/Configurador.php:230
+#: inc/Configurador.php:275
 msgid "Crear una página nueva «Inicio»"
 msgstr "Crear una pàgina nova «Inici»"
 
-#: inc/Configurador.php:234
+#: inc/Configurador.php:279
 msgid "Poner en ella el diseño De Colores con todas las secciones. Si la página ya tenía contenido, se sustituye; la versión anterior queda en sus revisiones."
 msgstr "Posar-hi el disseny De Colores amb totes les seccions. Si la pàgina ja tenia contingut, se substituïx; la versió anterior queda en les seues revisions."
 
-#: inc/Configurador.php:236
+#: inc/Configurador.php:281
 msgid "La portada tiene cambios hechos a mano. Deja esta casilla sin marcar para conservarlos: si la marcas, se sustituyen por el diseño original."
 msgstr "La portada té canvis fets a mà. Deixa esta casella sense marcar per a conservar-los: si la marques, se substituïxen pel disseny original."
 
-#: inc/Configurador.php:238
+#: inc/Configurador.php:283
 msgid "Usarla como portada de la web"
 msgstr "Usar-la com a portada de la web"
 
-#: inc/Configurador.php:243
+#: inc/Configurador.php:288
 msgid "Enlaces «Leer más»"
 msgstr "Enllaços «Llegir més»"
 
-#: inc/Configurador.php:244
+#: inc/Configurador.php:289
 msgid "Cada sección de la portada enlaza a la página que ya tenga ese contenido. Sin página, el enlace lleva a la propia sección."
 msgstr "Cada secció de la portada enllaça a la pàgina que ja tinga eixe contingut. Sense pàgina, l'enllaç porta a la mateixa secció."
 
-#: inc/Configurador.php:251
+#: inc/Configurador.php:296
 msgid "— Ninguna: lleva a la sección —"
 msgstr "— Cap: porta a la secció —"
 
-#: inc/Configurador.php:260
+#: inc/Configurador.php:305
 #: inc/Pie.php:66
+#: patterns/seccion-precursillo.php:88
+msgid "Inscripción"
+msgstr "Inscripció"
+
+#: inc/Configurador.php:306
+msgid "Crear la página «Inscripción» con el formulario en todos los idiomas (o añadírselo si le falta). Los botones «Quiero inscribirme» llevan a ella."
+msgstr "Crear la pàgina «Inscripció» amb el formulari en tots els idiomes (o afegir-li'l si li falta). Els botons «Vull inscriure'm» porten a ella."
+
+#: inc/Configurador.php:310
+#: inc/Pie.php:70
 msgid "Palancas"
 msgstr "Palanques"
 
-#: inc/Configurador.php:261
+#: inc/Configurador.php:311
 msgid "Crear la página «Palancas» con «El mundo está de Cursillo» y «Cartas de palanca» (o añadirle los bloques que le falten) en todos los idiomas, y ponerla en el menú como botón."
 msgstr "Crear la pàgina «Palanques» amb «El món està de Cursillo» i «Cartes de palanca» (o afegir-li els blocs que li falten) en tots els idiomes, i posar-la al menú com a botó."
 
-#: inc/Configurador.php:264
+#: inc/Configurador.php:314
 msgid "Menú"
 msgstr "Menú"
 
-#: inc/Configurador.php:267
+#: inc/Configurador.php:317
 msgid "Menú de la cabecera"
 msgstr "Menú de la capçalera"
 
-#: inc/Configurador.php:270
+#: inc/Configurador.php:320
 msgid "No tocar los menús"
 msgstr "No tocar els menús"
 
-#: inc/Configurador.php:271
+#: inc/Configurador.php:321
 msgid "Crear un menú nuevo «Principal»"
 msgstr "Crear un menú nou «Principal»"
 
-#: inc/Configurador.php:276
+#: inc/Configurador.php:326
 msgid "Se ponen los enlaces a las secciones de la portada (El Movimiento, Precursillo, Postcursillo, Actualidad y Contacto) y, si existe la página «Palancas», su botón. El enlace «Inicio» se quita: lo hace el logotipo. Lo demás no se toca."
 msgstr "Es posen els enllaços a les seccions de la portada (El Moviment, Precursillo, Postcursillo, Actualitat i Contacte) i, si existeix la pàgina «Palanques», el seu botó. L'enllaç «Inici» es lleva: el fa el logotip. La resta no es toca."
 
-#: inc/Configurador.php:277
+#: inc/Configurador.php:327
 msgid "Poner este menú en la cabecera (escritorio y móvil)"
 msgstr "Posar este menú en la capçalera (escriptori i mòbil)"
 
-#: inc/Configurador.php:282
-#: inc/Configurador.php:791
+#: inc/Configurador.php:332
+#: inc/Configurador.php:852
 msgid "Idiomas"
 msgstr "Idiomes"
 
-#: inc/Configurador.php:285
+#: inc/Configurador.php:335
 msgid "Otros idiomas"
 msgstr "Altres idiomes"
 
-#: inc/Configurador.php:287
+#: inc/Configurador.php:337
 msgid "Crear o actualizar la portada traducida y su menú en: %s"
 msgstr "Crear o actualitzar la portada traduïda i el seu menú en: %s"
 
-#: inc/Configurador.php:288
+#: inc/Configurador.php:338
 msgid "Sustituir también las portadas traducidas que tengan cambios hechos a mano"
 msgstr "Substituir també les portades traduïdes que tinguen canvis fets a mà"
 
-#: inc/Configurador.php:289
+#: inc/Configurador.php:339
 msgid "Usa las traducciones del tema y las de Idiomas → Traducciones de cadenas. Los «Leer más» llevan a la traducción de cada página si existe. Cada menú se pone en la cabecera de su idioma."
 msgstr "Usa les traduccions del tema i les d'Idiomes → Traduccions de cadenes. Els «Llegir més» porten a la traducció de cada pàgina si existeix. Cada menú es posa a la capçalera del seu idioma."
 
-#: inc/Configurador.php:294
+#: inc/Configurador.php:344
 msgid "Guardar y configurar"
 msgstr "Guardar i configurar"
 
-#: inc/Configurador.php:318
+#: inc/Configurador.php:371
+msgid "Página «Cursillos en otras diócesis» creada."
+msgstr "Pàgina «Cursillos en altres diòcesis» creada."
+
+#: inc/Configurador.php:375
 msgid "Enlaces «Leer más» guardados."
 msgstr "Enllaços «Llegir més» guardats."
 
-#: inc/Configurador.php:326
-#: inc/Configurador.php:461
+#: inc/Configurador.php:383
+#: inc/Configurador.php:522
 msgid "Inicio"
 msgstr "Inici"
 
-#: inc/Configurador.php:333
+#: inc/Configurador.php:390
 msgid "No se ha podido crear la página de inicio: %s"
 msgstr "No s'ha pogut crear la pàgina d'inici: %s"
 
-#: inc/Configurador.php:336
+#: inc/Configurador.php:393
 msgid "Página «Inicio» creada."
 msgstr "Pàgina «Inici» creada."
 
-#: inc/Configurador.php:346
+#: inc/Configurador.php:403
 msgid "La página de inicio estaba hecha con Elementor: ahora muestra el diseño De Colores (lo de Elementor no se ha borrado)."
 msgstr "La pàgina d'inici estava feta amb Elementor: ara mostra el disseny De Colores (el d'Elementor no s'ha esborrat)."
 
-#: inc/Configurador.php:357
+#: inc/Configurador.php:414
 msgid "No se ha podido poner el diseño en la página de inicio: %s"
 msgstr "No s'ha pogut posar el disseny en la pàgina d'inici: %s"
 
-#: inc/Configurador.php:367
+#: inc/Configurador.php:424
 msgid "Diseño De Colores %2$s puesto en la página «%1$s»."
 msgstr "Disseny De Colores %2$s posat en la pàgina «%1$s»."
 
-#: inc/Configurador.php:377
+#: inc/Configurador.php:434
 msgid "La página de inicio es ahora la portada."
 msgstr "La pàgina d'inici és ara la portada."
 
-#: inc/Configurador.php:472
+#: inc/Configurador.php:533
 msgid "Portada en %s sin tocar: tiene cambios hechos a mano."
 msgstr "Portada en %s sense tocar: té canvis fets a mà."
 
-#: inc/Configurador.php:492
+#: inc/Configurador.php:553
 msgid "No se ha podido hacer la portada en %1$s: %2$s"
 msgstr "No s'ha pogut fer la portada en %1$s: %2$s"
 
-#: inc/Configurador.php:504
+#: inc/Configurador.php:565
 msgid "Portada en %s hecha."
 msgstr "Portada en %s feta."
 
-#: inc/Configurador.php:556
+#: inc/Configurador.php:617
 msgid "Menú «%s» listo y puesto en la cabecera de su idioma."
 msgstr "Menú «%s» llest i posat a la capçalera del seu idioma."
 
-#: inc/Configurador.php:596
+#: inc/Configurador.php:657
 msgid "No se ha podido crear el menú «Principal»."
 msgstr "No s'ha pogut crear el menú «Principal»."
 
-#: inc/Configurador.php:599
+#: inc/Configurador.php:660
 msgid "Menú «Principal» creado."
 msgstr "Menú «Principal» creat."
 
-#: inc/Configurador.php:638
+#: inc/Configurador.php:699
 msgid "Botón «Palancas» puesto en el menú."
 msgstr "Botó «Palanques» posat al menú."
 
-#: inc/Configurador.php:642
+#: inc/Configurador.php:703
 msgid "%1$d sección añadida al menú «%2$s»."
 msgid_plural "%1$d secciones añadidas al menú «%2$s»."
 msgstr[0] "%1$d secció afegida al menú «%2$s»."
 msgstr[1] "%1$d seccions afegides al menú «%2$s»."
 
-#: inc/Configurador.php:654
+#: inc/Configurador.php:715
 msgid "Menú «%s» puesto en la cabecera."
 msgstr "Menú «%s» posat en la capçalera."
 
@@ -337,37 +352,37 @@ msgstr "Notícia"
 msgid "Próximos Cursillos"
 msgstr "Pròxims Cursillos"
 
-#: inc/Pie.php:69
+#: inc/Pie.php:73
 msgid "Ultreyas"
 msgstr "Ultreyes"
 
-#: inc/Pie.php:70
+#: inc/Pie.php:74
 msgid "Escuela"
 msgstr "Escola"
 
-#: inc/Pie.php:71
+#: inc/Pie.php:75
 msgid "Calendario"
 msgstr "Calendari"
 
-#: inc/Pie.php:78
+#: inc/Pie.php:82
 #: patterns/seccion-bienvenida.php:27
 msgid "Cursillos de Cristiandad"
 msgstr "Cursillos de Cristiandad"
 
-#: inc/Pie.php:80
+#: inc/Pie.php:84
 #: patterns/seccion-bienvenida.php:19
 msgid "Diócesis de %s"
 msgstr "Diòcesi de %s"
 
-#: inc/Pie.php:91
+#: inc/Pie.php:95
 msgid "Descubre"
 msgstr "Descobreix"
 
-#: inc/Pie.php:92
+#: inc/Pie.php:96
 msgid "Vida de comunidad"
 msgstr "Vida de comunitat"
 
-#: inc/Pie.php:95
+#: inc/Pie.php:99
 #: patterns/seccion-contacto.php:56
 msgid "Síguenos"
 msgstr "Segueix-nos"
@@ -493,23 +508,23 @@ msgstr "Pròxims Cursillos a %s"
 msgid "¿Otra fecha? Cursillos en otras diócesis →"
 msgstr "Una altra data? Cursillos en altres diòcesis →"
 
-#: patterns/seccion-precursillo.php:88
-msgid "Inscripción"
-msgstr "Inscripció"
-
-#: patterns/seccion-precursillo.php:92
+#: patterns/seccion-precursillo.php:93
 msgid "Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado."
 msgstr "Per a inscriure't o resoldre qualsevol dubte, posa't en contacte amb el Secretariat."
 
-#: patterns/seccion-precursillo.php:98
+#: patterns/seccion-precursillo.php:99
+msgid "Inscríbete aquí"
+msgstr "Inscriu-te ací"
+
+#: patterns/seccion-precursillo.php:108
 msgid "Llamar a %s"
 msgstr "Telefonar a %s"
 
-#: patterns/seccion-precursillo.php:105
+#: patterns/seccion-precursillo.php:115
 msgid "Escribir por WhatsApp"
 msgstr "Escriure per WhatsApp"
 
-#: patterns/seccion-precursillo.php:105
+#: patterns/seccion-precursillo.php:115
 msgid "Escribir un correo"
 msgstr "Escriure un correu"
 

@@ -1,0 +1,321 @@
+/* Inscripción */
+.decolores-inscripcion {
+	--di-azul: var(--global-palette1, #1e3663);
+	--di-dorado: #c88a28;
+	--di-texto: #1f2a37;
+	--di-suave: #4f5b6b;
+	--di-borde: #d9dee6;
+	--di-claro: var(--global-palette7, #e9f1f9);
+	box-sizing: border-box;
+	max-width: 1040px;
+	margin: 0 auto 48px;
+	color: var(--di-texto);
+	font-size: 17px;
+	line-height: 1.6;
+}
+
+.decolores-inscripcion *,
+.decolores-inscripcion *::before,
+.decolores-inscripcion *::after {
+	box-sizing: inherit;
+}
+
+.decolores-inscripcion p,
+.decolores-inscripcion dl,
+.decolores-inscripcion dd {
+	margin: 0;
+}
+
+.decolores-inscripcion .di-titulo {
+	margin: 0 0 8px;
+	color: var(--di-azul);
+	font-size: 30px;
+	line-height: 1.2;
+}
+
+.decolores-inscripcion .di-intro {
+	max-width: 720px;
+	margin-bottom: 24px;
+	color: var(--di-suave);
+	font-size: 18px;
+}
+
+.decolores-inscripcion .di-cuerpo {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 28px;
+	align-items: start;
+}
+
+.decolores-inscripcion .di-formulario {
+	padding: 28px;
+	border: 1px solid var(--di-borde);
+	border-top: 5px solid var(--di-dorado);
+	border-radius: 18px;
+	background: #fff;
+}
+
+.decolores-inscripcion .di-grupo {
+	margin: 0 0 24px;
+	padding: 0;
+	border: 0;
+}
+
+.decolores-inscripcion legend {
+	margin-bottom: 10px;
+	padding: 0;
+	color: var(--di-azul);
+	font-size: 19px;
+	font-weight: 700;
+}
+
+.decolores-inscripcion .di-opciones {
+	display: grid;
+	gap: 8px;
+}
+
+.decolores-inscripcion .di-opciones--fila {
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	margin-bottom: 8px;
+}
+
+.decolores-inscripcion .di-opcion {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 10px 14px;
+	border: 1px solid var(--di-borde);
+	border-radius: 12px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.decolores-inscripcion .di-opcion:has(input:checked) {
+	border-color: var(--di-azul);
+	background: var(--di-claro);
+	font-weight: 600;
+}
+
+.decolores-inscripcion .di-opcion input {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	accent-color: var(--di-azul);
+}
+
+.decolores-inscripcion .di-subtitulo {
+	margin: 8px 0 8px !important;
+	font-weight: 600;
+}
+
+.decolores-inscripcion .di-campo {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin-bottom: 14px;
+}
+
+.decolores-inscripcion label {
+	font-weight: 600;
+}
+
+.decolores-inscripcion .di-opcion,
+.decolores-inscripcion .di-consentimiento label {
+	font-weight: 400;
+}
+
+.decolores-inscripcion input[type="text"],
+.decolores-inscripcion input[type="tel"],
+.decolores-inscripcion input[type="email"],
+.decolores-inscripcion select,
+.decolores-inscripcion textarea {
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 12px;
+	border: 1px solid #b9c2cf;
+	border-radius: 10px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+}
+
+.decolores-inscripcion :focus-visible {
+	outline: 3px solid var(--di-dorado);
+	outline-offset: 2px;
+}
+
+.decolores-inscripcion .di-obligatorio {
+	color: #b3261e;
+}
+
+.decolores-inscripcion .di-ayuda {
+	color: var(--di-suave);
+	font-size: 14px;
+}
+
+.decolores-inscripcion .di-trampa {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.decolores-inscripcion .di-privacidad {
+	margin-bottom: 16px;
+	padding: 16px 18px;
+	border-radius: 12px;
+	background: var(--di-claro);
+	font-size: 14px;
+}
+
+.decolores-inscripcion .di-privacidad__titulo {
+	margin-bottom: 6px;
+	color: var(--di-azul);
+	font-weight: 700;
+}
+
+.decolores-inscripcion .di-privacidad dl {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 4px 12px;
+	margin-bottom: 8px;
+}
+
+.decolores-inscripcion .di-privacidad dt {
+	font-weight: 700;
+}
+
+.decolores-inscripcion .di-consentimiento label {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-size: 15px;
+	cursor: pointer;
+}
+
+.decolores-inscripcion .di-consentimiento input {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	margin: 2px 0 0;
+	accent-color: var(--di-azul);
+}
+
+.decolores-inscripcion .di-enviar {
+	margin-top: 20px;
+}
+
+.decolores-inscripcion .di-enviar button,
+.decolores-inscripcion .di-lateral__boton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 52px;
+	padding: 12px 24px;
+	border: 2px solid var(--di-dorado);
+	border-radius: 999px;
+	background: var(--di-dorado);
+	color: #1d2733 !important;
+	font: inherit;
+	font-size: 18px;
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none !important;
+	cursor: pointer;
+}
+
+.decolores-inscripcion .di-enviar button:hover,
+.decolores-inscripcion .di-lateral__boton:hover {
+	background: #e0a640;
+}
+
+.decolores-inscripcion .di-lateral {
+	position: sticky;
+	top: 110px;
+	padding: 24px;
+	border-radius: 18px;
+	background: var(--di-azul);
+	color: #fff;
+}
+
+.decolores-inscripcion .di-lateral p {
+	margin-bottom: 12px;
+}
+
+.decolores-inscripcion .di-lateral__titulo {
+	color: #fff;
+	font-size: 20px;
+	font-weight: 700;
+}
+
+.decolores-inscripcion .di-lateral__boton {
+	font-size: 16px;
+}
+
+.decolores-inscripcion .di-lateral__boton--claro {
+	border-color: rgba(255, 255, 255, 0.85);
+	background: transparent;
+	color: #fff !important;
+}
+
+.decolores-inscripcion .di-lateral__boton--claro:hover {
+	background: rgba(255, 255, 255, 0.14);
+}
+
+.decolores-inscripcion .di-pasos {
+	margin: 18px 0 0;
+	padding: 0 0 0 20px;
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 15px;
+	list-style: decimal;
+}
+
+.decolores-inscripcion .di-aviso {
+	margin-bottom: 16px;
+	padding: 14px 16px;
+	border-radius: 12px;
+	background: #fdecea;
+	color: #8a1c14;
+	font-weight: 600;
+}
+
+.decolores-inscripcion .di-gracias {
+	padding: 28px;
+	border: 1px solid var(--di-borde);
+	border-top: 5px solid #327a4e;
+	border-radius: 18px;
+	background: #fff;
+}
+
+.decolores-inscripcion .di-gracias p + p {
+	margin-top: 10px;
+}
+
+.decolores-inscripcion .di-gracias__titulo {
+	color: #1f6b3d;
+	font-size: 22px;
+	font-weight: 700;
+}
+
+@media (max-width: 820px) {
+	.decolores-inscripcion .di-cuerpo {
+		grid-template-columns: 1fr;
+	}
+
+	.decolores-inscripcion .di-lateral {
+		position: static;
+		order: -1;
+	}
+
+	.decolores-inscripcion .di-formulario {
+		padding: 20px;
+	}
+
+	.decolores-inscripcion .di-privacidad dl {
+		grid-template-columns: 1fr;
+	}
+}

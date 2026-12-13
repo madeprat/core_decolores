@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "decolores/inscripcion",
+	"title": "Inscripción a un Cursillo",
+	"category": "widgets",
+	"icon": "id",
+	"description": "Formulario corto para inscribirse en un Cursillo de la diócesis: el Secretariado llama a la persona. Con la información de protección de datos y su consentimiento.",
+	"keywords": [ "inscripción", "cursillo", "formulario" ],
+	"textdomain": "decolores",
+	"supports": { "html": false, "multiple": false },
+	"editorScript": "file:./index.js"
+}

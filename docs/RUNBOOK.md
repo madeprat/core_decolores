@@ -126,6 +126,21 @@ Se instala como cualquier plugin (`versiones/decolores-palancas.zip`). Necesita 
 
 Plantillas sustituibles desde el tema: `decolores/cartas-palanca.php`.
 
+## decolores-inscripcion
+
+Se instala como cualquier plugin (`versiones/decolores-inscripcion.zip`). Necesita The Events Calendar. Los Cursillos a los que uno se puede inscribir son los eventos `tribe_events` publicados de la categoría de Cursillos de `decolores-actividades`, no anulados y que aún no han empezado; con Polylang, el del idioma principal. Si se usa caché de páginas, hay que excluir la página «Inscripción». Para que lleguen los avisos, el servidor tiene que poder enviar correo (`wp_mail`); conviene probarlo con una inscripción.
+
+### Datos que guarda
+
+- Cada inscripción es una entrada privada de tipo `decolores_inscripcion`, hija del evento del Cursillo (`post_parent`, 0 si no eligió fecha): nombre en el título, comentario en el contenido y, en metadatos, `_decolores_telefono`, `_decolores_correo`, `_decolores_contacto`, `_decolores_franja`, `_decolores_origen_contacto`, `_decolores_estado` (nueva, contactada, confirmada, no_sigue), `_decolores_borrar` (fecha de borrado) y `_decolores_consentimiento` (fecha y huella del texto aceptado). No se guarda IP ni usuario.
+- Opción `decolores_inscripcion` (`aviso`, `datos_en_aviso`, `dias` 30, `meses` 6, `prefijo` 34, `responsable`).
+- Tarea diaria `decolores_inscripcion_borrar`: borra las inscripciones cuya fecha de borrado ha pasado.
+- Herramientas de privacidad de WordPress: exportador y borrador «Inscripciones a los Cursillos», por el correo de la persona. Texto propuesto para la política de privacidad en Ajustes → Privacidad.
+- El formulario no usa nonce de WordPress, por la caché; lo sustituyen el campo trampa, una ficha firmada (HMAC) con un mínimo de 3 segundos y el límite de 5 envíos por hora y conexión (transitorio `decolores_inscripcion_<huella>`, sin la IP). Las acciones del panel llevan nonce y exigen `manage_options` (filtro `decolores_inscripcion_capacidad` para darlo a otro rol).
+- La página «Inscripción» se reconoce por `_decolores_pagina = inscripcion` (`includes/Pagina.php`, la misma pieza que la página «Palancas»). Al desinstalar no se borra; sí las inscripciones, la opción y la tarea.
+
+Plantillas sustituibles desde el tema: `decolores/inscripcion.php`.
+
 ## decolores-mundo
 
 Se instala como cualquier plugin (`versiones/decolores-mundo.zip`, unos 1,2 MB). Lleva dentro globe.gl 2.46.2 (MIT, con three.js), qrcode-generator 2.0.4 (MIT) y la imagen nocturna de la Tierra (NASA): no carga nada de fuera. Para actualizar globe.gl: `npm pack globe.gl@<versión>` y copiar `dist/globe.gl.min.js` a `assets/vendor/`.
