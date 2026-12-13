@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.10.3 · 13/12/2026
+
+- «Publicaciones similares», al pie de las noticias: sus títulos y fotos vuelven a su tamaño (la 0.10.2 les aplicaba el estilo del título de la noticia).
+
 ## 0.10.2 · 13/12/2026
 
 - Noticias: la corrección de la 0.10.1 no alcanzaba a la foto destacada de Kadence en posición «por detrás»; ahora la foto queda arriba, redondeada y hasta 960 px, y la categoría, el título y la fecha debajo, en la columna de lectura.
