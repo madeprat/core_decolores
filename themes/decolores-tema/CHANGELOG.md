@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.10.1 · 13/12/2026
+
+- Las imágenes centradas en el editor (clásico o de bloques) vuelven a salir centradas.
+- Noticias: la foto destacada va encima, con esquinas redondeadas y hasta 960 px, y el título debajo, en la columna de lectura; antes quedaba tapado por la foto. La navegación «Anterior / Siguiente» se alinea con el texto.
+
 ## 0.10.0 · 13/12/2026
 
 - Páginas interiores y noticias con diseño común, sin tocar su contenido: fondo blanco en toda la web (el crema queda para resaltar), cabecera azul con el título en blanco y raya dorada, texto en una columna de lectura de 720 px, citas en recuadro crema con borde dorado y letra con serifa, viñetas y subrayados dorados e imágenes con esquinas redondeadas.
