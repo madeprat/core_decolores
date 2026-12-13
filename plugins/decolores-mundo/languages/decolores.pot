@@ -233,71 +233,79 @@ msgstr ""
 msgid "Descargar listado (CSV)"
 msgstr ""
 
-#: includes/Bloque.php:133
-msgid "Ver"
-msgstr ""
-
 #: includes/Bloque.php:134
-msgid "Diócesis"
+msgid "Ver los %d Cursillos"
 msgstr ""
 
 #: includes/Bloque.php:135
-msgid "Número"
+msgid "Ver menos"
 msgstr ""
 
 #: includes/Bloque.php:136
-msgid "Inicio"
+msgid "Ver"
 msgstr ""
 
 #: includes/Bloque.php:137
-msgid "Fin"
+msgid "Diócesis"
 msgstr ""
 
 #: includes/Bloque.php:138
-msgid "Escanéalo con la cámara del móvil para abrir esta página."
+msgid "Número"
 msgstr ""
 
 #: includes/Bloque.php:139
-msgid "Copiar enlace"
+msgid "Inicio"
 msgstr ""
 
 #: includes/Bloque.php:140
-msgid "Enlace copiado."
+msgid "Fin"
 msgstr ""
 
 #: includes/Bloque.php:141
-msgid "No se pudo copiar. Selecciona el enlace y cópialo."
+msgid "Escanéalo con la cámara del móvil para abrir esta página."
 msgstr ""
 
 #: includes/Bloque.php:142
-msgid "Descargar QR"
+msgid "Copiar enlace"
+msgstr ""
+
+#: includes/Bloque.php:143
+msgid "Enlace copiado."
 msgstr ""
 
 #: includes/Bloque.php:144
-msgid "%d palancas a la vista, y muchas más ofrecidas en silencio."
+msgid "No se pudo copiar. Selecciona el enlace y cópialo."
 msgstr ""
 
 #: includes/Bloque.php:145
-msgid "Muchos rezan por vosotros en silencio."
-msgstr ""
-
-#: includes/Bloque.php:146
-msgid "Tu navegador no puede mostrar el globo. Aquí tienes la lista de Cursillos."
+msgid "Descargar QR"
 msgstr ""
 
 #: includes/Bloque.php:147
-msgid "Ahora mismo no podemos mostrar los Cursillos. Vuelve a intentarlo más tarde."
+msgid "%d palancas a la vista, y muchas más ofrecidas en silencio."
 msgstr ""
 
 #: includes/Bloque.php:148
-msgid "No se ha podido enviar la palanca. Vuelve a intentarlo."
+msgid "Muchos rezan por vosotros en silencio."
 msgstr ""
 
 #: includes/Bloque.php:149
-msgid "Nuestra diócesis"
+msgid "Tu navegador no puede mostrar el globo. Aquí tienes la lista de Cursillos."
 msgstr ""
 
 #: includes/Bloque.php:150
+msgid "Ahora mismo no podemos mostrar los Cursillos. Vuelve a intentarlo más tarde."
+msgstr ""
+
+#: includes/Bloque.php:151
+msgid "No se ha podido enviar la palanca. Vuelve a intentarlo."
+msgstr ""
+
+#: includes/Bloque.php:152
+msgid "Nuestra diócesis"
+msgstr ""
+
+#: includes/Bloque.php:153
 msgid "Cerrar"
 msgstr ""
 
