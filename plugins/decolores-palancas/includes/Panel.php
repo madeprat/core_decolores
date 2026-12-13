@@ -129,7 +129,7 @@ final class Panel {
 			<p><?php esc_html_e( 'Para cada Cursillo: indica cuántos participantes hay, marca «Abiertas» y guarda. La web genera un código; anúncialo en la Ultreya junto con la lista de números. La lista con los nombres no se sube a la web. Las cartas se escriben desde la página que tenga el bloque «Cartas de palanca».', 'decolores' ); ?></p>
 
 			<?php if ( ! $cursillos ) : ?>
-				<p><em><?php esc_html_e( 'No hay Cursillos próximos de la diócesis. Aparecen aquí cuando la sincronización con el servicio nacional los trae.', 'decolores' ); ?></em></p>
+				<p><em><?php esc_html_e( 'No hay Cursillos próximos de la diócesis. Aparecen aquí los que se publican en Eventos con la categoría de Cursillos, sincronizados con el servicio nacional o creados a mano.', 'decolores' ); ?></em></p>
 			<?php else : ?>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 					<input type="hidden" name="action" value="decolores_palancas_guardar">

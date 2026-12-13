@@ -11,18 +11,18 @@ msgctxt "block description"
 msgid "Formulario para escribir una carta de palanca a un participante del Cursillo por su número, o para todos. Pide el código del Cursillo."
 msgstr "Formulari per a escriure una carta de palanca a un participant del Cursillo pel seu número, o per a tots. Demana el codi del Cursillo."
 
-#: includes/Cartas.php:43
+#: includes/Cartas.php:45
 #: includes/Panel.php:28
 #: includes/Panel.php:29
 #: includes/Panel.php:122
 msgid "Cartas de palanca"
 msgstr "Cartes de palanca"
 
-#: includes/Cartas.php:246
+#: includes/Cartas.php:271
 msgid "De Colores · Palancas"
 msgstr "De Colores · Palancas"
 
-#: includes/Cartas.php:250
+#: includes/Cartas.php:275
 msgid "Las cartas de palanca se dirigen a un número de participante, nunca a un nombre. La web guarda solo el texto de la carta y el número; no guarda el nombre, el correo ni la dirección IP de quien escribe. Las cartas solo las ven los administradores de la web para imprimirlas y entregarlas, y se borran automáticamente %d días después de terminar el Cursillo."
 msgstr "Les cartes de palanca s'adrecen a un número de participant, mai a un nom. La web guarda només el text de la carta i el número; no guarda el nom, el correu ni l'adreça IP de qui escriu. Les cartes només les veuen els administradors de la web per a imprimir-les i entregar-les, i s'esborren automàticament %d dies després d'acabar el Cursillo."
 
@@ -77,8 +77,8 @@ msgid "Para cada Cursillo: indica cuántos participantes hay, marca «Abiertas»
 msgstr "Per a cada Cursillo: indica quants participants hi ha, marca «Obertes» i guarda. La web genera un codi; anuncia'l en l'Ultreya junt amb la llista de números. La llista amb els noms no es puja a la web. Les cartes s'escriuen des de la pàgina que tinga el bloc «Cartes de palanca»."
 
 #: includes/Panel.php:132
-msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí cuando la sincronización con el servicio nacional los trae."
-msgstr "No hi ha Cursillos pròxims de la diòcesi. Apareixen ací quan la sincronització amb el servei nacional els porta."
+msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí los que se publican en Eventos con la categoría de Cursillos, sincronizados con el servicio nacional o creados a mano."
+msgstr "No hi ha Cursets pròxims de la diòcesi. Apareixen ací els que es publiquen en Esdeveniments amb la categoria de Cursets, sincronitzats amb el servei nacional o creats a mà."
 
 #: includes/Panel.php:140
 #: templates/cartas-palanca.php:32

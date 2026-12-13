@@ -109,7 +109,7 @@ Un tema puede sustituir las plantillas copiándolas a `decolores/` dentro del te
 
 ## decolores-palancas
 
-Se instala como cualquier plugin (`versiones/decolores-palancas.zip`). Necesita The Events Calendar y los Cursillos que sincroniza `decolores-actividades` (eventos con `_decolores_origen = mcc-es`).
+Se instala como cualquier plugin (`versiones/decolores-palancas.zip`). Necesita The Events Calendar. Los Cursillos son los eventos `tribe_events` publicados de la categoría de Cursillos de `decolores-actividades` (`decolores_actividades` → `categoria`), no anulados, sincronizados o creados a mano; con Polylang, el del idioma principal.
 
 ### Datos que guarda
 

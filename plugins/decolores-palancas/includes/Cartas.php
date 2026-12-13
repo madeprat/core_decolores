@@ -21,10 +21,12 @@ final class Cartas {
 	public const OPCION        = 'decolores_palancas';
 	public const TAREA         = 'decolores_palancas_borrar';
 
-	/** Eventos de The Events Calendar que vienen del servicio nacional (plugin De Colores · Actividades). */
-	private const EVENTO      = 'tribe_events';
-	private const META_ORIGEN = '_decolores_origen';
-	private const ORIGEN_MCC  = 'mcc-es';
+	/**
+	 * Los Cursillos son los eventos de The Events Calendar de la categoría de Cursillos de De Colores · Actividades
+	 * (opción decolores_actividades, clave categoria; «Cursillo» si no hay), sincronizados o creados a mano.
+	 */
+	private const EVENTO    = 'tribe_events';
+	private const TAXONOMIA = 'tribe_events_cat';
 
 	public static function registrar(): void {
 		add_action( 'init', array( self::class, 'tipo' ) );
@@ -80,25 +82,48 @@ final class Cartas {
 	 */
 	public static function cursillos(): array {
 		$desde = gmdate( 'Y-m-d', strtotime( current_datetime()->format( 'Y-m-d' ) . ' 12:00:00 UTC' ) - self::dias() * DAY_IN_SECONDS );
-		return get_posts(
+		$lista = get_posts(
 			array(
 				'post_type'        => self::EVENTO,
 				'post_status'      => 'publish',
-				'posts_per_page'   => 20,
+				'posts_per_page'   => 40,
 				'suppress_filters' => true,
+				'lang'             => '',
 				'orderby'          => 'meta_value',
 				'meta_key'         => '_EventStartDate', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 				'order'            => 'ASC',
+				'tax_query'        => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+					array( 'taxonomy' => self::TAXONOMIA, 'field' => 'name', 'terms' => self::categoria() ),
+				),
 				'meta_query'       => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
-					array( 'key' => self::META_ORIGEN, 'value' => self::ORIGEN_MCC ),
 					array( 'key' => '_EventEndDate', 'value' => $desde, 'compare' => '>=', 'type' => 'DATE' ),
+					array(
+						'relation' => 'OR',
+						array( 'key' => '_tribe_events_status', 'compare' => 'NOT EXISTS' ),
+						array( 'key' => '_tribe_events_status', 'value' => 'canceled', 'compare' => '!=' ),
+					),
 				),
 			)
 		);
+		// Con Polylang, cada idioma tiene su copia del evento: las cartas van a la del idioma principal.
+		return array_slice( array_values( array_filter( $lista, static fn( \WP_Post $c ): bool => self::original( $c->ID ) === $c->ID ) ), 0, 20 );
 	}
 
 	public static function es_cursillo( int $id ): bool {
-		return self::EVENTO === get_post_type( $id ) && self::ORIGEN_MCC === get_post_meta( $id, self::META_ORIGEN, true );
+		return self::EVENTO === get_post_type( $id ) && has_term( self::categoria(), self::TAXONOMIA, $id ) && self::original( $id ) === $id;
+	}
+
+	private static function categoria(): string {
+		$ajustes = get_option( 'decolores_actividades' );
+		return is_array( $ajustes ) && ! empty( $ajustes['categoria'] ) ? (string) $ajustes['categoria'] : 'Cursillo';
+	}
+
+	private static function original( int $id ): int {
+		if ( function_exists( 'pll_get_post' ) && function_exists( 'pll_default_language' ) ) {
+			$original = (int) pll_get_post( $id, (string) pll_default_language() );
+			return $original > 0 ? $original : $id;
+		}
+		return $id;
 	}
 
 	public static function fin( int $cursillo ): string {

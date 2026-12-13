@@ -11,18 +11,18 @@ msgctxt "block description"
 msgid "Formulario para escribir una carta de palanca a un participante del Cursillo por su número, o para todos. Pide el código del Cursillo."
 msgstr ""
 
-#: includes/Cartas.php:43
+#: includes/Cartas.php:45
 #: includes/Panel.php:28
 #: includes/Panel.php:29
 #: includes/Panel.php:122
 msgid "Cartas de palanca"
 msgstr ""
 
-#: includes/Cartas.php:246
+#: includes/Cartas.php:271
 msgid "De Colores · Palancas"
 msgstr ""
 
-#: includes/Cartas.php:250
+#: includes/Cartas.php:275
 msgid "Las cartas de palanca se dirigen a un número de participante, nunca a un nombre. La web guarda solo el texto de la carta y el número; no guarda el nombre, el correo ni la dirección IP de quien escribe. Las cartas solo las ven los administradores de la web para imprimirlas y entregarlas, y se borran automáticamente %d días después de terminar el Cursillo."
 msgstr ""
 
@@ -77,7 +77,7 @@ msgid "Para cada Cursillo: indica cuántos participantes hay, marca «Abiertas»
 msgstr ""
 
 #: includes/Panel.php:132
-msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí cuando la sincronización con el servicio nacional los trae."
+msgid "No hay Cursillos próximos de la diócesis. Aparecen aquí los que se publican en Eventos con la categoría de Cursillos, sincronizados con el servicio nacional o creados a mano."
 msgstr ""
 
 #: includes/Panel.php:140
