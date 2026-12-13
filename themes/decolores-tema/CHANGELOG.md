@@ -1,5 +1,10 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.12.0 · 13/12/2026
+
+- Portada: **«Actualidad»** (próximas actividades y últimas noticias) pasa a ir justo después del **próximo Cursillo**, antes de «El Movimiento»: muchas visitas son ya cursillistas y así la web se ve viva nada más entrar. Lleva fondo crema para separarse del próximo Cursillo; las tarjetas de actividades van en blanco sobre él, como las de noticias.
+- Menú: «Actualidad» va detrás de «Inicio». Al pasar el asistente, los enlaces a las secciones se reordenan en los huecos que ya ocupaban (también en los menús de cada idioma); el resto de elementos del menú no se mueve.
+
 ## 0.11.0 · 13/12/2026
 
 - El asistente reconoce si la portada se ha cambiado a mano desde que él la escribió. En ese caso deja sin marcar «Poner en ella el diseño De Colores», avisa de que marcarla sustituye los cambios, y el escritorio ya no invita a actualizar el diseño tras una versión nueva del tema (D-20).
