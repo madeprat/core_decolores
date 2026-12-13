@@ -1,0 +1,13 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "decolores/inscripcion-contacto",
+	"title": "Inscripción: cómo contactar",
+	"category": "widgets",
+	"icon": "phone",
+	"description": "Recuadro corto con el texto de inscripción, el botón al formulario y las formas de contactar que la diócesis ha elegido (teléfono, WhatsApp, correo, en persona).",
+	"keywords": [ "inscripción", "contacto", "teléfono", "whatsapp" ],
+	"textdomain": "decolores",
+	"supports": { "html": false },
+	"editorScript": "file:./index.js"
+}

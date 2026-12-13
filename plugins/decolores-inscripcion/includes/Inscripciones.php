@@ -70,7 +70,7 @@ final class Inscripciones {
 	/**
 	 * Ajustes con sus valores por defecto.
 	 *
-	 * @return array{aviso:string, datos_en_aviso:bool, dias:int, meses:int, prefijo:string, responsable:string}
+	 * @return array{aviso:string, datos_en_aviso:bool, dias:int, meses:int, prefijo:string, responsable:string, canal_formulario:bool, canal_telefono:bool, canal_whatsapp:bool, canal_correo:bool, presencial:string}
 	 */
 	public static function ajustes(): array {
 		$a = (array) get_option( self::OPCION, array() );
@@ -81,6 +81,12 @@ final class Inscripciones {
 			'meses'          => max( 1, min( 24, (int) ( $a['meses'] ?? 6 ) ) ),
 			'prefijo'        => (string) preg_replace( '/\D/', '', (string) ( $a['prefijo'] ?? '34' ) ),
 			'responsable'    => (string) ( $a['responsable'] ?? '' ),
+			// Formas de inscribirse: todas activas salvo que se quiten en los ajustes.
+			'canal_formulario' => ! isset( $a['canal_formulario'] ) || ! empty( $a['canal_formulario'] ),
+			'canal_telefono'   => ! isset( $a['canal_telefono'] ) || ! empty( $a['canal_telefono'] ),
+			'canal_whatsapp'   => ! isset( $a['canal_whatsapp'] ) || ! empty( $a['canal_whatsapp'] ),
+			'canal_correo'     => ! isset( $a['canal_correo'] ) || ! empty( $a['canal_correo'] ),
+			'presencial'       => (string) ( $a['presencial'] ?? '' ),
 		);
 	}
 
@@ -90,7 +96,7 @@ final class Inscripciones {
 	 * @return array<string,string>
 	 */
 	public static function sitio(): array {
-		$base  = array_fill_keys( array( 'diocesis', 'telefono', 'tel_href', 'email', 'whatsapp', 'contacto_nombre' ), '' );
+		$base  = array_fill_keys( array( 'diocesis', 'telefono', 'tel_href', 'email', 'whatsapp', 'contacto_nombre', 'texto_inscripcion' ), '' );
 		$datos = apply_filters( 'decolores_datos_sitio', $base ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 		$datos = array_map( 'strval', array_merge( $base, is_array( $datos ) ? $datos : array() ) );
 		if ( '' === $datos['diocesis'] ) {

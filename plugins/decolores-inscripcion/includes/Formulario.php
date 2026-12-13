@@ -21,13 +21,49 @@ final class Formulario {
 
 	public function registrar(): void {
 		add_shortcode( 'decolores_inscripcion', array( $this, 'pintar' ) );
+		add_shortcode( 'decolores_inscripcion_contacto', array( $this, 'contacto' ) );
 		add_action( 'init', array( $this, 'bloque' ) );
+		// En la página de cada Cursillo abierto a inscripción, el formulario sustituye al apartado «Inscripción»
+		// de De Colores · Actividades.
+		add_filter( 'decolores_inscripcion_evento', array( $this, 'en_evento' ), 10, 2 ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 		add_action( 'template_redirect', array( $this, 'recibir' ) );
 		add_action( 'wp_enqueue_scripts', array( $this, 'recursos' ) );
 	}
 
 	public function bloque(): void {
 		register_block_type( DECOLORES_INSCRIPCION_DIR . 'blocks/inscripcion', array( 'render_callback' => fn() => $this->pintar() ) );
+		register_block_type( DECOLORES_INSCRIPCION_DIR . 'blocks/inscripcion-contacto', array( 'render_callback' => fn() => $this->contacto() ) );
+	}
+
+	/**
+	 * Inscripción en la página de un evento: solo si es un Cursillo de la diócesis que aún no ha empezado.
+	 */
+	public function en_evento( string $html, int $evento ): string {
+		$cursillo = Inscripciones::original( $evento );
+		if ( ! Inscripciones::es_cursillo_abierto( $cursillo ) ) {
+			return $html;
+		}
+		return '<div id="inscripcion" class="di-en-evento">' . $this->pintar( array( 'fijo' => $cursillo ) ) . '</div>';
+	}
+
+	/**
+	 * Recuadro corto para otras páginas (por ejemplo, la portada): texto de inscripción, botón al formulario y
+	 * las demás formas de contactar. Bloque «Inscripción: cómo contactar» o [decolores_inscripcion_contacto].
+	 */
+	public function contacto(): string {
+		wp_enqueue_style( 'decolores-inscripcion' );
+		$a     = Inscripciones::ajustes();
+		$s     = Inscripciones::sitio();
+		$html  = '<div class="di-contacto">';
+		$texto = '' !== $s['texto_inscripcion'] ? $s['texto_inscripcion'] : __( 'Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado.', 'decolores' );
+		$html .= '<p class="di-contacto__texto">' . esc_html( $texto ) . '</p>';
+		$pagina = Pagina::id();
+		if ( $a['canal_formulario'] && $pagina && 'publish' === get_post_status( $pagina ) ) {
+			$destino = function_exists( 'pll_get_post' ) && function_exists( 'pll_current_language' ) ? (int) pll_get_post( $pagina, (string) pll_current_language() ) : 0;
+			$html   .= '<a class="di-canal is-principal" href="' . esc_url( (string) get_permalink( $destino ? $destino : $pagina ) ) . '">' . esc_html__( 'Inscríbete en línea', 'decolores' ) . '</a>';
+		}
+		$html .= Canales::html( Canales::lista() ) . '</div>';
+		return $html;
 	}
 
 	public function recursos(): void {
@@ -177,10 +213,16 @@ final class Formulario {
 		);
 	}
 
-	public function pintar(): string {
+	/**
+	 * @param array<string,mixed>|string $opciones fijo: id del Cursillo ya elegido (página del evento).
+	 */
+	public function pintar( $opciones = array() ): string {
 		wp_enqueue_style( 'decolores-inscripcion' );
 		wp_enqueue_script( 'decolores-telefono' );
-		$elegido = isset( $_GET['cursillo'] ) ? Inscripciones::original( absint( $_GET['cursillo'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$fijo    = is_array( $opciones ) ? (int) ( $opciones['fijo'] ?? 0 ) : 0;
+		$elegido = $fijo ? $fijo : ( isset( $_GET['cursillo'] ) ? Inscripciones::original( absint( $_GET['cursillo'] ) ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$ajustes = Inscripciones::ajustes();
+		$pagina  = Pagina::id();
 		$datos   = array(
 			'cursillos'     => array_map(
 				static fn( \WP_Post $c ): array => array(
@@ -199,7 +241,14 @@ final class Formulario {
 			'politica'      => function_exists( 'get_privacy_policy_url' ) ? (string) get_privacy_policy_url() : '',
 			'sitio'         => Inscripciones::sitio(),
 			'maximo'        => Reglas::MAX_COMENTARIO,
+			'fijo'          => $fijo ? array( 'id' => $fijo, 'nombre' => Inscripciones::nombre_cursillo( $fijo ) ) : null,
+			'formulario'    => $ajustes['canal_formulario'],
+			'canales'       => Canales::html( Canales::lista( $fijo ? Inscripciones::nombre_cursillo( $fijo ) : '' ) ),
+			'otra_fecha'    => $fijo && $pagina && 'publish' === get_post_status( $pagina ) ? (string) get_permalink( $pagina ) : '',
 		);
+		if ( $fijo && '' !== ( $this->resultado['valores']['cursillo'] ?? '' ) && (int) $this->resultado['valores']['cursillo'] !== $fijo ) {
+			$datos['error'] = '';
+		}
 		$archivo = locate_template( 'decolores/inscripcion.php' );
 		$archivo = $archivo ? $archivo : DECOLORES_INSCRIPCION_DIR . 'templates/inscripcion.php';
 		ob_start();

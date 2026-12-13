@@ -64,7 +64,7 @@ final class Correo {
 			/* translators: %s: «por teléfono», «por WhatsApp» o «por correo» */
 			sprintf( __( 'En los próximos días nos pondremos en contacto contigo %s para resolver tus dudas y confirmar tu plaza.', 'decolores' ), $como[ $contacto ] ?? $como['llamada'] ),
 		);
-		if ( '' !== $sitio['telefono'] ) {
+		if ( '' !== $sitio['telefono'] && Inscripciones::ajustes()['canal_telefono'] ) {
 			$lineas[] = '';
 			/* translators: %s: teléfono */
 			$lineas[] = sprintf( __( 'Si prefieres adelantarte, puedes llamarnos al %s.', 'decolores' ), $sitio['telefono'] );

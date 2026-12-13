@@ -93,8 +93,14 @@ $ico = static function ( string $nombre ): string {
 				</section>
 			<?php endif; ?>
 
-			<?php if ( ! $datos['cancelado'] && ( $c['texto'] || $c['tel_href'] || $c['whatsapp'] || $datos['web'] ) ) : ?>
-				<section class="de-seccion de-inscripcion">
+			<?php
+			// Otro plugin (De Colores · Inscripción) puede poner aquí su propia inscripción para este evento.
+			$dc_inscripcion = $datos['cancelado'] ? '' : (string) apply_filters( 'decolores_inscripcion_evento', '', (int) $datos['id'], $datos ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+			?>
+			<?php if ( '' !== $dc_inscripcion ) : ?>
+				<?php echo $dc_inscripcion; // phpcs:ignore WordPress.Security.EscapeOutput -- HTML escapado por quien lo genera. ?>
+			<?php elseif ( ! $datos['cancelado'] && ( $c['texto'] || $c['tel_href'] || $c['whatsapp'] || $datos['web'] ) ) : ?>
+				<section class="de-seccion de-inscripcion" id="inscripcion">
 					<h2 class="de-seccion__titulo"><?php echo esc_html( $datos['es_cursillo'] ? __( 'Inscripción', 'decolores' ) : __( 'Más información', 'decolores' ) ); ?></h2>
 					<?php if ( $c['texto'] ) : ?>
 						<p><?php echo esc_html( $c['texto'] ); ?></p>

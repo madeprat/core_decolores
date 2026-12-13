@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.15.1
+Stable tag: 0.16.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.t
 De Colores · Actividades, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 
 == Changelog ==
+
+= 0.16.0 · 13/12/2026 =
+* La página de cada evento admite la inscripción de otro plugin (filtro `decolores_inscripcion_evento`), y el apartado de inscripción lleva el ancla `#inscripcion`.
 
 = 0.15.1 · 13/12/2026 =
 * Se retira «El mundo está de Cursillo», que pasa a su propio plugin. Mismo funcionamiento que la 0.14.1.

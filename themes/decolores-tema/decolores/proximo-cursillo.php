@@ -1,8 +1,8 @@
 <?php
 /**
  * «Próximo Cursillo» en el tema De Colores: la tarjeta del plugin De Colores · Actividades con sus dos
- * acciones dentro, «Quiero inscribirme» (a la página «Inscripción» con el Cursillo elegido o, si no hay, al
- * recuadro de inscripción de la portada) y «Toda la información».
+ * acciones dentro, «Quiero inscribirme» (a la inscripción de la página del Cursillo o, sin el plugin de
+ * inscripción, al recuadro de inscripción de la portada) y «Toda la información».
  *
  * @package DeColores\Tema
  * @var array<string,mixed> $datos
@@ -10,11 +10,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// La página «Inscripción» con este Cursillo ya elegido; sin ella, el recuadro de inscripción de la portada.
-$dc_pagina      = \DeColores\Tema\pagina_inscripcion();
+// Con De Colores · Inscripción, la inscripción está en la página del propio Cursillo; sin él, el recuadro de
+// inscripción de la portada.
 $dc_portada     = function_exists( 'pll_home_url' ) ? (string) pll_home_url() : home_url( '/' );
-$dc_inscripcion = '' !== $dc_pagina
-	? add_query_arg( 'cursillo', (int) ( $datos['id'] ?? 0 ), $dc_pagina ) . '#decolores-inscripcion'
+$dc_inscripcion = class_exists( '\\DeColores\\Inscripcion\\Formulario' )
+	? (string) $datos['enlace'] . '#inscripcion'
 	: ( is_front_page() ? '#inscripcion' : untrailingslashit( $dc_portada ) . '/#inscripcion' );
 ?>
 <section class="decolores-proximo<?php echo empty( $datos['imagen'] ) ? '' : ' tiene-imagen'; ?>" style="<?php echo esc_attr( $datos['estilo'] ); ?>">

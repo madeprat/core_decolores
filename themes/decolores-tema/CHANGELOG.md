@@ -1,5 +1,11 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.19.0 · 13/12/2026
+
+- «Quiero inscribirme», en la tarjeta del próximo Cursillo, lleva a la inscripción de la página de ese Cursillo (con De Colores · Inscripción 0.2.0).
+- El recuadro «Inscripción» de Precursillo usa el bloque «Inscripción: cómo contactar» del plugin: salen las formas de contacto que la diócesis ha elegido (teléfono, WhatsApp, correo, en persona) y el botón «Inscríbete en línea». Se aplica al volver a poner el diseño con el asistente. Sin el plugin, queda como antes.
+- En el ordenador, los botones de teléfono dicen al pasar el ratón que copian el número.
+
 ## 0.18.0 · 13/12/2026
 
 - **Inscripción** (con el plugin De Colores · Inscripción): el asistente tiene la casilla «Crear la página «Inscripción»…» y la crea en todos los idiomas. «Quiero inscribirme», en la tarjeta del próximo Cursillo, lleva a esa página con el Cursillo ya elegido; el recuadro «Inscripción» de Precursillo lleva el botón «Inscríbete aquí» (y el de llamar pasa a contorno); el pie la enlaza en «Descubre». Sin el plugin, todo sigue como antes.
