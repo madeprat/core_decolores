@@ -88,14 +88,24 @@ $dc_tarjeta = static function ( string $foto, string $titulo, string $texto, str
 <h3 class="wp-block-heading"><?php esc_html_e( 'Inscripción', 'decolores' ); ?></h3>
 <!-- /wp:heading -->
 
+<?php $dc_insc = \DeColores\Tema\pagina_inscripcion(); ?>
 <!-- wp:paragraph -->
 <p><?php echo esc_html( '' !== $dc_datos['texto_inscripcion'] ? $dc_datos['texto_inscripcion'] : __( 'Para inscribirte o resolver cualquier duda, ponte en contacto con el Secretariado.', 'decolores' ) ); ?></p>
 <!-- /wp:paragraph -->
-<?php if ( '' !== $dc_datos['telefono'] ) : ?>
+<?php if ( '' !== $dc_insc ) : ?>
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button {"className":"dc-boton-dorado"} -->
-<div class="wp-block-button dc-boton-dorado"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $dc_datos['tel_href'] ); ?>"><?php echo esc_html( trim( ( '' !== $dc_datos['contacto_nombre'] ? sprintf( /* translators: %s: persona de contacto */ __( 'Llamar a %s', 'decolores' ), $dc_datos['contacto_nombre'] ) . ' · ' : '' ) . $dc_datos['telefono'] ) ); ?></a></div>
+<div class="wp-block-button dc-boton-dorado"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $dc_insc ); ?>"><?php esc_html_e( 'Inscríbete aquí', 'decolores' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->
+<?php endif; ?>
+<?php if ( '' !== $dc_datos['telefono'] ) : ?>
+
+<!-- wp:buttons -->
+<?php $dc_clase_tel = '' !== $dc_insc ? 'is-style-outline dc-boton-claro' : 'dc-boton-dorado'; ?>
+<div class="wp-block-buttons"><!-- wp:button {"className":"<?php echo esc_attr( $dc_clase_tel ); ?>"} -->
+<div class="wp-block-button <?php echo esc_attr( $dc_clase_tel ); ?>"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $dc_datos['tel_href'] ); ?>"><?php echo esc_html( trim( ( '' !== $dc_datos['contacto_nombre'] ? sprintf( /* translators: %s: persona de contacto */ __( 'Llamar a %s', 'decolores' ), $dc_datos['contacto_nombre'] ) . ' · ' : '' ) . $dc_datos['telefono'] ) ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
 <?php endif; ?>

@@ -3,7 +3,7 @@ Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.17.1
+Stable tag: 0.18.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,9 @@ De Colores, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 Montserrat (c) The Montserrat Project Authors y Libre Baskerville (c) Impallari Type, con licencia SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt). Imágenes de assets/imagenes: del Secretariado de Cursillos de Cristiandad de Valencia, GPL-2.0-or-later como el resto del tema.
 
 == Changelog ==
+
+= 0.18.0 · 13/12/2026 =
+* Inscripción: el asistente crea la página «Inscripción»; «Quiero inscribirme» lleva a ella con el Cursillo elegido; botón «Inscríbete aquí» en el recuadro de inscripción; enlace en el pie. «Cursillos en otras diócesis» encuentra o crea su página. En el ordenador, los botones de teléfono copian el número.
 
 = 0.17.1 · 13/12/2026 =
 * «Toda la información» ya no se queda en blanco al pasar el ratón.

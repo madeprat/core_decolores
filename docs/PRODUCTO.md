@@ -72,7 +72,7 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios y mural | E3 (D-21): construido |
 | **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): construido |
 | **Redes** | Publicación en Facebook e Instagram y canal de WhatsApp | E4 |
-| **Inscripción** | Preinscripción (RSVP de Event Tickets); pago solo si lo decide el Secretariado | E5 |
+| **`decolores-inscripcion`** (propio) | Inscripción «te llamamos» a los Cursillos, seguimiento hasta confirmar la plaza y borrado automático; pago solo si lo decide el Secretariado | E5 (D-22): construido |
 | **Asistente** | Bot de ayuda que responde con el contenido de la web | E6 |
 | **Zona de dirigentes** | Área privada con la Escuela; LearnPress u otro plugin si hace falta | Más adelante (D-15) |
 
@@ -95,6 +95,8 @@ En `decolores-actividades`:
 
 En `decolores-tema`: portada de una página con su asistente (portada, «Leer más», menú con el botón «Palancas» y banderas, idiomas), franja de novedades bajo el menú, noticia destacada en la bienvenida, pie único con contacto y enlaces, y diseño común de páginas interiores y noticias.
 
+En `decolores-inscripcion`: formulario corto para inscribirse (o pedir información sin fecha), avisos al Secretariado, seguimiento de cada persona hasta confirmar su plaza, descarga para la Intendencia y borrado automático de los datos.
+
 En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo de los Cursillos, palancas al momento para los de la diócesis, mural, próximos Cursillos, y cartas de palanca anónimas por número de participante.
 
 ## 7. Origen de las ideas
@@ -107,7 +109,7 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | Tema de bloques como primer producto | Se adelantó la agenda (E1) porque era donde estaba el valor y el trabajo; el tema llega en la E2 |
 | Core (identidad, asistente de configuración) | Sin plugin aparte por ahora: la configuración vive en los ajustes de cada plugin y del tema |
 | Agenda | Hecha: The Events Calendar y `decolores-actividades` |
-| Cursillos (ficha pública y contacto) | Hecha; la inscripción es la E5 |
+| Cursillos (ficha pública y contacto) | Hecha, con la inscripción de la E5 |
 | Comunicación (plantillas para convocatorias) | Kit para redes, hecho; publicación en redes en la E4 |
 | Intendencia (oración y palancas) | E3 · Palancas |
 | Escuela | Zona privada de dirigentes, más adelante |
@@ -144,7 +146,7 @@ En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo d
 | E2 · Tema | La web completa con el mapa del sitio, en tres idiomas, sin OceanWP ni Elementor | Hecha en la réplica |
 | E3 · Palancas | «El mundo está de Cursillo» y cartas de palanca anónimas | Construida; validación en la réplica |
 | E4 · Redes | Publicación en Facebook e Instagram y canal de WhatsApp | Pendiente |
-| E5 · Inscripción | Preinscripción a los Cursillos | Pendiente |
+| E5 · Inscripción | Inscripción a los Cursillos con seguimiento | Construida, sin instalar |
 | E6 · Asistente | Bot de ayuda sobre el contenido de la web | Pendiente |
 | Más adelante | Zona de dirigentes y Escuela | — |
 

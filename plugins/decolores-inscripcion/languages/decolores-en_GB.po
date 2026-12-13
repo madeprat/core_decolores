@@ -1,0 +1,601 @@
+msgid ""
+msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: blocks/inscripcion/block.json
+msgctxt "block title"
+msgid "Inscripción a un Cursillo"
+msgstr "Sign up for a Cursillo"
+
+#: blocks/inscripcion/block.json
+msgctxt "block description"
+msgid "Formulario corto para inscribirse en un Cursillo de la diócesis: el Secretariado llama a la persona. Con la información de protección de datos y su consentimiento."
+msgstr "Short form to sign up for a Cursillo of the diocese: the Secretariat calls the person. With the data protection information and their consent."
+
+#: includes/Correo.php:23
+msgid "Nueva inscripción: %s"
+msgstr "New sign-up: %s"
+
+#: includes/Correo.php:26
+msgid "Alguien se ha inscrito en: %s."
+msgstr "Someone has signed up for: %s."
+
+#: includes/Correo.php:30
+msgid "Nombre:"
+msgstr "Name:"
+
+#: includes/Correo.php:31
+msgid "Teléfono:"
+msgstr "Phone:"
+
+#: includes/Correo.php:34
+msgid "Cuanto antes se le llame, mejor. Sus datos y los botones para llamar o escribir por WhatsApp están en:"
+msgstr "The sooner they are called, the better. Their details and the buttons to call or message on WhatsApp are at:"
+
+#: includes/Correo.php:51
+msgid "por teléfono"
+msgstr "by phone"
+
+#: includes/Correo.php:52
+msgid "por WhatsApp"
+msgstr "on WhatsApp"
+
+#: includes/Correo.php:53
+msgid "por correo"
+msgstr "by email"
+
+#: includes/Correo.php:58
+msgid "Hola, %s:"
+msgstr "Hello %s,"
+
+#: includes/Correo.php:62
+msgid "Hemos recibido tu inscripción para el %s. ¡Gracias!"
+msgstr "We have received your sign-up for %s. Thank you!"
+
+#: includes/Correo.php:63
+msgid "Hemos recibido tu petición de información sobre los próximos Cursillos. ¡Gracias!"
+msgstr "We have received your request for information about the upcoming Cursillos. Thank you!"
+
+#: includes/Correo.php:65
+msgid "En los próximos días nos pondremos en contacto contigo %s para resolver tus dudas y confirmar tu plaza."
+msgstr "In the next few days we will contact you %s to answer your questions and confirm your place."
+
+#: includes/Correo.php:70
+msgid "Si prefieres adelantarte, puedes llamarnos al %s."
+msgstr "If you would rather not wait, you can call us on %s."
+
+#: includes/Correo.php:73
+msgid "Si no has sido tú o quieres que borremos tus datos, responde a este correo."
+msgstr "If this was not you or you want us to delete your details, reply to this email."
+
+#: includes/Correo.php:76
+msgid "De Colores"
+msgstr "De Colores"
+
+#: includes/Correo.php:84
+msgid "Tu inscripción en los Cursillos de %s"
+msgstr "Your sign-up for the Cursillos of %s"
+
+#: includes/Formulario.php:74
+msgid "No se ha podido guardar la inscripción. Vuelve a intentarlo dentro de un rato o llámanos."
+msgstr "The sign-up could not be saved. Try again in a while or call us."
+
+#: includes/Formulario.php:87
+msgid "No se ha podido enviar. Recarga la página y vuelve a intentarlo."
+msgstr "It could not be sent. Reload the page and try again."
+
+#: includes/Formulario.php:91
+msgid "Ese Cursillo ya no admite inscripciones. Elige otra fecha o «Todavía no sé la fecha»."
+msgstr "That Cursillo no longer accepts sign-ups. Choose another date or “I don’t know the date yet”."
+
+#: includes/Formulario.php:95
+msgid "Escribe tu nombre."
+msgstr "Write your name."
+
+#: includes/Formulario.php:99
+msgid "Escribe un teléfono válido, con al menos 9 cifras."
+msgstr "Write a valid phone number, with at least 9 digits."
+
+#: includes/Formulario.php:103
+msgid "El correo no parece correcto. Puedes dejarlo vacío."
+msgstr "The email does not look right. You can leave it empty."
+
+#: includes/Formulario.php:107
+msgid "Si prefieres que te escribamos por correo, déjanos tu correo."
+msgstr "If you would like us to email you, leave us your email."
+
+#: includes/Formulario.php:112
+msgid "El comentario es demasiado largo (como mucho %d caracteres)."
+msgstr "The comment is too long (at most %d characters)."
+
+#: includes/Formulario.php:115
+msgid "Para poder llamarte necesitamos tu consentimiento: marca la casilla de protección de datos."
+msgstr "To be able to call you we need your consent: tick the data protection box."
+
+#: includes/Formulario.php:118
+msgid "Se han enviado muchas inscripciones desde esta conexión. Espera una hora o llámanos."
+msgstr "Too many sign-ups have been sent from this connection. Wait an hour or call us."
+
+#: includes/Formulario.php:155
+msgid "Llamada"
+msgstr "Call"
+
+#: includes/Formulario.php:156
+#: includes/Panel.php:278
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: includes/Formulario.php:157
+#: includes/Panel.php:133
+#: includes/Privacidad.php:135
+msgid "Correo"
+msgstr "Email"
+
+#: includes/Formulario.php:160
+msgid "Por la mañana"
+msgstr "In the morning"
+
+#: includes/Formulario.php:161
+msgid "Por la tarde"
+msgstr "In the afternoon"
+
+#: includes/Formulario.php:162
+msgid "Me da igual"
+msgstr "Any time"
+
+#: includes/Formulario.php:165
+msgid "Me ha invitado alguien que ya hizo el Cursillo"
+msgstr "Someone who has done the Cursillo invited me"
+
+#: includes/Formulario.php:166
+msgid "En mi parroquia"
+msgstr "At my parish"
+
+#: includes/Formulario.php:167
+msgid "En redes sociales o WhatsApp"
+msgstr "On social media or WhatsApp"
+
+#: includes/Formulario.php:168
+msgid "Buscando en internet"
+msgstr "Searching online"
+
+#: includes/Formulario.php:169
+msgid "De otra forma"
+msgstr "Another way"
+
+#: includes/Formulario.php:172
+msgid "Nueva"
+msgstr "New"
+
+#: includes/Formulario.php:173
+msgid "Contactada"
+msgstr "Contacted"
+
+#: includes/Formulario.php:174
+msgid "Plaza confirmada"
+msgstr "Place confirmed"
+
+#: includes/Formulario.php:175
+msgid "No sigue"
+msgstr "Not going ahead"
+
+#: includes/Inscripciones.php:45
+#: includes/Panel.php:34
+#: includes/Panel.php:34
+msgid "Inscripciones"
+msgstr "Sign-ups"
+
+#: includes/Inscripciones.php:184
+#: includes/Panel.php:238
+msgid "Sin fecha elegida"
+msgstr "No date chosen"
+
+#: includes/Pagina.php:87
+msgid "Página «Inscripción» (%s): formulario añadido."
+msgstr "“Sign up” page (%s): form added."
+
+#: includes/Pagina.php:87
+msgid "Página «Inscripción» (%s): ya tenía el formulario."
+msgstr "“Sign up” page (%s): it already had the form."
+
+#: includes/Pagina.php:100
+msgid "No se ha podido crear la página «Inscripción» (%1$s): %2$s"
+msgstr "The “Sign up” page (%1$s) could not be created: %2$s"
+
+#: includes/Pagina.php:106
+msgid "Página «Inscripción» (%s) creada."
+msgstr "“Sign up” page (%s) created."
+
+#: includes/Pagina.php:126
+msgid "Página «Inscripción»"
+msgstr "“Sign up” page"
+
+#: includes/Pagina.php:129
+msgid "Ver la página"
+msgstr "View the page"
+
+#: includes/Pagina.php:130
+msgid "Editarla"
+msgstr "Edit it"
+
+#: includes/Pagina.php:134
+msgid "A la página le falta el formulario. Se añade al final, sin tocar lo demás, en todos los idiomas."
+msgstr "The page is missing the form. It is added at the end, leaving everything else untouched, in every language."
+
+#: includes/Pagina.php:134
+msgid "Crea la página «Inscripción» con el formulario, en todos los idiomas. Con el tema De Colores, los botones «Quiero inscribirme» llevan a ella."
+msgstr "Create the “Sign up” page with the form, in every language. With the De Colores theme, the “I want to sign up” buttons lead to it."
+
+#: includes/Pagina.php:138
+msgid "Añadir el formulario"
+msgstr "Add the form"
+
+#: includes/Pagina.php:138
+msgid "Crear la página"
+msgstr "Create the page"
+
+#: includes/Pagina.php:166
+#: includes/Pagina.php:175
+msgid "sin idiomas"
+msgstr "no languages"
+
+#: includes/Pagina.php:182
+msgid "Inscripción"
+msgstr "Sign up"
+
+#: includes/Panel.php:43
+#: includes/Panel.php:204
+#: includes/Privacidad.php:82
+#: includes/Privacidad.php:94
+#: includes/Privacidad.php:129
+msgid "Inscripciones a los Cursillos"
+msgstr "Cursillo sign-ups"
+
+#: includes/Panel.php:49
+msgid "%d inscripción nueva sin atender. Cuanto antes se llame, mejor."
+msgid_plural "%d inscripciones nuevas sin atender. Cuanto antes se llame, mejor."
+msgstr[0] "%d new sign-up waiting. The sooner the call, the better."
+msgstr[1] "%d new sign-ups waiting. The sooner the call, the better."
+
+#: includes/Panel.php:50
+msgid "No hay inscripciones nuevas sin atender."
+msgstr "There are no new sign-ups waiting."
+
+#: includes/Panel.php:52
+msgid "Ver las inscripciones"
+msgstr "See the sign-ups"
+
+#: includes/Panel.php:63
+#: includes/Panel.php:170
+msgid "No tienes permiso para hacer esto."
+msgstr "You do not have permission to do this."
+
+#: includes/Panel.php:133
+#: includes/Panel.php:257
+#: includes/Privacidad.php:132
+msgid "Cursillo"
+msgstr "Cursillo"
+
+#: includes/Panel.php:133
+#: includes/Privacidad.php:133
+#: templates/inscripcion.php:62
+msgid "Nombre"
+msgstr "Name"
+
+#: includes/Panel.php:133
+#: includes/Privacidad.php:134
+#: templates/inscripcion.php:66
+msgid "Teléfono"
+msgstr "Phone"
+
+#: includes/Panel.php:133
+#: includes/Panel.php:259
+#: includes/Panel.php:294
+msgid "Estado"
+msgstr "Status"
+
+#: includes/Panel.php:133
+#: includes/Panel.php:258
+#: includes/Privacidad.php:136
+msgid "Comentario"
+msgstr "Comment"
+
+#: includes/Panel.php:133
+#: includes/Privacidad.php:137
+msgid "Fecha"
+msgstr "Date"
+
+#: includes/Panel.php:198
+msgid "Estado guardado."
+msgstr "Status saved."
+
+#: includes/Panel.php:199
+msgid "Inscripción borrada."
+msgstr "Sign-up deleted."
+
+#: includes/Panel.php:200
+msgid "Ajustes guardados."
+msgstr "Settings saved."
+
+#: includes/Panel.php:215
+msgid "Cada persona que se inscribe espera una llamada. Llama o escribe por el medio que prefiere, cambia el estado a «Contactada» y, cuando reserve su plaza, a «Plaza confirmada». Los datos se borran solos al terminar el plazo."
+msgstr "Everyone who signs up is waiting for a call. Call or write the way they prefer, change the status to “Contacted” and, when they book their place, to “Place confirmed”. The details are deleted automatically when the period ends."
+
+#: includes/Panel.php:232
+msgid "Cursillo:"
+msgstr "Cursillo:"
+
+#: includes/Panel.php:234
+msgid "Todos"
+msgstr "All"
+
+#: includes/Panel.php:240
+msgid "Ver"
+msgstr "View"
+
+#: includes/Panel.php:250
+msgid "Todavía no hay inscripciones."
+msgstr "There are no sign-ups yet."
+
+#: includes/Panel.php:254
+msgid "Recibida"
+msgstr "Received"
+
+#: includes/Panel.php:255
+msgid "Persona"
+msgstr "Person"
+
+#: includes/Panel.php:256
+msgid "Prefiere"
+msgstr "Prefers"
+
+#: includes/Panel.php:273
+msgid "hace %s"
+msgstr "%s ago"
+
+#: includes/Panel.php:299
+msgid "Guardar"
+msgstr "Save"
+
+#: includes/Panel.php:303
+msgid "¿Borrar esta inscripción? No se puede deshacer."
+msgstr "Delete this sign-up? This cannot be undone."
+
+#: includes/Panel.php:305
+msgid "Borrar"
+msgstr "Delete"
+
+#: includes/Panel.php:315
+msgid "Solo las de plaza confirmada"
+msgstr "Only confirmed places"
+
+#: includes/Panel.php:316
+msgid "Descargar para la Intendencia (CSV)"
+msgstr "Download for the Intendencia (CSV)"
+
+#: includes/Panel.php:321
+msgid "Cómo nos han conocido"
+msgstr "How they heard about us"
+
+#: includes/Panel.php:331
+msgid "Ajustes"
+msgstr "Settings"
+
+#: includes/Panel.php:336
+msgid "Correo de aviso"
+msgstr "Notification email"
+
+#: includes/Panel.php:339
+msgid "Adónde llega el aviso de cada inscripción. Vacío: el correo de contacto de Eventos → De Colores."
+msgstr "Where the notification of each sign-up goes. Empty: the contact email in Events → De Colores."
+
+#: includes/Panel.php:340
+msgid "Poner el nombre y el teléfono en el aviso"
+msgstr "Include the name and phone number in the notification"
+
+#: includes/Panel.php:341
+msgid "Sin marcar, el aviso solo lleva el enlace a esta pantalla. Si se marca, borrad los avisos del buzón cuando estén atendidos: los correos no se borran solos."
+msgstr "Unticked, the notification only carries the link to this screen. If ticked, delete the notifications from the inbox once dealt with: emails are not deleted automatically."
+
+#: includes/Panel.php:345
+msgid "Responsable de los datos"
+msgstr "Data controller"
+
+#: includes/Panel.php:348
+msgid "Quién responde de los datos ante la ley, tal como sale junto al formulario. Vacío: el Secretariado de la diócesis. Si lo es el Arzobispado, escríbelo aquí y pon arriba el correo para ejercer los derechos."
+msgstr "Who is legally responsible for the data, as shown next to the form. Empty: the diocesan Secretariat. If it is the Archdiocese, write it here and enter above the email for exercising rights."
+
+#: includes/Panel.php:352
+msgid "Borrado"
+msgstr "Deletion"
+
+#: includes/Panel.php:357
+msgid "%1$s días después del Cursillo; %2$s meses si no eligió fecha."
+msgstr "%1$s days after the Cursillo; %2$s months if no date was chosen."
+
+#: includes/Panel.php:359
+msgid "Meses"
+msgstr "Months"
+
+#: includes/Panel.php:365
+msgid "Prefijo del país"
+msgstr "Country code"
+
+#: includes/Panel.php:368
+msgid "Para el botón de WhatsApp cuando el teléfono se escribe sin prefijo (34 en España, 502 en Guatemala)."
+msgstr "For the WhatsApp button when the number is written without a country code (34 in Spain, 502 in Guatemala)."
+
+#: includes/Panel.php:372
+msgid "Guardar ajustes"
+msgstr "Save settings"
+
+#: includes/Privacidad.php:33
+msgid "Secretariado de Cursillos de Cristiandad · Diócesis de %s"
+msgstr "Cursillos de Cristiandad Secretariat · Diocese of %s"
+
+#: includes/Privacidad.php:45
+msgid "Responsable"
+msgstr "Controller"
+
+#: includes/Privacidad.php:46
+msgid "Para qué"
+msgstr "Purpose"
+
+#: includes/Privacidad.php:46
+msgid "Ponernos en contacto contigo y gestionar tu inscripción en el Cursillo. Nada más: no enviamos publicidad."
+msgstr "To contact you and manage your sign-up for the Cursillo. Nothing else: we do not send advertising."
+
+#: includes/Privacidad.php:47
+msgid "Por qué podemos"
+msgstr "Legal basis"
+
+#: includes/Privacidad.php:47
+msgid "Porque nos das tu consentimiento. Puedes retirarlo cuando quieras."
+msgstr "Your consent. You can withdraw it at any time."
+
+#: includes/Privacidad.php:48
+msgid "Quién lo ve"
+msgstr "Who sees it"
+
+#: includes/Privacidad.php:48
+msgid "Solo el Secretariado. No se cede a nadie."
+msgstr "Only the Secretariat. It is not passed on to anyone."
+
+#: includes/Privacidad.php:50
+msgid "Hasta cuándo"
+msgstr "How long"
+
+#: includes/Privacidad.php:50
+msgid "Se borra solo %1$d días después del Cursillo, o a los %2$d meses si no eliges fecha."
+msgstr "It is deleted automatically %1$d days after the Cursillo, or after %2$d months if you choose no date."
+
+#: includes/Privacidad.php:52
+msgid "Tus derechos"
+msgstr "Your rights"
+
+#: includes/Privacidad.php:52
+msgid "Ver, corregir o borrar tus datos, o retirar el consentimiento: escribe a %s."
+msgstr "To see, correct or delete your details, or withdraw consent: write to %s."
+
+#: includes/Privacidad.php:60
+msgid "He leído la información sobre protección de datos y doy mi consentimiento para que el Secretariado use estos datos para ponerse en contacto conmigo y gestionar mi inscripción."
+msgstr "I have read the data protection information and I consent to the Secretariat using these details to contact me and manage my sign-up."
+
+#: includes/Privacidad.php:69
+msgid "De Colores · Inscripción"
+msgstr "De Colores · Sign-up"
+
+#: includes/Privacidad.php:70
+msgid "Cuando alguien se inscribe en un Cursillo se guardan su nombre, su teléfono, su correo si lo escribe, cómo y cuándo prefiere que le llamemos, cómo nos ha conocido y su comentario si lo escribe. No se guarda su dirección IP. La base es su consentimiento expreso, porque la inscripción revela sus creencias religiosas."
+msgstr "When someone signs up for a Cursillo we keep their name, phone number, email if given, how and when they prefer to be called, how they heard about us and their comment if given. Their IP address is not stored. The legal basis is their explicit consent, because signing up reveals their religious beliefs."
+
+#: includes/Privacidad.php:72
+msgid "Solo los administradores de la web lo ven. Se borra solo %1$d días después del Cursillo, o a los %2$d meses si no se eligió fecha. Al recibir una inscripción se avisa al Secretariado por correo y, si la persona dio su correo, se le envía un acuse."
+msgstr "Only the website administrators see it. It is deleted automatically %1$d days after the Cursillo, or after %2$d months if no date was chosen. When a sign-up arrives the Secretariat is notified by email and, if the person gave an email, an acknowledgement is sent to them."
+
+#: templates/inscripcion.php:18
+msgid "¡Gracias! Hemos recibido tu inscripción."
+msgstr "Thank you! We have received your sign-up."
+
+#: templates/inscripcion.php:19
+msgid "En los próximos días te llamaremos para contarte cómo es el Cursillo, resolver tus dudas y confirmar tu plaza. Si nos dejaste tu correo, te hemos enviado un acuse."
+msgstr "In the next few days we will call you to tell you what the Cursillo is like, answer your questions and confirm your place. If you left your email, we have sent you an acknowledgement."
+
+#: templates/inscripcion.php:22
+msgid "Si prefieres adelantarte, llámanos al %s."
+msgstr "If you would rather not wait, call us on %s."
+
+#: templates/inscripcion.php:27
+msgid "Inscríbete en un Cursillo"
+msgstr "Sign up for a Cursillo"
+
+#: templates/inscripcion.php:28
+msgid "Déjanos tu nombre y tu teléfono y te llamamos: te contamos cómo es, resolvemos tus dudas y reservamos tu plaza. Sin compromiso."
+msgstr "Leave us your name and phone number and we will call you: we tell you what it is like, answer your questions and book your place. No commitment."
+
+#: templates/inscripcion.php:40
+msgid "Deja este campo vacío"
+msgstr "Leave this field empty"
+
+#: templates/inscripcion.php:44
+msgid "¿A qué Cursillo quieres ir?"
+msgstr "Which Cursillo would you like to attend?"
+
+#: templates/inscripcion.php:54
+msgid "Todavía no sé la fecha: quiero que me informéis"
+msgstr "I don't know the date yet: please tell me more"
+
+#: templates/inscripcion.php:60
+msgid "Tus datos"
+msgstr "Your details"
+
+#: templates/inscripcion.php:70
+msgid "Correo (si quieres recibir un acuse)"
+msgstr "Email (if you would like an acknowledgement)"
+
+#: templates/inscripcion.php:76
+msgid "¿Cómo prefieres que te contactemos?"
+msgstr "How would you like us to contact you?"
+
+#: templates/inscripcion.php:85
+msgid "¿Cuándo te viene mejor?"
+msgstr "When suits you best?"
+
+#: templates/inscripcion.php:97
+msgid "Si quieres, cuéntanos algo más"
+msgstr "If you like, tell us a bit more"
+
+#: templates/inscripcion.php:99
+msgid "¿Cómo nos has conocido?"
+msgstr "How did you hear about us?"
+
+#: templates/inscripcion.php:101
+msgid "Prefiero no decirlo"
+msgstr "I'd rather not say"
+
+#: templates/inscripcion.php:108
+msgid "Tu pregunta o comentario"
+msgstr "Your question or comment"
+
+#: templates/inscripcion.php:110
+msgid "No hace falta que nos cuentes nada personal: lo hablamos por teléfono."
+msgstr "There is no need to tell us anything personal: we will talk on the phone."
+
+#: templates/inscripcion.php:115
+msgid "Protección de datos"
+msgstr "Data protection"
+
+#: templates/inscripcion.php:123
+msgid "Política de privacidad completa"
+msgstr "Full privacy policy"
+
+#: templates/inscripcion.php:134
+msgid "Enviar mi inscripción"
+msgstr "Send my sign-up"
+
+#: templates/inscripcion.php:138
+msgid "¿Prefieres hablar ya?"
+msgstr "Would you rather talk now?"
+
+#: templates/inscripcion.php:145
+msgid "Llamar a %1$s · %2$s"
+msgstr "Call %1$s · %2$s"
+
+#: templates/inscripcion.php:147
+msgid "Llamar al %s"
+msgstr "Call %s"
+
+#: templates/inscripcion.php:153
+msgid "Escribir por WhatsApp"
+msgstr "Message on WhatsApp"
+
+#: templates/inscripcion.php:156
+msgid "Te llamamos y te contamos cómo es."
+msgstr "We call you and tell you what it is like."
+
+#: templates/inscripcion.php:157
+msgid "Resolvemos tus dudas, sin compromiso."
+msgstr "We answer your questions, with no commitment."
+
+#: templates/inscripcion.php:158
+msgid "Si quieres, confirmamos tu plaza."
+msgstr "If you wish, we confirm your place."

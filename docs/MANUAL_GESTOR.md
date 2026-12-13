@@ -197,6 +197,23 @@ Las cartas van dirigidas a un **número** de participante, nunca a un nombre. So
 
 **Después:** las cartas se borran solas a los 7 días (el plazo se cambia abajo, en «Borrado»). Si ya están entregadas, se pueden borrar antes con **Borrar las cartas de…**. Si el código se ha difundido donde no debía, marca **Cambiar** y guarda: el anterior deja de valer.
 
+## Inscripciones
+
+Quien quiere hacer un Cursillo rellena un formulario corto en la página **Inscripción**: elige el Cursillo (o «todavía no sé la fecha»), deja su nombre y su teléfono y dice cómo y cuándo prefiere que le llamen. A ella llevan los botones **Quiero inscribirme** de la portada.
+
+**Una vez, para tener la página:** **Apariencia → Configurar De Colores**, casilla **Inscripción** (o **Eventos → Inscripciones**, abajo, **Crear la página**). Se crea en los tres idiomas.
+
+**Cada vez que llega una inscripción:**
+1. Llega un correo al Secretariado con el aviso, y en el menú **Eventos → Inscripciones** sale un número con las nuevas (también en el **Escritorio**).
+2. Abre **Eventos → Inscripciones**. Las nuevas salen resaltadas. Llama, escribe por WhatsApp o por correo, según lo que prefiera la persona (en el ordenador, pulsar el teléfono copia el número).
+3. Cambia el estado a **Contactada** y pulsa **Guardar**. Cuando reserve su plaza, a **Plaza confirmada**; si decide no seguir, a **No sigue**.
+
+Cuanto antes se llame, más personas acaban viniendo.
+
+**Para la Intendencia:** elige el Cursillo arriba y pulsa **Descargar para la Intendencia (CSV)** (por defecto, solo las plazas confirmadas). Se abre con Excel.
+
+**Los datos se borran solos** 30 días después del Cursillo (6 meses si no eligió fecha). Si alguien pide ver o borrar sus datos: **Herramientas → Exportar datos personales** o **Borrar datos personales**, con su correo; o **Borrar** en su fila. En **Ajustes** de esa pantalla se cambian el correo que recibe los avisos (también es el que se da para ejercer los derechos), el responsable de los datos, los plazos de borrado y el prefijo del país para WhatsApp. Marcar «Poner el nombre y el teléfono en el aviso» es más cómodo, pero entonces hay que borrar esos correos del buzón cuando estén atendidos.
+
 ## Ajustes
 
 En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto (los del botón de inscripción), el nombre del organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos y actividades.
