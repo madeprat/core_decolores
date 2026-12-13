@@ -4,7 +4,7 @@
 
 ## Fase
 
-Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E2 · Tema en curso:** decidido el tema hijo de Kadence (D-16) y Polylang (D-13); Tema De Colores **activo en la réplica** con Kadence: portada, páginas, calendario y página del Cursillo se ven bien, sin cambios en el plugin. Portada de una sola página (D-18) montada en la réplica con el tema 0.6.0; mejoras de la revisión en el tema 0.7.0 y el plugin 0.12.0.
+Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E2 · Tema: diseño terminado** en la réplica (portada de una página en tres idiomas, páginas interiores y noticias, sin OceanWP ni Elementor). Falta el contenido: revisión de textos por el Secretariado y traducción de las páginas interiores.
 
 ## Componentes
 
@@ -37,13 +37,13 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
 | Made | En la réplica: actualizar a `decolores-tema` 0.10.3 y comprobar «Publicaciones similares» en una noticia |
-| Secretariado | Revisar las traducciones al valenciano y al inglés (`languages/*.po` o en la propia web) |
+| Secretariado | Revisar el documento «Revisión de textos de la web» (https://claude.ai/artifact/TWYSM5na4CZwkgDrNkc28P): portada en tres idiomas, avisos, textos para redes y páginas interiores |
 | Made | Nombrar suplentes de cada rol |
 | Paco | Leer el diagnóstico inicial (`docs/historico/DIAGNOSTICO_INICIAL.md`) y enviar al hosting el mensaje que incluye |
 | Paco / hosting | Confirmar las copias de seguridad y hacer una recuperación de prueba en la réplica |
 | Paco | Sacar el informe de salud de la web real y compartirlo |
 | Paco | Confirmar si el Cursillo del 4 al 7 de diciembre está anulado; valorar añadir al servicio nacional los parámetros `desde`, `hasta` y diócesis |
-| Secretariado | Aprobar los textos configurables: texto para redes, texto de «Cursillos en otras diócesis» y tipos de actividad de la plantilla (hoja «Listas») |
+| Secretariado | Aprobar los tipos de actividad de la plantilla del Excel (hoja «Listas») |
 
 ## Riesgos
 
