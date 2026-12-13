@@ -1,5 +1,11 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.4.0 · 13/12/2026
+
+- Nuevo asistente en **Apariencia → Configurar De Colores**. Muestra qué páginas de las secciones existen y, con un botón, crea las que faltan (Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad) con el patrón de su sección, pone Inicio como portada si se marca, y crea el menú «Principal» con esas páginas y lo coloca en la cabecera de escritorio y de móvil.
+- No borra ni cambia nada que ya exista: una página con la misma dirección se respeta, el menú anterior se conserva y se puede usar tantas veces como se quiera.
+- Aviso en el Escritorio y en Temas mientras falte alguna página. Solo para quien puede editar el tema y publicar páginas; el formulario va protegido con nonce.
+
 ## 0.3.0 · 13/12/2026
 
 - Traducciones al valenciano (`ca`) y al inglés (`en_GB`) de los títulos y marcadores de los patrones, en `languages/`. Al insertar un patrón en una página en valenciano o en inglés, sale ya traducido si el panel está en ese idioma.

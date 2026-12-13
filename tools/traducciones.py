@@ -3,6 +3,8 @@
 
 Uso:
   tools/traducciones.py pot        <componente>   genera languages/decolores.pot con los textos del código
+                                                  y pone al día cada .po (conserva lo traducido, añade
+                                                  lo nuevo sin traducir y quita lo que ya no existe)
   tools/traducciones.py mo         <componente>   compila cada languages/*.po en su .mo
   tools/traducciones.py comprobar  [componente…]  (CI) .pot y .mo al día, sin textos sin traducir
                                                   y con los mismos %s y {marcadores} que el original
@@ -216,6 +218,12 @@ def pot(componente):
     entradas = {k: ([''] * 2 if k[2] is not None else ['']) for k in refs}
     escribir_po(ruta_pot(componente), cabecera_po(), entradas, refs)
     print(f'{ruta_pot(componente)}: {len(entradas)} textos')
+    for po in archivos_po(componente):
+        cabecera, anteriores = leer_po(po)
+        nuevas = {k: anteriores.get(k, v) for k, v in entradas.items()}
+        escribir_po(po, cabecera, nuevas, refs)
+        faltan = sum(1 for t in nuevas.values() if not any(t))
+        print(f'{po}: {len(nuevas)} textos, {faltan} sin traducir')
 
 
 def mo(componente):

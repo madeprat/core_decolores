@@ -1,9 +1,120 @@
 msgid ""
 msgstr "Project-Id-Version: decolores\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: decolores\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: functions.php:39
+#: functions.php:45
 msgid "De Colores"
 msgstr "De Colores"
+
+#: inc/Configurador.php:33
+msgid "Inicio"
+msgstr "Home"
+
+#: inc/Configurador.php:34
+#: patterns/inicio.php:57
+msgid "El Movimiento"
+msgstr "The Movement"
+
+#: inc/Configurador.php:35
+msgid "Precursillo"
+msgstr "Before the Cursillo"
+
+#: inc/Configurador.php:36
+msgid "Postcursillo"
+msgstr "After the Cursillo"
+
+#: inc/Configurador.php:37
+msgid "Actualidad"
+msgstr "News and events"
+
+#: inc/Configurador.php:47
+#: inc/Configurador.php:48
+#: inc/Configurador.php:95
+msgid "Configurar De Colores"
+msgstr "Set up De Colores"
+
+#: inc/Configurador.php:79
+msgid "El tema De Colores puede crear las páginas de las secciones y el menú principal."
+msgstr "The De Colores theme can create the section pages and the main menu."
+
+#: inc/Configurador.php:81
+#: inc/Configurador.php:135
+msgid "Configurar"
+msgstr "Set up"
+
+#: inc/Configurador.php:87
+#: inc/Configurador.php:143
+msgid "No tienes permiso para hacer esto."
+msgstr "You do not have permission to do this."
+
+#: inc/Configurador.php:103
+msgid "Crea lo que falte de la estructura de la web. Lo que ya existe no se toca: ni las páginas, ni sus textos, ni los menús. Se puede usar tantas veces como se quiera."
+msgstr "Creates whatever is missing from the site structure. Nothing that already exists is touched: not pages, their texts or menus. It can be used as many times as you like."
+
+#: inc/Configurador.php:106
+msgid "Página"
+msgstr "Page"
+
+#: inc/Configurador.php:106
+msgid "Estado"
+msgstr "Status"
+
+#: inc/Configurador.php:114
+#: inc/Configurador.php:124
+msgid "Ya existe"
+msgstr "Already exists"
+
+#: inc/Configurador.php:115
+msgid "Portada"
+msgstr "Home page"
+
+#: inc/Configurador.php:117
+#: inc/Configurador.php:124
+msgid "Falta"
+msgstr "Missing"
+
+#: inc/Configurador.php:123
+msgid "Menú «Principal»"
+msgstr "“Principal” menu"
+
+#: inc/Configurador.php:132
+msgid "Crear las páginas que faltan, con el patrón de su sección"
+msgstr "Create the missing pages, with their section pattern"
+
+#: inc/Configurador.php:133
+msgid "Usar «Inicio» como portada de la web"
+msgstr "Use “Home” as the site home page"
+
+#: inc/Configurador.php:134
+msgid "Crear el menú «Principal» con las secciones y ponerlo en la cabecera (el menú actual se conserva en Apariencia → Menús)"
+msgstr "Create the “Principal” menu with the sections and place it in the header (the current menu is kept in Appearance → Menus)"
+
+#: inc/Configurador.php:171
+msgid "No se ha podido crear «%1$s»: %2$s"
+msgstr "Could not create “%1$s”: %2$s"
+
+#: inc/Configurador.php:176
+msgid "Página «%s» creada."
+msgstr "Page “%s” created."
+
+#: inc/Configurador.php:182
+msgid "«Inicio» es ahora la portada."
+msgstr "“Home” is now the home page."
+
+#: inc/Configurador.php:190
+msgid "No había nada que hacer."
+msgstr "There was nothing to do."
+
+#: inc/Configurador.php:213
+msgid "No se ha podido crear el menú «Principal»."
+msgstr "Could not create the “Principal” menu."
+
+#: inc/Configurador.php:217
+msgid "Menú «Principal» creado."
+msgstr "“Principal” menu created."
+
+#: inc/Configurador.php:260
+msgid "Menú «Principal» puesto en la cabecera."
+msgstr "“Principal” menu placed in the header."
 
 #: patterns/actualidad.php:18
 #: patterns/inicio.php:32
@@ -67,10 +178,6 @@ msgstr "Next Cursillo"
 #: patterns/inicio.php:47
 msgid "Próximas actividades"
 msgstr "Upcoming activities"
-
-#: patterns/inicio.php:57
-msgid "El Movimiento"
-msgstr "The Movement"
 
 #: patterns/inicio.php:60
 msgid "Una frase sobre el Movimiento"
