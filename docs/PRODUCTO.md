@@ -69,7 +69,7 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | **The Events Calendar** (gratuito) | Base de los eventos: calendario, lugares, organizadores, suscripción | Instalado en la réplica (D-10) |
 | **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.15.1 construida; 0.14.1 instalada en la réplica |
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
-| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.12.0 construida; 0.10.3 activa en la réplica con la portada en los tres idiomas |
+| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.13.0 construida (franja de novedades y noticia destacada); 0.10.3 activa en la réplica con la portada en los tres idiomas |
 | **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): instalado en la réplica, portada y páginas principales en los tres idiomas |
 | **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios y mural | E3 (D-21): v0.3.0 construida |
 | **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): v0.1.0 construida |

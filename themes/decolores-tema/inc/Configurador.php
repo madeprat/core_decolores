@@ -70,10 +70,10 @@ final class Configurador {
 	public static function menu_secciones(): array {
 		return array(
 			''              => __( 'Inicio', 'decolores' ),
-			'#actualidad'   => __( 'Actualidad', 'decolores' ),
 			'#movimiento'   => __( 'El Movimiento', 'decolores' ),
 			'#precursillo'  => __( 'Precursillo', 'decolores' ),
 			'#postcursillo' => __( 'Postcursillo', 'decolores' ),
+			'#actualidad'   => __( 'Actualidad', 'decolores' ),
 			'#contacto'     => __( 'Contacto', 'decolores' ),
 		);
 	}

@@ -78,10 +78,14 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una.
 
+**Lo que se mueve solo:** bajo el menú pasa una franja con el Cursillo en marcha, la próxima actividad y las últimas noticias; se actualiza sola al publicar. Para quitarla: **Apariencia → Personalizar → De Colores**.
+
+**Destacar una noticia:** al editar la entrada, en el panel de la derecha (**Entrada → Estado**), marca **Fijar en la parte superior del blog**. Sale en un recuadro en la bienvenida, en el idioma de la entrada. Para quitarla, desmarca la casilla. Si hay varias fijadas, sale la última.
+
 **Montarla o rehacerla:** **Apariencia → Configurar De Colores**.
 1. En **Página de inicio**, elige la página (o «Crear una página nueva») y deja marcadas «Poner en ella el diseño De Colores» y «Usarla como portada». Si la página tenía contenido, se sustituye; lo anterior se recupera desde sus **Revisiones**.
 2. En **Enlaces «Leer más»**, elige qué página abre cada enlace (por ejemplo, «Qué es un Cursillo» → *El Cursillo*). Sin página, el enlace lleva a la sección.
-3. En **Menú**, elige el menú de la cabecera: se le añaden los enlaces a las secciones que falten y se ponen en el orden de la portada (Inicio, Actualidad, El Movimiento, Precursillo, Postcursillo, Contacto), sin mover lo demás. Puedes cambiarlo arrastrando en **Apariencia → Menús**.
+3. En **Menú**, elige el menú de la cabecera: se le añaden los enlaces a las secciones que falten y se ponen en el orden de la portada (Inicio, El Movimiento, Precursillo, Postcursillo, Actualidad, Contacto), sin mover lo demás. Puedes cambiarlo arrastrando en **Apariencia → Menús**.
 4. Pulsa **Guardar y configurar**.
 
 **Cambiar textos y fotos:** una vez montada, la portada es una página más y se cambia a mano, sin ayuda técnica.

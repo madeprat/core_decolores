@@ -13,8 +13,8 @@ use function DeColores\Tema\enlace_pagina;
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"anchor":"actualidad","align":"full","className":"dc-seccion dc-crema","layout":{"type":"default"}} -->
-<div id="actualidad" class="wp-block-group alignfull dc-seccion dc-crema"><!-- wp:group {"className":"dc-contenedor","layout":{"type":"default"}} -->
+<!-- wp:group {"anchor":"actualidad","align":"full","className":"dc-seccion","layout":{"type":"default"}} -->
+<div id="actualidad" class="wp-block-group alignfull dc-seccion"><!-- wp:group {"className":"dc-contenedor","layout":{"type":"default"}} -->
 <div class="wp-block-group dc-contenedor"><!-- wp:paragraph {"className":"dc-etiqueta"} -->
 <p class="dc-etiqueta"><?php esc_html_e( 'Actualidad', 'decolores' ); ?></p>
 <!-- /wp:paragraph -->

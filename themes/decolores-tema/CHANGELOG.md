@@ -1,5 +1,11 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.13.0 · 13/12/2026
+
+- **Franja de novedades** bajo el menú, en todas las páginas: va pasando el Cursillo que esté en marcha («Ahora», con «¡Reza por quienes lo viven!»), la próxima actividad y las tres últimas noticias, en el idioma de la página. Se para al pasar el ratón; con «reducir movimiento» activado en el dispositivo no se mueve. Se renueva sola al publicar o cambiar entradas y eventos. Se puede quitar en Apariencia → Personalizar → De Colores.
+- **Noticia destacada** en la bienvenida: la última entrada marcada como «Fijar en la parte superior del blog» sale en un recuadro bajo los botones. Sin ninguna fijada, no sale nada.
+- «Actualidad» vuelve a su sitio en la portada (antes del contacto, fondo blanco) y en el menú (antes de «Contacto»): la franja y la destacada dan la sensación de web viva sin romper el hilo de la portada. El asistente reordena de nuevo los enlaces del menú.
+
 ## 0.12.0 · 13/12/2026
 
 - Portada: **«Actualidad»** (próximas actividades y últimas noticias) pasa a ir justo después del **próximo Cursillo**, antes de «El Movimiento»: muchas visitas son ya cursillistas y así la web se ve viva nada más entrar. Lleva fondo crema para separarse del próximo Cursillo; las tarjetas de actividades van en blanco sobre él, como las de noticias.

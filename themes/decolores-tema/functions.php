@@ -3,7 +3,8 @@
  * Tema hijo De Colores (padre: Kadence).
  *
  * Este archivo solo carga lo propio del tema hijo: su hoja de estilos, sus traducciones, la
- * categoría de sus patrones y el asistente que crea las páginas de las secciones y el menú. Los patrones están en patterns/ y WordPress los registra solo.
+ * categoría de sus patrones, el asistente que crea las páginas de las secciones y el menú, y la presentación
+ * de las novedades (franja bajo el menú y noticia destacada). Los patrones están en patterns/ y WordPress los registra solo.
  * Los datos y la lógica viven en los plugins; aquí no se añade nada más.
  *
  * @package DeColores\Tema
@@ -13,12 +14,14 @@ namespace DeColores\Tema;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.12.0';
+const VERSION = '0.13.0';
 
 require __DIR__ . '/inc/Configurador.php';
 require __DIR__ . '/inc/Noticias.php';
+require __DIR__ . '/inc/Novedades.php';
 
 Noticias::registrar();
+Novedades::registrar();
 
 if ( is_admin() ) {
 	( new Configurador() )->registrar();

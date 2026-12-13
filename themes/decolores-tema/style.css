@@ -5,7 +5,7 @@ Description:       Tema hijo de Kadence para las webs de los Secretariados de Cu
 Author:            Madelaine Rosalía Castro Taks
 Author URI:        https://prat-cas.com
 Template:          kadence
-Version:           0.12.0
+Version:           0.13.0
 Requires at least: 6.6
 Requires PHP:      8.2
 License:           GPL-2.0-or-later
@@ -114,11 +114,6 @@ h1, h2, h3, h4, h5, h6,
 
 .dc-crema {
 	background: var(--dc-crema);
-}
-
-/* Sobre fondo crema, las tarjetas de actividades van en blanco, como las de noticias. */
-.dc-crema .decolores-evento {
-	--de-fondo: var(--dc-blanco);
 }
 
 .dc-celeste {
@@ -777,3 +772,117 @@ body:not(.home) .single-entry .post-navigation {
 		padding: 20px 22px;
 	}
 }
+
+/* Franja de novedades bajo el menú */
+.dc-franja {
+	position: relative;
+	overflow: hidden;
+	background: var(--dc-azul, #1e3663);
+	color: var(--dc-blanco);
+	font-size: 14px;
+	line-height: 1.4;
+}
+
+.dc-franja__pista {
+	display: flex;
+	width: max-content;
+	animation: dc-franja var(--dc-franja-duracion, 30s) linear infinite;
+}
+
+.dc-franja:hover .dc-franja__pista,
+.dc-franja:focus-within .dc-franja__pista {
+	animation-play-state: paused;
+}
+
+.dc-franja__lista {
+	display: flex;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.dc-franja__item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 !important;
+	padding: 10px 28px;
+	white-space: nowrap;
+	border-right: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dc-franja__etiqueta {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: var(--dc-dorado, #c88a28);
+	color: var(--dc-blanco);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.dc-franja__item--ahora .dc-franja__etiqueta {
+	background: #e0533d;
+}
+
+.dc-franja a,
+.dc-franja a:visited {
+	color: var(--dc-blanco) !important;
+	text-decoration: none;
+}
+
+.dc-franja a:hover,
+.dc-franja a:focus {
+	text-decoration: underline;
+}
+
+@keyframes dc-franja {
+	from { transform: translateX(0); }
+	to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dc-franja { overflow-x: auto; }
+	.dc-franja__pista { animation: none; }
+	.dc-franja__lista[aria-hidden="true"] { display: none; }
+}
+
+/* Noticia destacada en la bienvenida */
+.dc-portada .dc-destacada {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	max-width: 640px;
+	margin-top: 28px;
+	padding: 12px 18px;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 14px;
+	background: rgba(255, 255, 255, 0.12);
+	backdrop-filter: blur(4px);
+	color: var(--dc-blanco) !important;
+	text-decoration: none !important;
+	transition: background 0.2s;
+}
+
+.dc-portada .dc-destacada:hover,
+.dc-portada .dc-destacada:focus {
+	background: rgba(255, 255, 255, 0.22);
+}
+
+.dc-destacada__etiqueta {
+	flex: none;
+	padding: 3px 9px;
+	border-radius: 999px;
+	background: var(--dc-dorado, #c88a28);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.dc-destacada__titulo {
+	font-weight: 600;
+	line-height: 1.35;
+}
+
