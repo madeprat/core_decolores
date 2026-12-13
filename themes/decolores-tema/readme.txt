@@ -3,7 +3,7 @@ Contributors: secretariadocursillosvalencia
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -11,15 +11,22 @@ Tema hijo de Kadence para las webs de los Secretariados de Cursillos de Cristian
 
 == Description ==
 
-Necesita el tema Kadence (gratuito, del directorio de WordPress) instalado. Añade:
+Necesita el tema Kadence (gratuito, del directorio de WordPress) y, para los datos de la diócesis y los Cursillos, el plugin De Colores · Actividades 0.11.0 o posterior.
 
-* Patrones de página para las secciones Inicio, El Movimiento, Precursillo, Postcursillo y Actualidad, en la categoría «De Colores» del editor de bloques. Usan los bloques del plugin De Colores · Actividades (Próximo Cursillo, Próximas actividades y Cursillos en otras diócesis; versión 0.9.0 o posterior).
-* Asistente en Apariencia → Configurar De Colores: asigna a cada sección una página existente o crea una nueva con su patrón, puede poner Inicio como portada y añade las secciones a un menú (nuevo o existente) de la cabecera. No borra ni cambia el contenido de nada que ya exista.
-* Una hoja de estilos mínima para esos patrones.
+* Portada de una sola página con sus secciones: bienvenida con el nombre de la diócesis, próximo Cursillo, El Movimiento, Precursillo, Postcursillo, el Trípode, actualidad y contacto. Cada sección es también un patrón suelto (categoría «De Colores» del editor).
+* Asistente en Apariencia → Configurar De Colores: pone el diseño en la página de inicio, elige a qué páginas existentes llevan los «Leer más» y añade al menú los enlaces a las secciones.
+* Colores de la paleta de Kadence (D-17, manual del OMCC) y tipografías incluidas: Montserrat y Libre Baskerville.
 
-Colores, tipografía, logotipo, cabecera, pie y menús se configuran en Apariencia → Personalizar, con las opciones de Kadence. Los datos y sus plantillas viven en los plugins: cambiar de tema no borra nada.
+Colores, logotipo, cabecera (fija o no), pie y menús se configuran en Apariencia → Personalizar, con las opciones de Kadence.
+
+== Copyright ==
+
+Montserrat (c) The Montserrat Project Authors y Libre Baskerville (c) Impallari Type, con licencia SIL Open Font License 1.1 (assets/fuentes/OFL-*.txt). Imágenes de assets/imagenes: del Secretariado de Cursillos de Cristiandad de Valencia, GPL-2.0-or-later como el resto del tema.
 
 == Changelog ==
+
+= 0.6.0 · 13/12/2026 =
+* Portada de una sola página con el diseño De Colores, tipografías incluidas y asistente renovado.
 
 = 0.5.0 · 13/12/2026 =
 * El asistente permite usar páginas y menús que ya existen.

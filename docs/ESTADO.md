@@ -4,14 +4,14 @@
 
 ## Fase
 
-Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E2 · Tema en curso:** decidido el tema hijo de Kadence (D-16) y Polylang (D-13); Tema De Colores **activo en la réplica** con Kadence: portada, páginas, calendario y página del Cursillo se ven bien, sin cambios en el plugin. Construidos después: bloque «Próximas actividades» (plugin 0.9.0, tema 0.2.0), traducciones al valenciano e inglés (plugin 0.10.0, tema 0.3.0) y asistente de configuración del tema (0.4.0).
+Construcción. **E1 construida** (Cursillos, programación desde Excel, compartir y kit para redes, otras diócesis) en `decolores-actividades` 0.8.0, instalada en la réplica (Cursillos y actividades ya aparecen en el calendario). **E2 · Tema en curso:** decidido el tema hijo de Kadence (D-16) y Polylang (D-13); Tema De Colores **activo en la réplica** con Kadence: portada, páginas, calendario y página del Cursillo se ven bien, sin cambios en el plugin. Portada de una sola página (D-18) con el diseño de la maqueta aprobada: tema 0.6.0 y plugin 0.11.0, pendientes de instalar en la réplica.
 
 ## Componentes
 
 | Componente | Última versión | Pruebas (`/wp3`) | Producción |
 |---|---|---|---|
-| `decolores-actividades` | 0.10.2 (`versiones/decolores-actividades.zip`) | 0.8.0 instalada; pendiente la 0.10.2 | — |
-| `decolores-tema` | 0.5.0 (`versiones/decolores-tema.zip`) | Activo con la 0.4.0; pendiente la 0.5.0 | — |
+| `decolores-actividades` | 0.11.0 (`versiones/decolores-actividades.zip`) | 0.8.0 instalada; pendiente la 0.11.0 | — |
+| `decolores-tema` | 0.6.0 (`versiones/decolores-tema.zip`) | Activo con la 0.5.0; pendiente la 0.6.0 | — |
 
 ## Entregas
 
@@ -36,7 +36,7 @@ Construcción. **E1 construida** (Cursillos, programación desde Excel, comparti
 | Made | En la réplica: crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg`; rellenar WhatsApp y correo de contacto en los ajustes |
 | Made | Llevar a la papelera de la réplica las páginas «Pago de entradas» y «Pedido completado» |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback»; si falla, pedir al hosting el cron de `wp-cron.php` |
-| Made | En la réplica: actualizar a `decolores-actividades` 0.10.2 y `decolores-tema` 0.5.0; importar la paleta de D-17 en el Personalizador y poner principal `#1E3663` y acento `#C88A28` en los ajustes del plugin; **Apariencia → Configurar De Colores**: asignar páginas existentes a las secciones (p. ej. Presentación → El Movimiento, Entradas → Actualidad) y añadir las secciones al «Menú Principal» |
+| Made | En la réplica: actualizar a `decolores-actividades` 0.11.0 y `decolores-tema` 0.6.0; **Apariencia → Configurar De Colores** (portada, «Leer más» y menú); cabecera fija en el Personalizador; mandar captura de la portada |
 | Made | Con las páginas en castellano listas: instalar y configurar Polylang en la réplica (`RUNBOOK.md`, «Idiomas») |
 | Secretariado | Revisar las traducciones al valenciano y al inglés (`languages/*.po` o en la propia web) |
 | Made | Nombrar suplentes de cada rol |

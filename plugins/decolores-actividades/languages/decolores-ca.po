@@ -31,6 +31,16 @@ msgctxt "block description"
 msgid "Muestra el próximo Cursillo con su cuenta atrás."
 msgstr "Mostra el pròxim Cursillo amb el seu compte arrere."
 
+#: blocks/proximos-cursillos/block.json
+msgctxt "block title"
+msgid "Próximos Cursillos"
+msgstr "Pròxims Cursillos"
+
+#: blocks/proximos-cursillos/block.json
+msgctxt "block description"
+msgid "Lista de los próximos Cursillos de la diócesis, con sus fechas y enlace a cada uno."
+msgstr "Llista dels pròxims Cursillos de la diòcesi, amb les seues dates i enllaç a cadascun."
+
 #: includes/Ajustes.php:107
 msgid "Indica el número de la diócesis en el servicio nacional."
 msgstr "Indica el número de la diòcesi en el servici nacional."
@@ -82,7 +92,7 @@ msgid "Sin entradas."
 msgstr "Sense entrades."
 
 #: includes/Ajustes.php:201
-#: includes/Presentacion.php:324
+#: includes/Presentacion.php:390
 msgid "Fecha"
 msgstr "Data"
 
@@ -411,14 +421,14 @@ msgstr "El servidor no pot generar imatges (falta l'extensió GD amb FreeType de
 #: includes/KitRedes.php:172
 #: includes/KitRedes.php:280
 #: includes/Plugin.php:64
-#: includes/Presentacion.php:79
+#: includes/Presentacion.php:81
 #: templates/cursillos-espana.php:77
 #: templates/evento-cursillo.php:147
 msgid "Anulado"
 msgstr "Anul·lat"
 
 #: includes/KitRedes.php:188
-#: includes/Presentacion.php:56
+#: includes/Presentacion.php:58
 #: templates/evento-cursillo.php:36
 #: templates/tarjeta-cursillo.php:16
 msgid "Cursillo de Cristiandad"
@@ -511,29 +521,29 @@ msgstr "El Cursillo %s ja no apareix en el servici nacional. No s'ha esborrat: r
 msgid "Recibidos: %1$d. Creados: %2$d · Actualizados: %3$d · Sin cambios: %4$d · Anulados: %5$d · En la papelera, sin tocar: %6$d · Completados con organizador, casa, imagen o extracto: %7$d."
 msgstr "Rebuts: %1$d. Creats: %2$d · Actualitzats: %3$d · Sense canvis: %4$d · Anul·lats: %5$d · En la paperera, sense tocar: %6$d · Completats amb organitzador, casa, imatge o extracte: %7$d."
 
-#: includes/Presentacion.php:300
+#: includes/Presentacion.php:366
 msgid "%1$s · %2$s"
 msgstr "%1$s · %2$s"
 
-#: includes/Presentacion.php:325
+#: includes/Presentacion.php:391
 #: templates/evento-cursillo.php:136
 msgid "Horario"
 msgstr "Horari"
 
-#: includes/Presentacion.php:326
+#: includes/Presentacion.php:392
 msgid "Todo el día"
 msgstr "Tot el dia"
 
-#: includes/Presentacion.php:334
+#: includes/Presentacion.php:400
 msgid "Hola, me gustaría recibir información sobre «%1$s» (%2$s)."
 msgstr "Hola, m'agradaria rebre informació sobre «%1$s» (%2$s)."
 
-#: includes/Presentacion.php:381
-#: includes/Presentacion.php:435
+#: includes/Presentacion.php:447
+#: includes/Presentacion.php:501
 msgid "Próximo Cursillo"
 msgstr "Pròxim Cursillo"
 
-#: includes/Presentacion.php:431
+#: includes/Presentacion.php:497
 msgid "Hola, me gustaría recibir información sobre el %1$s (%2$s)."
 msgstr "Hola, m'agradaria rebre informació sobre el %1$s (%2$s)."
 

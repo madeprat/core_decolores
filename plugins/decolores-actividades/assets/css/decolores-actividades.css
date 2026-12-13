@@ -482,6 +482,46 @@ body.decolores-pagina-cursillo .tribe-events-back {
 	text-align: center;
 }
 
+/* ───────── Bloque «Próximos Cursillos» ───────── */
+
+.decolores-evento.decolores-lista-cursillos {
+	margin: 0;
+}
+
+.decolores-evento .de-lista {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 10px 32px;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.decolores-evento .de-lista__item {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.decolores-evento .de-lista__enlace,
+.decolores-evento .de-lista__enlace:visited {
+	display: flex !important;
+	flex-direction: column;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--de-borde);
+	color: var(--de-texto) !important;
+	text-decoration: none !important;
+}
+
+.decolores-evento .de-lista__fechas {
+	font-weight: 700;
+	color: var(--decolores-principal);
+}
+
+.decolores-evento .de-lista__titulo {
+	font-size: 14.4px;
+	color: var(--de-suave);
+}
+
 /* ───────── Cuenta atrás (página, tarjeta y bloque) ───────── */
 
 .decolores-cuenta {

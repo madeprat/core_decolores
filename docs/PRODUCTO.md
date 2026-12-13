@@ -40,7 +40,7 @@ Navegación decidida en D-15, en **castellano, valenciano e inglés** (D-13). La
 
 Sobran **Pago de entradas** y **Pedido completado** (las creó el plugin Event Tickets al instalarlo en la réplica) y **Avisos** (borrador de Elementor sin publicar).
 
-Tema: hijo de Kadence (D-16), con un patrón de página por sección. Traducción: Polylang gratuito (D-13).
+Tema: hijo de Kadence (D-16). **La portada es una sola página larga con todas las secciones** y menú fijo con enlaces a cada una (D-18); los textos largos siguen en sus páginas, enlazados con «Leer más». Traducción: Polylang gratuito (D-13).
 
 Cada Cursillo y cada actividad tiene **su propia página**:
 - botones para compartir;
@@ -67,9 +67,9 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 |---|---|---|
 | **WordPress** | Gestor de contenidos, en el hosting del Secretariado | En uso |
 | **The Events Calendar** (gratuito) | Base de los eventos: calendario, lugares, organizadores, suscripción | Instalado en la réplica (D-10) |
-| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.10.1 construida; 0.8.0 instalada en la réplica |
+| **`decolores-actividades`** (propio) | Cursillos del servicio nacional, actividades desde Excel, páginas de evento, cuenta atrás, otras diócesis, calendario de suscripción y kit para redes | v0.11.0 construida; 0.8.0 instalada en la réplica |
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
-| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.5.0 construida (asistente que usa páginas y menús existentes); activo en la réplica |
+| **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | v0.6.0 construida (portada de una sola página, D-18); activo en la réplica con la 0.5.0 |
 | **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): traducciones de los componentes hechas; pendiente de instalar |
 | **Palancas** (propio) | «El mundo está de Cursillo» y envío de palancas; estudio de las cartas de palanca | E3 |
 | **Redes** | Publicación en Facebook e Instagram y canal de WhatsApp | E4 |
@@ -81,12 +81,13 @@ Reglas de las piezas propias: los datos viven en los plugins y el tema solo pres
 
 ## 6. Qué ya funciona
 
-En `decolores-actividades` (0.8.0 instalada en la réplica; 0.10.1 construida):
+En `decolores-actividades` (0.8.0 instalada en la réplica; 0.11.0 construida):
 
 - **Cursillos automáticos:** sincronización diaria con el servicio nacional, con altas, cambios y anulaciones; organizador por diócesis; casa habitual, imagen y resumen automáticos.
 - **Página de evento** para Cursillos y actividades, con compartir, cuenta atrás, «Cómo llegar», contacto, «Añadir a mi calendario» y siguientes eventos.
 - **Bloque «Próximo Cursillo»** con cuenta atrás, para la portada.
 - **Bloque «Próximas actividades»**, para la portada y Postcursillo (0.9.0).
+- **Bloque «Próximos Cursillos»** y datos de la diócesis para el tema (0.11.0).
 - **Traducciones** al valenciano y al inglés de todo el plugin y del tema, y textos de los ajustes traducibles con Polylang (0.10.0).
 - **Cursillos en otras diócesis:** lista de toda España con filtros y contacto de cada Secretariado.
 - **Calendario de suscripción** de todos los Cursillos para Google Calendar, iPhone y Outlook.

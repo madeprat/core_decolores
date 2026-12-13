@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.10.2
+Stable tag: 0.11.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,8 @@ Cursillos del servicio nacional del MCC España y actividades desde Excel como e
 * Página de evento propia para Cursillos y actividades: compartir, cuenta atrás, lugar con «Cómo llegar», inscripción o más información, organizador, «Añadir a mi calendario» y siguientes eventos.
 * Bloque y shortcode `[decolores_proximo_cursillo]`; shortcode `[decolores_cuenta_atras id="…"]`.
 * Bloque y shortcode «Próximas actividades» `[decolores_proximas_actividades cantidad="3"]`.
+* Bloque y shortcode «Próximos Cursillos» `[decolores_proximos_cursillos cantidad="6"]`.
+* Filtro `decolores_datos_sitio` con el nombre de la diócesis y el contacto del Secretariado, para el tema.
 * Bloque y shortcode `[decolores_cursillos_espana]`: próximos Cursillos de toda España con filtros y contacto de cada Secretariado.
 * Calendario de suscripción de todos los Cursillos: `/?decolores-calendario=cursillos`.
 * Kit para redes (Eventos → Kit para redes): imagen para publicación y para estados, y texto con el enlace, de cada evento.
@@ -28,6 +30,9 @@ Ajustes en Eventos → De Colores.
 Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.txt), reducida a los caracteres del castellano y el valenciano.
 
 == Changelog ==
+
+= 0.11.0 · 13/12/2026 =
+* Bloque «Próximos Cursillos» y datos de la diócesis para el tema De Colores.
 
 = 0.10.2 · 13/12/2026 =
 * Traducido el recuento de Cursillos de «Cursillos en otras diócesis».

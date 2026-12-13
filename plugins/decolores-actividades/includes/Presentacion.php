@@ -38,6 +38,8 @@ final class Presentacion {
 		add_shortcode( 'decolores_cuenta_atras', array( $this, 'cuenta_atras' ) );
 		add_shortcode( 'decolores_cursillos_espana', array( $this, 'cursillos_espana' ) );
 		add_shortcode( 'decolores_proximas_actividades', array( $this, 'proximas_actividades' ) );
+		add_shortcode( 'decolores_proximos_cursillos', array( $this, 'proximos_cursillos' ) );
+		add_filter( 'decolores_datos_sitio', array( $this, 'datos_sitio' ) );
 		add_action( 'wp_head', array( $this, 'etiquetas_compartir' ), 5 );
 	}
 
@@ -119,8 +121,72 @@ final class Presentacion {
 			array( 'render_callback' => fn() => $this->cursillos_espana() )
 		);
 		register_block_type(
+			DECOLORES_ACTIVIDADES_DIR . 'blocks/proximos-cursillos',
+			array( 'render_callback' => fn( $atributos ) => $this->proximos_cursillos( is_array( $atributos ) ? $atributos : array() ) )
+		);
+		register_block_type(
 			DECOLORES_ACTIVIDADES_DIR . 'blocks/proximas-actividades',
 			array( 'render_callback' => fn( $atributos ) => $this->proximas_actividades( is_array( $atributos ) ? $atributos : array() ) )
+		);
+	}
+
+	/**
+	 * Bloque y shortcode [decolores_proximos_cursillos cantidad="6"]: próximos Cursillos de la diócesis.
+	 *
+	 * @param array<string,mixed>|string $atts Atributos del bloque o del shortcode.
+	 */
+	public function proximos_cursillos( $atts = array() ): string {
+		$atts      = shortcode_atts( array( 'cantidad' => 6 ), (array) $atts, 'decolores_proximos_cursillos' );
+		$cantidad  = max( 1, min( 12, absint( $atts['cantidad'] ) ) );
+		$cursillos = array();
+		foreach ( $this->siguientes_cursillos( $cantidad ) as $id ) {
+			$d           = $this->datos( $id );
+			$cursillos[] = array(
+				'enlace' => $d['enlace'],
+				'titulo' => $d['titulo'],
+				'fechas' => $d['fechas'],
+				'tipo'   => $d['tipo'],
+			);
+		}
+		return $this->plantilla(
+			'proximos-cursillos',
+			array(
+				'estilo'           => $this->estilo(),
+				'cursillos'        => $cursillos,
+				'texto'            => $this->ajustes->texto( 'texto_sin_proximo' ),
+				'sin_cuenta_atras' => true,
+			)
+		);
+	}
+
+	/**
+	 * Datos de la diócesis para el tema (filtro «decolores_datos_sitio»): nombre de la diócesis, contacto
+	 * del Secretariado y texto de inscripción. Manda lo escrito en los ajustes; lo que falte sale de la ficha del servicio nacional.
+	 *
+	 * @param array<string,string> $datos Valores recibidos.
+	 * @return array<string,string>
+	 */
+	public function datos_sitio( $datos ): array {
+		$ficha    = ( new Completador( $this->ajustes ) )->ficha_diocesis( $this->ajustes->get( 'diocesis_id' ), true ) ?? array();
+		$telefono = $this->ajustes->get( 'contacto_telefono' );
+		$telefono = '' !== $telefono ? $telefono : (string) ( $ficha['telefono'] ?? '' );
+		$whatsapp = preg_replace( '/\D/', '', $this->ajustes->get( 'contacto_whatsapp' ) );
+		$cp_pob   = trim( ( $ficha['cp'] ?? '' ) . ' ' . ( $ficha['poblacion'] ?? '' ) );
+		return array_merge(
+			is_array( $datos ) ? $datos : array(),
+			array(
+				'diocesis'        => (string) ( $ficha['nombre'] ?? '' ),
+				'direccion'       => trim( (string) ( $ficha['direccion'] ?? '' ) . ( $cp_pob ? ' · ' . $cp_pob : '' ), ' ·' ),
+				'telefono'        => $telefono,
+				'tel_href'        => $telefono ? 'tel:' . preg_replace( '/[^\d+]/', '', $telefono ) : '',
+				'email'           => sanitize_email( $this->ajustes->get( 'contacto_email' ) ?: (string) ( $ficha['email'] ?? '' ) ),
+				'whatsapp'        => $whatsapp ? 'https://wa.me/' . $whatsapp : '',
+				'contacto_nombre' => $this->ajustes->texto( 'contacto_nombre' ),
+				'facebook'        => (string) ( $ficha['facebook'] ?? '' ),
+				'instagram'       => (string) ( $ficha['instagram'] ?? '' ),
+				'web'             => (string) ( $ficha['web'] ?? '' ),
+				'texto_inscripcion' => $this->ajustes->texto( 'texto_inscripcion' ),
+			)
 		);
 	}
 

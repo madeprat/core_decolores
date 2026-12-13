@@ -22,7 +22,7 @@ Instalación, actualización y recuperación de los componentes de este reposito
 3. Antes de activarlo, en **Apariencia → Temas** pasa el ratón por «De Colores» y pulsa **Vista previa en vivo**: se ve la web con el tema nuevo sin cambiarla para nadie.
 4. Para activarlo, **Activar**. Para volver atrás, activa de nuevo el tema anterior; páginas, eventos y ajustes de los plugins no cambian.
 
-Con el tema activo, **Apariencia → Configurar De Colores** asigna a cada sección una página existente o crea una nueva con su patrón (la asignación se guarda en el ajuste del tema `decolores_secciones`), puede poner Inicio como portada y añade las secciones a un menú nuevo o existente de la cabecera. No borra ni cambia el contenido de nada que ya exista. Los patrones también se pueden insertar a mano al editar una página: botón **+** → **Patrones** → categoría **De Colores**.
+Con el tema activo, **Apariencia → Configurar De Colores** pone en la página de inicio la portada de una sola página (D-18) con los datos de la diócesis que da el plugin (filtro `decolores_datos_sitio`), guarda los «Leer más» en el ajuste del tema `decolores_secciones` y añade al menú los enlaces a las secciones. También marca la página como ancho completo, sin título y sin caja en los ajustes de página de Kadence; si no se aplica, se hace en la propia página (panel de Kadence del editor). La cabecera fija se activa en **Apariencia → Personalizar → Cabecera** (opción de cabecera fija o «sticky» de Kadence).
 
 Colores (D-17): en **Apariencia → Personalizar → Colores y fuentes → Colores**, pestaña **Export/Import**, se pega este texto en **Import**, se pulsa **Import** y después **Publicar**:
 
