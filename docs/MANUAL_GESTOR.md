@@ -171,6 +171,8 @@ Globo que gira con los Cursillos de toda España: los nuestros en dorado, los qu
 1. Crea una página (por ejemplo, «Palancas»), pulsa **+**, busca **El mundo está de Cursillo** y publícala. En el editor se ve un recuadro; el globo aparece al ver la página.
 2. Quien visita toca un Cursillo. Si es nuestro y faltan 30 días o menos, puede enviar una palanca: elige desde dónde reza y un mensaje de la lista. La palanca viaja al globo y sale en el mural. Si es de otra diócesis, el botón abre su correo hacia el correo de palancas de esa diócesis.
 
+Encima del globo están **Filtros**, **Modo presentación** (recorre los Cursillos solo, para proyectarlo en una Ultreya; mejor con **Pantalla completa**), **Compartir** (enlace, WhatsApp y QR para imprimir o proyectar) y **Guardar recuerdo**. Debajo, el listado de Cursillos con su descarga en CSV. El enlace de «Compartir este Cursillo» abre directamente su ficha y, si es nuestro, el formulario de la palanca.
+
 En **Eventos → Palancas del mundo** se ven las palancas de cada Cursillo (para leerlas en el Cursillo) y se cambian los mensajes de la lista (uno por línea) y el plazo de borrado (30 días tras el Cursillo). Las traducciones de los mensajes se escriben en **Idiomas → Traducciones**, grupo **De Colores**.
 
 ## Cartas de palanca

@@ -3,7 +3,7 @@ Contributors: madeprat
 Requires at least: 6.6
 Tested up to: 7.3
 Requires PHP: 8.2
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,9 +22,12 @@ Lee los datos que guarda De Colores · Actividades (lista nacional y diócesis d
 
 De Colores · El mundo está de Cursillo, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 
-Incluye globe.gl 2.46.2 (c) Vasco Asturiano, licencia MIT (assets/vendor/LICENSE-globe.gl.txt), con three.js (MIT), y la imagen nocturna de la Tierra de three-globe, de la NASA (dominio público).
+Incluye qrcode-generator 2.0.4 (c) Kazuhiko Arase, licencia MIT, y globe.gl 2.46.2 (c) Vasco Asturiano, licencia MIT (assets/vendor/LICENSE-globe.gl.txt), con three.js (MIT), y la imagen nocturna de la Tierra de three-globe, de la NASA (dominio público).
 
 == Changelog ==
+
+= 0.2.0 · 13/12/2026 =
+* Las funciones de tripodapp: modo presentación, pantalla completa, filtros, herramientas del globo, compartir con QR, enlace directo a un Cursillo, mural por Cursillo, listado con CSV y «Guardar recuerdo».
 
 = 0.1.0 · 13/12/2026 =
 * Primera versión: globo con los Cursillos de España, palancas sin datos personales para los de la diócesis, mural y panel.

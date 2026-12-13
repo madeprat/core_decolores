@@ -31,133 +31,273 @@ msgstr "Choose where you pray from and your message."
 msgid "No se ha podido guardar la palanca. Vuelve a intentarlo dentro de un rato."
 msgstr "The palanca could not be saved. Please try again in a while."
 
-#: includes/Bloque.php:80
+#: includes/Bloque.php:81
 msgid "El mundo está de Cursillo"
 msgstr "The world is on Cursillo"
 
-#: includes/Bloque.php:81
+#: includes/Bloque.php:82
 msgid "Mientras lees esto, en algún lugar hay personas viviendo su Cursillo. Acompáñalas con tu oración: una palanca llega hasta ellas."
 msgstr "As you read this, somewhere people are living their Cursillo. Walk with them in prayer: a palanca reaches them."
 
-#: includes/Bloque.php:82
+#: includes/Bloque.php:83
 msgid "De Cursillo ahora"
 msgstr "On Cursillo now"
 
-#: includes/Bloque.php:83
+#: includes/Bloque.php:84
 msgid "Próximos Cursillos"
 msgstr "Upcoming Cursillos"
 
-#: includes/Bloque.php:84
+#: includes/Bloque.php:85
 msgid "Palancas enviadas"
 msgstr "Palancas sent"
 
-#: includes/Bloque.php:85
+#: includes/Bloque.php:86
 msgid "En curso"
 msgstr "In progress"
 
-#: includes/Bloque.php:86
+#: includes/Bloque.php:87
 msgid "Próximamente"
 msgstr "Coming soon"
 
-#: includes/Bloque.php:87
+#: includes/Bloque.php:88
 #: includes/Panel.php:61
 msgid "Cursillo"
 msgstr "Cursillo"
 
-#: includes/Bloque.php:89
+#: includes/Bloque.php:90
 #: includes/Panel.php:61
 msgid "Cursillo nº %d"
 msgstr "Cursillo no. %d"
 
-#: includes/Bloque.php:90
+#: includes/Bloque.php:91
 msgid "Toca un punto del globo para ver su Cursillo."
 msgstr "Tap a point on the globe to see its Cursillo."
 
-#: includes/Bloque.php:91
+#: includes/Bloque.php:92
 msgid "Rezo desde"
 msgstr "I pray from"
 
-#: includes/Bloque.php:92
+#: includes/Bloque.php:93
 msgid "Diócesis de España"
 msgstr "Dioceses of Spain"
 
-#: includes/Bloque.php:93
+#: includes/Bloque.php:94
 msgid "Otros países"
 msgstr "Other countries"
 
-#: includes/Bloque.php:94
+#: includes/Bloque.php:95
 msgid "Mi palanca"
 msgstr "My palanca"
 
-#: includes/Bloque.php:95
+#: includes/Bloque.php:96
 msgid "Enviar mi palanca"
 msgstr "Send my palanca"
 
-#: includes/Bloque.php:96
+#: includes/Bloque.php:97
 msgid "Enviando…"
 msgstr "Sending…"
 
-#: includes/Bloque.php:97
+#: includes/Bloque.php:98
 msgid "¡Tu palanca ha llegado! De Colores."
 msgstr "Your palanca has arrived! De Colores."
 
-#: includes/Bloque.php:98
+#: includes/Bloque.php:99
 msgid "Las palancas para este Cursillo se envían a su diócesis por correo."
 msgstr "Palancas for this Cursillo are sent to its diocese by email."
 
-#: includes/Bloque.php:99
+#: includes/Bloque.php:100
 msgid "Enviar una palanca por correo"
 msgstr "Send a palanca by email"
 
-#: includes/Bloque.php:100
+#: includes/Bloque.php:101
 msgid "Su diócesis no ha publicado un correo para palancas."
 msgstr "Its diocese has not published an email for palancas."
 
-#: includes/Bloque.php:101
+#: includes/Bloque.php:102
 msgid "Las palancas desde la web se abren 30 días antes del Cursillo."
 msgstr "Palancas from the website open 30 days before the Cursillo."
 
-#: includes/Bloque.php:103
+#: includes/Bloque.php:104
 msgid "Palanca para el %s"
 msgstr "Palanca for the %s"
 
-#: includes/Bloque.php:104
+#: includes/Bloque.php:105
 msgid "Tu palanca aparecerá en el mural con el lugar y el mensaje. No guardamos tu nombre, tu correo ni tu dirección IP."
 msgstr "Your palanca will appear on the wall with the place and the message. We do not store your name, email or IP address."
 
-#: includes/Bloque.php:105
+#: includes/Bloque.php:106
 msgid "Palancas que han llegado"
 msgstr "Palancas that have arrived"
 
-#: includes/Bloque.php:106
+#: includes/Bloque.php:107
 msgid "Aún no hay palancas en el mural. ¡Sé la primera luz!"
 msgstr "No palancas on the wall yet. Be the first light!"
 
-#: includes/Bloque.php:107
-msgid "Girar"
-msgstr "Spin"
-
 #: includes/Bloque.php:108
-msgid "Parar"
-msgstr "Stop"
+msgid "Giro automático"
+msgstr "Auto-rotate"
 
 #: includes/Bloque.php:109
+msgid "Filtros"
+msgstr "Filters"
+
+#: includes/Bloque.php:110
+msgid "Buscar diócesis o número…"
+msgstr "Search diocese or number…"
+
+#: includes/Bloque.php:111
+msgid "Estado"
+msgstr "Status"
+
+#: includes/Bloque.php:112
+msgid "Todos los estados"
+msgstr "All statuses"
+
+#: includes/Bloque.php:113
+msgid "Tipo"
+msgstr "Type"
+
+#: includes/Bloque.php:114
+msgid "Todos los tipos"
+msgstr "All types"
+
+#: includes/Bloque.php:115
+msgid "Limpiar"
+msgstr "Clear"
+
+#: includes/Bloque.php:116
+msgid "Ningún Cursillo coincide con los filtros."
+msgstr "No Cursillo matches the filters."
+
+#: includes/Bloque.php:117
+msgid "Modo presentación"
+msgstr "Presentation mode"
+
+#: includes/Bloque.php:118
+msgid "Detener presentación"
+msgstr "Stop presentation"
+
+#: includes/Bloque.php:119
+msgid "Pantalla completa"
+msgstr "Full screen"
+
+#: includes/Bloque.php:120
+msgid "Compartir"
+msgstr "Share"
+
+#: includes/Bloque.php:121
+msgid "Compartir este Cursillo"
+msgstr "Share this Cursillo"
+
+#: includes/Bloque.php:122
+msgid "Guardar recuerdo"
+msgstr "Save a keepsake"
+
+#: includes/Bloque.php:123
+msgid "Acercar"
+msgstr "Zoom in"
+
+#: includes/Bloque.php:124
+msgid "Alejar"
+msgstr "Zoom out"
+
+#: includes/Bloque.php:125
+msgid "Centrar el Cursillo elegido"
+msgstr "Centre the chosen Cursillo"
+
+#: includes/Bloque.php:126
+msgid "Vista mundial"
+msgstr "World view"
+
+#: includes/Bloque.php:127
+msgid "En directo"
+msgstr "Live"
+
+#: includes/Bloque.php:128
+msgid "Ver todas"
+msgstr "See all"
+
+#: includes/Bloque.php:129
+msgid "Solo este Cursillo"
+msgstr "Only this Cursillo"
+
+#: includes/Bloque.php:130
+msgid "Cursillos que esperan tu palanca"
+msgstr "Cursillos waiting for your palanca"
+
+#: includes/Bloque.php:132
+msgid "%d Cursillos"
+msgstr "%d Cursillos"
+
+#: includes/Bloque.php:133
+msgid "Descargar listado (CSV)"
+msgstr "Download list (CSV)"
+
+#: includes/Bloque.php:134
+msgid "Ver"
+msgstr "See"
+
+#: includes/Bloque.php:135
+msgid "Diócesis"
+msgstr "Diocese"
+
+#: includes/Bloque.php:136
+msgid "Número"
+msgstr "Number"
+
+#: includes/Bloque.php:137
+msgid "Inicio"
+msgstr "Start"
+
+#: includes/Bloque.php:138
+msgid "Fin"
+msgstr "End"
+
+#: includes/Bloque.php:139
+msgid "Escanéalo con la cámara del móvil para abrir esta página."
+msgstr "Scan it with your phone camera to open this page."
+
+#: includes/Bloque.php:140
+msgid "Copiar enlace"
+msgstr "Copy link"
+
+#: includes/Bloque.php:141
+msgid "Enlace copiado."
+msgstr "Link copied."
+
+#: includes/Bloque.php:142
+msgid "No se pudo copiar. Selecciona el enlace y cópialo."
+msgstr "Could not copy. Select the link and copy it."
+
+#: includes/Bloque.php:143
+msgid "Descargar QR"
+msgstr "Download QR"
+
+#: includes/Bloque.php:145
+msgid "%d palancas a la vista, y muchas más ofrecidas en silencio."
+msgstr "%d palancas in sight, and many more offered in silence."
+
+#: includes/Bloque.php:146
+msgid "Muchos rezan por vosotros en silencio."
+msgstr "Many are praying for you in silence."
+
+#: includes/Bloque.php:147
 msgid "Tu navegador no puede mostrar el globo. Aquí tienes la lista de Cursillos."
 msgstr "Your browser cannot show the globe. Here is the list of Cursillos."
 
-#: includes/Bloque.php:110
+#: includes/Bloque.php:148
 msgid "Ahora mismo no podemos mostrar los Cursillos. Vuelve a intentarlo más tarde."
 msgstr "We cannot show the Cursillos right now. Please try again later."
 
-#: includes/Bloque.php:111
+#: includes/Bloque.php:149
 msgid "No se ha podido enviar la palanca. Vuelve a intentarlo."
 msgstr "The palanca could not be sent. Please try again."
 
-#: includes/Bloque.php:112
+#: includes/Bloque.php:150
 msgid "Nuestra diócesis"
 msgstr "Our diocese"
 
-#: includes/Bloque.php:113
+#: includes/Bloque.php:151
 msgid "Cerrar"
 msgstr "Close"
 
