@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.24.2 · 16/12/2026
+
+- La página de la política de cookies se busca con la búsqueda de WordPress (`get_posts`) en lugar de una consulta directa a la base de datos. El antivirus de Windows marcó el ZIP de la 0.24.1 como amenaza; el código no tenía nada malicioso, pero así queda más sencillo.
+
 ## 0.24.1 · 16/12/2026
 
 - Corregido: la línea legal del pie solo enlazaba la política de privacidad. Ahora enlaza también la política de cookies: la página publicada que contiene el documento de cookies de Complianz, en el idioma de la página.

@@ -17,7 +17,7 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
 | `decolores-actividades` | 0.19.0 | 0.17.0, en pruebas | — |
-| `decolores-tema` | 0.24.1 | 0.21.0, en pruebas | — |
+| `decolores-tema` | 0.24.2 | 0.21.0, en pruebas | — |
 | `decolores-inscripcion` | 0.3.1 | 0.3.1, comprobada | — |
 | `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
 | `decolores-mundo` | 0.5.1 | 0.4.1, en pruebas | — |
@@ -29,7 +29,7 @@ Los ZIP están en `versiones/`.
 | Quién | Acción |
 |---|---|
 | Made | Dejar de ofrecer en tripodapp la carga de boletines de «El mundo está de Cursillo» cuando la web lo sustituya |
-| Made | Instalar `decolores-actividades` 0.19.0 y el tema 0.24.1; en Eventos → De Colores → Ajustes, poner Facebook, Instagram, el canal de WhatsApp y el correo de quien publica en redes; probar el kit desde el móvil (compartir y «Ya está publicado») |
+| Made | Instalar `decolores-actividades` 0.19.0 y el tema 0.24.2; en Eventos → De Colores → Ajustes, poner Facebook, Instagram, el canal de WhatsApp y el correo de quien publica en redes; probar el kit desde el móvil (compartir y «Ya está publicado») |
 | Made | Instalar las últimas versiones de `decolores-mundo` y `decolores-palancas` y probar la página «Palancas» y la noticia destacada |
 | Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg` |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback» (el aviso «Action Scheduler: past-due actions» apunta a eso); si falla, pedir al hosting el cron de `wp-cron.php`: sin él no se sincroniza, no se borran los datos a tiempo ni llegan los avisos de redes |

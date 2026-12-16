@@ -225,13 +225,20 @@ final class Pie {
 		if ( false !== $guardada ) {
 			return (int) $guardada;
 		}
-		global $wpdb;
-		$id = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- búsqueda puntual, guardada medio día.
-			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s ORDER BY ID ASC LIMIT 1",
-				'%' . $wpdb->esc_like( 'cookie-statement' ) . '%'
+		$ids = get_posts(
+			array(
+				'post_type'        => 'page',
+				'post_status'      => 'publish',
+				's'                => 'cookie-statement',
+				'lang'             => '',
+				'orderby'          => 'ID',
+				'order'            => 'ASC',
+				'numberposts'      => 1,
+				'fields'           => 'ids',
+				'suppress_filters' => false,
 			)
 		);
+		$id  = $ids ? (int) $ids[0] : 0;
 		set_transient( 'decolores_pagina_cookies', $id, 12 * HOUR_IN_SECONDS );
 		return $id;
 	}
