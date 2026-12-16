@@ -4,7 +4,7 @@ Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
 Requires Plugins: the-events-calendar
-Stable tag: 0.18.1
+Stable tag: 0.19.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Incluye la fuente Open Sans (SIL Open Font License 1.1, ver assets/fuentes/OFL.t
 De Colores · Actividades, (c) 2026 Madelaine Rosalía Castro Taks. GPL-2.0-or-later.
 
 == Changelog ==
+
+= 0.19.0 · 16/12/2026 =
+* Las actividades no muestran el contacto de las inscripciones a los Cursillos: su enlace («Inscribirme» si es un formulario), su organizador o el correo general.
 
 = 0.18.1 · 13/12/2026 =
 * «Sincronizar ahora» ya no se corta en hostings lentos: las fichas de otras diócesis se descargan solo con el tiempo que queda. Aviso si la sincronización automática no se está ejecutando.

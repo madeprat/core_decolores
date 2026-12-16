@@ -193,18 +193,47 @@ final class Pie {
 	}
 
 	/**
-	 * Enlaces legales: los documentos de Complianz si está activo; si no, la política de privacidad de
-	 * Ajustes → Privacidad.
+	 * Enlaces legales: la política de privacidad de Ajustes → Privacidad y la política de cookies (la página
+	 * publicada que contiene el documento de cookies de Complianz), en el idioma de la página.
 	 */
 	private static function legales(): string {
-		if ( shortcode_exists( 'cmplz-document-links' ) ) {
-			$html = trim( (string) do_shortcode( '[cmplz-document-links]' ) );
-			if ( '' !== $html ) {
-				return '<span class="dc-pie__documentos">' . $html . '</span>';
-			}
+		$enlaces    = array();
+		$privacidad = (int) get_option( 'wp_page_for_privacy_policy' );
+		if ( $privacidad && 'publish' === get_post_status( $privacidad ) ) {
+			$enlaces[] = array( get_the_title( self::traducida( $privacidad ) ), (string) get_permalink( self::traducida( $privacidad ) ) );
 		}
-		$privacidad = function_exists( 'get_the_privacy_policy_link' ) ? (string) get_the_privacy_policy_link() : '';
-		return '' !== $privacidad ? '<span class="dc-pie__documentos">' . $privacidad . '</span>' : '';
+		$cookies = self::pagina_cookies();
+		if ( $cookies && $cookies !== $privacidad ) {
+			$enlaces[] = array( get_the_title( self::traducida( $cookies ) ), (string) get_permalink( self::traducida( $cookies ) ) );
+		}
+		if ( ! $enlaces ) {
+			return '';
+		}
+		$html = '';
+		foreach ( $enlaces as $enlace ) {
+			$html .= '<a href="' . esc_url( $enlace[1] ) . '">' . esc_html( $enlace[0] ) . '</a>';
+		}
+		return '<span class="dc-pie__documentos">' . $html . '</span>';
+	}
+
+	/**
+	 * La página de la política de cookies: la publicada que lleva el documento «cookie-statement» de Complianz
+	 * (bloque o shortcode). Se guarda medio día para no buscarla en cada visita.
+	 */
+	private static function pagina_cookies(): int {
+		$guardada = get_transient( 'decolores_pagina_cookies' );
+		if ( false !== $guardada ) {
+			return (int) $guardada;
+		}
+		global $wpdb;
+		$id = (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- búsqueda puntual, guardada medio día.
+			$wpdb->prepare(
+				"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s ORDER BY ID ASC LIMIT 1",
+				'%' . $wpdb->esc_like( 'cookie-statement' ) . '%'
+			)
+		);
+		set_transient( 'decolores_pagina_cookies', $id, 12 * HOUR_IN_SECONDS );
+		return $id;
 	}
 
 	/**

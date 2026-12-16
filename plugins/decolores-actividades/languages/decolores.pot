@@ -598,13 +598,13 @@ msgstr ""
 #: includes/Importador.php:250
 #: includes/Plugin.php:67
 #: templates/cursillos-espana.php:42
-#: templates/evento-cursillo.php:149
+#: templates/evento-cursillo.php:152
 msgid "Tipo"
 msgstr ""
 
 #: includes/Importador.php:250
 #: templates/evento-cursillo.php:75
-#: templates/evento-cursillo.php:130
+#: templates/evento-cursillo.php:133
 #: templates/tarjeta-cursillo.php:36
 msgid "Lugar"
 msgstr ""
@@ -718,7 +718,7 @@ msgstr ""
 #: includes/Plugin.php:69
 #: includes/Presentacion.php:81
 #: templates/cursillos-espana.php:77
-#: templates/evento-cursillo.php:157
+#: templates/evento-cursillo.php:160
 msgid "Anulado"
 msgstr ""
 
@@ -815,12 +815,12 @@ msgid "Datos del servicio nacional"
 msgstr ""
 
 #: includes/Plugin.php:66
-#: templates/evento-cursillo.php:152
+#: templates/evento-cursillo.php:155
 msgid "Número"
 msgstr ""
 
 #: includes/Plugin.php:68
-#: templates/evento-cursillo.php:144
+#: templates/evento-cursillo.php:147
 msgid "Fechas"
 msgstr ""
 
@@ -861,7 +861,7 @@ msgid "%1$s · %2$s"
 msgstr ""
 
 #: includes/Presentacion.php:413
-#: templates/evento-cursillo.php:146
+#: templates/evento-cursillo.php:149
 msgid "Horario"
 msgstr ""
 
@@ -869,16 +869,16 @@ msgstr ""
 msgid "Todo el día"
 msgstr ""
 
-#: includes/Presentacion.php:422
-msgid "Hola, me gustaría recibir información sobre «%1$s» (%2$s)."
+#: includes/Presentacion.php:432
+msgid "Información: %s"
 msgstr ""
 
-#: includes/Presentacion.php:470
-#: includes/Presentacion.php:524
+#: includes/Presentacion.php:480
+#: includes/Presentacion.php:534
 msgid "Próximo Cursillo"
 msgstr ""
 
-#: includes/Presentacion.php:520
+#: includes/Presentacion.php:530
 msgid "Hola, me gustaría recibir información sobre el %1$s (%2$s)."
 msgstr ""
 
@@ -928,7 +928,7 @@ msgid "Todos"
 msgstr ""
 
 #: templates/cursillos-espana.php:32
-#: templates/evento-cursillo.php:155
+#: templates/evento-cursillo.php:158
 msgid "Diócesis"
 msgstr ""
 
@@ -1039,6 +1039,10 @@ msgid "Más información"
 msgstr ""
 
 #: templates/evento-cursillo.php:110
+msgid "Inscribirme"
+msgstr ""
+
+#: templates/evento-cursillo.php:110
 msgid "Ver más información"
 msgstr ""
 
@@ -1057,55 +1061,59 @@ msgstr ""
 msgid "Escribir por WhatsApp"
 msgstr ""
 
-#: templates/evento-cursillo.php:136
+#: templates/evento-cursillo.php:119
+msgid "Escribir un correo"
+msgstr ""
+
+#: templates/evento-cursillo.php:139
 msgid "Cómo llegar"
 msgstr ""
 
-#: templates/evento-cursillo.php:142
+#: templates/evento-cursillo.php:145
 msgid "Detalles"
 msgstr ""
 
-#: templates/evento-cursillo.php:157
+#: templates/evento-cursillo.php:160
 msgid "Estado"
 msgstr ""
 
-#: templates/evento-cursillo.php:157
+#: templates/evento-cursillo.php:160
 msgid "Programado"
 msgstr ""
 
-#: templates/evento-cursillo.php:163
+#: templates/evento-cursillo.php:166
 msgid "Organiza"
 msgstr ""
 
-#: templates/evento-cursillo.php:181
+#: templates/evento-cursillo.php:184
 msgid "Añadir a mi calendario"
 msgstr ""
 
-#: templates/evento-cursillo.php:187
+#: templates/evento-cursillo.php:190
 msgid "iPhone, Outlook (iCal)"
 msgstr ""
 
-#: templates/evento-cursillo.php:195
+#: templates/evento-cursillo.php:198
 msgid "Todos los Cursillos en tu calendario"
 msgstr ""
 
-#: templates/evento-cursillo.php:196
+#: templates/evento-cursillo.php:199
 msgid "Suscríbete y los próximos Cursillos aparecerán solos en tu agenda, con sus cambios y anulaciones."
 msgstr ""
 
-#: templates/evento-cursillo.php:198
+#: templates/evento-cursillo.php:201
 msgid "Suscribirme en Google Calendar"
 msgstr ""
 
-#: templates/evento-cursillo.php:199
+#: templates/evento-cursillo.php:202
 msgid "Suscribirme en iPhone u Outlook"
 msgstr ""
 
-#: templates/evento-cursillo.php:208
+#: templates/evento-cursillo.php:211
 msgid "Próximos Cursillos"
 msgstr ""
 
-#: templates/evento-cursillo.php:208
+#: templates/evento-cursillo.php:211
 msgid "Próximas actividades"
 msgstr ""
 

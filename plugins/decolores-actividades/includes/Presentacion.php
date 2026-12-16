@@ -417,11 +417,21 @@ final class Presentacion {
 				$datos['inicio_largo'] .= ' · ' . $hora_inicio;
 				$datos['fin_largo']    .= ' · ' . $hora_fin;
 			}
-			$whatsapp                      = preg_replace( '/\D/', '', $this->ajustes->get( 'contacto_whatsapp' ) );
-			/* translators: 1: título de la actividad, 2: fechas */
-			$mensaje                       = sprintf( __( 'Hola, me gustaría recibir información sobre «%1$s» (%2$s).', 'decolores' ), $datos['titulo'], $datos['fechas'] );
-			$datos['contacto']['texto']    = '';
-			$datos['contacto']['whatsapp'] = $whatsapp ? 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode( $mensaje ) : '';
+			// Una actividad no es un Cursillo: no se ofrece la persona de contacto de las inscripciones a los
+			// Cursillos. Se contacta con quien la organiza (tarjeta «Organiza») o por su enlace; si no tiene
+			// ninguno de los dos, con el correo general de la diócesis.
+			$org_contacto      = '' !== $datos['organizador']['telefono'] || '' !== $datos['organizador']['email'];
+			$correo            = sanitize_email( (string) ( $this->datos_sitio( array() )['email'] ?? '' ) );
+			$datos['contacto'] = array(
+				'texto'    => '',
+				'nombre'   => '',
+				'telefono' => '',
+				'tel_href' => '',
+				'whatsapp' => '',
+				/* translators: %s: título de la actividad */
+				'correo'   => ! $org_contacto && '' === $datos['web'] && $correo ? 'mailto:' . antispambot( $correo ) . '?subject=' . rawurlencode( sprintf( __( 'Información: %s', 'decolores' ), $datos['titulo'] ) ) : '',
+			);
+			$datos['web_inscripcion'] = self::es_formulario( $datos['web'] );
 		}
 
 		$datos['suscripcion'] = $cursillo ? Calendario::enlaces() : array();
@@ -543,6 +553,22 @@ final class Presentacion {
 			),
 			'estilo'     => $this->estilo(),
 		);
+	}
+
+	/**
+	 * ¿El enlace de la actividad es un formulario (Google Forms, Microsoft Forms, Typeform, Jotform…)? Entonces el
+	 * botón dice «Inscribirme» en lugar de «Ver más información».
+	 */
+	public static function es_formulario( string $url ): bool {
+		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		$ruta = strtolower( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+		if ( '' === $host ) {
+			return false;
+		}
+		if ( in_array( $host, array( 'forms.gle', 'forms.office.com', 'forms.microsoft.com', 'form.jotform.com', 'tally.so' ), true ) || str_ends_with( $host, '.typeform.com' ) ) {
+			return true;
+		}
+		return 'docs.google.com' === $host && str_starts_with( $ruta, '/forms/' );
 	}
 
 	private function estilo(): string {

@@ -99,7 +99,7 @@ $ico = static function ( string $nombre ): string {
 			?>
 			<?php if ( '' !== $dc_inscripcion ) : ?>
 				<?php echo $dc_inscripcion; // phpcs:ignore WordPress.Security.EscapeOutput -- HTML escapado por quien lo genera. ?>
-			<?php elseif ( ! $datos['cancelado'] && ( $c['texto'] || $c['tel_href'] || $c['whatsapp'] || $datos['web'] ) ) : ?>
+			<?php elseif ( ! $datos['cancelado'] && ( $c['texto'] || $c['tel_href'] || $c['whatsapp'] || ! empty( $c['correo'] ) || $datos['web'] ) ) : ?>
 				<section class="de-seccion de-inscripcion" id="inscripcion">
 					<h2 class="de-seccion__titulo"><?php echo esc_html( $datos['es_cursillo'] ? __( 'Inscripción', 'decolores' ) : __( 'Más información', 'decolores' ) ); ?></h2>
 					<?php if ( $c['texto'] ) : ?>
@@ -107,13 +107,16 @@ $ico = static function ( string $nombre ): string {
 					<?php endif; ?>
 					<div class="de-botones">
 						<?php if ( $datos['web'] ) : ?>
-							<a class="de-boton" href="<?php echo esc_url( $datos['web'] ); ?>" target="_blank" rel="noopener"><?php echo $ico( 'web' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Ver más información', 'decolores' ); ?></span></a>
+							<a class="de-boton" href="<?php echo esc_url( $datos['web'] ); ?>" target="_blank" rel="noopener"><?php echo $ico( 'web' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( ! empty( $datos['web_inscripcion'] ) ? __( 'Inscribirme', 'decolores' ) : __( 'Ver más información', 'decolores' ) ); ?></span></a>
 						<?php endif; ?>
 						<?php if ( $c['tel_href'] ) : ?>
 							<a class="de-boton" href="<?php echo esc_url( $c['tel_href'], array( 'tel' ) ); ?>"><?php echo $ico( 'telefono' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $c['nombre'] ? sprintf( /* translators: %s: persona de contacto */ __( 'Llamar a %s', 'decolores' ), $c['nombre'] ) : __( 'Llamar', 'decolores' ) ); ?></span></a>
 						<?php endif; ?>
 						<?php if ( $c['whatsapp'] ) : ?>
 							<a class="de-boton de-boton--secundario" href="<?php echo esc_url( $c['whatsapp'] ); ?>" target="_blank" rel="noopener"><?php echo $ico( 'mensaje' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Escribir por WhatsApp', 'decolores' ); ?></span></a>
+						<?php endif; ?>
+						<?php if ( ! empty( $c['correo'] ) ) : ?>
+							<a class="de-boton de-boton--secundario" href="<?php echo esc_url( $c['correo'], array( 'mailto' ) ); ?>"><?php echo $ico( 'correo' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Escribir un correo', 'decolores' ); ?></span></a>
 						<?php endif; ?>
 					</div>
 				</section>
