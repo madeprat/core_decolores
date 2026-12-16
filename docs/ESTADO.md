@@ -16,8 +16,8 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
-| `decolores-actividades` | 0.18.1 | 0.17.0, en pruebas | — |
-| `decolores-tema` | 0.24.0 | 0.21.0, en pruebas | — |
+| `decolores-actividades` | 0.19.0 | 0.17.0, en pruebas | — |
+| `decolores-tema` | 0.24.1 | 0.21.0, en pruebas | — |
 | `decolores-inscripcion` | 0.3.1 | 0.3.1, comprobada | — |
 | `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
 | `decolores-mundo` | 0.5.1 | 0.4.1, en pruebas | — |
@@ -29,13 +29,13 @@ Los ZIP están en `versiones/`.
 | Quién | Acción |
 |---|---|
 | Made | Dejar de ofrecer en tripodapp la carga de boletines de «El mundo está de Cursillo» cuando la web lo sustituya |
-| Made | Instalar `decolores-actividades` 0.18.1 y el tema 0.24.0 y volver a pasar el asistente (nombres de las secciones); en Eventos → De Colores → Ajustes, poner Facebook, Instagram, el canal de WhatsApp y el correo de quien publica en redes; probar el kit desde el móvil (compartir y «Ya está publicado») |
+| Made | Instalar `decolores-actividades` 0.19.0 y el tema 0.24.1; en Eventos → De Colores → Ajustes, poner Facebook, Instagram, el canal de WhatsApp y el correo de quien publica en redes; probar el kit desde el móvil (compartir y «Ya está publicado») |
 | Made | Instalar las últimas versiones de `decolores-mundo` y `decolores-palancas` y probar la página «Palancas» y la noticia destacada |
 | Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg` |
 | Made | Revisar en Herramientas → Salud del sitio si falla la «petición loopback» (el aviso «Action Scheduler: past-due actions» apunta a eso); si falla, pedir al hosting el cron de `wp-cron.php`: sin él no se sincroniza, no se borran los datos a tiempo ni llegan los avisos de redes |
 | Made | Nombrar suplentes de cada rol |
 | Secretariado | Confirmar quién es el responsable de los datos de la inscripción (el Secretariado o el Arzobispado, con su delegado de protección de datos) y el correo para ejercer los derechos, y ponerlos en Eventos → Inscripciones → Ajustes; completar la política de privacidad con el texto que propone la web (Ajustes → Privacidad) |
-| Paco / hosting | Antes del 31/12: pasar a PHP 8.4; activar el cron (llamar a `wp-cron.php` cada 15 minutos); ampliar la subida a 32 MB y el tiempo máximo de 30 a 120 segundos; convertir la base de datos a utf8mb4; revisar los ~900 MB de la carpeta `wp3` que no son medios, plugins ni temas (pedido por WhatsApp el 13/12/2026) |
+| Paco / hosting | Antes del 31/12: pasar a PHP 8.4; activar el cron (llamar a `wp-cron.php` cada 15 minutos) y dejar que la web se llame a sí misma (The Events Calendar avisa de que no llega a su API REST, `wp-json/tribe/events/v1`, y se acumulan tareas sin hacer); ampliar la subida a 32 MB y el tiempo máximo de 30 a 120 segundos; convertir la base de datos a utf8mb4; revisar los ~900 MB de la carpeta `wp3` que no son medios, plugins ni temas (pedido por WhatsApp el 13/12/2026) |
 | Paco | Valorar pedir al servicio nacional los parámetros `desde`, `hasta` y diócesis |
 | Paco | Contar qué quiere publicar o proteger en una zona privada de la Escuela, para quién y qué pasaría si se filtrara (D-24) |
 

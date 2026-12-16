@@ -129,3 +129,4 @@
 - 13/12/2026 · E4 · Publicación asistida en redes con plan, aviso y compartir desde el móvil, sin conexión con Meta (D-23). Decide Claude por delegación de Made · D-23 · Made
 - 13/12/2026 · E2 · Secciones «El Cursillo» y «Después del Cursillo» en lugar de «Precursillo» y «Postcursillo»; «Escuela de responsables», sin sus reuniones en la web; «Colabora» en el pie (tema 0.24.0) · D-15 · Paco y Made
 - 14/12/2026 · Filtro para peticiones nuevas. La zona privada de la Escuela queda sin decidir hasta saber qué se quiere publicar o proteger · D-24 · Made
+- 16/12/2026 · E1 · Las actividades no ofrecen la persona de contacto de los Cursillos: su contacto es su enlace («Inscribirme» si es un formulario), su organizador o, si no hay ninguno, el correo general. No se incrustan mapas: Google Maps pone cookies de terceros y va contra «sin servicios externos»; basta «Cómo llegar» · D-24 · Made

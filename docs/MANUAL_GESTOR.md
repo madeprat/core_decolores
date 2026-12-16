@@ -105,7 +105,7 @@ Se actualiza solo con las actividades del Excel y las creadas a mano: no incluye
 
 La portada es una sola página larga con todas las secciones; el menú de arriba lleva a cada una. La tarjeta del próximo Cursillo lleva **Quiero inscribirme**, que abre el formulario en la página de ese Cursillo (sin el plugin de inscripción, baja al recuadro de inscripción con el teléfono, el WhatsApp y el correo de **Eventos → De Colores**). En el ordenador, los botones de teléfono copian el número; en el móvil, llaman.
 
-**El pie de la web** es igual en todas las páginas: contacto y logotipo de la diócesis, enlaces («Descubre» y «Vida de comunidad», con **Colabora** si existe la página `…/colabora/` o se elige otra en el asistente) y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente. El logotipo de la diócesis (o archidiócesis) y la web a la que lleva se eligen en **Apariencia → Personalizar → De Colores**; con logotipo, no se repite el nombre de la diócesis. Abajo, en una sola línea, el año y los enlaces legales: los documentos de **Complianz** (política de cookies, privacidad) o, sin Complianz, la política de privacidad de **Ajustes → Privacidad**. El pie de Kadence (**Apariencia → Personalizar → Pie de página**) ya no se usa: repetía el nombre del Secretariado.
+**El pie de la web** es igual en todas las páginas: contacto y logotipo de la diócesis, enlaces («Descubre» y «Vida de comunidad», con **Colabora** si existe la página `…/colabora/` o se elige otra en el asistente) y redes. Se rellena solo con los datos de **Eventos → De Colores** y las páginas elegidas en el asistente. El logotipo de la diócesis (o archidiócesis) y la web a la que lleva se eligen en **Apariencia → Personalizar → De Colores**; con logotipo, no se repite el nombre de la diócesis. Abajo, en una sola línea, el año y los enlaces legales: la política de privacidad elegida en **Ajustes → Privacidad** y la política de cookies (la página que tiene el documento de cookies de **Complianz**). El pie de Kadence (**Apariencia → Personalizar → Pie de página**) ya no se usa: repetía el nombre del Secretariado.
 
 **Lo que se mueve solo:** bajo el menú pasa una franja con el Cursillo en marcha, la próxima actividad y las últimas noticias; se actualiza sola al publicar. Para quitarla: **Apariencia → Personalizar → De Colores**.
 
@@ -165,6 +165,13 @@ Pulsa **Descargar la programación actual**. Bajará un Excel con las actividade
 - Si el Excel tiene filas con errores, esas filas no se cargan y no se retira ninguna actividad hasta que lo corrijas.
 - Si un lugar u organizador no existe, se crea solo con el nombre; complétalo después en **Eventos → Recintos** u **Organizadores**.
 - Lo que añadas en la web (imagen, una descripción más larga) se conserva mientras esa fila del Excel no cambie. Si cambia, la web pone lo que diga el Excel, pero las celdas vacías no borran nada.
+
+**Contacto de una actividad.** Una actividad no lleva la persona de contacto de las inscripciones a los Cursillos. Su página ofrece:
+- el **enlace** de la actividad (columna «Enlace» o **Sitio web del evento**): si es un formulario (Google Forms, Microsoft Forms…), el botón dice **Inscribirme**; si no, **Ver más información**;
+- el **organizador** (columna «Organiza» o **Organizadores**), con su teléfono y correo, en la columna de la derecha;
+- si no tiene ni enlace ni organizador con teléfono o correo, **Escribir un correo** al correo general de la diócesis.
+
+**El lugar** sale con su dirección y el enlace **Cómo llegar**, que abre el mapa en el móvil o en el navegador. No se incrusta un mapa en la página, aunque el recinto tenga marcado «Mostrar mapa»: el mapa de Google pone cookies de terceros, que exigirían el permiso de cada visitante, y haría la página más lenta.
 
 ## Publicar en las redes (kit para redes)
 
@@ -255,4 +262,4 @@ Cuanto antes se llame, más personas acaban viniendo.
 
 ## Ajustes
 
-En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto (los del botón de inscripción), el nombre del organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos y actividades.
+En **Eventos → De Colores**, sección **Ajustes**, se cambian la persona, el teléfono, el WhatsApp y el correo de contacto (los de la inscripción a los Cursillos; el correo es también el general de la diócesis), el nombre del organizador, la casa habitual, las imágenes, los textos y los colores. Los cambios se ven al momento en todas las páginas de Cursillos y actividades.

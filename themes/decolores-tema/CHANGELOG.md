@@ -1,5 +1,9 @@
 # Changelog · De Colores (tema hijo de Kadence)
 
+## 0.24.1 · 16/12/2026
+
+- Corregido: la línea legal del pie solo enlazaba la política de privacidad. Ahora enlaza también la política de cookies: la página publicada que contiene el documento de cookies de Complianz, en el idioma de la página.
+
 ## 0.24.0 · 13/12/2026
 
 - Las secciones «Precursillo» y «Postcursillo» se llaman «El Cursillo» y «Después del Cursillo», en la portada y en el menú, porque la web se dirige sobre todo a quien no conoce el método. Al volver a pasar el asistente, los enlaces del menú que conserven el nombre antiguo se cambian; los renombrados a mano no se tocan. Las anclas (`#precursillo`, `#postcursillo`) no cambian, así que los enlaces que ya circulan siguen funcionando.

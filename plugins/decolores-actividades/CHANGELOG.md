@@ -1,5 +1,10 @@
 # Changelog · De Colores · Actividades
 
+## 0.19.0 · 16/12/2026
+
+- Corregido: la página de una actividad ofrecía «Llamar a …» y WhatsApp con la persona de contacto de las inscripciones a los Cursillos. Ahora una actividad se contacta por su enlace, por su organizador (tarjeta «Organiza», con su teléfono y correo) o, si no tiene ninguno de los dos, con «Escribir un correo» al correo general de la diócesis.
+- Si el enlace de la actividad es un formulario (Google Forms, Microsoft Forms, Typeform, Jotform, Tally), el botón dice «Inscribirme» en lugar de «Ver más información».
+
 ## 0.18.1 · 13/12/2026
 
 - Corregido: «Sincronizar ahora» podía acabar en «Internal Server Error». Tras sincronizar, se descargaban hasta 10 fichas de otras diócesis con 15 segundos de espera cada una; si el servicio tardaba, la petición pasaba del tiempo que permite el hosting y este la cortaba. Ahora esas fichas solo se descargan mientras no hayan pasado 20 segundos (8 segundos de espera cada una; lo que falte, en la siguiente), una ficha que falla no se reintenta en 12 horas y se pide al servidor hasta 120 segundos. Los Cursillos de la diócesis se sincronizan antes, así que no dependen de esas fichas.
