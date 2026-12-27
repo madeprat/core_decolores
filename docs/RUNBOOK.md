@@ -158,12 +158,18 @@ De la lista nacional solo toma las demás diócesis. Los Cursillos propios los l
 ### Datos que guarda
 
 - Cada palanca es una entrada privada `decolores_palanca` con el mensaje en el contenido y `_decolores_clave` (diócesis-fecha de inicio del servicio nacional, o `e<evento>-<inicio>`), `_decolores_origen` (`d:<DIÓCESIS>` o `p:<país ISO>`) y `_decolores_fin`. Sin autor, correo ni IP.
-- Opción `decolores_mundo` (`mensajes`, `dias`, `nombre`, `coordenadas`); resumen público en caché en `decolores_mundo_resumen` (una hora, se vacía con cada palanca); límite de envíos en `decolores_mundo_<huella>` (una hora).
-- Ruta REST pública `POST /wp-json/decolores-mundo/v1/palanca`, protegida por ficha firmada, campo trampa, listas cerradas y 20 envíos por hora y conexión.
+- Opción `decolores_mundo` (`mensajes`, `dias`, `nombre`, `coordenadas`); resumen público en caché en `decolores_mundo_resumen` (una hora, se vacía con cada palanca); límite de envíos en `decolores_mundo_<huella>` (una hora); identificador al azar de cada envío de una aplicación, cifrado, en `decolores_mundo_envio_<huella>` (un día).
 - Tarea diaria `decolores_mundo_borrar`: borra las palancas de Cursillos terminados hace más de `dias`.
 - Al desinstalar se borran las palancas, la opción, las cachés y la tarea.
 
 Plantilla sustituible desde el tema: `decolores/mundo-de-cursillo.php`.
+
+### Rutas públicas y palancas desde Peregrino APP
+
+- `GET /wp-json/decolores-mundo/v1/app?idioma=es` (`includes/App.php`): `formato`, `ficha`, `cursillos` de la diócesis que reciben palancas hoy (`clave`, `numero`, `tipo`, `inicio`, `fin`, `enlace`), `mensajes`, `diocesis` y `paises`. `enlace` abre el Cursillo en el globo; va vacío si la página «Palancas» (la de «Crear la página») no está publicada o no tiene el globo. Un 404 significa que la web no tiene el plugin: la aplicación usa entonces el correo.
+- `POST /wp-json/decolores-mundo/v1/palanca`: `clave`, `origen`, `mensaje` (su posición en la lista, desde 0) y `ficha`; la aplicación añade `envio`, un identificador al azar por palanca, para que un reintento no la guarde dos veces. Protegida por ficha firmada (sirve entre 3 segundos y 24 horas después de pedirla), campo trampa (`web`), listas cerradas y 60 envíos por hora y conexión. Si falla: `codigo` = `ficha`, `limite`, `cerrado`, `datos` o `guardar`.
+- Hay aplicaciones publicadas que dependen de estas rutas: no se quitan campos ni se cambia su significado. Un cambio incompatible sube `App::FORMATO`.
+- Si se usa caché de páginas o un cortafuegos, no deben tocar `/wp-json/decolores-mundo/`.
 
 ### Página «Palancas»
 

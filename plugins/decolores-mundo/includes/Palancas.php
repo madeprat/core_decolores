@@ -1,6 +1,6 @@
 <?php
 /**
- * Palancas recibidas desde el globo para los Cursillos de la diócesis.
+ * Palancas recibidas desde el globo o desde una aplicación móvil para los Cursillos de la diócesis.
  *
  * @package DeColores\Mundo
  */
@@ -214,7 +214,7 @@ final class Palancas {
 			wp_kses_post(
 				'<p>' . sprintf(
 					/* translators: %d: días */
-					__( 'Las palancas que se envían desde el globo guardan solo el Cursillo, el lugar desde el que se reza (una diócesis o un país, elegidos de una lista) y un mensaje de una lista cerrada, y se muestran en el mural de la web. No se guarda el nombre, el correo ni la dirección IP de quien la envía. Se borran %d días después de terminar el Cursillo.', 'decolores' ),
+					__( 'Las palancas que se envían desde el globo o desde una aplicación móvil guardan solo el Cursillo, el lugar desde el que se reza (una diócesis o un país, elegidos de una lista) y un mensaje de una lista cerrada, y se muestran en el mural de la web. No se guarda el nombre, el correo ni la dirección IP de quien la envía. Se borran %d días después de terminar el Cursillo.', 'decolores' ),
 					self::ajustes()['dias']
 				) . '</p>'
 			)

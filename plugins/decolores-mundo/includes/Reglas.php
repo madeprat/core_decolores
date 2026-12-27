@@ -32,6 +32,13 @@ final class Reglas {
 		return preg_match( '/^\d{1,2}$/', $valor ) && isset( $mensajes[ (int) $valor ] ) ? (int) $valor : null;
 	}
 
+	/**
+	 * Identificador de un envío (un UUID o similar), o '' si no lo trae o no es válido.
+	 */
+	public static function envio( string $valor ): string {
+		return preg_match( '/^[A-Za-z0-9\-]{16,64}$/', $valor ) ? $valor : '';
+	}
+
 	public static function origen( string $valor ): ?string {
 		return preg_match( '/^(d:[A-Z \-]{2,40}|p:[A-Z]{2})$/', $valor ) && null !== Lugares::origen( $valor ) ? $valor : null;
 	}

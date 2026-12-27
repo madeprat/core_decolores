@@ -9,11 +9,12 @@ declare( strict_types=1 );
 
 namespace DeColores\Mundo\Tests;
 
+use DeColores\Mundo\App;
 use DeColores\Mundo\Datos;
 use DeColores\Mundo\Lugares;
 use DeColores\Mundo\Reglas;
 
-foreach ( array( 'Lugares', 'Datos', 'Reglas' ) as $clase ) {
+foreach ( array( 'Lugares', 'Datos', 'Reglas', 'App' ) as $clase ) {
 	require dirname( __DIR__ ) . '/includes/' . $clase . '.php';
 }
 
@@ -138,6 +139,31 @@ prueba(
 		$locales    = Datos::locales( array( array( 'id' => 5, 'titulo' => 'Cursillo', 'inicio' => '2027-01-14 00:00:00', 'fin' => '2027-01-17 23:59:59' ), array( 'id' => 6, 'titulo' => 'Cursillo', 'inicio' => '2027-02-11 00:00:00', 'fin' => '2027-02-14 23:59:59' ) ), '2026-12-20', 'Valencia', null );
 		$lista      = Datos::combinar( $nacionales, $locales );
 		igual( array( 'e5-2027-01-14', '28-2027-01-21', 'e6-2027-02-11' ), array_column( $lista, 'clave' ) );
+	}
+);
+
+prueba(
+	'la aplicación solo recibe los Cursillos de la diócesis que admiten palancas, con su enlace',
+	function () {
+		$json    = '{"cursillos":[{"diocesis_id":"28","diocesis":"MADRID","numero":"900","fecha_inicio":"2027-01-07","fecha_final":"2027-01-10"}]}';
+		$locales = Datos::locales( array( array( 'id' => 5, 'titulo' => 'Cursillo nº 171', 'inicio' => '2027-01-14 00:00:00', 'fin' => '2027-01-17 23:59:59' ), array( 'id' => 6, 'titulo' => 'Cursillo', 'inicio' => '2027-02-11 00:00:00', 'fin' => '2027-02-14 23:59:59' ) ), '2026-12-27', 'Valencia', null );
+		$todos   = Datos::combinar( Datos::cursillos( $json, '2026-12-27', '46' ), $locales );
+		$lista   = App::cursillos( $todos, 'https://ejemplo.org/palancas/' );
+		igual( array( 'e5-2027-01-14' ), array_column( $lista, 'clave' ) );
+		igual( 171, $lista[0]['numero'] );
+		igual( 'https://ejemplo.org/palancas/?cursillo=e5-2027-01-14', $lista[0]['enlace'] );
+		igual( 'https://ejemplo.org/?page_id=3&cursillo=e5-2027-01-14', App::cursillos( $todos, 'https://ejemplo.org/?page_id=3' )[0]['enlace'] );
+		igual( '', App::cursillos( $todos, '' )[0]['enlace'] );
+	}
+);
+
+prueba(
+	'identificador de envío para no guardar dos veces la misma palanca',
+	function () {
+		igual( '3f2b8c1e-9a4d-4c7e-8b21-0d5e6f7a8b9c', Reglas::envio( '3f2b8c1e-9a4d-4c7e-8b21-0d5e6f7a8b9c' ) );
+		igual( '', Reglas::envio( '' ) );
+		igual( '', Reglas::envio( 'corto' ) );
+		igual( '', Reglas::envio( "3f2b8c1e-9a4d-4c7e' OR 1=1" ) );
 	}
 );
 

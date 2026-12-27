@@ -1,5 +1,12 @@
 # Changelog · De Colores · El mundo está de Cursillo
 
+## 0.6.0 · 27/12/2026
+
+- **Recibe palancas desde Peregrino APP.** La aplicación pregunta a la web de la diócesis (`GET /decolores-mundo/v1/app`) y, si tiene el plugin, entrega allí la palanca, que sale en el globo y en el mural como las demás. Si la web no lo tiene, la aplicación la manda por correo. No hay que configurar nada ni se guarda ningún dato nuevo: solo el lugar y un mensaje de la lista.
+- La respuesta trae solo lo que ya es público en la página «Palancas»: los Cursillos de la diócesis que reciben palancas hoy, con su enlace en el globo, los mensajes en el idioma pedido y la lista de lugares.
+- Un reintento de la aplicación no guarda la palanca dos veces, y cada error lleva un código para que sepa qué decir.
+- **Hasta 60 palancas por hora y conexión** (antes 20): en una Ultreya, muchas personas comparten la misma wifi.
+
 ## 0.5.1 · 13/12/2026
 
 - Los botones del globo (acercar, alejar, vista mundial y giro) salían descentrados en su círculo: el tema les ponía relleno y los caracteres dependen de la fuente. Ahora llevan iconos dibujados y sin relleno.
