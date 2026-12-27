@@ -11,23 +11,23 @@ msgctxt "block description"
 msgid "Globo que gira con los Cursillos de toda España y palancas para los de la diócesis."
 msgstr "Globus que gira amb els Cursillos de tota Espanya i palanques per als de la diòcesi."
 
-#: includes/Api.php:52
+#: includes/Api.php:55
 msgid "No se ha podido enviar la palanca. Recarga la página y vuelve a intentarlo."
 msgstr "No s'ha pogut enviar la palanca. Recarrega la pàgina i torna a intentar-ho."
 
-#: includes/Api.php:55
+#: includes/Api.php:63
 msgid "Se han enviado muchas palancas desde esta conexión. Espera una hora y vuelve a intentarlo."
 msgstr "S'han enviat moltes palanques des d'esta connexió. Espera una hora i torna a intentar-ho."
 
-#: includes/Api.php:67
+#: includes/Api.php:75
 msgid "Este Cursillo no recibe palancas desde esta web."
 msgstr "Este Cursillo no rep palanques des d'esta web."
 
-#: includes/Api.php:74
+#: includes/Api.php:82
 msgid "Elige desde dónde rezas y tu mensaje."
 msgstr "Tria des d'on reses i el teu missatge."
 
-#: includes/Api.php:78
+#: includes/Api.php:86
 msgid "No se ha podido guardar la palanca. Vuelve a intentarlo dentro de un rato."
 msgstr "No s'ha pogut guardar la palanca. Torna a intentar-ho d'ací a una estona."
 
@@ -414,8 +414,8 @@ msgid "De Colores · El mundo está de Cursillo"
 msgstr "De Colores · El món està de Cursillo"
 
 #: includes/Palancas.php:217
-msgid "Las palancas que se envían desde el globo guardan solo el Cursillo, el lugar desde el que se reza (una diócesis o un país, elegidos de una lista) y un mensaje de una lista cerrada, y se muestran en el mural de la web. No se guarda el nombre, el correo ni la dirección IP de quien la envía. Se borran %d días después de terminar el Cursillo."
-msgstr "Les palanques que s'envien des del globus guarden només el Cursillo, el lloc des d'on es resa (una diòcesi o un país, triats d'una llista) i un missatge d'una llista tancada, i es mostren en el mural de la web. No es guarda el nom, el correu ni l'adreça IP de qui l'envia. S'esborren %d dies després d'acabar el Cursillo."
+msgid "Las palancas que se envían desde el globo o desde una aplicación móvil guardan solo el Cursillo, el lugar desde el que se reza (una diócesis o un país, elegidos de una lista) y un mensaje de una lista cerrada, y se muestran en el mural de la web. No se guarda el nombre, el correo ni la dirección IP de quien la envía. Se borran %d días después de terminar el Cursillo."
+msgstr "Les palanques que s'envien des del globus o des d'una aplicació mòbil guarden només el Cursillo, el lloc des d'on es resa (una diòcesi o un país, triats d'una llista) i un missatge d'una llista tancada, i es mostren en el mural de la web. No es guarda el nom, el correu ni l'adreça IP de qui l'envia. S'esborren %d dies després d'acabar el Cursillo."
 
 #: includes/Panel.php:26
 #: includes/Panel.php:47
@@ -431,8 +431,8 @@ msgid "Cambios guardados, pero las coordenadas no eran válidas y se han dejado 
 msgstr "Canvis guardats, però les coordenades no eren vàlides i s'han deixat buides. Copia-les de nou des de Google Maps: dos números separats per una coma."
 
 #: includes/Panel.php:98
-msgid "Palancas enviadas desde el globo «El mundo está de Cursillo» para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista."
-msgstr "Palanques enviades des del globus «El món està de Cursillo» per als Cursillos de la diòcesi. Es poden enviar des de 30 dies abans de cada Cursillo fins al seu últim dia. No porten nom ni correu: només el lloc des d'on es resa i un missatge de la llista."
+msgid "Palancas enviadas desde el globo «El mundo está de Cursillo» o desde una aplicación móvil para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista."
+msgstr "Palanques enviades des del globus «El món està de Cursillo» o des d'una aplicació mòbil per als Cursillos de la diòcesi. Es poden enviar des de 30 dies abans de cada Cursillo fins al seu últim dia. No porten nom ni correu: només el lloc des d'on es resa i un missatge de la llista."
 
 #: includes/Panel.php:101
 msgid "Todavía no ha llegado ninguna palanca."

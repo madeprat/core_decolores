@@ -95,7 +95,7 @@ final class Panel {
 				<div class="notice notice-warning is-dismissible"><p><?php esc_html_e( 'Cambios guardados, pero las coordenadas no eran válidas y se han dejado vacías. Cópialas de nuevo desde Google Maps: dos números separados por una coma.', 'decolores' ); ?></p></div>
 			<?php endif; ?>
 			<?php self::resultado_pagina( 'decolores_mundo_pagina_' ); ?>
-			<p><?php esc_html_e( 'Palancas enviadas desde el globo «El mundo está de Cursillo» para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista.', 'decolores' ); ?></p>
+			<p><?php esc_html_e( 'Palancas enviadas desde el globo «El mundo está de Cursillo» o desde una aplicación móvil para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista.', 'decolores' ); ?></p>
 
 			<?php if ( ! $por_cursillo ) : ?>
 				<p><em><?php esc_html_e( 'Todavía no ha llegado ninguna palanca.', 'decolores' ); ?></em></p>

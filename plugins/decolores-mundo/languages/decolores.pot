@@ -11,23 +11,23 @@ msgctxt "block description"
 msgid "Globo que gira con los Cursillos de toda España y palancas para los de la diócesis."
 msgstr ""
 
-#: includes/Api.php:52
+#: includes/Api.php:55
 msgid "No se ha podido enviar la palanca. Recarga la página y vuelve a intentarlo."
 msgstr ""
 
-#: includes/Api.php:55
+#: includes/Api.php:63
 msgid "Se han enviado muchas palancas desde esta conexión. Espera una hora y vuelve a intentarlo."
 msgstr ""
 
-#: includes/Api.php:67
+#: includes/Api.php:75
 msgid "Este Cursillo no recibe palancas desde esta web."
 msgstr ""
 
-#: includes/Api.php:74
+#: includes/Api.php:82
 msgid "Elige desde dónde rezas y tu mensaje."
 msgstr ""
 
-#: includes/Api.php:78
+#: includes/Api.php:86
 msgid "No se ha podido guardar la palanca. Vuelve a intentarlo dentro de un rato."
 msgstr ""
 
@@ -414,7 +414,7 @@ msgid "De Colores · El mundo está de Cursillo"
 msgstr ""
 
 #: includes/Palancas.php:217
-msgid "Las palancas que se envían desde el globo guardan solo el Cursillo, el lugar desde el que se reza (una diócesis o un país, elegidos de una lista) y un mensaje de una lista cerrada, y se muestran en el mural de la web. No se guarda el nombre, el correo ni la dirección IP de quien la envía. Se borran %d días después de terminar el Cursillo."
+msgid "Las palancas que se envían desde el globo o desde una aplicación móvil guardan solo el Cursillo, el lugar desde el que se reza (una diócesis o un país, elegidos de una lista) y un mensaje de una lista cerrada, y se muestran en el mural de la web. No se guarda el nombre, el correo ni la dirección IP de quien la envía. Se borran %d días después de terminar el Cursillo."
 msgstr ""
 
 #: includes/Panel.php:26
@@ -431,7 +431,7 @@ msgid "Cambios guardados, pero las coordenadas no eran válidas y se han dejado 
 msgstr ""
 
 #: includes/Panel.php:98
-msgid "Palancas enviadas desde el globo «El mundo está de Cursillo» para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista."
+msgid "Palancas enviadas desde el globo «El mundo está de Cursillo» o desde una aplicación móvil para los Cursillos de la diócesis. Se pueden enviar desde 30 días antes de cada Cursillo hasta su último día. No llevan nombre ni correo: solo el lugar desde el que se reza y un mensaje de la lista."
 msgstr ""
 
 #: includes/Panel.php:101

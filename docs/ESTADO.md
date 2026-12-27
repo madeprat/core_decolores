@@ -1,10 +1,10 @@
 # Estado del proyecto
 
-**Actualizado:** 13/12/2026
+**Actualizado:** 27/12/2026
 
 ## Fase
 
-Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
+La web nueva ya se ve en `cursillosvalencia.es`: tema De Colores, tres idiomas y página «Palancas» con el globo y las cartas (visto el 27/12/2026). Falta confirmar qué versiones hay instaladas en ella.
 
 - **E1 · Cursillos y actividades:** hecha y comprobada en la réplica.
 - **E2 · Tema:** terminada. Portada de una página en castellano, valenciano e inglés; páginas interiores y noticias con diseño común; textos y traducciones aprobados por el Secretariado (D-20); sin OceanWP ni Elementor.
@@ -16,11 +16,11 @@ Construcción, todo en la réplica (`/wp3`); nada en la web real todavía.
 
 | Componente | Última versión | Réplica | Web real |
 |---|---|---|---|
-| `decolores-actividades` | 0.19.0 | 0.17.0, en pruebas | — |
-| `decolores-tema` | 0.24.2 | 0.21.0, en pruebas | — |
-| `decolores-inscripcion` | 0.3.1 | 0.3.1, comprobada | — |
-| `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | — |
-| `decolores-mundo` | 0.5.1 | 0.4.1, en pruebas | — |
+| `decolores-actividades` | 0.19.0 | 0.17.0, en pruebas | Por confirmar |
+| `decolores-tema` | 0.24.2 | 0.21.0, en pruebas | Instalado; versión por confirmar |
+| `decolores-inscripcion` | 0.3.1 | 0.3.1, comprobada | Por confirmar |
+| `decolores-palancas` | 0.3.1 | 0.3.0, en pruebas | Instalado; versión por confirmar |
+| `decolores-mundo` | 0.6.0 | 0.4.1, en pruebas | Instalado; versión por confirmar |
 
 Los ZIP están en `versiones/`.
 
@@ -28,7 +28,11 @@ Los ZIP están en `versiones/`.
 
 | Quién | Acción |
 |---|---|
-| Made | Dejar de ofrecer en tripodapp la carga de boletines de «El mundo está de Cursillo» cuando la web lo sustituya |
+| Made | Confirmar en la web real (Plugins y Apariencia → Temas) qué versiones hay instaladas |
+| Made | Instalar `decolores-mundo` 0.6.0, primero en la réplica, antes de publicar la versión de Peregrino APP que entrega palancas en las webs (D-25) |
+| Made | Contar a Paco que Peregrino APP leerá el servicio nacional y las fichas de las diócesis |
+| Claude | Peregrino APP: leer el servicio nacional y entregar la palanca en la web de la diócesis o por correo; después, cambiar la página del globo de tripodapp por el aviso (D-25) |
+| Made | Dejar de cargar boletines y cerrar la hoja de Google y su formulario cuando los usuarios tengan esa versión de la aplicación |
 | Made | Instalar `decolores-actividades` 0.19.0 y el tema 0.24.2; en Eventos → De Colores → Ajustes, poner Facebook, Instagram, el canal de WhatsApp y el correo de quien publica en redes; probar el kit desde el móvil (compartir y «Ya está publicado») |
 | Made | Instalar las últimas versiones de `decolores-mundo` y `decolores-palancas` y probar la página «Palancas» y la noticia destacada |
 | Made | Crear la casa habitual en Eventos → Recintos y elegirla en los ajustes; subir las imágenes `decolores-cursillo-N.jpg` |

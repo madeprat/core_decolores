@@ -69,7 +69,7 @@ El detalle paso a paso está en `MANUAL_GESTOR.md`.
 | **Kadence** (gratuito) | Tema base: cabecera, pie, menús, colores y tipografía desde el Personalizador | E2 (D-16) |
 | **`decolores-tema`** (propio) | Tema hijo de Kadence con los patrones de las secciones y un asistente que crea esas páginas y el menú; sustituye a OceanWP y Elementor | E2: construido |
 | **Polylang** (gratuito) | Castellano, valenciano e inglés; los eventos se ven en todos los idiomas | E2 (D-13): en uso |
-| **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios y mural | E3 (D-21): construido |
+| **`decolores-mundo`** (propio) | «El mundo está de Cursillo»: globo que gira con los Cursillos de otras diócesis (servicio nacional) y los propios (eventos de la web), palancas para los propios, desde la web o desde Peregrino APP (D-25), y mural | E3 (D-21): construido |
 | **`decolores-palancas`** (propio) | Cartas de palanca anónimas por número de participante, con código del Cursillo, hoja para imprimir y borrado automático | E3 (D-21): construido |
 | **Redes** | Publicación asistida en Facebook, Instagram y WhatsApp y canal de WhatsApp, dentro de `decolores-actividades` (D-23) | E4: construido |
 | **`decolores-inscripcion`** (propio) | Inscripción «te llamamos» en la página de cada Cursillo, formas de contacto que elige cada diócesis, seguimiento hasta confirmar la plaza y borrado automático; sin pago | E5 (D-22): comprobado en la réplica |
@@ -97,7 +97,7 @@ En `decolores-tema`: portada de una página con su asistente (portada, «Leer m�
 
 En `decolores-inscripcion`: formulario corto en la página de cada Cursillo, que se abre con «Quiero inscribirme», y página «Inscripción» para quien aún no sabe la fecha; formas de contactar que elige cada diócesis (formulario, teléfono, WhatsApp, correo, en persona); avisos al Secretariado, seguimiento de cada persona hasta confirmar su plaza, descarga para la Intendencia y borrado automático de los datos.
 
-En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo de los Cursillos, palancas al momento para los de la diócesis, mural, próximos Cursillos, y cartas de palanca anónimas por número de participante.
+En `decolores-mundo` y `decolores-palancas`: página «Palancas» con el globo de los Cursillos, palancas al momento para los de la diócesis, también desde Peregrino APP, mural, próximos Cursillos, y cartas de palanca anónimas por número de participante.
 
 ## 7. Origen de las ideas
 
